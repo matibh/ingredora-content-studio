@@ -1,6 +1,6 @@
 {
   "status": "provisional casting test",
-  "note": "Distinct Spanish neural voice IDs. Regional identity varies within the Southern Cone; review before public release.",
+  "note": "Distinct Spanish neural voice IDs. Mora has a separate provisional female audition voice; review accent, sound, availability and commercial-use conditions before release.",
   "cast": {
     "martina": {
       "voice": "es-AR-ElenaNeural",
@@ -46,6 +46,16 @@
       "volume": "+6%",
       "direction": "warm, lower, calm and dry",
       "auditionFile": "audition-ernesto.mp3"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "region": "Chile",
+      "rate": "-2%",
+      "pitch": "0Hz",
+      "volume": "+5%",
+      "direction": "adult feminine voice; warm, clear, confident, medium register, natural wit; avoid childish or overly high-pitched delivery",
+      "auditionFile": "audition-mora.mp3",
+      "status": "provisional audition; user-defined character design, voice not yet approved"
     }
   }
 }
