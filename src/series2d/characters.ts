@@ -9,7 +9,7 @@ interface CharacterProfile {
   name: string;
   skin: string;
   hair: string;
-  hairStyle: "bob" | "crop" | "shag" | "waves" | "silver";
+  hairStyle: "bob" | "crop" | "shag" | "waves" | "silver" | "afro";
   shirt: string;
   pants: string;
   accent: string;
@@ -54,6 +54,12 @@ const PROFILES: Record<CharacterId, CharacterProfile> = {
     hairStyle: "silver", shirt: "#B86F50", pants: "#51504D", accent: "#F0E4D1",
     shoulders: 65, waist: 62, hips: 65, headWidth: 39, headHeight: 47,
     height: 0.91, body: "stocky", accessory: "glasses", beard: true
+  },
+  mora: {
+    id: "mora", name: "MORA", skin: "#704033", hair: "#241719",
+    hairStyle: "afro", shirt: "#7436A8", pants: "#7436A8", accent: "#B94358",
+    shoulders: 58, waist: 42, hips: 59, headWidth: 35, headHeight: 47,
+    height: 1.00, body: "hourglass", accessory: "earring"
   }
 };
 
@@ -76,7 +82,13 @@ function line(parent: Container, draw: (g: Graphics) => void, color: string, wid
 
 function createHairBack(profile: CharacterProfile, head: Container) {
   const g = new Graphics();
-  if (profile.hairStyle === "bob") {
+  if (profile.hairStyle === "afro") {
+    // Dense rounded natural afro: broad silhouette with a softly scalloped edge.
+    g.circle(0, -57, 55)
+      .circle(-38, -66, 26).circle(38, -66, 26)
+      .circle(-46, -39, 19).circle(46, -39, 19)
+      .circle(-32, -101, 22).circle(0, -112, 24).circle(32, -101, 22);
+  } else if (profile.hairStyle === "bob") {
     g.moveTo(-33, -23).bezierCurveTo(-54, -77, -31, -98, 4, -96)
       .bezierCurveTo(47, -94, 51, -59, 38, -12).lineTo(38, 75)
       .bezierCurveTo(25, 88, 18, 63, 18, 40).lineTo(-20, 42)
@@ -106,7 +118,11 @@ function createHairBack(profile: CharacterProfile, head: Container) {
 
 function createHairFront(profile: CharacterProfile, head: Container) {
   const g = new Graphics();
-  if (profile.hairStyle === "bob") {
+  if (profile.hairStyle === "afro") {
+    g.circle(-33, -83, 13).circle(-17, -99, 14).circle(0, -104, 14)
+      .circle(17, -99, 14).circle(33, -83, 13)
+      .circle(-43, -61, 12).circle(43, -61, 12);
+  } else if (profile.hairStyle === "bob") {
     g.moveTo(-36, -34).bezierCurveTo(-37, -83, -8, -97, 18, -88)
       .bezierCurveTo(40, -81, 47, -55, 34, -35)
       .bezierCurveTo(17, -49, 4, -50, -8, -39)
@@ -261,6 +277,15 @@ function createTorso(profile: CharacterProfile, root: Container) {
       .quadraticCurveTo(waist + 6, y + 137, waist - 3, y + 112)
       .quadraticCurveTo(shoulder + 2, y + 56, shoulder, y + 16)
       .quadraticCurveTo(0, y - 7, -shoulder, y + 16).closePath();
+  } else if (profile.id === "mora") {
+    // Short strapless violet dress; shoulders remain visibly bare.
+    body.moveTo(-shoulder + 2, y + 25)
+      .quadraticCurveTo(-38, y + 40, -waist, y + 105)
+      .quadraticCurveTo(-hips - 4, y + 139, -hips - 2, y + 174)
+      .quadraticCurveTo(0, y + 188, hips + 2, y + 174)
+      .quadraticCurveTo(hips + 4, y + 139, waist, y + 105)
+      .quadraticCurveTo(38, y + 40, shoulder - 2, y + 25)
+      .quadraticCurveTo(0, y + 42, -shoulder + 2, y + 25).closePath();
   } else {
     // Ernesto has a shorter, broad cardigan with a soft round belly.
     body.moveTo(-shoulder, y + 20)
@@ -300,6 +325,13 @@ function createTorso(profile: CharacterProfile, root: Container) {
       g.moveTo(-17, y + 19).lineTo(-7, y + 35).lineTo(0, y + 28).lineTo(7, y + 35).lineTo(17, y + 19).lineTo(11, y + 4).lineTo(-11, y + 4).closePath();
     }, "#E98A72", 2.5);
     line(torso, g => { g.moveTo(0, y + 47).lineTo(0, y + 119); }, "#D4E5E0", 2.4);
+  } else if (profile.id === "mora") {
+    shape(torso, g => {
+      g.moveTo(-26, y + 27).quadraticCurveTo(0, y + 48, 26, y + 27)
+        .stroke({ color: "#E8C7E8", width: 3, cap: "round" });
+    }, profile.accent, 0);
+    shape(torso, g => g.roundRect(-43, y + 111, 86, 8, 4), "#D4A64E", 1.5);
+    shape(torso, g => g.circle(0, y + 115, 4), "#F6D68B", 1);
   } else {
     shape(torso, g => {
       g.moveTo(-22, y + 20).lineTo(-8, y + 43).lineTo(0, y + 34).lineTo(8, y + 43).lineTo(22, y + 20).lineTo(14, y + 5).lineTo(-14, y + 5).closePath();
@@ -319,25 +351,37 @@ function createLegs(profile: CharacterProfile, root: Container) {
 
   for (const side of [-1, 1]) {
     const x = side * gap;
-    const trouser = new Graphics();
-    trouser.moveTo(x - legWidth * 0.56, -132)
-      .lineTo(x + legWidth * 0.55, -132)
-      .bezierCurveTo(x + legWidth * 0.70, -88, x + legWidth * 0.64, -38, x + legWidth * 0.66, -7)
-      .lineTo(x - legWidth * 0.62, -7)
-      .bezierCurveTo(x - legWidth * 0.70, -50, x - legWidth * 0.66, -93, x - legWidth * 0.56, -132)
-      .closePath().fill(profile.pants).stroke({ color: INK, width: 4.2, join: "round" });
-    group.addChild(trouser);
-    line(group, g => { g.moveTo(x, -120).lineTo(x + side * 1.5, -30); }, "#FFFFFF", 1.1);
-    if (profile.id === "valentina") {
-      shape(group, g => g.roundRect(x - 19, -12, 39, 13, 6), "#262F37", 3);
-      shape(group, g => g.roundRect(x - 24, -5, 49, 17, 8), "#2E3840", 3);
-      line(group, g => { g.moveTo(x - 13, 3).lineTo(x + 13, 3); }, "#B9C6C6", 1.6);
-    } else if (profile.id === "ernesto") {
-      shape(group, g => g.roundRect(x - 22, -9, 44, 18, 8), "#4B4946", 3);
-      shape(group, g => g.roundRect(x - 27, -4, 50, 15, 7), "#5A554E", 3);
+    if (profile.id === "mora") {
+      const leg = new Graphics();
+      leg.moveTo(x - 12, -143)
+        .quadraticCurveTo(x - 16, -98, x - 12, -54)
+        .lineTo(x - 10, -9).lineTo(x + 10, -9)
+        .lineTo(x + 12, -54).quadraticCurveTo(x + 16, -98, x + 12, -143)
+        .closePath().fill(profile.skin).stroke({ color: INK, width: 3.6, join: "round" });
+      group.addChild(leg);
+      shape(group, g => g.roundRect(x - 21, -10, 42, 15, 7), "#3E2549", 3);
+      shape(group, g => g.roundRect(x - 25, -4, 50, 12, 6), "#5D3670", 2.5);
     } else {
-      shape(group, g => g.roundRect(x - 22, -9, 43, 18, 8), WHITE, 3);
-      shape(group, g => g.roundRect(x - 26, -4, 49, 15, 7), "#E9E0D4", 3);
+      const trouser = new Graphics();
+      trouser.moveTo(x - legWidth * 0.56, -132)
+        .lineTo(x + legWidth * 0.55, -132)
+        .bezierCurveTo(x + legWidth * 0.70, -88, x + legWidth * 0.64, -38, x + legWidth * 0.66, -7)
+        .lineTo(x - legWidth * 0.62, -7)
+        .bezierCurveTo(x - legWidth * 0.70, -50, x - legWidth * 0.66, -93, x - legWidth * 0.56, -132)
+        .closePath().fill(profile.pants).stroke({ color: INK, width: 4.2, join: "round" });
+      group.addChild(trouser);
+      line(group, g => { g.moveTo(x, -120).lineTo(x + side * 1.5, -30); }, "#FFFFFF", 1.1);
+      if (profile.id === "valentina") {
+        shape(group, g => g.roundRect(x - 19, -12, 39, 13, 6), "#262F37", 3);
+        shape(group, g => g.roundRect(x - 24, -5, 49, 17, 8), "#2E3840", 3);
+        line(group, g => { g.moveTo(x - 13, 3).lineTo(x + 13, 3); }, "#B9C6C6", 1.6);
+      } else if (profile.id === "ernesto") {
+        shape(group, g => g.roundRect(x - 22, -9, 44, 18, 8), "#4B4946", 3);
+        shape(group, g => g.roundRect(x - 27, -4, 50, 15, 7), "#5A554E", 3);
+      } else {
+        shape(group, g => g.roundRect(x - 22, -9, 43, 18, 8), WHITE, 3);
+        shape(group, g => g.roundRect(x - 26, -4, 49, 15, 7), "#E9E0D4", 3);
+      }
     }
   }
 }
@@ -346,12 +390,21 @@ function createArm(profile: CharacterProfile, side: -1 | 1, root: Container) {
   const arm = new Container();
   arm.position.set(side * profile.shoulders * 0.82, -260);
   root.addChild(arm);
-  line(arm, g => {
-    g.moveTo(0, 0).bezierCurveTo(side * 15, 20, side * 19, 45, side * 15, 63);
-  }, profile.shirt, 23);
-  line(arm, g => {
-    g.moveTo(side * 15, 61).bezierCurveTo(side * 21, 75, side * 23, 93, side * 20, 104);
-  }, profile.skin, 13);
+  if (profile.id === "mora") {
+    line(arm, g => {
+      g.moveTo(0, 0).bezierCurveTo(side * 15, 20, side * 19, 45, side * 15, 63);
+    }, profile.skin, 16);
+    line(arm, g => {
+      g.moveTo(side * 15, 61).bezierCurveTo(side * 21, 75, side * 23, 93, side * 20, 104);
+    }, profile.skin, 13);
+  } else {
+    line(arm, g => {
+      g.moveTo(0, 0).bezierCurveTo(side * 15, 20, side * 19, 45, side * 15, 63);
+    }, profile.shirt, 23);
+    line(arm, g => {
+      g.moveTo(side * 15, 61).bezierCurveTo(side * 21, 75, side * 23, 93, side * 20, 104);
+    }, profile.skin, 13);
+  }
   shape(arm, g => g.ellipse(side * 20, 108, 8.5, 10.5), profile.skin, 2.8);
   if (profile.id === "tomas" && side === 1) {
     shape(arm, g => g.roundRect(side * 15 - 1, 35, 18, 22, 4), "#5E8759", 2);
@@ -463,7 +516,19 @@ export function updateCharacter(
   rig.pupils[1].x = 13 + pupilOffset;
 
   rig.mouth.clear();
-  if (talking && Math.sin((time - cue.startSeconds) * 16.4) > 0.03) {
+  if (rig.id === "mora") {
+    const open = talking && Math.sin((time - cue.startSeconds) * 16.4) > 0.03;
+    if (open) {
+      rig.mouth.ellipse(0, 32, 10, 7).fill("#9E2D49").stroke({ color: "#70263A", width: 2 });
+    } else {
+      rig.mouth.moveTo(-11, 30)
+        .quadraticCurveTo(-5, 25, 0, 29)
+        .quadraticCurveTo(5, 25, 11, 30)
+        .quadraticCurveTo(7, 41, 0, 40)
+        .quadraticCurveTo(-7, 41, -11, 30)
+        .closePath().fill("#B83F55").stroke({ color: "#70263A", width: 1.8 });
+    }
+  } else if (talking && Math.sin((time - cue.startSeconds) * 16.4) > 0.03) {
     rig.mouth.ellipse(0, 31, 7.5, 5.8).fill("#723F42").stroke({ color: "#8A4E4B", width: 1.8 });
   } else {
     const smile = cue?.expression === "smile" || (!cue && rig.id !== "martina" && rig.id !== "ernesto");
