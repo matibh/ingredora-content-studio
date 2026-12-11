@@ -15,7 +15,7 @@
 
 1. **Presupuesto objetivo: USD 0.** Priorizar herramientas gratuitas y ejecución en el navegador. No incorporar servicios pagos ni infraestructura que genere costos sin autorización expresa.
 2. **Sin instalaciones locales obligatorias.** La producción debe poder prepararse y ejecutarse desde el navegador.
-3. **El navegador renderiza.** Three.js se utiliza para publicidad 3D y PixiJS para series 2D. Ambos motores comparten el pipeline de salida Mediabunny. Supabase persiste paquetes y recursos; no es el motor de render.
+3. **El navegador renderiza.** Three.js se utiliza para publicidad 3D y es también la línea de continuidad de Entre Partidas desde T1. PixiJS es una ruta 2D experimental separada; no es el motor de los capítulos 3D producidos de Entre Partidas. La ruta 3D de la serie usa Chromium/Playwright/WebGL para WebM y FFmpeg para finalizar MP4 H.264/AAC. Supabase persiste paquetes y recursos; no es el motor de render.
 4. **ChatGPT es la dirección creativa y técnica.** No trasladar al usuario la tarea de completar briefs, prompts, storyboards o parámetros en la web.
 5. **Paquetes versionados y reproducibles.** Cada producción debe tener identidad, versión, manifiesto, guion, storyboard, escenas, recursos y metadatos.
 6. **No ejecutar código arbitrario descargado de Supabase.** Los datos persistidos deben ajustarse a un esquema validado. El motor de la aplicación interpreta estructuras conocidas; no debe evaluar JavaScript libre recibido desde la base.
@@ -84,9 +84,10 @@ La publicación en redes queda a cargo de una acción humana posterior
 | Tipo de producción | Motor visual | Paquete | Audio/video |
 |---|---|---|---|
 | Publicidad 3D | Three.js (ruta existente) | `ProductionPackage` | Mediabunny |
-| Series animadas 2D | PixiJS (ruta independiente) | `SitcomProductionPackage` | Mediabunny |
+| Entre Partidas — continuidad T1/T2 | Three.js, rigs cúbicos y escenas por episodio | módulos `src/engine/entrePartidas*.ts` + workflow específico | Chromium/Playwright/WebGL → WebM → FFmpeg MP4 |
+| Prototipos 2D independientes | PixiJS (ruta experimental) | `SitcomProductionPackage` | Mediabunny |
 
-No mezclar los motores ni migrar las publicidades existentes al motor 2D. El campo `renderEngine` del manifiesto identifica el motor de cada producción. Para series, ChatGPT prepara el paquete, assets, diálogos, actuaciones y pistas de voz; el Studio interpreta únicamente los esquemas permitidos.
+No mezclar las líneas visuales de una misma serie sin una decisión explícita. Entre Partidas conserva el motor Three.js y la estética 3D de T1; PixiJS puede seguir existiendo como prototipo 2D, pero no debe reemplazar la continuidad de esa serie. El campo `renderEngine` del manifiesto identifica la ruta elegida.
 
 ### Responsabilidad de cada parte
 
