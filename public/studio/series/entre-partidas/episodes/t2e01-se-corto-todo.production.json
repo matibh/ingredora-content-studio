@@ -1,0 +1,447 @@
+{
+  "productionPlanVersion": 1,
+  "id": "ingredora-entre-partidas-t2-capitulo-01",
+  "title": "Entre Partidas — T2E1: Se cortó todo",
+  "seriesTitle": "Entre Partidas",
+  "seasonNumber": 2,
+  "episodeNumber": 1,
+  "status": "preproduction-blocked",
+  "renderable": false,
+  "renderEngineTarget": "pixi2d",
+  "compatibilityNote": "Plan audiovisual editorial, no SitcomProductionPackage v1. El renderer PixiJS actual no admite Mora, timeline de cámara, blackout/props ni mezcla separada de pistas de risa y outro.",
+  "format": {
+    "width": 720,
+    "height": 1280,
+    "aspectRatio": "9:16",
+    "fps": 24,
+    "durationTargetSeconds": [
+      75,
+      82
+    ],
+    "language": "es-AR"
+  },
+  "location": {
+    "id": "apartment-living-room",
+    "name": "Departamento / living-comedor",
+    "setState": "Set maestro existente; no agregar arquitectura; cocina fuera de campo",
+    "timeOfDay": "night",
+    "lightingArc": [
+      "normal",
+      "blackout",
+      "candle-and-phone-light",
+      "normal-return"
+    ]
+  },
+  "continuity": {
+    "moraWorksAtIngredora": true,
+    "moraIsValentinaFriend": true,
+    "meetingPlaceOwnershipUnresolved": true,
+    "gameIsHomemadeInspiredVersion": true,
+    "officialIngredoraGameplayShown": false,
+    "nextEpisodeHook": "Mora contará su idea al grupo al día siguiente; la propuesta concreta pertenece a T2E2."
+  },
+  "cast": [
+    {
+      "id": "bruno",
+      "status": "existing-rig",
+      "performance": "Enérgico y competitivo; expresivo sin gritar todo el tiempo.",
+      "voiceId": "es-AR-TomasNeural",
+      "voiceStatus": "audición provisional; no aprobada comercialmente"
+    },
+    {
+      "id": "martina",
+      "status": "existing-rig",
+      "performance": "Medida, precisa y seca; reacciones pequeñas y sostenidas.",
+      "voiceId": "es-AR-ElenaNeural",
+      "voiceStatus": "audición provisional; no aprobada comercialmente"
+    },
+    {
+      "id": "tomas",
+      "status": "existing-rig",
+      "performance": "Relajado, curioso; asociaciones absurdas dichas como algo razonable.",
+      "voiceId": "es-UY-MateoNeural",
+      "voiceStatus": "audición provisional; no aprobada comercialmente"
+    },
+    {
+      "id": "valentina",
+      "status": "existing-rig",
+      "performance": "Segura, irónica, directa, remates breves.",
+      "voiceId": "es-UY-ValentinaNeural",
+      "voiceStatus": "audición provisional; no aprobada comercialmente"
+    },
+    {
+      "id": "ernesto",
+      "status": "existing-rig",
+      "performance": "Calmo, cálido y pausado; ironía seca.",
+      "voiceId": "es-CL-LorenzoNeural",
+      "voiceStatus": "audición provisional; no aprobada comercialmente"
+    },
+    {
+      "id": "mora",
+      "status": "pending-design-and-rig",
+      "performance": "Observadora, natural y segura; amiga de Valentina y empleada de Ingredora.",
+      "voiceId": null,
+      "voiceStatus": "sin voz elegida; no reutilizar la voz de otro personaje"
+    }
+  ],
+  "intro": {
+    "type": "cold-open",
+    "time": "00:00–00:01.5",
+    "overlay": "INGREDORA ORIGINALS · ENTRE PARTIDAS",
+    "music": "Cortina opcional muy breve por debajo de la primera línea; sin placa inicial larga. Retirarla si compite con el diálogo."
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0,
+      "end": 4,
+      "framing": "general vertical del living",
+      "camera": "fija; pequeño acercamiento solo si el motor lo permite",
+      "action": "El grupo está en la mesa; Bruno se adelanta y presume.",
+      "purpose": "Abrir directamente con el conflicto."
+    },
+    {
+      "id": "s02",
+      "start": 4,
+      "end": 7,
+      "framing": "plano medio Bruno y primer plano reacción Martina",
+      "camera": "corte seco en la réplica",
+      "action": "Martina le recuerda sus últimas cuatro derrotas.",
+      "purpose": "Definir tono y dinámica."
+    },
+    {
+      "id": "s03",
+      "start": 7,
+      "end": 10,
+      "framing": "detalle lámpara/mesa y reacción grupal",
+      "camera": "dos cortes breves",
+      "action": "La luz titila dos veces y se apaga.",
+      "purpose": "Incidente que dispara el episodio."
+    },
+    {
+      "id": "s04",
+      "start": 10,
+      "end": 13,
+      "framing": "general grupal en oscuridad",
+      "camera": "mantener para leer reacciones",
+      "action": "Los celulares iluminan los rostros; Tomás y Valentina reaccionan.",
+      "purpose": "Pausa y nueva atmósfera."
+    },
+    {
+      "id": "s05",
+      "start": 13,
+      "end": 17,
+      "framing": "sobre hombro de Bruno al teléfono",
+      "camera": "insert",
+      "action": "Bruno descubre que no hay conexión.",
+      "purpose": "Hacer comprensible el apagón; no mostrar UI falsa."
+    },
+    {
+      "id": "s06",
+      "start": 17,
+      "end": 22,
+      "framing": "dos planos medios Valentina/Mora y reacción de Ernesto",
+      "camera": "shot-reverse-shot",
+      "action": "Valentina le pregunta a Mora; Mora responde; Ernesto agrega su remate.",
+      "purpose": "Presentar la relación de Mora con naturalidad."
+    },
+    {
+      "id": "s07",
+      "start": 22,
+      "end": 28,
+      "framing": "primer plano Tomás y detalle de pantalla apagada",
+      "camera": "corte al teléfono muerto",
+      "action": "Tomás comenta que su celular murió.",
+      "purpose": "Segundo gag del apagón."
+    },
+    {
+      "id": "s08",
+      "start": 28,
+      "end": 33,
+      "framing": "detalle de vela y productos",
+      "camera": "insert sobre mesa",
+      "action": "Ernesto encuentra una vela; Tomás trae productos desde fuera de campo.",
+      "purpose": "Cambiar la dinámica sin crear un set de cocina."
+    },
+    {
+      "id": "s09",
+      "start": 33,
+      "end": 43,
+      "framing": "plano medio grupal y reacciones alternadas",
+      "camera": "cortes cortos",
+      "action": "Mora propone el juego; Martina ordena las reglas; Valentina la pincha.",
+      "purpose": "Aclarar que es un juego casero sin puntuación oficial."
+    },
+    {
+      "id": "s10",
+      "start": 43,
+      "end": 48,
+      "framing": "detalle paquete y plano medio Bruno",
+      "camera": "detalle a medio",
+      "action": "Bruno tapa la etiqueta y adivina ingredientes genéricos.",
+      "purpose": "Iniciar competencia."
+    },
+    {
+      "id": "s11",
+      "start": 48,
+      "end": 57,
+      "framing": "primeros planos Martina, Bruno y Valentina",
+      "camera": "reacción rápida y pausa",
+      "action": "Martina lo desarma; Bruno insiste; Valentina remata.",
+      "purpose": "Primer remate fuerte y primera risa."
+    },
+    {
+      "id": "s12",
+      "start": 57,
+      "end": 66,
+      "framing": "medio Tomás, primer plano Ernesto y etiqueta",
+      "camera": "alternancia",
+      "action": "Tomás inventa el ingrediente de luna llena; Ernesto contesta y lee la letra chica.",
+      "purpose": "Escalada absurda y gag de Ernesto."
+    },
+    {
+      "id": "s13",
+      "start": 66,
+      "end": 70,
+      "framing": "medio Bruno y primer plano Martina",
+      "camera": "corte a Martina y sostener",
+      "action": "Bruno pregunta su puntuación; Martina responde.",
+      "purpose": "Segundo remate fuerte y segunda risa."
+    },
+    {
+      "id": "s14",
+      "start": 70,
+      "end": 76,
+      "framing": "medio de Mora con el grupo en segundo plano",
+      "camera": "acercamiento suave opcional",
+      "action": "Mora observa la química del grupo y deja caer que tiene una idea.",
+      "purpose": "Sembrar T2E2 sin adelantar la propuesta."
+    },
+    {
+      "id": "s15",
+      "start": 76,
+      "end": 80,
+      "framing": "general grupal y primer plano Bruno",
+      "camera": "regreso de luz; corte al celular",
+      "action": "Vuelve la luz; Bruno celebra y descubre que su celular sigue muerto.",
+      "purpose": "Remate final."
+    },
+    {
+      "id": "s16",
+      "start": 80,
+      "end": 82,
+      "framing": "placa final a pantalla completa",
+      "camera": "estática",
+      "action": "ENTRE PARTIDAS · CONTINUARÁ…",
+      "purpose": "Cierre y continuidad."
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "d01",
+      "speaker": "bruno",
+      "text": "Hoy les gano a todos. Cuando vuelva el internet quiero que quede registrado."
+    },
+    {
+      "id": "d02",
+      "speaker": "martina",
+      "text": "Eso dijiste las últimas cuatro veces."
+    },
+    {
+      "id": "d03",
+      "speaker": "tomas",
+      "text": "Bueno… oficialmente pasamos a modo supervivencia."
+    },
+    {
+      "id": "d04",
+      "speaker": "valentina",
+      "text": "Justo hoy que había invitado gente."
+    },
+    {
+      "id": "d05",
+      "speaker": "bruno",
+      "text": "No hay Wi-Fi. No hay datos. No hay nada."
+    },
+    {
+      "id": "d06",
+      "speaker": "valentina",
+      "text": "Mora, vos que trabajás en Ingredora, ¿tenés un plan de emergencia?"
+    },
+    {
+      "id": "d07",
+      "speaker": "mora",
+      "text": "Sí. Esperar a que vuelva la luz."
+    },
+    {
+      "id": "d08",
+      "speaker": "ernesto",
+      "text": "Excelente. ¿Y la segunda etapa?"
+    },
+    {
+      "id": "d09",
+      "speaker": "tomas",
+      "text": "Mi teléfono murió haciendo lo que amaba: no hacer nada."
+    },
+    {
+      "id": "d10",
+      "speaker": "mora",
+      "text": "Podemos hacer lo mismo, pero a nuestra manera. Agarramos un producto, adivinan los ingredientes y después dan vuelta el paquete."
+    },
+    {
+      "id": "d11",
+      "speaker": "martina",
+      "text": "Sin puntaje oficial, sin aplicación y sin discusión de reglas."
+    },
+    {
+      "id": "d12",
+      "speaker": "valentina",
+      "text": "O sea, vas a discutir igual."
+    },
+    {
+      "id": "d13",
+      "speaker": "martina",
+      "text": "Probablemente."
+    },
+    {
+      "id": "d14",
+      "speaker": "bruno",
+      "text": "Harina, azúcar, cacao…"
+    },
+    {
+      "id": "d15",
+      "speaker": "martina",
+      "text": "No viste ni el paquete."
+    },
+    {
+      "id": "d16",
+      "speaker": "bruno",
+      "text": "Tengo experiencia."
+    },
+    {
+      "id": "d17",
+      "speaker": "valentina",
+      "text": "Tenés hambre. No es lo mismo."
+    },
+    {
+      "id": "d18",
+      "speaker": "tomas",
+      "text": "Y algo que solo se activa con luna llena."
+    },
+    {
+      "id": "d19",
+      "speaker": "ernesto",
+      "text": "Eso no figura en la etiqueta, Tomás."
+    },
+    {
+      "id": "d20",
+      "speaker": "ernesto",
+      "text": "¡Qué letra chica! La próxima traigan una lupa o un escribano."
+    },
+    {
+      "id": "d21",
+      "speaker": "bruno",
+      "text": "Bueno, ¿cuántos acerté?"
+    },
+    {
+      "id": "d22",
+      "speaker": "martina",
+      "text": "Todavía estamos contando cuántos inventaste."
+    },
+    {
+      "id": "d23",
+      "speaker": "mora",
+      "text": "Ustedes se pelean hasta sin Wi-Fi."
+    },
+    {
+      "id": "d24",
+      "speaker": "valentina",
+      "text": "Es un talento que tenemos."
+    },
+    {
+      "id": "d25",
+      "speaker": "mora",
+      "text": "Che… mañana les tengo que contar algo. Creo que se me acaba de ocurrir una idea para Ingredora."
+    },
+    {
+      "id": "d26",
+      "speaker": "bruno",
+      "text": "¿Un generador eléctrico?"
+    },
+    {
+      "id": "d27",
+      "speaker": "mora",
+      "text": "No. Algo mejor."
+    },
+    {
+      "id": "d28",
+      "speaker": "bruno",
+      "text": "¡Volvió la luz! ¡Pero mi teléfono no!"
+    }
+  ],
+  "laughter": [
+    {
+      "asset": "risa.mp3",
+      "afterDialogueId": "d17",
+      "gainReference": 0.48,
+      "placement": "después de la frase; no solapar diálogo",
+      "note": "Recurso original; conservar su duración natural."
+    },
+    {
+      "asset": "risa.mp3",
+      "afterDialogueId": "d22",
+      "gainReference": 0.48,
+      "placement": "después de la frase; no solapar diálogo",
+      "note": "Segunda risa principal; no usar risas constantes."
+    }
+  ],
+  "outro": {
+    "asset": "risa y outro.mp3",
+    "startAfterDialogueId": "d28",
+    "cardText": [
+      "ENTRE PARTIDAS",
+      "CONTINUARÁ…"
+    ],
+    "note": "Recurso combinado existente; confirmar duración real en mezcla final y no tapar el último remate."
+  },
+  "soundEffects": [
+    {
+      "id": "fx01",
+      "cue": "Dos titileos y corte de luz",
+      "time": "00:07–00:10"
+    },
+    {
+      "id": "fx02",
+      "cue": "Pérdida de conexión sutil",
+      "time": "00:13–00:17"
+    },
+    {
+      "id": "fx03",
+      "cue": "Apagado de celular",
+      "time": "00:22–00:28"
+    },
+    {
+      "id": "fx04",
+      "cue": "Fósforo y encendido de vela",
+      "time": "00:28–00:33"
+    },
+    {
+      "id": "fx05",
+      "cue": "Crujido de envoltorio",
+      "time": "00:43–00:48 y 00:57–01:06"
+    },
+    {
+      "id": "fx06",
+      "cue": "Clic de energía y ambiente de vuelta",
+      "time": "01:16–01:20"
+    }
+  ],
+  "blockers": [
+    "Mora no tiene apariencia aprobada, paleta HEX, rig, Voice ID ni interpretación aprobada.",
+    "CharacterId de PixiJS solo incluye Martina, Bruno, Tomás, Valentina y Ernesto.",
+    "El renderer de PixiJS tiene un único living estático y no admite timeline de cámara ni cortes de plano.",
+    "El renderer no anima estados de apagón, vela, teléfonos ni paquetes.",
+    "El audio PixiJS actual mezcla una sola pista master; no tiene carriles separados de música, risas, SFX y outro.",
+    "La convención de nombres del upload actual usa solo episodeNumber y podría colisionar T1E1 con T2E1."
+  ],
+  "nextEpisode": "T2E2 — La propuesta"
+}
