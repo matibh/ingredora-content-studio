@@ -9,10 +9,11 @@
 - **Serie:** Entre Partidas — Ingredora Originals.
 - **Temporada/capítulo:** 2/1.
 - **Duración objetivo:** 75–82 segundos, según pausas y risas.
-- **Lienzo:** 720 × 1280, 24 fps.
-- **Locación:** departamento donde suele reunirse el grupo, living/comedor.
+- **Lienzo:** 720 × 1280, 30 fps, como los paquetes 3D de Entre Partidas de T1.
+- **Locación:** departamento donde suele reunirse el grupo, living/comedor, de noche.
 - **Personajes:** Martina, Bruno, Tomás, Valentina, Ernesto y Mora.
-- **Motor de referencia:** PixiJS 2D. La versión actual solo tiene un living estático y cinco rigs.
+- **Motor de referencia:** Three.js 3D, siguiendo los rigs cúbicos/voxel, sets por episodio y cámara usados en la temporada 1.
+- **Pipeline:** Chromium + Playwright + WebGL → WebM → FFmpeg H.264/AAC → MP4.
 
 ## Premisa y continuidad
 
@@ -175,11 +176,11 @@ Los tiempos son guía de edición. Los encuadres nacen del mismo plano maestro d
 - Reservar primeros planos para los remates: Martina seca, Bruno ofendido, Ernesto leyendo y el teléfono muerto.
 - El paquete y la vela deben leerse en móvil; evitar etiquetas diminutas.
 - El apagón se resuelve con una caída de iluminación, no con un fondo distinto. Inmediatamente después, cada personaje enciende el flash/linterna de su celular; los haces de luz se mueven de forma natural y revelan caras y mesa. La vela se suma después como apoyo para leer la etiqueta. La habitación conserva su arquitectura.
-- Mora aparece en el storyboard y tiene diálogo, pero su modelo sigue pendiente. No reemplazarla ni inventar un diseño definitivo.
+- Mora aparece en el storyboard y tiene diálogo. Su dirección visual ya está definida; falta crear su rig 3D en Three.js con el lenguaje cúbico de los protagonistas de T1. No usar su rig PixiJS experimental como modelo final.
 
 ## Dirección de los personajes
 
-La referencia es 02-personajes.md y el perfil de personajes de src/series2d/characters.ts. Esta tabla no rediseña los modelos.
+La referencia es 02-personajes.md y los rigs Three.js de producción de T1 (`src/engine/entrePartidas*.ts`). Esta tabla no rediseña a los cinco protagonistas; Mora requiere un sexto rig 3D.
 
 | Personaje | Actuación |
 |---|---|
@@ -188,13 +189,13 @@ La referencia es 02-personajes.md y el perfil de personajes de src/series2d/char
 | **Tomás** | Relajado, curioso y lateral. Sus teorías absurdas le parecen razonables. Mira el celular muerto con ternura. |
 | **Valentina** | Segura, irónica y directa. Frases breves, timing seco y gestos mínimos. |
 | **Ernesto** | Calmo, cálido y pausado. Dice sus remates como observaciones serias. |
-| **Mora** | Amiga de Valentina, empleada de Ingredora y observadora. Habla con naturalidad; diseño, voz, acento y parámetros aún no aprobados. |
+| **Mora** | Amiga de Valentina y empleada de Ingredora. Mujer afrodescendiente, pelo afro tipo mota, piel morena, vestido violeta corto sin mangas y labios rojizos. Voz Catalina, audición femenina provisional; cálida y segura. |
 
 ### Bloqueo de identidad
 
 - Mantener paletas HEX, siluetas, peinados, vestuarios y accesorios existentes. No recolorear por la luz: la oscuridad afecta la iluminación, no el color base de los rigs.
-- Voces originales provisionales: Martina es-AR-ElenaNeural; Bruno es-AR-TomasNeural; Tomás es-UY-MateoNeural; Valentina es-UY-ValentinaNeural; Ernesto es-CL-LorenzoNeural. Son audiciones, no aprobación comercial.
-- Mora no tiene Voice ID. No asignarle la voz de Valentina ni otra voz existente.
+- Voces de referencia provisionales: Martina es-AR-ElenaNeural; Bruno es-AR-TomasNeural; Tomás es-UY-MateoNeural; Valentina es-UY-ValentinaNeural; Ernesto es-CL-LorenzoNeural. Son audiciones, no aprobación comercial.
+- Mora tiene una audición femenina separada: es-CL-CatalinaNeural, rate -2%, pitch 0 Hz y volume +5%. Falta generar y escuchar la muestra; no reutilizar la voz de Valentina ni otra voz existente.
 - Mantener stems individuales para corregir un diálogo sin regenerar el resto.
 
 ## Introducción, risas y outro
@@ -203,7 +204,7 @@ La referencia es 02-personajes.md y el perfil de personajes de src/series2d/char
 
 **No usar una intro larga ni una placa antes de la historia.** El primer fotograma ya muestra la juntada y Bruno hablando. Se puede mostrar discretamente «INGREDORA ORIGINALS · ENTRE PARTIDAS» durante los primeros 1,5 segundos, con una cortina muy breve debajo de la primera frase, siempre que no compita con la voz. Si la cortina no está disponible o molesta, se elimina. La historia abre el capítulo.
 
-El experimento Three.js de otra rama sintetiza un sting instrumental y lo mezcla por separado. Es una referencia de ritmo, no una función conectada al renderer PixiJS de main.
+La temporada 1 utilizó escenas Three.js y workflows de render en GitHub Actions. T2E1 debe reutilizar su estilo 3D, rigs, sets, lenguaje de cámara y flujo de audio/video; PixiJS queda como experimento 2D separado.
 
 ### Risas
 
@@ -242,7 +243,7 @@ Necesarios: cinco o seis productos de alacena con envases genéricos; un paquete
 
 No mostrar etiquetas inventadas como ingredientes reales. No es necesario leer la composición del paquete en cámara: el juego está en adivinar y dar vuelta el envase.
 
-La cocina/alacena puede quedar fuera de campo: Tomás trae los productos al living. Así no se inventa un fondo de cocina que el motor actual no tiene. Mantener la ventana a la izquierda, cuadro y mueble a la derecha, sofá, alfombra y mesa en sus ubicaciones maestras.
+La cocina/alacena puede quedar fuera de campo: Tomás trae los productos al living. Reutilizar la lógica del set interior 3D de T1 y bloquear el plano maestro del living nocturno para este capítulo; no inventar arquitectura ni mover puertas, ventanas, sofá, muebles o mesa entre tomas.
 
 ## Metadatos de publicación
 
@@ -252,22 +253,23 @@ El archivo de copies por plataforma se preparó en el repositorio junto a los me
 
 El paquete narrativo está desarrollado, pero **no declarar el episodio renderizado o listo para exportar**. Antes del render final:
 
-1. **Mora:** definir y aprobar diseño, paleta, silueta, expresiones y voz/Voice ID; ampliar CharacterId, perfiles, renderer y generador de voces.
-2. **Cámara:** el renderer PixiJS de main no interpreta este storyboard ni ofrece cortes, zoom o planos temporizados. Incorporar timeline de cámara.
-3. **Oscuridad y utilería:** el renderer dibuja una habitación estática. Agregar estados de luz y props (linternas de celulares, vela, teléfonos y paquetes) con visibilidad, haces focalizados y transformaciones temporizadas.
-4. **Audio:** el renderer PixiJS admite una pista master de voz y opcionalmente tiempos de palabras; no mezcla música, risas, efectos ni outro en pistas separadas. Crear un mezclador/timeline.
-5. **Risas y outro:** reutilizar los recursos existentes, copiarlos a la carpeta de audio del episodio y probar niveles y tiempos.
-6. **Publicación:** el generador de nombre de archivo usa solo el número de capítulo. T2E1 podría colisionar con T1E1; adaptar el nombre a temporada + capítulo antes de habilitar la subida.
+1. **Integrar la línea Three.js de T1:** reutilizar/adaptar los módulos y workflows probados en `feature/entre-partidas-ad-engine` y `feature/entre-partidas-la-parada-night`; integrarlos en la rama de producción antes de renderizar T2E1.
+2. **Mora 3D:** crear un sexto rig Three.js con pelo afro voluminoso, vestido violeta corto, hombros/brazos/piernas morenos y labios rojizos. El rig PixiJS existente es una prueba 2D y no sustituye este trabajo.
+3. **Cámara y set:** construir el living nocturno 3D y convertir los 16 planos del storyboard en cortes, encuadres y movimientos reales, manteniendo continuidad del set.
+4. **Apagón y utilería:** implementar caída de luz; linternas de celular como fuente principal con haces móviles sobre caras y mesa; vela como apoyo secundario; teléfonos, paquetes y regreso de energía.
+5. **Audio:** generar las seis voces con Edge TTS, incluida la audición de Mora; preparar tiempos de palabra y pistas separadas, y mezclar voces, risas, efectos y outro.
+6. **Render y MP4:** usar Chromium/Playwright/WebGL para renderizar el WebM y FFmpeg para crear MP4 H.264/AAC.
+7. **Publicación:** identificar el archivo por temporada + capítulo para evitar que T2E1 colisione con T1E1.
 
 | Componente | Estado |
 |---|---|
 | Guion y continuidad | Desarrollados |
 | Storyboard y dirección actoral | Especificados |
-| Cinco diseños originales | Referenciados; casting visual/vocal provisional |
-| Mora | Diseño y voz pendientes; no está en el rig PixiJS |
-| Living/comedor | Fondo estático implementado |
-| Apagón, linternas de celulares, vela y utilería | Requiere ampliación |
-| Cortes de cámara | Requiere timeline |
+| Cinco protagonistas de T1 | Rigs Three.js existentes; reutilizar sin rediseñarlos |
+| Mora | Dirección visual definida; rig 3D y prueba de voz pendientes |
+| Living/comedor nocturno | Set 3D a construir/adaptar desde T1 |
+| Apagón, linternas de celulares, vela y utilería | Requiere implementación en Three.js |
+| Cortes de cámara | Requiere adaptar el sistema de escenas/cámara de T1 |
 | Risa, música, efectos y outro | Requiere mezclador de audio |
 | MP4 final | No generado |
 | Estado del Content Studio | planned; no se dispara un render incompatible |
@@ -284,4 +286,4 @@ El paquete narrativo está desarrollado, pero **no declarar el episodio renderiz
 - [ ] Build y render de prueba completados.
 - [ ] MP4 revisado antes de pasar el registro a ready.
 
-**Fuentes internas consultadas:** guía maestra de producción; biblia general; 02-personajes.md; 03-direccion-de-arte.md; 04-continuidad-y-produccion.md; 06-biblia-temporadas-2-a-6.md; src/series2d/types.ts; src/series2d/characters.ts; src/series2d/renderer.ts; paquete del prepiloto; generador de voces; risa.mp3; risa y outro.mp3.
+**Fuentes internas consultadas:** guía maestra de producción; biblia general; 02-personajes.md; 03-direccion-de-arte.md; 04-continuidad-y-produccion.md; 06-biblia-temporadas-2-a-6.md; módulos `src/engine/entrePartidas*.ts`; workflow `render-entre-partidas-supermarket.yml`; scripts Playwright/FFmpeg de T1; generadores Edge TTS; recursos `risa.mp3` y `risa y outro.mp3`.
