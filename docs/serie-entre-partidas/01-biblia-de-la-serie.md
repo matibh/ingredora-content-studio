@@ -4,7 +4,7 @@
 
 **Título de trabajo:** Entre Partidas  
 **Marca:** Ingredora  
-**Formato:** sitcom animada 2D, episodios verticales cortos para TikTok, Reels y Shorts.  
+**Formato:** sitcom animada para redes sociales, con episodios verticales cortos. La línea de producción visual de T1 y su continuidad en T2 es 3D estilizada de personajes cúbicos/voxel en Three.js.  
 **Duración inicial objetivo:** 35–50 segundos por episodio. Se puede variar según la historia.  
 **Género:** comedia de situación, amistad, rivalidad y vida cotidiana.  
 **Tono:** mezcla de humor cotidiano, sarcasmo y absurdo.  
