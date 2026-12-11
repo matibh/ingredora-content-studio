@@ -7,13 +7,13 @@
   "episodeNumber": 1,
   "status": "preproduction-blocked",
   "renderable": false,
-  "renderEngineTarget": "pixi2d",
-  "compatibilityNote": "Plan audiovisual editorial; Mora ya tiene perfil y rig en PixiJS, pero este archivo todavía no es un SitcomProductionPackage v1. Siguen pendientes la validación visual en escena, el timeline de cámara, la puesta de blackout/props y la mezcla de voces, risas y outro.",
+  "renderEngineTarget": "threejs",
+  "compatibilityNote": "La temporada 1 se produjo con Three.js, rigs cúbicos y sets 3D por episodio. El primer SVG fue solo un animatic silencioso y PixiJS es una ruta 2D experimental separada; no usar PixiJS para el render de T2E1. Integrar/adaptar los módulos Three.js y workflows probados de T1.",
   "format": {
     "width": 720,
     "height": 1280,
     "aspectRatio": "9:16",
-    "fps": 24,
+    "fps": 30,
     "durationTargetSeconds": [
       75,
       82
@@ -80,10 +80,10 @@
     },
     {
       "id": "mora",
-      "status": "rig-implemented; render-validation-pending",
+      "status": "threejs-rig-pending",
       "performance": "Mujer adulta afrodescendiente; pelo afro natural tipo mota; piel morena cálida visible en rostro, cuello, hombros, brazos y piernas; vestido violeta corto sin mangas; labios grandes rojizos. Observadora, natural y segura; amiga de Valentina y empleada de Ingredora.",
       "voiceId": "es-CL-CatalinaNeural",
-      "voiceStatus": "audición femenina provisional; rate -2%, pitch 0Hz, volume +5%; validar acento e interpretación antes de aprobar"
+      "voiceStatus": "audición femenina provisional; rate -2%, pitch 0Hz, volume +5%; generar y escuchar muestra antes de aprobar"
     }
   ],
   "intro": {
@@ -438,14 +438,15 @@
     }
   ],
   "blockers": [
-    "La ficha de personaje y el rig inicial de Mora ya están incorporados, pero falta validar su aspecto y sus movimientos en una escena real.",
-    "El paquete editorial de este capítulo todavía debe convertirse a SitcomProductionPackage v1 con ubicaciones y duraciones de diálogo sincronizadas.",
-    "El renderer actual usa un living estático y todavía no implementa timeline de cámara, cortes de plano ni primeros planos reales.",
-    "El renderer necesita implementar el apagón, haces móviles de las linternas de los celulares, vela secundaria, teléfonos, paquetes y regreso de energía.",
-    "Faltan las pistas de voz completas del capítulo (incluida la voz de Mora), tiempos de palabra y validación de sincronía.",
-    "La mezcla final debe incluir voces, risas, efectos y outro en sus posiciones correctas.",
-    "La salida actual del renderer es WebM; falta un flujo de exportación MP4 H.264 y validación del archivo final.",
-    "Verificar que el sistema de guardado y subida identifique temporada y episodio para evitar colisiones entre T1E1 y T2E1."
+    "Integrar/adaptar al branch de producción los módulos Three.js y workflows probados de Entre Partidas T1.",
+    "Crear un sexto rig 3D para Mora; el rig PixiJS de main es una prueba 2D y no sirve como modelo final para la continuidad visual de T1.",
+    "Construir el living nocturno 3D y convertir los 16 planos del storyboard en cortes y movimientos de cámara reales.",
+    "Implementar el apagón, haces móviles de las linternas de los celulares como fuente principal, vela secundaria, teléfonos, paquetes y regreso de energía.",
+    "Generar las seis voces, incluida Mora; crear tiempos de palabra y pistas separadas; sincronizar risas, efectos, música y outro.",
+    "Crear workflow Three.js con Playwright/Chromium/WebGL para WebM y FFmpeg para MP4 H.264/AAC.",
+    "Usar identidad de archivo con temporada y capítulo para que T2E1 no colisione con T1E1."
   ],
-  "nextEpisode": "T2E2 — La propuesta"
+  "nextEpisode": "T2E2 — La propuesta",
+  "renderEngineSource": "feature/entre-partidas-ad-engine + feature/entre-partidas-la-parada-night (continuidad de producción Three.js de T1)",
+  "renderPipeline": "Three.js / Chromium + Playwright + WebGL -> WebM -> FFmpeg H.264/AAC -> MP4"
 }
