@@ -205,7 +205,7 @@ function createCokeBottle(world:THREE.Scene,x:number,y:number,z:number){
   return bottle;
 }
 
-function createDinnerRoom(world:THREE.Scene){
+export function createDinnerRoom(world:THREE.Scene){
   const plaster=mat("#d9cdb9",.97),warm=mat("#eee3d1",.96),sage=mat("#a7b19a",.9),wood=mat("#76543a",.52),darkWood=mat("#3e3027",.56),brass=mat("#bd9858",.34,.64);
   const glass=mat("#d9cdb9",.97);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(32,32),mat("#b9ad9a",.88));floor.rotation.x=-Math.PI/2;floor.position.set(0,-2,-2);world.add(floor);
