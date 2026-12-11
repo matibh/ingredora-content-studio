@@ -22,6 +22,29 @@
 7. **Render, aprobación y distribución son etapas distintas.** Nunca publicar automáticamente en redes.
 8. **No destruir el original.** La conversión a MP4 es un paso adicional: el WebM original se conserva.
 
+### Instrucciones obligatorias para la serie animada «Entre Partidas»
+
+Estas reglas forman parte de la operación del Content Studio. **No producir, guionar, diseñar ni renderizar un capítulo de «Entre Partidas» sin consultar primero la versión vigente de los documentos de continuidad en GitHub.** Volver a leerlos al iniciar cada nueva sesión de trabajo; no depender solamente de recuerdos, mensajes anteriores o resúmenes de conversaciones.
+
+Orden obligatorio de consulta:
+
+1. [Índice y reglas de autoridad de la serie](serie-entre-partidas/README.md).
+2. [Biblia narrativa](serie-entre-partidas/01-biblia-de-la-serie.md): premisa, tono, reglas del universo y continuidad.
+3. [Personajes y casting](serie-entre-partidas/02-personajes.md): identidad, silueta, vestuario, colores, relaciones, voces y estado de aprobación.
+4. [Dirección de arte y locaciones](serie-entre-partidas/03-direccion-de-arte.md): paleta, escenarios, composición, cámara y recursos maestros.
+5. [Continuidad y producción de episodios](serie-entre-partidas/04-continuidad-y-produccion.md): reglas de guion, actuación, calidad y registro.
+6. [Plan de temporadas 2 a 6](serie-entre-partidas/06-biblia-temporadas-2-a-6.md): arcos, títulos, tramas, gags, secretos, revelaciones y cliffhangers.
+
+**Regla de identidad y continuidad:** Martina, Bruno, Tomás, Valentina, Ernesto y los personajes recurrentes que se incorporen deben conservar su identidad entre capítulos. No cambiar rostro, pelo, tono de piel, silueta, proporciones, altura relativa, ropa característica, colores, accesorios, voz, acento ni forma de hablar por decisión creativa espontánea. No intercambiar voces ni rediseñar un personaje para que combine con un plano.
+
+**Regla de escenarios:** un lugar recurrente debe reutilizar su set maestro y conservar distribución, arquitectura, colores, muebles, objetos fijos, orientación espacial e iluminación base. No mover puertas, ventanas, sofá, mesa, mostrador, cartelería o elementos reconocibles entre episodios sin documentar y aprobar una revisión del set.
+
+**Regla de datos pendientes:** cuando un detalle todavía no tenga diseño, color, voz o set aprobado, marcarlo como «pendiente de definición». No completar ese vacío inventando una versión como si fuera canónica. Se puede presentar una propuesta nueva, pero debe distinguirse de los elementos aprobados y esperar aprobación antes de fijarla como continuidad.
+
+**Regla de cambios:** una modificación solicitada y aprobada debe actualizar los documentos de referencia y, cuando corresponda, los assets/código maestros en el mismo cambio de producción. El episodio nuevo no debe convertirse en una fuente paralela de verdad. Tras aprobar cada capítulo, actualizar el registro de continuidad con los hechos, vestuario especial, props, sets, cambios de relaciones y cabos pendientes.
+
+Si un prompt puntual contradice estas reglas o la biblia vigente, respetar la fuente de continuidad y señalar el conflicto antes de preparar el episodio, salvo que el usuario esté solicitando explícitamente cambiar el canon.
+
 ## 2. Flujo completo, de idea a archivo aprobado
 
 ```text
