@@ -30,7 +30,7 @@ CAST = {
     "valentina": {"voice": "es-UY-ValentinaNeural", "rate": "-5%", "pitch": "-1Hz", "volume": "+5%"},
     "ernesto": {"voice": "es-CL-LorenzoNeural", "rate": "-12%", "pitch": "-6Hz", "volume": "+6%"},
     # Casting provisional: distinct female voice for Mora, pending listening approval.
-    "mora": {"voice": "es-CL-CatalinaNeural", "rate": "-2%", "pitch": "0Hz", "volume": "+5%"},
+    "mora": {"voice": "es-CL-CatalinaNeural", "rate": "-2%", "pitch": "+0Hz", "volume": "+5%"},
 }
 
 SEGMENTS = [
