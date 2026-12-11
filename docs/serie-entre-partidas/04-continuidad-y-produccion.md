@@ -34,9 +34,9 @@ No confiar en una conversación anterior como única fuente: los cambios aprobad
 - Mantener el Voice ID, región, velocidad, pitch, volumen, ritmo y dirección interpretativa asignados.
 - Nunca intercambiar voces, variar el acento, cambiar el color de una prenda ni modificar la apariencia por conveniencia de una toma.
 - La ropa alternativa o el merchandising se agrega como variante explicada; no borra el diseño base.
-- Si un personaje no tiene diseño o voz aprobado (por ejemplo Mora o los rivales), marcar esos elementos como pendientes y proponer una ficha antes del render definitivo.
+- Si un personaje no tiene diseño o voz aprobado, marcar esos elementos como pendientes y proponer una ficha antes del render definitivo. Mora ya tiene dirección visual y un rig inicial implementado; su casting vocal continúa como audición provisional y aún requiere validación de escena.
 
-**Compatibilidad del elenco con el motor actual:** el tipo `CharacterId` y los perfiles del rig PixiJS solo contemplan a los cinco protagonistas originales. Mora, la líder rival y cualquier creador invitado requieren ficha aprobada y una ampliación explícita del modelo de datos, rig, renderer y casting antes de entrar en un render de serie. No declarar a un personaje «listo para producir» solo porque ya tiene una descripción narrativa.
+**Compatibilidad del elenco con el motor actual:** el tipo `CharacterId`, los perfiles del rig PixiJS y el renderer ya contemplan a los cinco protagonistas originales y a Mora como sexto personaje. El rig de Mora está implementado, pero todavía debe pasar validación visual y requiere sus pistas de voz. La líder rival y cualquier otro creador invitado seguirán necesitando ficha aprobada y ampliación explícita del modelo de datos, rig, renderer y casting. No declarar a un personaje «listo para producir» solo porque ya tiene una descripción narrativa.
 
 ### Bloqueo de continuidad de escenarios
 
