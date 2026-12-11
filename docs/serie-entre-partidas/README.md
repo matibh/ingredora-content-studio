@@ -6,7 +6,7 @@
 
 - **Nombre de trabajo:** Entre Partidas (provisional; pendiente de aprobación definitiva).
 - **Formato:** sitcom animada 2D para redes sociales.
-- **Elenco:** cinco protagonistas fijos.
+- **Elenco central original:** Martina, Bruno, Tomás, Valentina y Ernesto; Mora se incorpora como personaje recurrente clave desde la temporada 2. El equipo rival y el cameo del creador se mantienen pendientes de ficha definitiva.
 - **Tono:** humor mixto: cotidiano, sarcástico y absurdo.
 - **Relaciones iniciales:** mixtas; algunos personajes ya tienen vínculos y otros se incorporan a través de Ingredora.
 - **Universo:** contemporáneo y argentino, con diversidad de edades y situaciones.
@@ -22,9 +22,16 @@
 5. [Prototipo visual y prepiloto v0](./05-prototipo-visual-v0.md) — primer render de prueba, alcance, decisiones pendientes y archivos fuente.
 6. [Biblia de continuidad — temporadas 2 a 6](./06-biblia-temporadas-2-a-6.md) — arcos de temporada, 40 capítulos, personajes, gags, locaciones, secretos, revelaciones y cliffhangers.
 
+## Fuente de verdad para continuidad visual y narrativa
+
+Para producir cada episodio, consultar la última versión de los documentos 01, 02, 03, 04 y 06. La información de personajes (apariencia, paleta HEX, vestuario, voz y acento) se mantiene en `02-personajes.md`; las reglas visuales y los sets reutilizables se mantienen en `03-direccion-de-arte.md`; el proceso obligatorio está en `04-continuidad-y-produccion.md`. La guía operativa general del Content Studio exige esta lectura antes de cualquier producción de Entre Partidas.
+
 ## Reglas de autoridad
 
 - Esta carpeta es la fuente de verdad creativa de la serie.
+- Ningún episodio puede improvisar o cambiar el aspecto, colores, voz, acento, vestuario, proporciones o escenarios recurrentes de un personaje.
+- Los valores implementados en el código 2D se documentan como referencia operativa mientras el diseño maestro definitivo siga pendiente. Cualquier cambio permanente requiere aprobación y actualización coordinada de documentos, assets y código.
+- Los personajes y escenarios sin ficha aprobada se consideran pendientes, no diseños libres para variar en cada capítulo.
 - Los nombres, edades, personalidades y relaciones aquí descritos son la **versión inicial propuesta**. Los cambios aprobados deben reflejarse aquí antes de usarse en nuevos episodios.
 - Las referencias visuales o imágenes de inspiración no son diseños finales. Los diseños maestros aprobados (SVG, archivos fuente o sprites) tendrán prioridad sobre cualquier descripción textual.
 - No rediseñar ni reinterpretar a los protagonistas entre episodios.
