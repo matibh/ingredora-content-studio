@@ -20,6 +20,7 @@
 3. [Dirección de arte](./03-direccion-de-arte.md) — estilo 2D, paleta, contornos, diseño maestro y consistencia.
 4. [Continuidad y producción](./04-continuidad-y-produccion.md) — reglas para guiones, episodios, animación y control de calidad.
 5. [Prototipo visual y prepiloto v0](./05-prototipo-visual-v0.md) — primer render de prueba, alcance, decisiones pendientes y archivos fuente.
+6. [Biblia de continuidad — temporadas 2 a 6](./06-biblia-temporadas-2-a-6.md) — arcos de temporada, 40 capítulos, personajes, gags, locaciones, secretos, revelaciones y cliffhangers.
 
 ## Reglas de autoridad
 
