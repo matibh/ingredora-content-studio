@@ -67,6 +67,17 @@ function formatDuration(seconds?: number) {
   return mins ? `${mins}:${String(secs).padStart(2, "0")}` : `${secs} s`;
 }
 
+function getEpisodeFileIdentity(seasonNumber: number, episodeNumber: number) {
+  const suffix = String(episodeNumber).padStart(2, "0");
+  const basename = seasonNumber === 1
+    ? "entre-partidas-capitulo-" + suffix
+    : "entre-partidas-t" + seasonNumber + "-capitulo-" + suffix;
+  const productionId = seasonNumber === 1
+    ? "ingredora-entre-partidas-capitulo-" + suffix
+    : "ingredora-entre-partidas-t" + seasonNumber + "-capitulo-" + suffix;
+  return { basename, productionId };
+}
+
 function formatDate(value?: string) {
   if (!value) return "Producción de Ingredora";
   const date = new Date(value);
@@ -94,7 +105,7 @@ function App() {
   const [approvalKey, setApprovalKey] = useState("");
   const [mp4Stage, setMp4Stage] = useState("");
   const [approvalMessage, setApprovalMessage] = useState<string | null>(null);
-  const [finalEpisodeNumber, setFinalEpisodeNumber] = useState("1");
+  const [finalEpisodeNumber, setFinalEpisodeNumber] = useState("1");\n  const [finalSeasonNumber, setFinalSeasonNumber] = useState("1");
   const [finalFile, setFinalFile] = useState<File | null>(null);
   const [finalUploadBusy, setFinalUploadBusy] = useState(false);
   const [finalUploadMessage, setFinalUploadMessage] = useState<string | null>(null);
@@ -239,7 +250,7 @@ function App() {
       const mp4 = await convertWebMToMp4(sourceBlob, setMp4Progress);
       if (!mp4.size) throw new Error("La conversión no generó un MP4 válido.");
       const basename = active.collection === "series" && active.episodeNumber
-        ? "entre-partidas-capitulo-" + String(active.episodeNumber).padStart(2, "0")
+        ? getEpisodeFileIdentity(active.seasonNumber ?? 1, active.episodeNumber).basename
         : active.id === "ingredora-nutella-supermarket-spot-009"
           ? "001-nutella"
           : active.id.replace(/[^a-z0-9-]+/gi, "-").toLowerCase();
@@ -251,6 +262,7 @@ function App() {
       form.append("collection", active.collection || "advertising");
       if (active.collection === "series" && active.episodeNumber) {
         form.append("episodeNumber", String(active.episodeNumber));
+        form.append("seasonNumber", String(active.seasonNumber ?? 1));
         form.append("seriesTitle", active.seriesTitle || "Entre Partidas");
       }
       setMp4Stage("SUBIENDO A LA BIBLIOTECA");
@@ -277,6 +289,11 @@ function App() {
       setFinalUploadError("Ingresá la contraseña de aprobación para autorizar la entrega.");
       return;
     }
+    const seasonNumber = Number(finalSeasonNumber);
+    if (!Number.isInteger(seasonNumber) || seasonNumber < 1 || seasonNumber > 6) {
+      setFinalUploadError("Elegí una temporada entre la 1 y la 6.");
+      return;
+    }
     const episodeNumber = Number(finalEpisodeNumber);
     if (!Number.isInteger(episodeNumber) || episodeNumber < 1 || episodeNumber > 9) {
       setFinalUploadError("Elegí un capítulo entre el 1 y el 9.");
@@ -291,9 +308,7 @@ function App() {
       return;
     }
 
-    const suffix = String(episodeNumber).padStart(2, "0");
-    const basename = "entre-partidas-capitulo-" + suffix;
-    const productionId = "ingredora-entre-partidas-capitulo-" + suffix;
+    const { basename, productionId } = getEpisodeFileIdentity(seasonNumber, episodeNumber);
     const form = new FormData();
     form.append("video", finalFile, basename + ".mp4");
     form.append("basename", basename);
@@ -302,6 +317,7 @@ function App() {
     form.append("collection", "series");
     form.append("seriesTitle", "Entre Partidas");
     form.append("episodeNumber", String(episodeNumber));
+    form.append("seasonNumber", String(seasonNumber));
     form.append("aspectRatio", "9:16");
 
     setFinalUploadBusy(true);
@@ -319,7 +335,7 @@ function App() {
       await loadProductions();
       setCollectionFilter("series");
       setActiveId(productionId);
-      setFinalUploadMessage("Capítulo " + suffix + " incorporado correctamente. Ya aparece en la biblioteca y está listo para preparar su publicación.");
+      setFinalUploadMessage("Temporada " + seasonNumber + ", capítulo " + String(episodeNumber).padStart(2, "0") + " incorporado correctamente. Ya aparece en la biblioteca y está listo para preparar su publicación.");
       setFinalFile(null);
       if (finalFileInput.current) finalFileInput.current.value = "";
       setApprovalKey("");
@@ -439,15 +455,23 @@ function App() {
 
         {collectionFilter === "series" && (
           <details className="frontpage-section"><summary><span>05 · SERIES</span><strong>Capítulos y entregas finales</strong><i>+</i></summary><div className="frontpage-section-content"><section className="chapters-section" aria-label="Capítulos de las series">
-            <div className="section-topline"><div><p className="eyebrow">SERIES ORIGINALS</p><h2>Capítulos</h2></div><span className="section-index">9 CAPÍTULOS · TEMPORADA 1</span></div>
+            <div className="section-topline"><div><p className="eyebrow">SERIES ORIGINALS</p><h2>Capítulos</h2></div><span className="section-index">TEMPORADAS · CAPÍTULOS POR TEMPORADA</span></div>
 
             <div className="chapter-upload-panel">
               <div className="chapter-upload-heading">
                 <p className="eyebrow">ENTREGA FINAL</p>
                 <h3>Incorporar un MP4 terminado</h3>
-                <p>Elegí el archivo final, indicá a qué capítulo pertenece y guardalo en la biblioteca central. Si volvés a subir el mismo capítulo, se reemplaza su versión vigente y queda el historial de cambios en el repositorio.</p>
+                <p>Elegí temporada y capítulo antes de subirlo. Cada entrega se guarda con un nombre propio para que T2E1 nunca reemplace T1E1. Si volvés a subir el mismo episodio, se reemplaza solo esa versión y queda el historial de cambios.</p>
               </div>
               <div className="chapter-upload-controls">
+                <label className="chapter-field">
+                  <span>TEMPORADA</span>
+                  <select value={finalSeasonNumber} onChange={(event) => setFinalSeasonNumber(event.target.value)}>
+                    {Array.from({ length: 6 }, (_, index) => index + 1).map((number) => (
+                      <option key={number} value={String(number)}>Temporada {number}</option>
+                    ))}
+                  </select>
+                </label>
                 <label className="chapter-field">
                   <span>CAPÍTULO</span>
                   <select value={finalEpisodeNumber} onChange={(event) => setFinalEpisodeNumber(event.target.value)}>
@@ -476,10 +500,19 @@ function App() {
               {finalUploadMessage && <p className="chapter-upload-feedback success">{finalUploadMessage}</p>}
             </div>
 
-            {Array.from(new Set(visibleProductions.filter((item) => item.collection === "series" && item.seriesTitle).map((item) => item.seriesTitle!))).map((seriesTitle) => {
-              const episodes = visibleProductions.filter((item) => item.collection === "series" && item.seriesTitle === seriesTitle && (item.episodeNumber ?? 0) > 0).sort((left, right) => (left.episodeNumber ?? 999) - (right.episodeNumber ?? 999));
-              return <div className="series-block" key={seriesTitle}>
-                <div className="series-heading"><div><span className="series-kicker">SERIE ORIGINAL · TEMPORADA {episodes[0]?.seasonNumber ?? 1}</span><h3>{seriesTitle}</h3></div><span>{episodes.length} {episodes.length === 1 ? "CAPÍTULO" : "CAPÍTULOS"}</span></div>
+            {Array.from(new Set(visibleProductions
+              .filter((item) => item.collection === "series" && item.seriesTitle && (item.episodeNumber ?? 0) > 0)
+              .map((item) => item.seriesTitle + "::" + (item.seasonNumber ?? 1))))
+              .sort((left, right) => Number(left.slice(left.lastIndexOf("::") + 2)) - Number(right.slice(right.lastIndexOf("::") + 2)))
+              .map((groupKey) => {
+              const separator = groupKey.lastIndexOf("::");
+              const seriesTitle = groupKey.slice(0, separator);
+              const seasonNumber = Number(groupKey.slice(separator + 2));
+              const episodes = visibleProductions
+                .filter((item) => item.collection === "series" && item.seriesTitle === seriesTitle && (item.seasonNumber ?? 1) === seasonNumber && (item.episodeNumber ?? 0) > 0)
+                .sort((left, right) => (left.episodeNumber ?? 999) - (right.episodeNumber ?? 999));
+              return <div className="series-block" key={groupKey}>
+                <div className="series-heading"><div><span className="series-kicker">SERIE ORIGINAL · TEMPORADA {seasonNumber}</span><h3>{seriesTitle}</h3></div><span>{episodes.length} {episodes.length === 1 ? "CAPÍTULO" : "CAPÍTULOS"}</span></div>
                 <div className="chapter-grid">{episodes.map((episode) => {
                   const playable = (episode.status === "ready" && !!episode.videoUrl) || !!localVideos[episode.id];
                   return <button className={playable ? "chapter-card playable" : "chapter-card pending"} key={episode.id} type="button" disabled={!playable} onClick={() => { setActiveId(episode.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
