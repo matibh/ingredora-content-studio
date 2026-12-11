@@ -142,3 +142,56 @@ Para cada protagonista se debe crear y aprobar una hoja de modelo que incluya:
 - Referencia de voz y comportamiento.
 
 Hasta que estas fichas sean aprobadas, las imágenes de referencia no deben tratarse como diseños canónicos.
+
+
+## Registro de identidad para continuidad — referencia implementada v1
+
+Esta tabla documenta los valores actualmente implementados en `src/series2d/characters.ts`. Es la referencia exacta para reproducir los modelos del prepiloto y las escenas 2D existentes. **No reemplazar colores ni rasgos por aproximaciones**. La lámina visual v1 continúa siendo preliminar y la aprobación final del diseño maestro sigue pendiente; hasta que se apruebe una nueva versión, conservar estos valores y registrar expresamente cualquier propuesta de cambio.
+
+| Personaje | Piel | Pelo | Prenda superior | Pantalón | Acento | Silueta / altura relativa | Rasgos fijos visibles |
+|---|---|---|---|---|---|---|---|
+| Martina | `#E9B99D` | `#34241F` | Mostaza `#D6A536` | Verde petróleo `#355B5A` | Marfil `#F5E8CF` | Pera, `1.00` | Bob oscuro; blusa prolija metida en el pantalón, cinturón. |
+| Bruno | `#DDAA88` | `#32241F` | Coral `#E46F5D` | Azul marino `#37475D` | Coral claro `#F7D9C9` | Atlético, hombros anchos, `1.01` | Pelo corto; buzo con capucha y bolsillo frontal. |
+| Tomás | `#E8B997` | `#65442F` | Verde `#6F9B66` | Marrón `#765B48` | Beige `#F3E8D7` | Alto y delgado, `1.08` | Pelo shaggy; camisa/overshirt abierta sobre remera clara. |
+| Valentina | `#EBC0A5` | `#2E211F` | Azul petróleo `#386E7A` | Gris azulado `#35424D` | Coral `#E98A72` | Reloj de arena, `1.02` | Pelo largo ondulado; chaqueta corta y aro. |
+| Ernesto | `#D6A486` | Gris `#7C7D78` | Terracota `#B86F50` | Gris oscuro `#51504D` | Marfil `#F0E4D1` | Robusto y más bajo, `0.91` | Pelo gris, barba corta, anteojos y cárdigan. |
+
+- Contorno general del rig: `#473A34`; blanco cálido de ojos/elementos claros: `#FFF8EF`.
+- La altura relativa se expresa como multiplicador del rig actual; no es una edad ni una medida física real.
+- En la ropa se pueden añadir prendas temporales justificadas por la escena (campera, abrigo, merchandising), pero debajo debe seguir siendo reconocible la silueta y el vestuario base. El merchandising de Ingredora es una variante adicional, no reemplaza automáticamente el vestuario característico.
+- Fuente de implementación: [`src/series2d/characters.ts`](../../src/series2d/characters.ts).
+
+## Casting de voz de referencia — prueba provisional v1
+
+La configuración siguiente reproduce el casting y los parámetros de la prueba guardada. **Es provisional, no un casting comercialmente aprobado**, pero es la única configuración de referencia documentada: mantener exactamente estas asignaciones en pruebas de continuidad hasta que el usuario apruebe una sustitución. No intercambiar identidades vocales.
+
+| Personaje | Voice ID | Región | Velocidad | Pitch | Volumen | Dirección |
+|---|---|---|---:|---:|---:|---|
+| Martina | `es-AR-ElenaNeural` | Argentina | `-3%` | `-2Hz` | `+5%` | Medida, observadora, seca y segura. |
+| Bruno | `es-AR-TomasNeural` | Argentina | `+7%` | `+4Hz` | `+7%` | Enérgica, competitiva, rápida y expresiva. |
+| Tomás | `es-UY-MateoNeural` | Uruguay | `+9%` | `+7Hz` | `+5%` | Curiosa, juguetona e improvisada. |
+| Valentina | `es-UY-ValentinaNeural` | Uruguay | `-5%` | `-1Hz` | `+5%` | Segura, irónica, precisa y relajada. |
+| Ernesto | `es-CL-LorenzoNeural` | Chile | `-12%` | `-6Hz` | `+6%` | Cálida, grave, tranquila y de ironía seca. |
+
+Archivo de referencia: [`voice-cast.json`](../../public/studio/audio/entre-partidas/prepilot-v1/voice-cast.json). Las muestras de audición y stems separados están en la misma carpeta. Antes de publicar comercialmente, revisar disponibilidad, condiciones y derechos de uso del proveedor de voz. Si el proveedor o la voz deja de estar disponible, proponer sustitución y obtener aprobación; no sustituir silenciosamente.
+
+## Personajes incorporados después del elenco original
+
+### Mora — empleada de Ingredora y amiga de Valentina
+
+**Datos narrativos establecidos:**
+- Trabaja en Ingredora.
+- Es amiga de Valentina.
+- Es quien propone incorporar al grupo como creadores de contenido oficiales.
+- Coordina su incorporación, les entrega el merchandising y les asigna producciones.
+- Funciona como nexo entre el grupo y la empresa; también tiene que tener conflictos, objetivos y vida propia.
+
+**Pendiente de definición maestra:** edad, apellido, rasgos de rostro, tono de piel, pelo, silueta, altura, paleta HEX, ropa fija, accesorios y voz/acento/Voice ID. No inventar estos datos como definitivos ni renderizarla con un diseño distinto en cada episodio. Antes de su primer capítulo terminado, crear su ficha visual, paleta y casting aprobables.
+
+### Equipo rival del Creator Championship
+
+La propuesta de cierre de la temporada 2 presenta a un grupo rival de creadores, con una chica al frente que provoca a Bruno. La identidad del equipo, su nombre, integrantes, personalidades, diseños, colores, vestuario y voces continúan pendientes. No asignar nombres ni rasgos canónicos hasta desarrollar sus fichas y aprobarlas.
+
+### Cameo del creador de Ingredora
+
+Se propuso una aparición especial del creador de Ingredora en el final de la temporada 2, vinculada a la revelación del **Ingredora Creator Championship**. El campeonato es la revelación narrativa definida para ese final. El diseño animado, nombre en ficción, voz, vestuario y alcance de futuras apariciones siguen pendientes de aprobación. No convertir el cameo automáticamente en protagonista fijo ni inventar una semejanza visual/voz sin referencia aprobada.
