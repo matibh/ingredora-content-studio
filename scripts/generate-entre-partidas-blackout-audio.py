@@ -141,6 +141,11 @@ async def main() -> None:
     end_card_start_ms = final_line_end_ms + 1000
     total_ms = outro_start_ms + len(outro) + 450
     total_ms = math.ceil(total_ms / (1000 / FPS)) * round(1000 / FPS)
+    # Allocate full-length tracks before overlaying later dialogue clips.
+    stems = {
+        speaker: AudioSegment.silent(duration=total_ms, frame_rate=48000).set_channels(2)
+        for speaker in CAST
+    }
 
     master = AudioSegment.silent(duration=total_ms, frame_rate=48000).set_channels(2).overlay(intro, position=0)
     for speaker, clip, start_seconds in lines:
