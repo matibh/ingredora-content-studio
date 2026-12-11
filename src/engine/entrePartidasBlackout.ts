@@ -60,11 +60,11 @@ type BlackoutSet = {
   ambient: THREE.HemisphereLight;
   key: THREE.DirectionalLight;
   phones: PhoneProp[];
-  candleLight: THREE.PointLight;
-  candleFlame: THREE.Mesh;
-  package: THREE.Group;
-  cookiePack: THREE.Group;
-  table: THREE.Group;
+  candleLights: THREE.PointLight[];
+  candleFlames: THREE.Mesh[];
+  exteriorObjects: THREE.Object3D[];
+  interiorObjects: THREE.Object3D[];
+  exteriorWindows: THREE.Mesh[];
 };
 
 const mat = (color: string, roughness = .82, metalness = 0) =>
@@ -115,12 +115,13 @@ function makeMora(x: number, z: number, turn: number): MoraRig {
   box(face, [.78, .84, .70], skin, [0, 0, 0]);
   // A rounded, textured afro built from small voxel curls rather than a smooth cap.
   box(face, [.90, .68, .79], hair, [0, .25, -.045]);
+  // All visible curls sit clearly in front of the face or above the crown.
+  // This prevents coplanar surfaces from shimmering during phone-light close-ups.
   const curls: Array<[number, number, number, number]> = [
-    [-.38,.43,.20,.22],[-.18,.57,.22,.22],[.06,.60,.20,.22],[.29,.49,.20,.22],
-    [.42,.25,.18,.22],[-.44,.20,.18,.22],[-.40,-.05,.18,.22],[.40,-.05,.18,.22],
-    [-.29,.66,-.10,.22],[-.06,.72,-.08,.22],[.20,.67,-.12,.22],[.42,.42,-.10,.22],
-    [-.43,.42,-.12,.22],[-.28,.12,-.39,.22],[0,.18,-.43,.22],[.28,.12,-.39,.22],
-    [-.28,.42,-.35,.22],[0,.52,-.38,.22],[.28,.42,-.35,.22],
+    [-.40,.48,.53,.20],[-.22,.60,.48,.22],[0,.65,.46,.22],[.22,.60,.48,.22],[.40,.48,.53,.20],
+    [-.46,.22,.49,.18],[.46,.22,.49,.18],[-.43,-.04,.47,.18],[.43,-.04,.47,.18],
+    [-.30,.72,.24,.22],[-.08,.78,.22,.22],[.18,.75,.22,.22],[.38,.66,.19,.20],
+    [-.38,.66,-.22,.22],[-.18,.78,-.28,.22],[.08,.80,-.28,.22],[.32,.70,-.24,.22],
   ];
   curls.forEach(([cx, cy, cz, size], index) => {
     const curl = box(face, [size, size, size], hair, [cx, cy, cz], false);
@@ -206,43 +207,52 @@ function addTableAndProps(scene: THREE.Scene) {
   for (const x of [-2.65, 2.65]) {
     for (const z of [-.78, .78]) box(table, [.14, 1.62, .14], darkWood, [x, -.98, z]);
   }
-  // Generic unbranded pantry products; no fictional ingredient labels are shown.
-  const packs = [
-    ["#d6b45c", -1.72, -.34], ["#67816f", -.88, .22], ["#b85b48", .10, -.28],
-    ["#59748a", 1.06, .26], ["#91708b", 1.82, -.32],
-  ] as const;
-  packs.forEach(([color, x, z], index) => {
-    const pack = new THREE.Group();
-    pack.position.set(x, .12, z);
-    box(pack, [.44, .82 + (index % 2) * .08, .24], mat(color, .66), [0, .41, 0]);
-    box(pack, [.46, .12, .255], mat("#eee5d4", .88), [0, .72, 0], false);
-    table.add(pack);
-  });
-  // The featured filled-cookie packet is deliberately generic and blank.
-  const cookiePack = new THREE.Group();
-  cookiePack.position.set(-.10, .12, .54);
-  box(cookiePack, [.82, .96, .28], mat("#b9854e", .68), [0, .48, 0]);
-  box(cookiePack, [.78, .23, .295], mat("#583a2a", .72), [0, .70, 0], false);
-  box(cookiePack, [.38, .22, .018], mat("#f3e0bd", .88), [0, .33, .154], false);
-  table.add(cookiePack);
 
-  const candleBase = new THREE.Mesh(new THREE.CylinderGeometry(.12, .14, .16, 12), mat("#d6c9ac", .76));
-  candleBase.position.set(2.16, .03, .35);
-  table.add(candleBase);
-  const candle = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, .50, 10), mat("#eee5d0", .9));
-  candle.position.set(2.16, .34, .35);
-  table.add(candle);
-  const flame = new THREE.Mesh(
-    new THREE.SphereGeometry(.075, 10, 8),
-    new THREE.MeshBasicMaterial({ color: "#ffbe5a", transparent: true, opacity: 0 }),
-  );
-  flame.scale.set(.62, 1.6, .62);
-  flame.position.set(2.16, .62, .35);
-  table.add(flame);
-  const candleLight = new THREE.PointLight(0xffb95f, 0, 5.5, 2);
-  candleLight.position.set(2.16, .72, .35);
-  table.add(candleLight);
-  return { table, cookiePack, candleLight, candleFlame: flame };
+  // Only candles remain on the tabletop so no object crosses the characters' faces.
+  const candleLights: THREE.PointLight[] = [];
+  const candleFlames: THREE.Mesh[] = [];
+  const candleSpecs: Array<[number, number, number]> = [
+    [-2.12, .28, .38],
+    [2.16, .35, .50],
+  ];
+  candleSpecs.forEach(([x, z, height], index) => {
+    const base = new THREE.Mesh(
+      new THREE.CylinderGeometry(.12, .14, .14, 12),
+      mat("#d6c9ac", .76),
+    );
+    base.position.set(x, .01, z);
+    table.add(base);
+    const wax = new THREE.Mesh(
+      new THREE.CylinderGeometry(.052, .052, height, 10),
+      mat("#eee5d0", .9),
+    );
+    wax.position.set(x, .08 + height / 2, z);
+    table.add(wax);
+    const flame = new THREE.Mesh(
+      new THREE.SphereGeometry(.075, 10, 8),
+      new THREE.MeshBasicMaterial({ color: "#ffbe5a", transparent: true, opacity: 0 }),
+    );
+    flame.scale.set(.62, 1.6, .62);
+    flame.position.set(x, .16 + height, z);
+    table.add(flame);
+    const light = new THREE.PointLight(0xffb95f, 0, 5.5, 2);
+    light.position.set(x, .28 + height, z);
+    table.add(light);
+    candleFlames.push(flame);
+    candleLights.push(light);
+  });
+  return { candleLights, candleFlames };
+}
+
+function addHandheldProduct(actor: ActorRig) {
+  // The single blank pantry packet is held low by Bruno, never left on the table.
+  const packet = new THREE.Group();
+  packet.position.set(-.56, 1.42, .56);
+  packet.rotation.z = -.08;
+  box(packet, [.48, .58, .12], mat("#b9854e", .68), [0, 0, 0]);
+  box(packet, [.44, .12, .13], mat("#583a2a", .72), [0, .18, .01], false);
+  box(packet, [.24, .13, .012], mat("#f3e0bd", .88), [0, -.10, .068], false);
+  actor.root.add(packet);
 }
 
 function buildBlackoutSet(): BlackoutSet {
@@ -251,11 +261,43 @@ function buildBlackoutSet(): BlackoutSet {
   scene.fog = new THREE.Fog("#111722", 24, 55);
   createDinnerRoom(scene);
 
+  // Hide the two bright kitchen pendants; their bulbs intruded into Martina's close-up.
+  scene.traverse(object => {
+    if (!(object instanceof THREE.Mesh)) return;
+    const { x, y, z } = object.position;
+    if (y > 4 && Math.abs(Math.abs(x) - 2.3) < .12 && Math.abs(z + .2) < .12) {
+      object.visible = false;
+    }
+  });
+
+  // The T1 apartment scene already contains a complete exterior apartment facade at x=35.
+  // Add a few warm window panels that visibly switch off during the establishing shot.
+  const exteriorWindows: THREE.Mesh[] = [];
+  const windowMaterial = new THREE.MeshBasicMaterial({ color: "#f1c982", toneMapped: false });
+  const windowPositions: Array<[number, number]> = [
+    [31.15, 2.47], [35, 2.47], [38.85, 5.29],
+    [31.15, 8.11], [35, 11], [38.85, 13.82],
+  ];
+  windowPositions.forEach(([x, y]) => {
+    const pane = new THREE.Mesh(new THREE.BoxGeometry(1.38, 1.16, .018), windowMaterial.clone());
+    pane.position.set(x, y, -4.075);
+    pane.castShadow = false;
+    pane.receiveShadow = false;
+    scene.add(pane);
+    exteriorWindows.push(pane);
+  });
+  const exteriorAmbient = new THREE.HemisphereLight(0xc4d8f0, 0x34313b, .92);
+  exteriorAmbient.position.set(35, 12, 8);
+  scene.add(exteriorAmbient);
+  const exteriorKey = new THREE.DirectionalLight(0xb9c9e4, .58);
+  exteriorKey.position.set(28, 18, 9);
+  exteriorKey.target.position.set(35, 6, -4.5);
+  scene.add(exteriorKey, exteriorKey.target);
+
   const roomLights: THREE.PointLight[] = [];
   scene.traverse(object => {
-    if (object instanceof THREE.PointLight) roomLights.push(object);
+    if (object instanceof THREE.PointLight && object.position.x < 24) roomLights.push(object);
   });
-  roomLights.forEach(light => { light.intensity = 9; light.distance = 15; });
 
   const ambient = new THREE.HemisphereLight(0xc8d9ee, 0x4c4036, .92);
   scene.add(ambient);
@@ -281,8 +323,13 @@ function buildBlackoutSet(): BlackoutSet {
   scene.add(mora.root);
   actors.push(mora);
 
+  const bruno = actors.find(actor => actor.name === "bruno");
+  if (bruno) addHandheldProduct(bruno);
+
   const props = addTableAndProps(scene);
   const phones = actors.map((actor, index) => createPhone(actor, scene, index));
+  const exteriorObjects = scene.children.filter(object => object.position.x > 24);
+  const interiorObjects = scene.children.filter(object => object.position.x <= 24);
   return {
     scene,
     actors,
@@ -290,42 +337,62 @@ function buildBlackoutSet(): BlackoutSet {
     ambient,
     key,
     phones,
-    candleLight: props.candleLight,
-    candleFlame: props.candleFlame,
-    package: props.cookiePack,
-    cookiePack: props.cookiePack,
-    table: props.table,
+    candleLights: props.candleLights,
+    candleFlames: props.candleFlames,
+    exteriorObjects,
+    interiorObjects,
+    exteriorWindows,
   };
 }
 
-function updateBlackoutSet(set: BlackoutSet, time: number, cue: BlackoutCue | undefined, powerBackAt: number) {
-  const powerOffAt = 7.35;
+function updateBlackoutSet(
+  set: BlackoutSet,
+  time: number,
+  cue: BlackoutCue | undefined,
+  powerBackAt: number,
+  powerOffAt: number,
+  storyStartAt: number,
+) {
+  const exteriorActive = time < storyStartAt;
+  set.exteriorObjects.forEach(object => { object.visible = exteriorActive; });
+  set.interiorObjects.forEach(object => { object.visible = !exteriorActive; });
+
+  const exteriorLightsOn = time < powerOffAt;
+  set.exteriorWindows.forEach(window => {
+    (window.material as THREE.MeshBasicMaterial).color.set(exteriorLightsOn ? "#f1c982" : "#111a27");
+  });
+
+  const introOffset = Math.max(0, storyStartAt - 1.55);
   let roomFactor = time < powerOffAt ? 1 : time >= powerBackAt ? 1 : .018;
-  if (time >= 6.25 && time < powerOffAt) {
-    const flicker = Math.sin((time - 6.25) * 23) > .05 ? 1 : .18;
+  if (time >= powerOffAt - .95 && time < powerOffAt) {
+    const flicker = Math.sin((time - (powerOffAt - .95)) * 25) > .05 ? 1 : .16;
     roomFactor *= flicker;
   }
   set.roomLights.forEach(light => { light.intensity = 9 * roomFactor; });
   set.ambient.intensity = .92 * roomFactor;
   set.key.intensity = .48 * roomFactor;
 
-  const candleOn = time >= 28.2 && time < powerBackAt;
-  set.candleLight.intensity = candleOn ? 2.65 + Math.sin(time * 9.2) * .22 : 0;
-  (set.candleFlame.material as THREE.MeshBasicMaterial).opacity = candleOn ? .96 : 0;
-  set.candleFlame.scale.y = candleOn ? 1.55 + Math.sin(time * 10) * .12 : 0.01;
+  const candleOn = time >= 28.2 + introOffset && time < powerBackAt;
+  set.candleLights.forEach((light, index) => {
+    light.intensity = candleOn ? 2.45 + Math.sin(time * 9.2 + index) * .18 : 0;
+  });
+  set.candleFlames.forEach((flame, index) => {
+    (flame.material as THREE.MeshBasicMaterial).opacity = candleOn ? .96 : 0;
+    flame.scale.y = candleOn ? 1.50 + Math.sin(time * 10 + index) * .10 : 0.01;
+  });
 
   set.phones.forEach(phone => {
-    const phoneDead = (phone.actor.name === "tomas" && time >= 21.6) ||
+    const phoneDead = (phone.actor.name === "tomas" && time >= 21.6 + introOffset) ||
       (phone.actor.name === "bruno" && time >= powerBackAt - .55);
     const active = time >= powerOffAt && time < powerBackAt && !phoneDead;
     phone.actor.root.updateMatrixWorld(true);
-    phone.light.intensity = active ? 22 : 0;
+    phone.light.intensity = active ? 12 : 0;
     phone.beam.visible = active;
-    (phone.beam.material as THREE.MeshBasicMaterial).opacity = active ? .10 : 0;
+    (phone.beam.material as THREE.MeshBasicMaterial).opacity = active ? .055 : 0;
     (phone.screen.material as THREE.MeshBasicMaterial).color.set(phoneDead ? "#03070a" : active ? "#a4c8df" : "#183b4b");
     if (active) {
       const origin = phone.actor.root.localToWorld(new THREE.Vector3(.43, 2.05, .66));
-      const target = phone.actor.root.localToWorld(new THREE.Vector3(0, 2.78, .10));
+      const target = phone.actor.root.localToWorld(new THREE.Vector3(0, 2.96, .12));
       phone.light.position.copy(origin);
       phone.target.position.copy(target);
       const direction = target.clone().sub(origin);
@@ -362,21 +429,35 @@ function speakerPosition(set: BlackoutSet, speaker: BlackoutSpeaker) {
   return new THREE.Vector3(actor.x, .95, actor.z);
 }
 
+function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
+  camera.position.set(35, 6.2, 20);
+  camera.lookAt(35, 7.3, -4.65);
+  camera.fov = 44;
+  camera.updateProjectionMatrix();
+}
+
 function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: BlackoutSet, cue?: BlackoutCue) {
   const subject = cue ? speakerPosition(set, cue.speaker) : new THREE.Vector3(0, .95, -1.0);
   if (shot === "phone") {
     camera.position.set(-1.9, 2.15, 7.4);
     camera.lookAt(-1.95, .95, -1.05);
     camera.fov = 33;
-  } else if (shot === "package" || shot === "candle") {
-    const x = shot === "package" ? -.10 : 2.16;
-    camera.position.set(x + 1.0, 1.55, 5.4);
-    camera.lookAt(x, -.55, -.05);
+  } else if (shot === "package") {
+    camera.position.set(-1.72, 1.38, 6.2);
+    camera.lookAt(-2.49, -.50, -1.25);
+    camera.fov = 35;
+  } else if (shot === "candle") {
+    camera.position.set(2.9, 1.55, 5.4);
+    camera.lookAt(1.9, -.62, -.05);
     camera.fov = 32;
-  } else if (shot === "wide" || shot === "group") {
+  } else if (shot === "wide") {
     camera.position.set(0, 5.10, 17.1);
     camera.lookAt(0, 1.15, -1.0);
     camera.fov = 59;
+  } else if (shot === "group") {
+    camera.position.set(.15, 4.05, 14.9);
+    camera.lookAt(0, 1.12, -1.1);
+    camera.fov = 54;
   } else {
     camera.position.set(subject.x * .66, 2.75, subject.z + 7.7);
     camera.lookAt(subject.x, 1.16, subject.z);
@@ -439,19 +520,39 @@ function drawCaptions(ctx: CanvasRenderingContext2D, pkg: BlackoutPackage, time:
 
 function drawBranding(ctx: CanvasRenderingContext2D, pkg: BlackoutPackage, time: number) {
   const scale = pkg.width / 720;
-  if (time < 1.55) {
+  const cards = [
+    { start: 0, end: .88, kicker: "INGREDORA ORIGINALS", title: "" },
+    { start: .88, end: 1.68, kicker: "UNA SERIE DE INGREDORA", title: "ENTRE PARTIDAS" },
+    { start: 1.68, end: 2.42, kicker: "CAPÍTULO 1", title: "SE CORTÓ TODO" },
+  ];
+  const card = cards.find(item => time >= item.start && time < item.end);
+  if (card) {
+    const fadeIn = Math.min(1, (time - card.start) / .16);
+    const fadeOut = Math.min(1, (card.end - time) / .14);
     ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, time / .2, (1.55 - time) / .28));
+    ctx.globalAlpha = Math.max(0, Math.min(fadeIn, fadeOut));
+    const background = ctx.createLinearGradient(0, 0, pkg.width, pkg.height);
+    background.addColorStop(0, "#0d1917");
+    background.addColorStop(.55, "#172b23");
+    background.addColorStop(1, "#0a1413");
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, pkg.width, pkg.height);
+    ctx.strokeStyle = "rgba(215,232,173,.55)";
+    ctx.lineWidth = 2 * scale;
+    ctx.strokeRect(pkg.width * .12, pkg.height * .37, pkg.width * .76, pkg.height * .26);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#d7e8ad";
-    ctx.font = "900 " + Math.round(16 * scale) + "px Arial";
-    ctx.fillText("INGREDORA ORIGINALS", pkg.width / 2, pkg.height * .055);
-    ctx.fillStyle = "#fffaf0";
-    ctx.font = "900 " + Math.round(30 * scale) + "px Arial";
-    ctx.fillText("ENTRE PARTIDAS", pkg.width / 2, pkg.height * .087);
+    ctx.font = "900 " + Math.round(23 * scale) + "px Arial";
+    ctx.fillText(card.kicker, pkg.width / 2, pkg.height * (card.title ? .45 : .48));
+    if (card.title) {
+      ctx.fillStyle = "#fffaf0";
+      ctx.font = "900 " + Math.round((card.title === "ENTRE PARTIDAS" ? 48 : 43) * scale) + "px Arial Black,Arial";
+      ctx.fillText(card.title, pkg.width / 2, pkg.height * .545);
+    }
     ctx.restore();
   }
+
   if (time >= pkg.endCardStart) {
     const fade = Math.max(0, Math.min(1, (time - pkg.endCardStart) / .5));
     ctx.save();
@@ -464,21 +565,21 @@ function drawBranding(ctx: CanvasRenderingContext2D, pkg: BlackoutPackage, time:
     ctx.fillRect(0, 0, pkg.width, pkg.height);
     ctx.strokeStyle = "rgba(215,232,173,.65)";
     ctx.lineWidth = 2 * scale;
-    ctx.strokeRect(pkg.width * .10, pkg.height * .25, pkg.width * .80, pkg.height * .48);
+    ctx.strokeRect(pkg.width * .10, pkg.height * .22, pkg.width * .80, pkg.height * .56);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#d7e8ad";
     ctx.font = "900 " + Math.round(22 * scale) + "px Arial";
-    ctx.fillText("INGREDORA ORIGINALS", pkg.width / 2, pkg.height * .34);
+    ctx.fillText("INGREDORA ORIGINALS", pkg.width / 2, pkg.height * .31);
     ctx.fillStyle = "#fffaf0";
     ctx.font = "900 " + Math.round(58 * scale) + "px Arial Black,Arial";
-    ctx.fillText("ENTRE PARTIDAS", pkg.width / 2, pkg.height * .455);
+    ctx.fillText("ENTRE PARTIDAS", pkg.width / 2, pkg.height * .435);
+    ctx.fillStyle = "#f0d18b";
+    ctx.font = "900 " + Math.round(24 * scale) + "px Arial";
+    ctx.fillText("CAPÍTULO 1 · SE CORTÓ TODO", pkg.width / 2, pkg.height * .54);
     ctx.fillStyle = "#f0d18b";
     ctx.font = "900 " + Math.round(34 * scale) + "px Arial";
-    ctx.fillText("CONTINUARÁ…", pkg.width / 2, pkg.height * .58);
-    ctx.fillStyle = "#e6e0cf";
-    ctx.font = "700 " + Math.round(17 * scale) + "px Arial";
-    ctx.fillText("T2E1 · SE CORTÓ TODO", pkg.width / 2, pkg.height * .66);
+    ctx.fillText("CONTINUARÁ…", pkg.width / 2, pkg.height * .66);
     ctx.restore();
   }
 }
@@ -520,7 +621,11 @@ export async function renderEntrePartidasBlackoutToWebM(
   const set = buildBlackoutSet();
   const camera = new THREE.PerspectiveCamera(48, pkg.width / pkg.height, .1, 100);
   const desiredCamera = new THREE.PerspectiveCamera(48, pkg.width / pkg.height, .1, 100);
-  const powerBackAt = Math.max(28.6, pkg.dialogue[pkg.dialogue.length - 1].start - .28);
+  const storyStartAt = pkg.dialogue[0].start;
+  const powerOffAt = storyStartAt - .55;
+  const lightReturnsCue = pkg.dialogue.find(item => item.id === "28-bruno-volvio-luz")
+    ?? pkg.dialogue[pkg.dialogue.length - 1];
+  const powerBackAt = Math.max(28.6 + Math.max(0, storyStartAt - 1.55), lightReturnsCue.start - 2.1);
   const canvas = document.createElement("canvas");
   canvas.width = pkg.width;
   canvas.height = pkg.height;
@@ -553,14 +658,22 @@ export async function renderEntrePartidasBlackoutToWebM(
         (latest, item) => item.end < time ? item : latest,
         undefined,
       );
-      const shot = cue?.shot ?? heldCue?.shot ?? "wide";
-      updateBlackoutSet(set, time, cue, powerBackAt);
-      frameCamera(desiredCamera, shot, set, cue ?? heldCue);
-      if (shot !== previousShot || frame === 0) {
+      let shot = cue?.shot ?? heldCue?.shot ?? "wide";
+      const exteriorShot = time < storyStartAt;
+      if (!exteriorShot && time >= powerBackAt && time < lightReturnsCue.start - .85) {
+        shot = "wide";
+      } else if (!exteriorShot && time >= lightReturnsCue.start - .85 && time < lightReturnsCue.start) {
+        shot = "group";
+      }
+      updateBlackoutSet(set, time, cue, powerBackAt, powerOffAt, storyStartAt);
+      if (exteriorShot) frameExteriorCamera(desiredCamera);
+      else frameCamera(desiredCamera, shot, set, cue ?? heldCue);
+      const cameraShot = exteriorShot ? "exterior" : shot;
+      if (cameraShot !== previousShot || frame === 0) {
         camera.position.copy(desiredCamera.position);
         camera.quaternion.copy(desiredCamera.quaternion);
         camera.fov = desiredCamera.fov;
-        previousShot = shot;
+        previousShot = cameraShot;
       } else {
         camera.position.lerp(desiredCamera.position, .10);
         camera.quaternion.slerp(desiredCamera.quaternion, .10);
