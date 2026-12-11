@@ -168,17 +168,21 @@ Un segundo grupo de creadores compite con los protagonistas en T3 y vuelve en T4
 
 **CIERRE DE TEMPORADA:** En el gran directo desde las oficinas, el creador de Ingredora aparece en un cameo y anuncia el primer Ingredora Creator Championship. Esa es la revelación principal del final; no se agrega otro misterio que compita con ella.
 
-### T2  ·  CAPÍTULO 01  |  Se cortó todo   [PROPUESTA DE TRAMA]
+### T2  ·  CAPÍTULO 01  |  Se cortó todo   [GUION DESARROLLADO · PREPRODUCCIÓN]
 
-**TRAMA:** Un apagón deja al grupo sin luz, internet ni batería. Mora está de visita en el departamento de Valentina. Para pasar el tiempo, los amigos improvisan un juego de descubrir ingredientes con los productos que encuentran en la alacena. No pueden jugar la versión digital: inventan una competencia casera, a oscuras y sin conexión. Mora ve la química del grupo y descubre que esa dinámica podría funcionar como contenido.
+**TRAMA:** Una juntada queda interrumpida por un apagón. El grupo pierde luz, Wi-Fi y conexión; cuando los teléfonos se apagan, Mora propone improvisar un juego casero para descubrir los ingredientes de los productos de alacena. No pueden jugar la aplicación: inventan una competencia analógica, sin puntaje oficial ni reglas digitales. Mora observa cómo los cinco convierten el problema en una situación cómica y se le ocurre una idea para Ingredora.
 
-**CHISTES / MOMENTOS:** Bruno intenta imponer reglas oficiales aunque no hay teléfono ni marcador. Martina lee etiquetas con la luz de una linterna o una vela. Tomás propone pistas cada vez más absurdas. Ernesto pregunta si el premio es algo comestible. Valentina recuerda que Bruno tampoco sabe perder cuando no hay internet.
+**CHISTES / MOMENTOS:** Bruno arranca presumiendo que va a ganar; Martina lo baja a tierra. Tomás declara que pasaron a modo supervivencia y después despide a su teléfono, que murió sin hacer nada. Mora propone el juego casero. Bruno adivina ingredientes sin mirar el paquete; Valentina le dice que tiene hambre, no experiencia. Tomás inventa un ingrediente que se activa con luna llena. Ernesto lucha con la letra chica y pide una lupa o un escribano. Martina remata que todavía cuentan cuántos ingredientes inventó Bruno. Al final vuelve la luz, pero el teléfono de Bruno sigue muerto.
 
-**PERSONAJES:** Bruno, Martina, Tomás, Valentina, Ernesto y Mora. Mora llega por su amistad con Valentina; no se presenta como una desconocida que aparece por casualidad.
+**PERSONAJES:** Bruno, Martina, Tomás, Valentina, Ernesto y Mora. Mora es amiga de Valentina y trabaja en Ingredora; ya está de visita al inicio y no aparece como desconocida.
 
-**LOCACIONES:** El departamento de Valentina: living, cocina y alacena. Noche de apagón; iluminación de emergencia, velas o linternas.
+**LOCACIONES:** Departamento donde suele reunirse el grupo, principalmente living/comedor. La alacena y la cocina pueden quedar fuera de campo; los productos llegan a la mesa. Noche de apagón, con luz ambiente, celulares y vela.
 
-**CONTINUIDAD / REVELACIÓN:** Primera aparición de Mora en la trama principal. Queda sembrada la idea de que el grupo tiene una química que puede transformarse en contenido. La versión improvisada no debe confundirse con las reglas reales de Ingredora.
+**CONTINUIDAD / REVELACIÓN:** Mora ve la química del grupo y anticipa que tiene una idea para Ingredora. No se concreta aquí la contratación: la propuesta formal es T2E2. La competencia es casera e inspirada en Ingredora, nunca una partida oficial ni un modo nuevo de la aplicación.
+
+**PAQUETE DE PRODUCCIÓN:** [T2E1 — Se cortó todo: dossier de producción](./t2e01-se-corto-todo.md), con guion dialogado, storyboard, dirección de personajes, cámara, introducción, risas, outro, sonido, utilería, metadatos y checklist. El plan audiovisual estructurado está en `public/studio/series/entre-partidas/episodes/t2e01-se-corto-todo.production.json`.
+
+**ESTADO TÉCNICO:** La historia y el storyboard están desarrollados. El MP4 no está generado: Mora todavía no tiene diseño ni voz aprobados; el renderer PixiJS debe ampliar soporte para Mora, cortes de cámara, apagón, utilería y mezcla de audio. El Content Studio lo registra como `planned` para evitar un render incompleto.
 
 ### T2  ·  CAPÍTULO 02  |  La propuesta   [PROPUESTA DE TRAMA]
 
