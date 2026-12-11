@@ -194,7 +194,7 @@ Archivo de referencia: [`voice-cast.json`](../../public/studio/audio/entre-parti
 - Vestido violeta corto, con hombros y brazos descubiertos y piernas visibles; mantener un diseño elegante y apto para comedia familiar.
 - Labios grandes y definidos, de tono rojizo.
 - Conservar el lenguaje gráfico amable y las proporciones adultas del elenco de Entre Partidas. No cambiar su peinado, tono de piel, vestido ni rasgos entre episodios.
-- Violeta y rojo quedan como dirección cromática; los HEX finales se fijarán al crear y aprobar la hoja de modelo.
+- Paleta inicial ya implementada en el rig (pendiente de revisión visual final): piel `#704033`, pelo `#241719`, vestido violeta `#7436A8`, acento `#B94358` y labios `#B83F55`. Mantener estos valores en pruebas de continuidad; no aproximarlos con otros tonos.
 
 **Casting vocal de prueba propuesto:**
 - Voice ID: `es-CL-CatalinaNeural` (voz femenina en español de Chile).
@@ -202,7 +202,7 @@ Archivo de referencia: [`voice-cast.json`](../../public/studio/audio/entre-parti
 - Dirección: voz adulta femenina, cálida, clara y segura, de registro medio; natural y con picardía, sin sonar aniñada ni excesivamente aguda.
 - Es una voz distinta de Martina (`es-AR-ElenaNeural`) y Valentina (`es-UY-ValentinaNeural`). Es una prueba provisional: escucharla con frases del capítulo y confirmar que el acento funciona antes de aprobar el casting. El identificador y variante regional están documentados por Microsoft; revisar disponibilidad y condiciones antes de publicar.
 
-**Límite de implementación:** el rig PixiJS actual solo tiene perfiles y tipos para Martina, Bruno, Tomás, Valentina y Ernesto (`src/series2d/types.ts` y `src/series2d/characters.ts`). La apariencia y voz de Mora ya tienen una dirección definida, pero todavía falta crear su hoja de modelo, perfil de color, expresiones/poses, rig, pista de voz e integración explícita en tipos y renderer. No sustituirla por uno de los cinco perfiles ni declararla renderizable hasta completar esa integración.
+**Estado técnico del rig:** Mora ya está incorporada como sexto `CharacterId` y tiene un perfil propio en `src/series2d/characters.ts`: pelo afro, vestido violeta, brazos y piernas descubiertos, aretes y labios rojizos. El renderer también la reconoce y usa violeta para su identificación en los subtítulos. Falta validar el modelo en el navegador y en una escena real, ajustar encuadre/escala si hiciera falta y producir sus pistas de voz. El rig existe en código, pero esto no significa que T2E1 ya esté listo para renderizar.
 
 ### Equipo rival del Creator Championship
 
