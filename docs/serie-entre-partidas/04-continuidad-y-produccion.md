@@ -36,6 +36,8 @@ No confiar en una conversación anterior como única fuente: los cambios aprobad
 - La ropa alternativa o el merchandising se agrega como variante explicada; no borra el diseño base.
 - Si un personaje no tiene diseño o voz aprobado (por ejemplo Mora o los rivales), marcar esos elementos como pendientes y proponer una ficha antes del render definitivo.
 
+**Compatibilidad del elenco con el motor actual:** el tipo `CharacterId` y los perfiles del rig PixiJS solo contemplan a los cinco protagonistas originales. Mora, la líder rival y cualquier creador invitado requieren ficha aprobada y una ampliación explícita del modelo de datos, rig, renderer y casting antes de entrar en un render de serie. No declarar a un personaje «listo para producir» solo porque ya tiene una descripción narrativa.
+
 ### Bloqueo de continuidad de escenarios
 
 - Reutilizar el set maestro exacto cada vez que vuelva una locación.
