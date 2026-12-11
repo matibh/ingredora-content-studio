@@ -326,10 +326,9 @@ function createTorso(profile: CharacterProfile, root: Container) {
     }, "#E98A72", 2.5);
     line(torso, g => { g.moveTo(0, y + 47).lineTo(0, y + 119); }, "#D4E5E0", 2.4);
   } else if (profile.id === "mora") {
-    shape(torso, g => {
-      g.moveTo(-26, y + 27).quadraticCurveTo(0, y + 48, 26, y + 27)
-        .stroke({ color: "#E8C7E8", width: 3, cap: "round" });
-    }, profile.accent, 0);
+    line(torso, g => {
+      g.moveTo(-26, y + 27).quadraticCurveTo(0, y + 48, 26, y + 27);
+    }, "#E8C7E8", 3);
     shape(torso, g => g.roundRect(-43, y + 111, 86, 8, 4), "#D4A64E", 1.5);
     shape(torso, g => g.circle(0, y + 115, 4), "#F6D68B", 1);
   } else {
