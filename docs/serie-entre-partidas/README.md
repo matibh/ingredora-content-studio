@@ -5,12 +5,12 @@
 ## Estado del proyecto
 
 - **Nombre de trabajo:** Entre Partidas (provisional; pendiente de aprobación definitiva).
-- **Formato:** sitcom animada 2D para redes sociales.
+- **Formato:** sitcom animada 3D estilizada para redes sociales, con personajes cúbicos/voxel en Three.js, siguiendo la producción de T1.
 - **Elenco central original:** Martina, Bruno, Tomás, Valentina y Ernesto; Mora se incorpora como personaje recurrente clave desde la temporada 2. El equipo rival y el cameo del creador se mantienen pendientes de ficha definitiva.
 - **Tono:** humor mixto: cotidiano, sarcástico y absurdo.
 - **Relaciones iniciales:** mixtas; algunos personajes ya tienen vínculos y otros se incorporan a través de Ingredora.
 - **Universo:** contemporáneo y argentino, con diversidad de edades y situaciones.
-- **Dirección visual aprobada:** 2D vectorial moderno, contorno medio y paleta cálida/colorida.
+- **Dirección visual de producción vigente:** 3D estilizada cúbica/voxel, paleta cálida y cámara cinematográfica. El SVG/PixiJS se conserva como prototipo 2D independiente, no como la línea visual de T1/T2.
 - **Objetivo:** construir personajes y una serie que la audiencia quiera seguir; Ingredora forma parte orgánica de sus vidas, no es una interrupción publicitaria.
 
 ## Documentos
@@ -57,7 +57,7 @@ Para producir cada episodio, consultar la última versión de los documentos 01,
 - [Storyboard estructurado T2E1](../../public/studio/series/entre-partidas/episodes/t2e01-se-corto-todo.production.json) — plan editorial no renderizable por sí solo.
 - [Registro del prototipo y estado técnico](./05-prototipo-visual-v0.md).
 
-La lámina v1 es una propuesta editable, no un diseño definitivo. El motor 2D y los paquetes de episodios viven en una rama separada hasta superar build, render y aprobación.
+La lámina SVG v1 y el motor PixiJS representan una exploración 2D, no el modelo ni el motor de los capítulos 3D producidos de T1. La continuidad de Entre Partidas debe reutilizar la línea Three.js de producción existente en las ramas históricas del repositorio y adaptarla a la rama activa antes de renderizar un nuevo episodio.
 
 ## Cómo usar esta carpeta
 
