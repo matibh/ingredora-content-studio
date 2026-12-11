@@ -1,14 +1,16 @@
 # 03 — Dirección de arte y consistencia visual
 
-## Decisión visual aprobada
+## Dirección visual de producción observada en la temporada 1
 
-- **Técnica:** ilustración 2D vectorial moderna.
-- **Contorno:** medio, limpio y definido.
-- **Paleta:** cálida y colorida.
-- **Personalidad gráfica:** expresiva, amigable, contemporánea y reconocible.
-- **Objetivo:** que cada protagonista sea identificable por su silueta, rostro, vestuario y color incluso en una pantalla pequeña.
+Los capítulos producidos de la primera temporada establecieron una estética **3D estilizada de personajes cúbicos/voxel**, creada con Three.js. Esta es la referencia de continuidad que corresponde conservar en T2, salvo que se apruebe expresamente un cambio de estilo.
 
-No buscar un aspecto infantil genérico ni copiar el lenguaje visual exacto de una serie existente. Crear una identidad original para Ingredora.
+- **Técnica de producción:** Three.js 3D con geometría cúbica y rigs articulados por grupos.
+- **Personajes:** proporciones blocky, cabezas y extremidades cúbicas, expresiones claras y movimientos legibles.
+- **Escenarios:** sets 3D específicos por episodio; mantener arquitectura, mobiliario y props coherentes cada vez que regresen.
+- **Formato de referencia T1:** vertical 9:16, 720 × 1280, 30 fps.
+- **Pipeline comprobado:** Chromium + Playwright + WebGL genera WebM; FFmpeg finaliza MP4 H.264/AAC.
+
+La dirección 2D vectorial que aparece en las secciones del prototipo es una exploración visual/técnica anterior. PixiJS queda como renderer experimental independiente, no como reemplazo de la línea Three.js de Entre Partidas.
 
 ## Prototipo visual v0 — referencia no canónica
 
@@ -208,7 +210,7 @@ Los colores de personaje no deben aproximarse a ojo ni variar entre capítulos. 
 
 Cada lugar que vuelva a aparecer debe tener un set maestro identificable, con una distribución fija, paleta, arquitectura, mobiliario, utilería fija y referencias de cámara. No reconstruir la misma habitación de memoria en cada episodio. Una locación nueva empieza como **propuesta**; después de aprobación se documenta y se convierte en set reutilizable.
 
-### Locación actualmente implementada en PixiJS
+### Prototipo alternativo PixiJS — no es el set de producción T1/T2
 
 **Departamento — living/comedor (set de referencia del prepiloto)**
 
@@ -247,4 +249,4 @@ Antes de reutilizar un set, comprobar:
 
 ### Límite técnico actual
 
-El renderer PixiJS de serie solo implementa el living/comedor del departamento y el tipo `background` solo acepta `"apartment-living-room"`. **La existencia narrativa de una cocina, oficina, plaza, supermercado, casa de creadores o escenario de evento no significa que esos fondos ya estén disponibles en el motor.** Antes de producir capítulos allí, crear los assets y extender los tipos/renderer de forma explícita. No simular que el motor ya admite esos sets.
+El renderer PixiJS de main solo implementa un living/comedor 2D y acepta `background: "apartment-living-room"`. Ese set pertenece a la prueba 2D alternativa y no es el escenario ni el motor de producción 3D de Entre Partidas. Para T2E1 se debe reutilizar/adaptar la línea de escenarios Three.js de T1 y crear la puesta nocturna con apagón, linternas de celulares y vela secundaria.
