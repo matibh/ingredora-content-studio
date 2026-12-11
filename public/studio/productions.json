@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25T12:18:06.639Z",
+  "updatedAt": "2026-12-11T19:00:00.000Z",
   "productions": [
+    {
+      "id": "ingredora-entre-partidas-t2-capitulo-01",
+      "title": "Entre Partidas — T2E1: Se cortó todo",
+      "episodeLabel": "T2 · Capítulo 1 · Se cortó todo",
+      "seriesTitle": "Entre Partidas",
+      "seasonNumber": 2,
+      "episodeNumber": 1,
+      "description": "Guion y storyboard incorporados. Preproducción: bloqueado el render hasta aprobar e implementar a Mora y ampliar el renderer para cámara, apagón, utilería y mezcla de audio.",
+      "status": "planned",
+      "durationSeconds": 82,
+      "aspectRatio": "9:16",
+      "language": "Español rioplatense",
+      "platforms": [
+        "TikTok",
+        "Instagram Reels",
+        "YouTube Shorts",
+        "Facebook Reels"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-11T00:00:00-03:00",
+      "collection": "series",
+      "renderEngine": "pixi2d",
+      "creativePackageUrl": "studio/series/entre-partidas/episodes/t2e01-se-corto-todo.production.json",
+      "metadataUrl": "studio/metadata/entre-partidas-t2e01-se-corto-todo.txt",
+      "caption": "Se cortó todo: la luz, el Wi-Fi y hasta la batería. 📵 Pero la competencia no se suspende. #Ingredora #EntrePartidas #SeCortoTodo"
+    },
     {
       "id": "ingredora-entre-partidas-capitulo-01",
       "title": "Entre Partidas — Capítulo 1: El supermercado",
