@@ -12,7 +12,7 @@ Incluye el flujo completo desde la idea hasta el MP4 aprobado, storyboard, paque
 
 **[Biblia de la sitcom 2D — Entre Partidas](docs/serie-entre-partidas/README.md)**
 
-Documentación central de la serie de Ingredora: premisa, cinco protagonistas, relaciones, dirección de arte 2D vectorial, consistencia visual y protocolo de continuidad/producción.
+Documentación central y fuente de continuidad: premisa, protagonistas, paletas HEX, vestuario, casting de voces, locaciones maestras, consistencia visual y protocolo obligatorio para cada capítulo. Antes de escribir o renderizar un episodio, consultar la última versión de esta biblia y de sus documentos enlazados.
 
 ---
 
