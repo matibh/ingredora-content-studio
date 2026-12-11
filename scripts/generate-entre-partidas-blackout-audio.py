@@ -20,7 +20,7 @@ OUTRO = AUDIO / "risa-y-outro.mp3"
 VOICE_TRACK = AUDIO / "voice-track.mp3"
 TIMINGS = AUDIO / "word-timings.json"
 FPS = 30
-INTRO_SECONDS = 1.55
+INTRO_SECONDS = 3.85
 LAUGH_SECONDS = 1.65
 
 CAST = {
@@ -34,7 +34,7 @@ CAST = {
 }
 
 SEGMENTS = [
-    {"id":"01-bruno-reto","speaker":"bruno","text":"Hoy les gano a todos. Cuando vuelva el internet quiero que quede registrado.","shot":"bruno","look":"martina","pause":.14},
+    {"id":"01-bruno-reto","speaker":"bruno","text":"Hoy les gano a todos. Cuando vuelva la luz, quiero que quede registrado.","shot":"bruno","look":"martina","pause":.14},
     {"id":"02-martina-cuatro-veces","speaker":"martina","text":"Eso dijiste las últimas cuatro veces.","shot":"martina","look":"bruno","pause":.18},
     {"id":"03-tomas-supervivencia","speaker":"tomas","text":"Bueno… oficialmente pasamos a modo supervivencia.","shot":"group","look":"valentina","pause":.18},
     {"id":"04-valentina-invitados","speaker":"valentina","text":"Justo hoy que había invitado gente.","shot":"valentina","look":"mora","pause":.15},
@@ -61,7 +61,8 @@ SEGMENTS = [
     {"id":"25-mora-idea","speaker":"mora","text":"Che… mañana les tengo que contar algo. Creo que se me acaba de ocurrir una idea para Ingredora.","shot":"mora","look":"valentina","pause":.12},
     {"id":"26-bruno-generador","speaker":"bruno","text":"¿Un generador eléctrico?","shot":"bruno","look":"mora","pause":.12},
     {"id":"27-mora-algo-mejor","speaker":"mora","text":"No. Algo mejor.","shot":"mora","look":"bruno","pause":.16},
-    {"id":"28-bruno-telefono-muerto","speaker":"bruno","text":"¡Volvió la luz! ¡Pero mi teléfono no!","shot":"bruno","look":"phone","pause":.20},
+    {"id":"28-bruno-volvio-luz","speaker":"bruno","text":"¡Volvió la luz! ¡Mi teléfono sigue muerto!","shot":"bruno","look":"phone","pause":.12},
+    {"id":"29-martina-remate","speaker":"martina","text":"Por lo menos uno de los dos descansó.","shot":"martina","look":"bruno","laugh_after":True,"pause":.18},
 ]
 
 def run(cmd: list[str]) -> str:
