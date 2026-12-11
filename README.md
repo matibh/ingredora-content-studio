@@ -4,7 +4,7 @@
 
 **[Abrir la Guía Maestra de Producción de Video](docs/GUIA_MAESTRA_PRODUCCION_VIDEO.md)**
 
-Incluye el flujo completo desde la idea hasta el MP4 aprobado, storyboard, paquetes versionados, motores independientes para publicidad 3D (Three.js) y series 2D (PixiJS), audio/subtítulos, control de calidad, metadatos y aprobación.
+Incluye el flujo completo desde la idea hasta el MP4 aprobado, storyboard, paquetes versionados, Three.js para publicidad 3D y para la continuidad 3D de Entre Partidas, más una ruta PixiJS 2D experimental e independiente, audio/subtítulos, control de calidad, metadatos y aprobación.
 
 ---
 
@@ -21,7 +21,8 @@ Documentación central y fuente de continuidad: premisa, protagonistas, paletas 
 Ingredora Content Studio combina la preparación creativa desde ChatGPT con la ejecución y revisión en la aplicación. El usuario no tiene que completar briefs, prompts ni storyboards manualmente dentro de la web.
 
 - La dirección creativa, guiones, storyboards, escenas, assets, audio, subtítulos y metadatos se preparan desde la conversación y se entregan como paquetes versionados.
-- El Studio mantiene dos rutas separadas: Three.js para publicidad 3D y PixiJS para series 2D. Ambas generan fotogramas en el navegador y comparten el pipeline de audio/video Mediabunny.
+- Entre Partidas T1 se produjo mediante una ruta Three.js específica: rigs cúbicos, escenarios por capítulo, Chromium/Playwright/WebGL para renderizar WebM y FFmpeg para finalizar MP4 H.264/AAC. T2 debe conservar esa estética y ese flujo.
+- PixiJS está integrado como una ruta 2D experimental separada en main; no fue el motor de los capítulos producidos de T1 ni debe usarse como destino de T2E1.
 - El render base genera WebM. La conversión a MP4 es un paso adicional y conserva el WebM original.
 - Supabase se utiliza para persistir datos y recursos; no es el motor de render.
 - GitHub mantiene el código y la documentación. La carpeta `Contenido a subir` es el destino acordado para los archivos aprobados.
