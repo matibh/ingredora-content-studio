@@ -100,6 +100,7 @@ Prueba de cinco identidades vocales en español, una por personaje. El casting n
 | Tomás | Mateo Neural | Uruguay | Curiosa, relajada e improvisada |
 | Valentina | Valentina Neural | Uruguay | Segura, irónica y de timing seco |
 | Ernesto | Lorenzo Neural | Chile | Cálida, pausada y con ironía discreta |
+| Mora | Catalina Neural (audición) | Chile | Femenina, adulta, cálida, clara y segura; registro medio y picardía natural |
 
 Las cinco son voces distintas. El reparto usa dos voces argentinas y tres voces de países cercanos; por eso no debe anunciarse como un reparto de cinco acentos argentinos. La mezcla regional queda provisional y se revisará escuchando el resultado. Los archivos de cada personaje se guardan también como pistas separadas para poder sustituir una voz sin regenerar todo el elenco.
 
@@ -172,23 +173,36 @@ La configuración siguiente reproduce el casting y los parámetros de la prueba 
 | Tomás | `es-UY-MateoNeural` | Uruguay | `+9%` | `+7Hz` | `+5%` | Curiosa, juguetona e improvisada. |
 | Valentina | `es-UY-ValentinaNeural` | Uruguay | `-5%` | `-1Hz` | `+5%` | Segura, irónica, precisa y relajada. |
 | Ernesto | `es-CL-LorenzoNeural` | Chile | `-12%` | `-6Hz` | `+6%` | Cálida, grave, tranquila y de ironía seca. |
+| Mora | `es-CL-CatalinaNeural` | Chile | `-2%` | `0Hz` | `+5%` | Voz femenina adulta, cálida, clara y segura; registro medio y picardía natural. Audición provisional. |
 
-Archivo de referencia: [`voice-cast.json`](../../public/studio/audio/entre-partidas/prepilot-v1/voice-cast.json). Las muestras de audición y stems separados están en la misma carpeta. Antes de publicar comercialmente, revisar disponibilidad, condiciones y derechos de uso del proveedor de voz. Si el proveedor o la voz deja de estar disponible, proponer sustitución y obtener aprobación; no sustituir silenciosamente.
+Archivo de referencia: [`voice-cast.json`](../../public/studio/audio/entre-partidas/prepilot-v1/voice-cast.json). Mora tiene una voz de prueba separada; no se considera aprobada hasta escucharla con sus diálogos. Las muestras de audición y stems separados están en la misma carpeta. Antes de publicar comercialmente, revisar disponibilidad, condiciones y derechos de uso del proveedor de voz. Si el proveedor o la voz deja de estar disponible, proponer sustitución y obtener aprobación; no sustituir silenciosamente.
 
 ## Personajes incorporados después del elenco original
 
 ### Mora — empleada de Ingredora y amiga de Valentina
 
 **Datos narrativos establecidos:**
-- Trabaja en Ingredora.
-- Es amiga de Valentina.
+- Trabaja en Ingredora y es amiga de Valentina; ya se conocen antes de su primera aparición para el espectador en T2E1, «Se cortó todo».
 - Es quien propone incorporar al grupo como creadores de contenido oficiales.
 - Coordina su incorporación, les entrega el merchandising y les asigna producciones.
-- Funciona como nexo entre el grupo y la empresa; también tiene que tener conflictos, objetivos y vida propia.
+- Funciona como nexo entre el grupo y la empresa, pero debe tener objetivos, opiniones y conflictos propios.
 
-**Pendiente de definición maestra:** edad, apellido, rasgos de rostro, tono de piel, pelo, silueta, altura, paleta HEX, ropa fija, accesorios y voz/acento/Voice ID. No inventar estos datos como definitivos ni renderizarla con un diseño distinto en cada episodio. Antes de su primer capítulo terminado, crear su ficha visual, paleta y casting aprobables.
+**Dirección visual aprobada por el usuario para el modelo maestro:**
+- Mujer adulta afrodescendiente.
+- Piel morena oscura/cálida, visible en rostro, cuello, hombros, brazos y piernas.
+- Pelo afro natural tipo mota, con volumen y silueta reconocible.
+- Vestido violeta corto, con hombros y brazos descubiertos y piernas visibles; mantener un diseño elegante y apto para comedia familiar.
+- Labios grandes y definidos, de tono rojizo.
+- Conservar el lenguaje gráfico amable y las proporciones adultas del elenco de Entre Partidas. No cambiar su peinado, tono de piel, vestido ni rasgos entre episodios.
+- Violeta y rojo quedan como dirección cromática; los HEX finales se fijarán al crear y aprobar la hoja de modelo.
 
-**Límite de implementación:** el rig PixiJS actual solo tiene perfiles y tipos para Martina, Bruno, Tomás, Valentina y Ernesto (`src/series2d/types.ts` y `src/series2d/characters.ts`). Mora todavía no es un personaje renderizable en ese motor. Para incorporarla a un paquete 2D hay que crear y aprobar su modelo, perfil de color, expresiones/poses, voz y pista; luego ampliar tipos y renderer de forma explícita. No sustituirla por uno de los cinco perfiles ni usar un diseño improvisado.
+**Casting vocal de prueba propuesto:**
+- Voice ID: `es-CL-CatalinaNeural` (voz femenina en español de Chile).
+- Parámetros iniciales de audición: rate `-2%`, pitch `0Hz`, volume `+5%`.
+- Dirección: voz adulta femenina, cálida, clara y segura, de registro medio; natural y con picardía, sin sonar aniñada ni excesivamente aguda.
+- Es una voz distinta de Martina (`es-AR-ElenaNeural`) y Valentina (`es-UY-ValentinaNeural`). Es una prueba provisional: escucharla con frases del capítulo y confirmar que el acento funciona antes de aprobar el casting. El identificador y variante regional están documentados por Microsoft; revisar disponibilidad y condiciones antes de publicar.
+
+**Límite de implementación:** el rig PixiJS actual solo tiene perfiles y tipos para Martina, Bruno, Tomás, Valentina y Ernesto (`src/series2d/types.ts` y `src/series2d/characters.ts`). La apariencia y voz de Mora ya tienen una dirección definida, pero todavía falta crear su hoja de modelo, perfil de color, expresiones/poses, rig, pista de voz e integración explícita en tipos y renderer. No sustituirla por uno de los cinco perfiles ni declararla renderizable hasta completar esa integración.
 
 ### Equipo rival del Creator Championship
 
