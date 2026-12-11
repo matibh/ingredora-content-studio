@@ -36,7 +36,7 @@ Mora ve que los cinco convierten una situación mínima en una competencia entre
 **MARTINA** (sin levantar demasiado la mirada):  
 —Eso dijiste las últimas cuatro veces.
 
-La luz titila dos veces y se apaga. Breve silencio; solo quedan las luces de los celulares.
+La luz titila dos veces y se apaga. Breve silencio. Todos encienden la linterna/flash de sus celulares y apuntan hacia la mesa y los rostros; los haces móviles iluminan la habitación. No depender solo del brillo de las pantallas.
 
 **TOMÁS** (mirando alrededor, tranquilo):  
 —Bueno… oficialmente pasamos a modo supervivencia.
@@ -60,14 +60,14 @@ La luz titila dos veces y se apaga. Breve silencio; solo quedan las luces de los
 **ERNESTO** (desde el costado, sereno):  
 —Excelente. ¿Y la segunda etapa?
 
-Uno de los celulares se apaga. Tomás mira su propio teléfono, ya sin batería.
+Uno de los celulares se apaga. Tomás mira su propio teléfono, ya sin batería. Los demás mantienen encendidas las linternas de sus equipos mientras les quede carga.
 
 **TOMÁS:**  
 —Mi teléfono murió haciendo lo que amaba: no hacer nada.
 
 ### ESCENA 3 — EL JUEGO CASERO · 00:28–00:43
 
-**Plano medio de Ernesto y Tomás.** Ernesto encuentra una vela; Tomás deja dos o tres productos sobre la mesa. El envase elegido debe ser genérico, sin marca legible ni información inventada.
+**Plano medio de Ernesto y Tomás.** Ernesto encuentra una vela y la enciende como apoyo adicional; las linternas de los celulares siguen siendo la fuente principal de luz en el living. Tomás deja dos o tres productos sobre la mesa. El envase elegido debe ser genérico, sin marca legible ni información inventada.
 
 **MORA** (mirando los productos):  
 —Podemos hacer lo mismo, pero a nuestra manera. Agarramos un producto, adivinan los ingredientes y después dan vuelta el paquete.
@@ -153,7 +153,7 @@ Los tiempos son guía de edición. Los encuadres nacen del mismo plano maestro d
 | 00:00–00:04 | General vertical del living | Grupo reunido; Bruno se adelanta. Arranque directo en la situación. |
 | 00:04–00:07 | Medio de Bruno → reacción de Martina | Corte seco a Martina para darle timing al sarcasmo. |
 | 00:07–00:10 | Detalle lámpara/mesa + reacciones | Dos titileos y apagón; primer giro visual. |
-| 00:10–00:13 | General oscuro | Tomás y Valentina reaccionan desde lugares distintos; dejar micro silencio. |
+| 00:10–00:13 | General oscuro con haces móviles de celulares | Todos encienden las linternas de sus teléfonos; los haces iluminan caras, mesa y parte de las paredes. Tomás y Valentina reaccionan; dejar micro silencio. |
 | 00:13–00:17 | Sobre hombro al teléfono | Señal caída; pantalla simple, sin UI falsa. |
 | 00:17–00:22 | Dos planos medios Valentina/Mora y reacción de Ernesto | La pregunta y respuesta de Mora; corte al remate de Ernesto. |
 | 00:22–00:28 | Primer plano de Tomás y detalle del celular | Teléfono apagado; remate de Tomás. |
@@ -174,7 +174,7 @@ Los tiempos son guía de edición. Los encuadres nacen del mismo plano maestro d
 - No hacer hablar ni gesticular a todos simultáneamente. Las reacciones individuales y las pausas son parte de la comedia.
 - Reservar primeros planos para los remates: Martina seca, Bruno ofendido, Ernesto leyendo y el teléfono muerto.
 - El paquete y la vela deben leerse en móvil; evitar etiquetas diminutas.
-- El apagón se resuelve con una caída de iluminación, no con un fondo distinto. La habitación conserva su arquitectura.
+- El apagón se resuelve con una caída de iluminación, no con un fondo distinto. Inmediatamente después, cada personaje enciende el flash/linterna de su celular; los haces de luz se mueven de forma natural y revelan caras y mesa. La vela se suma después como apoyo para leer la etiqueta. La habitación conserva su arquitectura.
 - Mora aparece en el storyboard y tiene diálogo, pero su modelo sigue pendiente. No reemplazarla ni inventar un diseño definitivo.
 
 ## Dirección de los personajes
@@ -228,7 +228,8 @@ El audio combinado entra en el cierre sin tapar la última frase. No agregar un 
 - Dos titileos eléctricos y corte seco de ambiente.
 - Caída breve del zumbido del living durante el apagón, sin efecto de terror.
 - Pérdida de conexión y apagado de celular sutiles.
-- Fósforo/encendido de vela.
+- Encendido de las linternas de los celulares inmediatamente después del apagón; luz móvil y focalizada sobre rostros y mesa.
+- Fósforo/encendido de vela como fuente secundaria.
 - Crujido del envoltorio al apoyar y girar el paquete.
 - Clic eléctrico y ambiente que vuelve con la luz.
 - Música muy baja o ausente durante diálogo, remates y silencios.
@@ -237,7 +238,7 @@ Estos efectos todavía requieren incorporarse a una mezcla del episodio; no apar
 
 ## Utilería y arte
 
-Necesarios: cinco o seis productos de alacena con envases genéricos; un paquete de galletitas rellenas sin marca reconocible; vela, fósforos y soporte; celulares; vasos/tazas y mesa de juntada; estados de iluminación para normal, apagón, luz de vela y regreso de energía.
+Necesarios: cinco o seis productos de alacena con envases genéricos; un paquete de galletitas rellenas sin marca reconocible; vela, fósforos y soporte; celulares con flash/linterna activa; vasos/tazas y mesa de juntada; estados de iluminación normal, apagón, haces de linternas de celular, apoyo de vela y regreso de energía.
 
 No mostrar etiquetas inventadas como ingredientes reales. No es necesario leer la composición del paquete en cámara: el juego está en adivinar y dar vuelta el envase.
 
@@ -253,7 +254,7 @@ El paquete narrativo está desarrollado, pero **no declarar el episodio renderiz
 
 1. **Mora:** definir y aprobar diseño, paleta, silueta, expresiones y voz/Voice ID; ampliar CharacterId, perfiles, renderer y generador de voces.
 2. **Cámara:** el renderer PixiJS de main no interpreta este storyboard ni ofrece cortes, zoom o planos temporizados. Incorporar timeline de cámara.
-3. **Oscuridad y utilería:** el renderer dibuja una habitación estática. Agregar estados de luz y props (vela, teléfonos, paquetes) con visibilidad y transformaciones temporizadas.
+3. **Oscuridad y utilería:** el renderer dibuja una habitación estática. Agregar estados de luz y props (linternas de celulares, vela, teléfonos y paquetes) con visibilidad, haces focalizados y transformaciones temporizadas.
 4. **Audio:** el renderer PixiJS admite una pista master de voz y opcionalmente tiempos de palabras; no mezcla música, risas, efectos ni outro en pistas separadas. Crear un mezclador/timeline.
 5. **Risas y outro:** reutilizar los recursos existentes, copiarlos a la carpeta de audio del episodio y probar niveles y tiempos.
 6. **Publicación:** el generador de nombre de archivo usa solo el número de capítulo. T2E1 podría colisionar con T1E1; adaptar el nombre a temporada + capítulo antes de habilitar la subida.
@@ -265,7 +266,7 @@ El paquete narrativo está desarrollado, pero **no declarar el episodio renderiz
 | Cinco diseños originales | Referenciados; casting visual/vocal provisional |
 | Mora | Diseño y voz pendientes; no está en el rig PixiJS |
 | Living/comedor | Fondo estático implementado |
-| Oscuridad, vela y utilería | Requiere ampliación |
+| Apagón, linternas de celulares, vela y utilería | Requiere ampliación |
 | Cortes de cámara | Requiere timeline |
 | Risa, música, efectos y outro | Requiere mezclador de audio |
 | MP4 final | No generado |
