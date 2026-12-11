@@ -21,6 +21,7 @@
 4. [Continuidad y producción](./04-continuidad-y-produccion.md) — reglas para guiones, episodios, animación y control de calidad.
 5. [Prototipo visual y prepiloto v0](./05-prototipo-visual-v0.md) — primer render de prueba, alcance, decisiones pendientes y archivos fuente.
 6. [Biblia de continuidad — temporadas 2 a 6](./06-biblia-temporadas-2-a-6.md) — arcos de temporada, 40 capítulos, personajes, gags, locaciones, secretos, revelaciones y cliffhangers.
+7. [Dossier T2E1 — Se cortó todo](./t2e01-se-corto-todo.md) — guion, storyboard, planos, dirección actoral, audio, risas, intro, outro, utilería y estado técnico.
 
 ## Fuente de verdad para continuidad visual y narrativa
 
@@ -53,6 +54,7 @@ Para producir cada episodio, consultar la última versión de los documentos 01,
 
 - [Lámina maestra preliminar v1](../../public/studio/series/entre-partidas/characters/lineup-v1.svg).
 - [Paquete del prepiloto v1](../../public/studio/series/entre-partidas/episodes/prepiloto-v1.json).
+- [Storyboard estructurado T2E1](../../public/studio/series/entre-partidas/episodes/t2e01-se-corto-todo.production.json) — plan editorial no renderizable por sí solo.
 - [Registro del prototipo y estado técnico](./05-prototipo-visual-v0.md).
 
 La lámina v1 es una propuesta editable, no un diseño definitivo. El motor 2D y los paquetes de episodios viven en una rama separada hasta superar build, render y aprobación.
