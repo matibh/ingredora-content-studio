@@ -202,7 +202,7 @@ Archivo de referencia: [`voice-cast.json`](../../public/studio/audio/entre-parti
 - Dirección: voz adulta femenina, cálida, clara y segura, de registro medio; natural y con picardía, sin sonar aniñada ni excesivamente aguda.
 - Es una voz distinta de Martina (`es-AR-ElenaNeural`) y Valentina (`es-UY-ValentinaNeural`). Es una prueba provisional: escucharla con frases del capítulo y confirmar que el acento funciona antes de aprobar el casting. El identificador y variante regional están documentados por Microsoft; revisar disponibilidad y condiciones antes de publicar.
 
-**Estado técnico del rig:** Mora ya está incorporada como sexto `CharacterId` y tiene un perfil propio en `src/series2d/characters.ts`: pelo afro, vestido violeta, brazos y piernas descubiertos, aretes y labios rojizos. El renderer también la reconoce y usa violeta para su identificación en los subtítulos. Falta validar el modelo en el navegador y en una escena real, ajustar encuadre/escala si hiciera falta y producir sus pistas de voz. El rig existe en código, pero esto no significa que T2E1 ya esté listo para renderizar.
+**Estado técnico del rig:** Mora tiene un perfil y rig inicial en `src/series2d/characters.ts`, con pelo afro, vestido violeta, brazos y piernas descubiertos, aretes y labios rojizos. Es una prueba PixiJS 2D experimental; no es el rig de producción de Entre Partidas. La temporada 1 se renderizó con Three.js y personajes cúbicos/voxel. Para T2E1 falta crear el rig 3D de Mora y conectarlo a los módulos Three.js de T1. Su voz Catalina continúa como audición provisional y todavía hay que generar y escuchar la muestra.
 
 ### Equipo rival del Creator Championship
 
