@@ -7,6 +7,8 @@
 
 > **Regla de lectura:** este archivo es la referencia de continuidad para desarrollar nuevos capítulos. Antes de escribir o revisar un episodio, consultar la temporada, los personajes, las locaciones, las revelaciones pendientes y los acontecimientos anteriores. No convertir una propuesta en canon sin aprobación expresa.
 
+> **Referencia obligatoria de diseño y producción:** este plan de temporadas define las historias, no cambia el canon visual o vocal. Para reproducir siempre los mismos personajes y escenarios, seguir [02 — Personajes, paletas y casting](./02-personajes.md), [03 — Dirección de arte y locaciones maestras](./03-direccion-de-arte.md) y [04 — Continuidad y producción](./04-continuidad-y-produccion.md). La [Guía Maestra del Content Studio](../GUIA_MAESTRA_PRODUCCION_VIDEO.md) exige consultar esos documentos antes de cada episodio.
+
 ## Cómo usar este documento
 
 Este documento reúne lo que se conversó para las temporadas 2, 3, 4 y 5, y desarrolla una primera propuesta para la temporada 6. Está pensado como una biblia de continuidad: ayuda a que los capítulos, personajes, locaciones y revelaciones encajen entre sí.
