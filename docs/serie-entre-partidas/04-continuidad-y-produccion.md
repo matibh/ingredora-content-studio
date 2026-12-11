@@ -17,6 +17,41 @@ Para cada nuevo episodio:
 
 No incluir a los cinco personajes por obligación. El elenco puede dividirse en dúos, tríos o escenas individuales.
 
+## 1.1 Consulta obligatoria de canon antes de cada capítulo
+
+Antes de escribir o producir un episodio, consultar la última versión en GitHub de:
+- [Índice y autoridad](./README.md).
+- [Biblia narrativa](./01-biblia-de-la-serie.md).
+- [Personajes, aspecto, paleta y casting](./02-personajes.md).
+- [Arte, colores y locaciones](./03-direccion-de-arte.md).
+- [Arco de temporadas 2 a 6](./06-biblia-temporadas-2-a-6.md).
+
+No confiar en una conversación anterior como única fuente: los cambios aprobados pueden haber actualizado el repositorio.
+
+### Bloqueo de continuidad de personajes
+
+- Mantener exactamente el modelo, rostro, pelo, silueta, altura, proporciones, ropa característica, paleta HEX y accesorios definidos.
+- Mantener el Voice ID, región, velocidad, pitch, volumen, ritmo y dirección interpretativa asignados.
+- Nunca intercambiar voces, variar el acento, cambiar el color de una prenda ni modificar la apariencia por conveniencia de una toma.
+- La ropa alternativa o el merchandising se agrega como variante explicada; no borra el diseño base.
+- Si un personaje no tiene diseño o voz aprobado (por ejemplo Mora o los rivales), marcar esos elementos como pendientes y proponer una ficha antes del render definitivo.
+
+### Bloqueo de continuidad de escenarios
+
+- Reutilizar el set maestro exacto cada vez que vuelva una locación.
+- Mantener paredes, pisos, puertas, ventanas, mobiliario, carteles, props fijos, colores, orientación y distribución espacial.
+- Un cambio de estación, hora, decoración o estado del lugar debe tener justificación narrativa y quedar indicado en el paquete del episodio.
+- Si no existe un set maestro o el renderer todavía no lo soporta, documentar la locación como nueva y preparar su asset/soporte; no improvisar un fondo que luego se trate como canónico.
+
+### Checklist obligatorio previo al guion/render
+
+- [ ] Consulté la versión actual de los documentos de continuidad en GitHub.
+- [ ] Verifiqué el vestuario, paleta, voz y acento de cada personaje que aparece.
+- [ ] Verifiqué el set maestro y su versión para cada locación.
+- [ ] Identifiqué personajes, voces, colores o sets que todavía están pendientes.
+- [ ] Marqué como propuesta todo elemento nuevo no aprobado.
+- [ ] Comprobé que el episodio no contradice capítulos, relaciones ni cliffhangers anteriores.
+
 ## 2. Paquete de episodio
 
 Cada producción debería documentar:
@@ -161,3 +196,16 @@ Al cerrar cada capítulo, añadir una entrada con:
 - Cambios en relaciones.
 - Props o escenarios nuevos.
 - Historias abiertas para retomar.
+
+
+## 11. Actualización del canon después de aprobar un capítulo
+
+Al aprobar una historia o render, no alcanza con guardar el MP4. Actualizar los documentos de referencia cuando el capítulo establezca algo que deba persistir:
+
+- Cambio de relación, rasgo, profesión, historia personal o dato biográfico: actualizar `02-personajes.md` o `01-biblia-de-la-serie.md`.
+- Cambio de modelo, vestuario, paleta, voz o accesorio permanente: actualizar la ficha del personaje y sus assets maestros, con versión.
+- Nueva locación recurrente o cambio de distribución: actualizar `03-direccion-de-arte.md` y el set maestro.
+- Nuevo running gag, objeto con historia, promesa, rivalidad, secreto o cliffhanger: actualizar `06-biblia-temporadas-2-a-6.md` y el registro de continuidad.
+- Una idea mencionada durante brainstorming no es canon hasta que el usuario la apruebe explícitamente.
+
+Toda actualización debe conservar la versión anterior en el historial de GitHub y señalar brevemente qué cambió.
