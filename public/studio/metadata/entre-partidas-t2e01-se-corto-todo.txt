@@ -1,0 +1,48 @@
+INGREDORA_PUBLISHING_TEMPLATE_V1
+@GLOBAL
+TITLE: Entre Partidas | T2 Cap. 1: Se cortó todo
+DESCRIPTION: Se cortó la luz, se murió el Wi-Fi y el grupo se quedó sin batería. ¿La solución? Inventar su propia competencia para descubrir ingredientes con lo que hay en la alacena. Una noche normal en Entre Partidas… casi.
+HASHTAGS: #Ingredora #EntrePartidas #SeCortoTodo #ComediaArgentina #IngredoraOriginals
+TAGS: Ingredora, Entre Partidas, Temporada 2, Se cortó todo, apagón, sin internet, sin Wi-Fi, juego de ingredientes, comedia argentina, humor cotidiano, Mora
+PINNED_COMMENT: ¿Qué harías vos si se corta todo en medio de una juntada? 😅
+ALT_TEXT: Video vertical de comedia animada. Un grupo de amigos se reúne en un departamento, se corta la luz y se quedan sin internet ni batería. Improvisan un juego casero para descubrir ingredientes de productos de alacena. Mora, amiga de Valentina y empleada de Ingredora, ve una oportunidad para el grupo.
+@YOUTUBE
+TITLE: Se cortó todo 😂 | Entre Partidas — Temporada 2, Capítulo 1
+DESCRIPTION: Se cortó la luz, se murió el Wi-Fi y los celulares se quedaron sin batería. 📵 El grupo encontró una solución: inventar su propia competencia para descubrir ingredientes con lo que había en la alacena. Y Mora parece haber encontrado una idea para Ingredora…
+
+Comienza una nueva etapa de Entre Partidas.
+
+Conocé Ingredora: https://ingredora.com
+HASHTAGS: #Ingredora #EntrePartidas #SeCortoTodo #ComediaArgentina #IngredoraOriginals
+TAGS: Ingredora, Entre Partidas, Temporada 2, Se cortó todo, Mora, apagón, sin Wi-Fi, juego de ingredientes, comedia argentina, animación
+PINNED_COMMENT: ¿Qué hacés primero cuando se corta la luz: buscar una vela o revisar el Wi-Fi? 😅
+ALT_TEXT: Un grupo de amigos está en un departamento durante un apagón. Sin internet ni batería, improvisan una competencia de ingredientes. Mora descubre que el grupo tiene una química especial.
+@INSTAGRAM
+TITLE: Se cortó todo 😂
+DESCRIPTION: Sin luz. Sin Wi-Fi. Sin batería. 📵 Por suerte, en esta casa siempre se las arreglan para competir por algo. Y Mora acaba de tener una idea… 👀
+HASHTAGS: #Ingredora #EntrePartidas #SeCortoTodo #ComediaArgentina #IngredoraOriginals
+TAGS:
+PINNED_COMMENT: ¿Cuál del grupo sobreviviría mejor a un apagón? 😂
+ALT_TEXT: Grupo de amigos en un departamento a oscuras, iluminados por celulares y una vela, improvisando un juego casero de ingredientes.
+@TIKTOK
+TITLE: Se cortó todo 😂
+DESCRIPTION: POV: se corta la luz, el Wi-Fi y hasta la batería… pero la competencia sigue. 📵 ¿Vos qué harías?
+HASHTAGS: #Ingredora #EntrePartidas #SeCortoTodo #HumorArgentino
+TAGS:
+PINNED_COMMENT: ¿Quién se pondría más insoportable durante el apagón? 😂
+ALT_TEXT: Grupo de amigos en una juntada que se queda sin electricidad y crea un juego casero para adivinar ingredientes.
+@FACEBOOK
+TITLE: Se cortó todo | Entre Partidas
+DESCRIPTION: Un apagón deja al grupo sin luz, internet ni batería. Pero cuando hay productos en la alacena, siempre se puede inventar una competencia. Mora ve que esa dinámica podría convertirse en algo mucho más grande.
+HASHTAGS: #Ingredora #EntrePartidas #SeCortoTodo #ComediaArgentina
+TAGS:
+PINNED_COMMENT: ¿Qué anécdota te quedó de algún apagón o corte de internet?
+ALT_TEXT: Video animado vertical donde cinco amigos y Mora improvisan un juego de ingredientes durante un apagón.
+@X
+TITLE: Se cortó todo 😂
+DESCRIPTION: Sin luz, sin Wi-Fi y sin batería. El grupo igual se las arregla para competir. Arranca la temporada 2 de Entre Partidas. https://ingredora.com
+HASHTAGS: #Ingredora #EntrePartidas #SeCortoTodo
+TAGS:
+PINNED_COMMENT: ¿Quién sería el primero en entrar en pánico si se corta todo?
+ALT_TEXT: Amigos improvisan una competencia casera de ingredientes durante un apagón.
+@END
