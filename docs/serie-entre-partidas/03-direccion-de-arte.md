@@ -190,3 +190,61 @@ Antes del primer episodio terminado, aprobar:
 - Una prueba de render en 9:16.
 
 Una vez aprobado, congelar versión de los modelos (por ejemplo, `character-design-v1`). Toda modificación posterior debe ser intencional y documentada.
+
+
+## 10. Registro cromático de personajes — valores implementados
+
+Los colores de personaje no deben aproximarse a ojo ni variar entre capítulos. Para la versión de rigs 2D existente, copiar exactamente los HEX de `02-personajes.md` y del código fuente `src/series2d/characters.ts`. La ficha de personajes es la referencia narrativa legible; el código es la referencia de render actual. Ante una diferencia, informar y resolverla antes de renderizar.
+
+- Tinta/contorno base: `#473A34`.
+- Blanco cálido: `#FFF8EF`.
+- Los HEX de piel, pelo, prenda superior, pantalón y acento de cada protagonista están registrados en la tabla de identidad de [02 — Personajes](./02-personajes.md).
+- No cambiar colores por iluminación, moda o composición. La iluminación puede modificar la percepción de una escena, pero no el valor base del modelo.
+- El merchandising corporativo puede añadir gorras, remeras, buzos, botellas y credenciales; sus colores y logo deben seguir el manual vigente de Ingredora. No reemplaza el vestuario base salvo que la historia explique que el personaje eligió usar el kit.
+
+## 11. Biblia de locaciones y sets reutilizables
+
+### Regla general
+
+Cada lugar que vuelva a aparecer debe tener un set maestro identificable, con una distribución fija, paleta, arquitectura, mobiliario, utilería fija y referencias de cámara. No reconstruir la misma habitación de memoria en cada episodio. Una locación nueva empieza como **propuesta**; después de aprobación se documenta y se convierte en set reutilizable.
+
+### Locación actualmente implementada en PixiJS
+
+**Departamento — living/comedor (set de referencia del prepiloto)**
+
+- Es el único fondo que acepta actualmente el paquete 2D: `background: "apartment-living-room"` en `src/series2d/types.ts`.
+- El renderer lo dibuja mediante `drawLivingRoom()` en `src/series2d/renderer.ts`. El motor no selecciona todavía fondos alternativos.
+- Lienzo de serie: 720 × 1280, vertical 9:16.
+- Composición fija: pared crema `#F4E8D7`; piso terracota `#C78C68` con zócalo `#A96E54`; ventana con cortinas a la izquierda; cuadro y mueble bajo hacia la derecha; sofá verde azulado `#426E6C` con cojines `#58827D`; alfombra beige `#E3C6A6`; mesa baja de madera en primer plano.
+- Mantener posición y proporciones relativas de ventana, cortinas, cuadro, mueble, sofá, alfombra y mesa. Para distintos encuadres, cambiar cámara/composición dentro del mismo set; no alterar la arquitectura.
+- El rótulo de escena «EN EL DEPARTAMENTO» no sustituye una señalización diegética ni implica que la habitación pertenezca a un personaje específico. La propiedad del departamento debe definirse en continuidad narrativa.
+- El set está implementado como dibujo de código; aún no existe una biblioteca editable completa de fondos SVG para cada zona.
+
+### Registro de locaciones narrativas
+
+| Locación | Uso en la historia | Estado del set |
+|---|---|---|
+| Departamento original / living de reunión | Reuniones y escenas del elenco original; referencia del prepiloto. | **Implementado parcialmente:** living/comedor únicamente. |
+| Cocina y alacena | Escenas de comida y el apagón de la temporada 2, capítulo 1. | **Propuesto:** falta diseño maestro y soporte en renderer. |
+| Supermercado | Temporada 1, capítulo 1: Bruno estudia etiquetas. | **Historia existente; set reutilizable pendiente de canonizar/implementar.** |
+| Departamento de Valentina | Punto de encuentro antes de la mudanza en la temporada 2. | **Continuidad narrativa propuesta; confirmar relación exacta con el set de living existente.** |
+| Nueva casa / base de creadores | Desde la mudanza de temporada 2, capítulo 5; grabaciones, streaming y podcast. | **Propuesto:** requiere plano maestro, distribución y zonas fijas. |
+| Oficinas de Ingredora | Visita del grupo en temporada 2, capítulo 8; trabajo con marketing, producto y producción. | **Propuesto:** requiere recepción, oficinas, sala de reuniones y/o estudio definidos. |
+| Escenario de evento Ingredora | Competencia en vivo de temporada 2, capítulo 4; puede evolucionar hacia el campeonato. | **Propuesto:** definir escenario, pantalla, accesos, público, backstage y marca. |
+| Plaza / calle / comercios | Desafío de temporada 2, capítulo 7; entrevistas y contenido exterior. | **Propuesto:** definir una plaza base y variantes exteriores. |
+| Estudios de streaming / podcast | Temporadas 4 y 5: formatos individuales y colaboraciones. | **Propuesto:** pueden ser zonas de la casa de creadores o estudios de Ingredora; decidir por guion. |
+| Ruta, hoteles, aeropuertos y sedes de eventos | Viajes y encuentros de las temporadas 4–6. | **Propuesto:** diseñar los sets concretos solo cuando el capítulo y la ciudad estén definidos. |
+
+### Continuidad espacial por locación
+
+Antes de reutilizar un set, comprobar:
+1. Que se está usando el mismo archivo/asset maestro y versión.
+2. Que puertas, ventanas, pasillos, muebles y objetos fijos no se movieron.
+3. Que la paleta, hora del día y fuentes de luz coinciden con la escena anterior o que el cambio está justificado.
+4. Que los personajes mantienen escala y línea de suelo respecto del espacio.
+5. Que los props nuevos son móviles y no alteran el plano arquitectónico.
+6. Que las cámaras se construyen desde el mismo plano maestro; no espejar el set si eso cambia la ubicación de elementos reconocibles.
+
+### Límite técnico actual
+
+El renderer PixiJS de serie solo implementa el living/comedor del departamento y el tipo `background` solo acepta `"apartment-living-room"`. **La existencia narrativa de una cocina, oficina, plaza, supermercado, casa de creadores o escenario de evento no significa que esos fondos ya estén disponibles en el motor.** Antes de producir capítulos allí, crear los assets y extender los tipos/renderer de forma explícita. No simular que el motor ya admite esos sets.
