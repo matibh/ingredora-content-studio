@@ -105,7 +105,7 @@ function validateSitcomPackage(pkg: SitcomProductionPackage) {
   if (!Number.isFinite(pkg.durationSeconds) || pkg.durationSeconds <= 0 || pkg.durationSeconds > 90) {
     throw new Error("Duración de episodio no válida (máximo 90 segundos en esta versión).");
   }
-  const known = new Set<CharacterId>(["martina", "bruno", "tomas", "valentina", "ernesto"]);
+  const known = new Set<CharacterId>(["martina", "bruno", "tomas", "valentina", "ernesto", "mora"]);
   const ids = new Set<CharacterId>();
   for (const character of pkg.characters) {
     if (!known.has(character.id) || ids.has(character.id)) throw new Error("Personaje desconocido o repetido.");
@@ -307,7 +307,8 @@ export async function renderSitcomPackageToWebM(
         const nameColor = activeCue.speaker === "bruno" ? "#D66F5A"
           : activeCue.speaker === "martina" ? "#A67B21"
           : activeCue.speaker === "tomas" ? "#5F8858"
-          : activeCue.speaker === "valentina" ? "#367080" : "#A65F45";
+          : activeCue.speaker === "valentina" ? "#367080"
+          : activeCue.speaker === "mora" ? "#7436A8" : "#A65F45";
         speaker.style.fill = nameColor;
         // A compact word-time signal drives the mouth more naturally than a perpetual flap.
         const word = wordTimings.find(item =>
