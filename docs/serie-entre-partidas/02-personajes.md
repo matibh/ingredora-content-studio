@@ -188,6 +188,8 @@ Archivo de referencia: [`voice-cast.json`](../../public/studio/audio/entre-parti
 
 **Pendiente de definición maestra:** edad, apellido, rasgos de rostro, tono de piel, pelo, silueta, altura, paleta HEX, ropa fija, accesorios y voz/acento/Voice ID. No inventar estos datos como definitivos ni renderizarla con un diseño distinto en cada episodio. Antes de su primer capítulo terminado, crear su ficha visual, paleta y casting aprobables.
 
+**Límite de implementación:** el rig PixiJS actual solo tiene perfiles y tipos para Martina, Bruno, Tomás, Valentina y Ernesto (`src/series2d/types.ts` y `src/series2d/characters.ts`). Mora todavía no es un personaje renderizable en ese motor. Para incorporarla a un paquete 2D hay que crear y aprobar su modelo, perfil de color, expresiones/poses, voz y pista; luego ampliar tipos y renderer de forma explícita. No sustituirla por uno de los cinco perfiles ni usar un diseño improvisado.
+
 ### Equipo rival del Creator Championship
 
 La propuesta de cierre de la temporada 2 presenta a un grupo rival de creadores, con una chica al frente que provoca a Bruno. La identidad del equipo, su nombre, integrantes, personalidades, diseños, colores, vestuario y voces continúan pendientes. No asignar nombres ni rasgos canónicos hasta desarrollar sus fichas y aprobarlas.
