@@ -78,10 +78,10 @@
     },
     {
       "id": "mora",
-      "status": "pending-design-and-rig",
-      "performance": "Observadora, natural y segura; amiga de Valentina y empleada de Ingredora.",
-      "voiceId": null,
-      "voiceStatus": "sin voz elegida; no reutilizar la voz de otro personaje"
+      "status": "design-defined; rig-pending",
+      "performance": "Mujer adulta afrodescendiente; pelo afro natural tipo mota; piel morena cálida visible en rostro, cuello, hombros, brazos y piernas; vestido violeta corto sin mangas; labios grandes rojizos. Observadora, natural y segura; amiga de Valentina y empleada de Ingredora.",
+      "voiceId": "es-CL-CatalinaNeural",
+      "voiceStatus": "audición femenina provisional; rate -2%, pitch 0Hz, volume +5%; validar acento e interpretación antes de aprobar"
     }
   ],
   "intro": {
