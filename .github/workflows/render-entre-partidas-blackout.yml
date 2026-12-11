@@ -57,7 +57,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           ffmpeg -version
-          python3 -m venv /tmp/entre-partidas-blackout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Create compatible audio environment
+        run: |
+          python -m venv /tmp/entre-partidas-blackout
           /tmp/entre-partidas-blackout/bin/python -m pip install --disable-pip-version-check --no-cache-dir edge-tts pydub
 
       - name: Reuse the original series opening sting
