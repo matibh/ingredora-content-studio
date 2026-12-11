@@ -8,7 +8,7 @@
   "status": "preproduction-blocked",
   "renderable": false,
   "renderEngineTarget": "pixi2d",
-  "compatibilityNote": "Plan audiovisual editorial; el rig PixiJS ya contempla a Mora, pero este archivo todavía no es un SitcomProductionPackage v1. Siguen pendientes la validación visual del modelo, timeline de cámara, blackout/props y mezcla separada de voces, risas y outro.",
+  "compatibilityNote": "Plan audiovisual editorial; Mora ya tiene perfil y rig en PixiJS, pero este archivo todavía no es un SitcomProductionPackage v1. Siguen pendientes la validación visual en escena, el timeline de cámara, la puesta de blackout/props y la mezcla de voces, risas y outro.",
   "format": {
     "width": 720,
     "height": 1280,
