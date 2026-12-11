@@ -215,7 +215,7 @@ function addTableAndProps(scene: THREE.Scene) {
     [-2.12, .28, .38],
     [2.16, .35, .50],
   ];
-  candleSpecs.forEach(([x, z, height], index) => {
+  candleSpecs.forEach(([x, z, height]) => {
     const base = new THREE.Mesh(
       new THREE.CylinderGeometry(.12, .14, .14, 12),
       mat("#d6c9ac", .76),
