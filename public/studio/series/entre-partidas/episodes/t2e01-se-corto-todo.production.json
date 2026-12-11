@@ -28,9 +28,11 @@
     "lightingArc": [
       "normal",
       "blackout",
-      "candle-and-phone-light",
+      "phone-flashlights-primary",
+      "candle-secondary-plus-phone-flashlights",
       "normal-return"
-    ]
+    ],
+    "flashlightDirection": "Immediately after the blackout, every character switches on their phone flashlight. Visible directional beams sweep across faces, the tabletop and nearby walls. Phone flashlights are the primary source during the blackout; the candle is lit later as a secondary close-up source for reading the tiny label."
   },
   "continuity": {
     "moraWorksAtIngredora": true,
@@ -124,7 +126,7 @@
       "end": 13,
       "framing": "general grupal en oscuridad",
       "camera": "mantener para leer reacciones",
-      "action": "Los celulares iluminan los rostros; Tomás y Valentina reaccionan.",
+      "action": "Todos encienden el flash/linterna de sus celulares. Haces de luz móviles iluminan los rostros, la mesa y las paredes cercanas; Tomás y Valentina reaccionan.",
       "purpose": "Pausa y nueva atmósfera."
     },
     {
@@ -160,7 +162,7 @@
       "end": 33,
       "framing": "detalle de vela y productos",
       "camera": "insert sobre mesa",
-      "action": "Ernesto encuentra una vela; Tomás trae productos desde fuera de campo.",
+      "action": "Ernesto encuentra y enciende una vela como apoyo secundario; las linternas de los celulares siguen siendo la iluminación principal. Tomás trae productos desde fuera de campo.",
       "purpose": "Cambiar la dinámica sin crear un set de cocina."
     },
     {
@@ -406,8 +408,8 @@
   "soundEffects": [
     {
       "id": "fx01",
-      "cue": "Dos titileos y corte de luz",
-      "time": "00:07–00:10"
+      "cue": "Dos titileos y corte de luz; todos encienden las linternas de sus celulares inmediatamente después",
+      "time": "00:07–00:13"
     },
     {
       "id": "fx02",
@@ -421,7 +423,7 @@
     },
     {
       "id": "fx04",
-      "cue": "Fósforo y encendido de vela",
+      "cue": "Fósforo y encendido de vela; luz secundaria para el plano detalle de la etiqueta, sin apagar las linternas de los celulares que aún tienen batería",
       "time": "00:28–00:33"
     },
     {
@@ -436,12 +438,14 @@
     }
   ],
   "blockers": [
-    "Mora no tiene apariencia aprobada, paleta HEX, rig, Voice ID ni interpretación aprobada.",
-    "CharacterId de PixiJS solo incluye Martina, Bruno, Tomás, Valentina y Ernesto.",
-    "El renderer de PixiJS tiene un único living estático y no admite timeline de cámara ni cortes de plano.",
-    "El renderer no anima estados de apagón, vela, teléfonos ni paquetes.",
-    "El audio PixiJS actual mezcla una sola pista master; no tiene carriles separados de música, risas, SFX y outro.",
-    "La convención de nombres del upload actual usa solo episodeNumber y podría colisionar T1E1 con T2E1."
+    "La ficha de personaje y el rig inicial de Mora ya están incorporados, pero falta validar su aspecto y sus movimientos en una escena real.",
+    "El paquete editorial de este capítulo todavía debe convertirse a SitcomProductionPackage v1 con ubicaciones y duraciones de diálogo sincronizadas.",
+    "El renderer actual usa un living estático y todavía no implementa timeline de cámara, cortes de plano ni primeros planos reales.",
+    "El renderer necesita implementar el apagón, haces móviles de las linternas de los celulares, vela secundaria, teléfonos, paquetes y regreso de energía.",
+    "Faltan las pistas de voz completas del capítulo (incluida la voz de Mora), tiempos de palabra y validación de sincronía.",
+    "La mezcla final debe incluir voces, risas, efectos y outro en sus posiciones correctas.",
+    "La salida actual del renderer es WebM; falta un flujo de exportación MP4 H.264 y validación del archivo final.",
+    "Verificar que el sistema de guardado y subida identifique temporada y episodio para evitar colisiones entre T1E1 y T2E1."
   ],
   "nextEpisode": "T2E2 — La propuesta"
 }
