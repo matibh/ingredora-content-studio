@@ -114,3 +114,12 @@ Cualquier cambio aprobado en edades, personalidad, relaciones o frases recurrent
 ## Próxima etapa técnica
 
 Implementar PixiJS como renderer independiente de la ruta Three.js, cargar assets vectoriales por capas, crear pivotes/articulaciones y animaciones deterministas por tiempo absoluto. Reutilizar Mediabunny para muxing/exportación una vez que el canvas 2D entregue cada fotograma. No modificar el render publicitario existente.
+
+
+## Aclaración de continuidad técnica — 11/12/2026
+
+El prepiloto de 9 segundos descrito arriba fue un animatic SVG silencioso codificado con FFmpeg. No fue el motor de los capítulos producidos de la primera temporada.
+
+La línea de producción utilizada para episodios 3D de T1 fue **Three.js**, con personajes cúbicos/voxel, escenarios tridimensionales por episodio, Chromium + Playwright + WebGL para generar WebM y FFmpeg para finalizar MP4 H.264/AAC. Como evidencia, el workflow de supermercado del 24/11/2026 terminó correctamente y publicó artefactos WebM y MP4: [ejecución de GitHub Actions](https://github.com/matibh/ingredora-content-studio/actions/runs/45435274650).
+
+La integración PixiJS documentada como prepiloto v1 es una ruta 2D experimental independiente. No sustituye el motor ni la apariencia de los episodios 3D producidos de T1. Por continuidad visual, T2E1 «Se cortó todo» debe renderizarse con Three.js, igual que T1. Mora necesita un rig cúbico 3D para ese motor; el perfil PixiJS existente es solo una prueba alternativa.
