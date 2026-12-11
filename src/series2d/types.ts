@@ -1,4 +1,4 @@
-export type CharacterId = "martina" | "bruno" | "tomas" | "valentina" | "ernesto";
+export type CharacterId = "martina" | "bruno" | "tomas" | "valentina" | "ernesto" | "mora";
 export type Gesture = "open-hand" | "shrug" | "point" | "none";
 export type Expression = "neutral" | "smile" | "skeptical" | "surprised";
 
