@@ -35,7 +35,7 @@ Los diálogos son material de prueba, no frases canónicas nuevas. Las frases ha
 
 **Todavía no probado:** motor PixiJS dentro de Ingredora Studio, rigs reutilizables finales, timeline de actuación, sincronización labial con voz real, casting de voces, mezcla de audio, exportación desde el nuevo motor 2D, ni render desde un Production Package del Studio.
 
-El MP4 fue generado como animatic mediante composición SVG fotograma a fotograma y codificación H.264. Por eso **no debe describirse como un render PixiJS ni como una producción final del Content Studio**. PixiJS sigue siendo la tecnología propuesta para la integración del motor 2D.
+El MP4 fue generado como animatic mediante composición SVG fotograma a fotograma y codificación H.264. Por eso **no debe describirse como un render PixiJS, Three.js ni como una producción final del Content Studio**. PixiJS se mantuvo luego como una ruta 2D experimental e independiente; no es el motor de los episodios 3D producidos de Entre Partidas en T1.
 
 ## Fuente visual
 
@@ -44,14 +44,14 @@ El MP4 fue generado como animatic mediante composición SVG fotograma a fotogram
 
 El fotograma es una referencia compuesta de la escena, no sustituye los archivos individuales `model.svg`, `expressions.svg`, `poses.svg` y `character.json` que deberán crearse para cada personaje.
 
-## Motor 2D y prepiloto v1 — integrado en rama de prototipo
+## Prototipo técnico PixiJS 2D — ruta experimental independiente
 
-La siguiente iteración técnica está desarrollada en la rama `prototype/entre-partidas-visual-v0` y no está publicada en el Studio de producción todavía.
+La siguiente iteración técnica se desarrolló en la rama `prototype/entre-partidas-visual-v0`. Fue una prueba independiente de una posible serie 2D; no fue la ruta usada para renderizar los capítulos 3D de T1.
 
 ### Cambios implementados en código
 
 - PixiJS 8.23.0 como renderer 2D independiente.
-- Three.js permanece como renderer de publicidad.
+- Three.js se utiliza en la ruta publicitaria y, mediante módulos/workflows específicos en las ramas de producción de Entre Partidas, en los capítulos 3D de T1. Esta prueba PixiJS no reemplaza esa línea.
 - El Studio separa las colecciones **Publicidad** y **Series originales**.
 - Los paquetes indican `renderEngine: "pixi2d"` para utilizar el motor nuevo.
 - El motor 2D compone el living, cinco rigs, diálogos, miradas, parpadeos, gestos y subtítulos.
@@ -81,7 +81,7 @@ El paquete se actualizó con la duración de 35 segundos y las marcas de tiempo 
 | Martina | 27,166 s | 30,862 s |
 | Ernesto | 31,612 s | 33,556 s |
 
-El manifiesto quedó en estado `rendering`, con `renderEngine: "pixi2d"` y `collection: "series"`. Eso significa que las dependencias de audio están generadas y listas para el render; no significa todavía que el MP4 del Studio haya sido renderizado ni aprobado.
+El manifiesto de este prepiloto experimental quedó con `renderEngine: "pixi2d"` y `collection: "series"`. Ese valor solo describe la prueba 2D de esta rama; no identifica el motor de los episodios 3D de T1 ni el objetivo de T2E1.
 
 ### Casting provisional de cinco voces
 
@@ -98,7 +98,7 @@ Se generan una mezcla de diálogo, cinco pistas individuales, cinco muestras cor
 
 El paquete del episodio está registrado inicialmente como `planned` para impedir un render silencioso. Un workflow de GitHub Actions genera las voces, valida los archivos y cambia el estado a `rendering`. Después, la publicación de Pages se vuelve a ejecutar para incluir los MP3 y el manifiesto actualizado.
 
-**Pendiente de verificación:** la rama debe superar `npm run build`, el workflow de voces debe terminar correctamente, las cinco muestras deben escucharse y el renderer debe completar un WebM de prueba antes de integrar los cambios a `main`. Hasta entonces, la nueva versión no se considera publicada ni aprobada.
+**Estado de esta ruta experimental:** requiere validación propia de build y render; no forma parte del pipeline 3D de capítulos de T1 y no debe seleccionarse para T2E1.
 
 ## Evaluación pendiente
 
@@ -123,3 +123,10 @@ El prepiloto de 9 segundos descrito arriba fue un animatic SVG silencioso codifi
 La línea de producción utilizada para episodios 3D de T1 fue **Three.js**, con personajes cúbicos/voxel, escenarios tridimensionales por episodio, Chromium + Playwright + WebGL para generar WebM y FFmpeg para finalizar MP4 H.264/AAC. Como evidencia, el workflow de supermercado del 24/11/2026 terminó correctamente y publicó artefactos WebM y MP4: [ejecución de GitHub Actions](https://github.com/matibh/ingredora-content-studio/actions/runs/45435274650).
 
 La integración PixiJS documentada como prepiloto v1 es una ruta 2D experimental independiente. No sustituye el motor ni la apariencia de los episodios 3D producidos de T1. Por continuidad visual, T2E1 «Se cortó todo» debe renderizarse con Three.js, igual que T1. Mora necesita un rig cúbico 3D para ese motor; el perfil PixiJS existente es solo una prueba alternativa.
+
+
+### Relación con la producción real de Entre Partidas T1
+
+Los episodios 3D producidos de T1 utilizaron Three.js, rigs cúbicos/voxel, escenarios 3D por episodio y el workflow Chromium/Playwright/WebGL → WebM → FFmpeg MP4. La ejecución de supermercado del 24/11/2026 terminó correctamente y generó artefactos WebM y MP4: [ver ejecución y artefactos](https://github.com/matibh/ingredora-content-studio/actions/runs/45435274650).
+
+Esta ruta PixiJS debe leerse como un experimento alternativo 2D. No es el renderer que produjo T1 ni el destino de T2E1. La temporada 2 debe preservar la continuidad visual Three.js, salvo que el usuario apruebe expresamente otra dirección.
