@@ -8,7 +8,7 @@
   "status": "preproduction-blocked",
   "renderable": false,
   "renderEngineTarget": "pixi2d",
-  "compatibilityNote": "Plan audiovisual editorial, no SitcomProductionPackage v1. El renderer PixiJS actual no admite Mora, timeline de cámara, blackout/props ni mezcla separada de pistas de risa y outro.",
+  "compatibilityNote": "Plan audiovisual editorial; el rig PixiJS ya contempla a Mora, pero este archivo todavía no es un SitcomProductionPackage v1. Siguen pendientes la validación visual del modelo, timeline de cámara, blackout/props y mezcla separada de voces, risas y outro.",
   "format": {
     "width": 720,
     "height": 1280,
@@ -78,7 +78,7 @@
     },
     {
       "id": "mora",
-      "status": "design-defined; rig-pending",
+      "status": "rig-implemented; render-validation-pending",
       "performance": "Mujer adulta afrodescendiente; pelo afro natural tipo mota; piel morena cálida visible en rostro, cuello, hombros, brazos y piernas; vestido violeta corto sin mangas; labios grandes rojizos. Observadora, natural y segura; amiga de Valentina y empleada de Ingredora.",
       "voiceId": "es-CL-CatalinaNeural",
       "voiceStatus": "audición femenina provisional; rate -2%, pitch 0Hz, volume +5%; validar acento e interpretación antes de aprobar"
