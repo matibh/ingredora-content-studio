@@ -298,9 +298,8 @@ function buildBlackoutSet(): BlackoutSet {
   };
 }
 
-function updateBlackoutSet(set: BlackoutSet, time: number, cue?: BlackoutCue) {
+function updateBlackoutSet(set: BlackoutSet, time: number, cue: BlackoutCue | undefined, powerBackAt: number) {
   const powerOffAt = 7.35;
-  const powerBackAt = 77.25;
   let roomFactor = time < powerOffAt ? 1 : time >= powerBackAt ? 1 : .018;
   if (time >= 6.25 && time < powerOffAt) {
     const flicker = Math.sin((time - 6.25) * 23) > .05 ? 1 : .18;
@@ -316,13 +315,14 @@ function updateBlackoutSet(set: BlackoutSet, time: number, cue?: BlackoutCue) {
   set.candleFlame.scale.y = candleOn ? 1.55 + Math.sin(time * 10) * .12 : 0.01;
 
   set.phones.forEach(phone => {
-    const off = (phone.actor.name === "tomas" && time >= 21.6) ||
-      (phone.actor.name === "bruno" && time >= 75.9 && time < powerBackAt);
-    const active = time >= powerOffAt && time < powerBackAt && !off;
+    const phoneDead = (phone.actor.name === "tomas" && time >= 21.6) ||
+      (phone.actor.name === "bruno" && time >= powerBackAt - .55);
+    const active = time >= powerOffAt && time < powerBackAt && !phoneDead;
+    phone.actor.root.updateMatrixWorld(true);
     phone.light.intensity = active ? 22 : 0;
     phone.beam.visible = active;
     (phone.beam.material as THREE.MeshBasicMaterial).opacity = active ? .10 : 0;
-    (phone.screen.material as THREE.MeshBasicMaterial).color.set(off ? "#03070a" : active ? "#a4c8df" : "#183b4b");
+    (phone.screen.material as THREE.MeshBasicMaterial).color.set(phoneDead ? "#03070a" : active ? "#a4c8df" : "#183b4b");
     if (active) {
       const origin = phone.actor.root.localToWorld(new THREE.Vector3(.43, 2.05, .66));
       const target = phone.actor.root.localToWorld(new THREE.Vector3(0, 2.78, .10));
@@ -519,6 +519,8 @@ export async function renderEntrePartidasBlackoutToWebM(
 
   const set = buildBlackoutSet();
   const camera = new THREE.PerspectiveCamera(48, pkg.width / pkg.height, .1, 100);
+  const desiredCamera = new THREE.PerspectiveCamera(48, pkg.width / pkg.height, .1, 100);
+  const powerBackAt = Math.max(28.6, pkg.dialogue[pkg.dialogue.length - 1].start - .28);
   const canvas = document.createElement("canvas");
   canvas.width = pkg.width;
   canvas.height = pkg.height;
@@ -552,18 +554,19 @@ export async function renderEntrePartidasBlackoutToWebM(
         undefined,
       );
       const shot = cue?.shot ?? heldCue?.shot ?? "wide";
-      updateBlackoutSet(set, time, cue);
+      updateBlackoutSet(set, time, cue, powerBackAt);
+      frameCamera(desiredCamera, shot, set, cue ?? heldCue);
       if (shot !== previousShot || frame === 0) {
-        frameCamera(camera, shot, set, cue ?? heldCue);
+        camera.position.copy(desiredCamera.position);
+        camera.quaternion.copy(desiredCamera.quaternion);
+        camera.fov = desiredCamera.fov;
         previousShot = shot;
       } else {
-        const desired = new THREE.PerspectiveCamera(48, pkg.width / pkg.height, .1, 100);
-        frameCamera(desired, shot, set, cue ?? heldCue);
-        camera.position.lerp(desired.position, .10);
-        camera.quaternion.slerp(desired.quaternion, .10);
-        camera.fov = THREE.MathUtils.lerp(camera.fov, desired.fov, .10);
-        camera.updateProjectionMatrix();
+        camera.position.lerp(desiredCamera.position, .10);
+        camera.quaternion.slerp(desiredCamera.quaternion, .10);
+        camera.fov = THREE.MathUtils.lerp(camera.fov, desiredCamera.fov, .10);
       }
+      camera.updateProjectionMatrix();
 
       renderer.render(set.scene, camera);
       ctx.drawImage(renderer.domElement, 0, 0, pkg.width, pkg.height);
@@ -597,7 +600,6 @@ export async function renderEntrePartidasBlackoutToWebM(
       else material.dispose();
     });
     set.phones.forEach(phone => {
-      phone.light.dispose();
       phone.beam.geometry.dispose();
       (phone.beam.material as THREE.Material).dispose();
     });
