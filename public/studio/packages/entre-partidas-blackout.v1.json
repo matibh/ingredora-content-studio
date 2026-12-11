@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "entre-partidas-blackout-1.0.0",
+  "id": "ingredora-entre-partidas-t2e01-blackout",
+  "title": "Entre Partidas — T2E1: Se cortó todo",
+  "createdAt": "2026-12-11T22:45:39Z",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "durationSeconds": 122.859,
+  "endCardStart": 115.01,
+  "seasonNumber": 2,
+  "chapterNumber": 1,
+  "dialogue": [
+    {
+      "id": "01-bruno-reto",
+      "speaker": "bruno",
+      "text": "Hoy les gano a todos. Cuando vuelva el internet quiero que quede registrado.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 1.55,
+      "end": 6.902,
+      "laugh": false
+    },
+    {
+      "id": "02-martina-cuatro-veces",
+      "speaker": "martina",
+      "text": "Eso dijiste las últimas cuatro veces.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 7.042,
+      "end": 10.378,
+      "laugh": false
+    },
+    {
+      "id": "03-tomas-supervivencia",
+      "speaker": "tomas",
+      "text": "Bueno… oficialmente pasamos a modo supervivencia.",
+      "shot": "group",
+      "look": "valentina",
+      "start": 10.558,
+      "end": 13.942,
+      "laugh": false
+    },
+    {
+      "id": "04-valentina-invitados",
+      "speaker": "valentina",
+      "text": "Justo hoy que había invitado gente.",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 14.122,
+      "end": 17.242,
+      "laugh": false
+    },
+    {
+      "id": "05-bruno-sin-conexion",
+      "speaker": "bruno",
+      "text": "No hay Wi-Fi. No hay datos. No hay nada.",
+      "shot": "phone",
+      "look": "phone",
+      "start": 17.392,
+      "end": 22.168,
+      "laugh": false
+    },
+    {
+      "id": "06-valentina-plan",
+      "speaker": "valentina",
+      "text": "Mora, vos que trabajás en Ingredora, ¿tenés un plan de emergencia?",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 22.328,
+      "end": 27.416,
+      "laugh": false
+    },
+    {
+      "id": "07-mora-plan",
+      "speaker": "mora",
+      "text": "Sí. Esperar a que vuelva la luz.",
+      "shot": "mora",
+      "look": "valentina",
+      "start": 27.536,
+      "end": 31.208,
+      "laugh": false
+    },
+    {
+      "id": "08-ernesto-etapa",
+      "speaker": "ernesto",
+      "text": "Excelente. ¿Y la segunda etapa?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 31.408,
+      "end": 35.392,
+      "laugh": false
+    },
+    {
+      "id": "09-tomas-telefono",
+      "speaker": "tomas",
+      "text": "Mi teléfono murió haciendo lo que amaba: no hacer nada.",
+      "shot": "tomas",
+      "look": "phone",
+      "start": 35.542,
+      "end": 39.118,
+      "laugh": false
+    },
+    {
+      "id": "10-mora-juego-casero",
+      "speaker": "mora",
+      "text": "Podemos hacer lo mismo, pero a nuestra manera. Agarramos un producto, adivinan los ingredientes y después dan vuelta el paquete.",
+      "shot": "group",
+      "look": "group",
+      "start": 39.298,
+      "end": 48.106,
+      "laugh": false
+    },
+    {
+      "id": "11-martina-reglas",
+      "speaker": "martina",
+      "text": "Sin puntaje oficial, sin aplicación y sin discusión de reglas.",
+      "shot": "martina",
+      "look": "mora",
+      "start": 48.226,
+      "end": 53.554,
+      "laugh": false
+    },
+    {
+      "id": "12-valentina-discutir",
+      "speaker": "valentina",
+      "text": "O sea, vas a discutir igual.",
+      "shot": "valentina",
+      "look": "martina",
+      "start": 53.674,
+      "end": 56.794,
+      "laugh": false
+    },
+    {
+      "id": "13-martina-probablemente",
+      "speaker": "martina",
+      "text": "Probablemente.",
+      "shot": "martina",
+      "look": "valentina",
+      "start": 56.914,
+      "end": 58.954,
+      "laugh": false
+    },
+    {
+      "id": "14-bruno-ingredientes",
+      "speaker": "bruno",
+      "text": "Harina, azúcar, cacao…",
+      "shot": "package",
+      "look": "package",
+      "start": 59.174,
+      "end": 61.958,
+      "laugh": false
+    },
+    {
+      "id": "15-martina-paquete",
+      "speaker": "martina",
+      "text": "No viste ni el paquete.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 62.078,
+      "end": 64.574,
+      "laugh": false
+    },
+    {
+      "id": "16-bruno-experiencia",
+      "speaker": "bruno",
+      "text": "Tengo experiencia.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 64.694,
+      "end": 66.59,
+      "laugh": false
+    },
+    {
+      "id": "17-valentina-hambre",
+      "speaker": "valentina",
+      "text": "Tenés hambre. No es lo mismo.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 66.71,
+      "end": 70.334,
+      "laugh": true
+    },
+    {
+      "id": "18-tomas-luna",
+      "speaker": "tomas",
+      "text": "Y algo que solo se activa con luna llena.",
+      "shot": "tomas",
+      "look": "package",
+      "start": 72.214,
+      "end": 74.95,
+      "laugh": false
+    },
+    {
+      "id": "19-ernesto-etiqueta",
+      "speaker": "ernesto",
+      "text": "Eso no figura en la etiqueta, Tomás.",
+      "shot": "ernesto",
+      "look": "tomas",
+      "start": 75.09,
+      "end": 78.522,
+      "laugh": false
+    },
+    {
+      "id": "20-ernesto-letra-chica",
+      "speaker": "ernesto",
+      "text": "¡Qué letra chica! La próxima traigan una lupa o un escribano.",
+      "shot": "candle",
+      "look": "package",
+      "start": 78.662,
+      "end": 84.326,
+      "laugh": false
+    },
+    {
+      "id": "21-bruno-aciertos",
+      "speaker": "bruno",
+      "text": "Bueno, ¿cuántos acerté?",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 84.466,
+      "end": 86.866,
+      "laugh": false
+    },
+    {
+      "id": "22-martina-inventaste",
+      "speaker": "martina",
+      "text": "Todavía estamos contando cuántos inventaste.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 86.986,
+      "end": 90.61,
+      "laugh": true
+    },
+    {
+      "id": "23-mora-sin-wifi",
+      "speaker": "mora",
+      "text": "Ustedes se pelean hasta sin Wi-Fi.",
+      "shot": "mora",
+      "look": "group",
+      "start": 92.49,
+      "end": 95.25,
+      "laugh": false
+    },
+    {
+      "id": "24-valentina-talento",
+      "speaker": "valentina",
+      "text": "Es un talento que tenemos.",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 95.37,
+      "end": 97.89,
+      "laugh": false
+    },
+    {
+      "id": "25-mora-idea",
+      "speaker": "mora",
+      "text": "Che… mañana les tengo que contar algo. Creo que se me acaba de ocurrir una idea para Ingredora.",
+      "shot": "mora",
+      "look": "valentina",
+      "start": 98.01,
+      "end": 105.042,
+      "laugh": false
+    },
+    {
+      "id": "26-bruno-generador",
+      "speaker": "bruno",
+      "text": "¿Un generador eléctrico?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 105.162,
+      "end": 107.226,
+      "laugh": false
+    },
+    {
+      "id": "27-mora-algo-mejor",
+      "speaker": "mora",
+      "text": "No. Algo mejor.",
+      "shot": "mora",
+      "look": "bruno",
+      "start": 107.346,
+      "end": 110.25,
+      "laugh": false
+    },
+    {
+      "id": "28-bruno-telefono-muerto",
+      "speaker": "bruno",
+      "text": "¡Volvió la luz! ¡Pero mi teléfono no!",
+      "shot": "bruno",
+      "look": "phone",
+      "start": 110.41,
+      "end": 114.01,
+      "laugh": false
+    }
+  ],
+  "voiceoverUrl": "studio/audio/entre-partidas/blackout-01/voice-track.mp3",
+  "wordTimingsUrl": "studio/audio/entre-partidas/blackout-01/word-timings.json",
+  "voiceStems": {
+    "bruno": "studio/audio/entre-partidas/blackout-01/stems/bruno.mp3",
+    "martina": "studio/audio/entre-partidas/blackout-01/stems/martina.mp3",
+    "tomas": "studio/audio/entre-partidas/blackout-01/stems/tomas.mp3",
+    "valentina": "studio/audio/entre-partidas/blackout-01/stems/valentina.mp3",
+    "ernesto": "studio/audio/entre-partidas/blackout-01/stems/ernesto.mp3",
+    "mora": "studio/audio/entre-partidas/blackout-01/stems/mora.mp3"
+  },
+  "voiceCast": {
+    "bruno": {
+      "voice": "es-AR-TomasNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz",
+      "volume": "+7%"
+    },
+    "martina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "tomas": {
+      "voice": "es-UY-MateoNeural",
+      "rate": "+9%",
+      "pitch": "+7Hz",
+      "volume": "+5%"
+    },
+    "valentina": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "-5%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "ernesto": {
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-12%",
+      "pitch": "-6Hz",
+      "volume": "+6%"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz",
+      "volume": "+5%"
+    }
+  },
+  "notes": "Juego casero inspirado en Ingredora; no es una partida de la aplicación ni usa puntaje oficial."
+}
