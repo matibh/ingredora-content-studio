@@ -1,0 +1,99 @@
+# Entre Partidas — Temporada 2: continuidad maestra
+
+**Estado:** referencia de producción guardada el 12 de diciembre de 2026.  
+**Autoridad:** decisiones visuales expresamente aprobadas por el usuario y estado técnico comprobado del capítulo 1.  
+**Regla:** usar esta guía antes de producir cualquier capítulo nuevo de la temporada 2. Si una idea nueva contradice un elemento visual aprobado, mantener el elemento aprobado salvo nueva instrucción del usuario.
+
+## 1. Set maestro aprobado
+
+### Exterior del edificio
+- La toma nocturna del edificio y su entorno queda guardada como opening reutilizable de temporada 2.
+- Conservar fachada, escala, encuadre, perspectiva, edificios vecinos, calle, vereda, iluminación y luna/cielo nocturno tal como quedaron en el render aprobado.
+- Las marcas de los carriles de la calle deben leerse horizontalmente, de izquierda a derecha en el encuadre. No volver al trazado vertical anterior.
+- El farol de calle forma parte del exterior y su apagado durante el corte de luz fue un efecto puntual del capítulo 1. En escenas normales puede permanecer encendido como corresponda a la noche.
+
+### Departamento
+- El departamento del capítulo 1 queda como set interior maestro de temporada 2.
+- Reutilizar la misma distribución, pared, ventana, cortinas, piso embaldosado, alfombra, mesa, sillas, cocina, mobiliario, utilería y escala.
+- **Estado normal:** luces encendidas, incluidas las dos lámparas colgantes y la iluminación general del ambiente.
+- El apagón del capítulo 1 es una excepción de la historia; no debe convertirse en el aspecto habitual del departamento.
+- La franja/panel marrón horizontal que aparecía justo arriba de las lámparas fue identificada como un panel del techo y quedó removida del encuadre de forma permanente. No volver a mostrarla ni recrearla.
+- El estante flotante y los libros retirados para este episodio tampoco deben reaparecer en la composición de referencia sin una nueva indicación.
+
+### Regla principal de reutilización
+No reconstruir, sustituir ni rediseñar el edificio ni el departamento para nuevos episodios. Reutilizar los mismos objetos/funciones del set maestro y cambiar únicamente cámara, iluminación, utilería narrativa o estado de la escena cuando el guion lo necesite.
+
+## 2. Capítulo 1 — «Se cortó todo»
+
+**Premisa del episodio:** el grupo se queda sin electricidad, internet y batería. En el departamento improvisan un juego casero con productos de la alacena: tienen que descubrir ingredientes y luego revisar el paquete. No es una partida oficial de la app ni se muestra puntaje oficial del juego.
+
+### Elenco del episodio
+- Bruno
+- Martina
+- Tomás
+- Valentina
+- Ernesto
+- Mora
+
+Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada con Ingredora y deja planteado que al día siguiente les contará algo mejor que un generador eléctrico. Este cierre funciona como puente narrativo para el siguiente episodio.
+
+### Continuidad narrativa ya conversada
+- Mora puede avanzar hacia la propuesta de sumar al grupo como creadores de contenido de Ingredora.
+- La propuesta contempla merchandising de la marca (por ejemplo, gorras y remeras).
+- Estos puntos son una dirección narrativa conversada, no una obligación de guion cerrado: confirmar el desarrollo al escribir los próximos capítulos.
+- También se conversaron como ideas futuras un evento/competencia en vivo de Ingredora y una posible mudanza. Mantenerlas como ideas abiertas hasta que se aprueben sus guiones.
+
+### Remates y diálogos que deben conservarse en la versión de audio del capítulo 1
+- Bruno abre con: «Hoy les gano a todos. Cuando vuelva la luz, quiero que quede registrado.»
+- Mora describe el juego casero: agarrar un producto, adivinar ingredientes y después dar vuelta el paquete.
+- El juego improvisado no lleva puntaje oficial ni aplicación.
+- Se conserva el remate de Bruno: «¡Volvió la luz! ¡Mi teléfono sigue muerto!»
+- Respuesta de Martina: «Por lo menos uno de los dos descansó.»
+- La línea de Ernesto «Eso no figura en ningún paquete.» se mantiene. La frase larga anterior sobre la letra chica fue retirada.
+
+## 3. Producción audiovisual y assets
+
+- Motor de la serie: Three.js, con rigs de personajes cúbicos/low-poly propios.
+- Formato de episodio: vertical 9:16, 720×1280, 24 FPS según el protocolo vigente del proyecto.
+- Exportación: MP4 directo. No generar WebM como paso intermedio.
+- Audio: voces generadas con Edge TTS; música original de apertura reutilizada del capítulo 4 de la temporada 1; risas y outro reutilizadas desde los assets existentes de la serie.
+- El script principal de generación de audio del episodio es `scripts/generate-entre-partidas-blackout-audio.py`.
+- El set interior reutiliza `createDinnerRoom` de `src/engine/entrePartidasDinner.ts`; la lógica de apagón, visibilidad, cámara y luces está en `src/engine/entrePartidasBlackout.ts`.
+- La voz de Mora documentada en el script de este episodio estaba marcada como casting provisional pendiente de escucha; no considerarla una aprobación definitiva de casting para el resto de la temporada.
+- Mantener el presupuesto de producción en USD 0 y no agregar APIs o servicios pagos sin autorización expresa.
+
+## 4. Fuente técnica y render aprobado
+
+- Repositorio: `matibh/ingredora-content-studio`
+- Rama donde está el trabajo de temporada 2: `feature/entre-partidas-t2e01-se-corto-todo`
+- Commit de código aprobado para el set y la corrección final del panel: `fd209874adff875d4f7d789522b59a1dba4ed504`
+- Archivos principales:
+  - `src/engine/entrePartidasDinner.ts`
+  - `src/engine/entrePartidasBlackout.ts`
+  - `scripts/generate-entre-partidas-blackout-audio.py`
+  - `docs/entre-partidas/temporada-2-set-y-opening-preservados.md`
+- Render MP4 exitoso: [GitHub Actions run #48961114266](https://github.com/matibh/ingredora-content-studio/actions/runs/48961114266)
+- Artefacto MP4 del run: `ingredora-entre-partidas-t2e01-se-corto-todo-mp4`, ID `16612975228`.
+- Artefacto de audio/revisión: `ingredora-entre-partidas-t2e01-audio-review`, ID `16612705713`.
+
+**Nota sobre artefactos:** los archivos de código y documentos de esta rama son la referencia persistente. Los artefactos de GitHub Actions están sujetos a la retención configurada en GitHub y pueden vencer; no depender de ellos como única copia de la escenografía. El código fuente es lo que permite volver a renderizarla.
+
+## 5. Reglas para abrir un nuevo episodio
+
+1. Leer esta guía, la biblia de la serie y el registro visual canónico.
+2. Reutilizar los mismos rigs de Bruno, Martina, Tomás, Valentina, Ernesto y Mora, sin cambiar rasgos, escala o vestuario aprobados.
+3. Partir del edificio nocturno y del departamento con luces encendidas ya aprobados.
+4. Mantener eliminada la franja marrón del techo.
+5. No convertir el juego casero del capítulo 1 en gameplay oficial de la aplicación.
+6. Preparar guion, storyboard y cobertura de cámara antes de renderizar.
+7. Renderizar directamente a MP4; no generar WebM.
+8. Verificar fotogramas del exterior y del departamento, además de escenas con diálogo, antes de aprobar el capítulo.
+9. Trabajar en una rama dedicada. No modificar ni fusionar a `main` sin autorización explícita.
+
+## 6. Documentos relacionados
+
+- [Set y opening de temporada 2 preservados](../entre-partidas/temporada-2-set-y-opening-preservados.md)
+- [Biblia de la serie](./01-biblia-de-la-serie.md)
+- [Personajes](./02-personajes.md)
+- [Continuidad y producción](./04-continuidad-y-produccion.md)
+- [Registro visual canónico](./06-registro-visual-canonico.md)
