@@ -112,3 +112,19 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - La cámara corta directamente al personaje que habla. No hace zoom out ni interpola a un plano general entre diálogos.
 - Guion y storyboard: [EP-T2E04 — El evento](./episodes/11-el-evento.md).
 - Rama de trabajo: \`feature/entre-partidas-t2e04-el-evento\`. No fusionar a \`main\` sin autorización expresa.
+
+## 8. Capítulo 5 — «La mudanza» · nueva locación maestra
+
+**Estado:** guion y nueva locación brutalista preparados para render.
+
+- Los cinco protagonistas se mudan juntos a un departamento-loft brutalista enorme. Es su casa, no una oficina ni un espacio prestado.
+- Arquitectura obligatoria: hormigón visto, columnas y vigas expuestas, techos muy altos, ventanales enormes, piso continuo de concreto y amplias zonas vacías alrededor del mobiliario. No llenar el espacio ni reducirlo a un living convencional.
+- Colores saturados y alegres en sofá, almohadones, plantas, arcade y detalles de utilería, siempre respetando el hormigón como protagonista visual.
+- El living con sofá amplio es el escenario recurrente para charlas de los cinco. El arcade de Ingredora queda como elemento permanente del living y puede usarse tanto de adorno como para nuevas historias.
+- Una habitación completa pasa a ser el estudio de grabación de Ingredora. Mora aporta merchandising, cartel luminoso, luces, micrófonos, cámara, soportes y elementos de decoración/equipamiento para ese estudio.
+- La marca fuerte queda concentrada en el estudio; el resto del loft se siente como una casa habitada, no como un local comercial.
+- Zonas reutilizables: living, arcade, cocina/comedor, estudio vidriado, pasillos/habitaciones y balcón/terraza.
+- La casa empieza relativamente vacía y puede incorporar muebles, recuerdos y decoración a medida que avanza la temporada, sin perder la escala brutalista.
+- El departamento anterior sigue preservado como una locación distinta; no modificarlo ni sustituirlo.
+- Narrativamente, la mudanza es alegre y el grupo está genuinamente contento. La primera discusión pequeña aparece al final por quién inaugura el arcade; Ernesto empieza a jugar y Valentina remata «Duramos un día».
+- Guion y storyboard: [EP-T2E05 — La mudanza](./episodes/12-la-mudanza.md).
