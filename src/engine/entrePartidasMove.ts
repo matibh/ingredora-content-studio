@@ -394,7 +394,7 @@ function actorByName(actors: MoveActor[], name: BlackoutSpeaker | undefined) {
 function animateMoveActors(actors: MoveActor[], cue: BlackoutCue | undefined, time: number) {
   actors.forEach((actor,index)=>{
     const talking=actor.name===cue?.speaker,phase=index*.81;
-    const progress=cue?Math.max(0,Math.min(.999,(time-cue.start)/Math.max(.1,cue.end-cue.start)):0;
+    const progress=cue?Math.max(0,Math.min(.999,(time-cue.start)/Math.max(.1,cue.end-cue.start))):0;
     const syllables=cue?.text.toLowerCase().match(/[aeiouáéíóúü]/g)?.length??2;
     const mouthOpen=talking?.035+Math.pow(Math.max(0,Math.sin(progress*Math.max(2,syllables)*Math.PI*2)),.8)*.40:.025;
     actor.mouth.scale.set(1,mouthOpen,1);
@@ -501,7 +501,7 @@ export async function renderEntrePartidasMoveToMP4(
       const cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);
       const held=cue?undefined:pkg.dialogue.reduce<BlackoutCue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const shot=cue?.shot??held?.shot??"group";
-      const sofaMode=shot==="sofa";
+      const sofaMode=Boolean(cue?.id.startsWith("sofa-")||held?.id.startsWith("sofa-"));
       const intro=time<storyStart;
       set.actors.forEach(actor=>{actor.root.visible=!intro&&!sofaMode;});
       set.sofaActors.forEach(actor=>{actor.root.visible=sofaMode;});
