@@ -25,46 +25,38 @@ CAST = {
 
 # id, speaker, text, shot, look, pause-before-next-line, laugh-after
 RAW = [
-("01-mora-repaso","mora","Bien, equipo. En dos minutos salimos en vivo. Acompañamos al público, explicamos el desafío y dejamos que jueguen.","mora","group",.16,False),
-("02-bruno-nombre","bruno","Perfecto. ¿En qué momento digo mi nombre?","bruno","mora",.14,False),
-("03-martina-cuando","martina","Cuando alguien te lo pregunte.","martina","bruno",.16,False),
-("04-tomas-saludo","tomas","Yo preparé un saludo internacional.","tomas","group",.14,False),
-("05-valentina-a-quien","valentina","¿A quién vas a saludar?","valentina","tomas",.12,False),
-("06-tomas-todos","tomas","A todos. No sé de dónde vienen.","tomas","group",.18,True),
-("07-ernesto-comida","ernesto","¿La comida está incluida para los creadores?","ernesto","mora",.14,False),
-("08-mora-puertas","mora","Ernesto, todavía no abrimos las puertas.","mora","ernesto",.12,False),
-("09-ernesto-tiempo","ernesto","Por eso pregunto con tiempo.","ernesto","mora",.18,True),
-("10-mora-bienvenidos","mora","¡Bienvenidos al evento en vivo de Ingredora!","group","group",.18,False),
-("11-bruno-persona","bruno","Y ahora, la persona que estaban esperando...","bruno","group",.14,False),
-("12-martina-persona","martina","No hay una persona que estén esperando.","martina","bruno",.12,False),
-("13-valentina-cinco","valentina","Pero hay cinco que están intentando trabajar.","valentina","bruno",.18,True),
-("14-mora-reglas","mora","Hoy vamos a descubrir ingredientes. Tienen quince segundos para escribir los que reconozcan. ¿Preparados?","mora","group",.14,False),
-("15-bruno-preparado","bruno","¡Yo estoy preparado desde anoche!","bruno","mora",.12,False),
-("16-tomas-desayuno","tomas","Yo desde el desayuno.","tomas","bruno",.12,False),
-("17-valentina-nota","valentina","Se nota.","valentina","tomas",.18,True),
-("18-mora-participante","mora","Tenemos a nuestra primera participante. ¿Lista?","mora","group",.12,False),
-("19-mora-ya","mora","Quince segundos. ¡Ya!","mora","group",.10,False),
-("20-bruno-ayuda","bruno","Si quiere, puedo ayudarla desde acá.","bruno","group",.10,False),
-("21-martina-soplar","martina","Eso no es ayudar. Es soplar.","martina","bruno",.10,True),
-("22-valentina-publico","valentina","¡Vamos, que el público también puede jugar!","valentina","group",.10,False),
-("23-tomas-entusiasmo","tomas","¡Vamos, vamos, que esto se juega con entusiasmo!","tomas","group",.10,False),
-("24-ernesto-asi","ernesto","¿Así se dice?","ernesto","tomas",.10,False),
-("25-mora-energia","mora","¡Así no, pero me gusta la energía!","mora","group",.10,True),
-("26-mora-tiempo","mora","¡Tiempo!","mora","group",.14,False),
-("27-bruno-respuesta","bruno","Yo tenía la respuesta.","bruno","group",.12,False),
-("28-martina-no-participaba","martina","No estabas participando.","martina","bruno",.12,False),
-("29-bruno-clara","bruno","Por eso la tenía tan clara.","bruno","martina",.18,True),
-("30-ernesto-descanso","ernesto","Disculpen, ¿el descanso también es en vivo?","ernesto","mora",.12,False),
-("31-valentina-competencia","valentina","Vos no viniste por la competencia.","valentina","ernesto",.12,False),
-("32-ernesto-equipo","ernesto","Vine por el equipo. Y por lo que está atrás del equipo.","ernesto","group",.18,True),
-("33-mora-foto","mora","¡Equipo, al centro para la foto!","mora","group",.14,False),
-("34-bruno-ganadores","bruno","¿La foto oficial de los ganadores?","bruno","mora",.12,False),
-("35-martina-equipo","martina","La foto oficial del equipo.","martina","bruno",.12,False),
-("36-tomas-trofeo","tomas","Bueno, en la próxima salimos con trofeo.","tomas","group",.14,False),
-("37-mora-orgullo","mora","La verdad, salió mejor de lo que esperaba.","mora","group",.14,False),
-("38-bruno-gente","bruno","¿Viste? La gente vino por mí.","bruno","group",.12,False),
-("39-valentina-ingredora","valentina","La gente vino por Ingredora.","valentina","bruno",.12,False),
-("40-bruno-se-quedo","bruno","Bueno, pero se quedó por mí.","bruno","group",.20,True),
+("01-mora-premio","mora","¡Felicitaciones! Te llevás la gorra y la campera oficial de Ingredora.","winner","group",.18,False),
+("02-bruno-campera","bruno","¡Mirá esa campera! Yo quiero una.","bruno","mora",.14,False),
+("03-valentina-primero","valentina","Primero terminemos el evento, Bruno.","valentina","bruno",.18,True),
+("04-mora-seguimos","mora","Bien, equipo. Seguimos con el evento. Ahora nos toca acompañar al público y mantener la energía.","mora","group",.14,False),
+("05-bruno-nombre","bruno","Perfecto. ¿En qué momento digo mi nombre?","bruno","mora",.14,False),
+("06-martina-cuando","martina","Cuando alguien te lo pregunte.","martina","bruno",.16,False),
+("07-tomas-saludo","tomas","Yo preparé un saludo internacional.","tomas","group",.14,False),
+("08-valentina-a-quien","valentina","¿A quién vas a saludar?","valentina","tomas",.12,False),
+("09-tomas-todos","tomas","A todos. No sé de dónde vienen.","tomas","group",.18,True),
+("10-ernesto-comida","ernesto","¿La comida está incluida para los creadores?","ernesto","mora",.14,False),
+("11-mora-hambre","mora","Todavía ni empezamos, ¿ya tenés hambre?","mora","ernesto",.12,False),
+("12-ernesto-logistica","ernesto","Estoy pensando en la logística.","ernesto","mora",.18,True),
+("13-mora-bienvenidos","mora","¡Bienvenidos al evento en vivo de Ingredora!","mora","group",.18,False),
+("14-bruno-presentacion","bruno","Y ahora, la persona que estaban esperando...","bruno","group",.14,False),
+("15-martina-persona","martina","No hay una persona que estén esperando.","martina","bruno",.12,False),
+("16-valentina-cinco","valentina","Pero hay cinco que están intentando trabajar.","valentina","bruno",.18,True),
+("17-ernesto-descanso","ernesto","Disculpen, ¿el descanso también es en vivo?","ernesto","mora",.12,False),
+("18-valentina-competencia","valentina","Vos no viniste por la competencia.","valentina","ernesto",.12,False),
+("19-ernesto-equipo","ernesto","Vine por el equipo. Y por lo que está atrás del equipo.","ernesto","group",.18,True),
+("20-mora-foto","mora","¡Todos al centro para la foto!","group","group",.14,False),
+("21-bruno-adelante","bruno","¿Me pongo adelante?","bruno","group",.12,False),
+("22-martina-grupal","martina","No, Bruno. Es una foto grupal.","martina","bruno",.12,False),
+("23-valentina-tamano","valentina","No hace falta que salgas más grande que los demás.","valentina","bruno",.12,False),
+("24-bruno-angulo","bruno","Es por el ángulo.","bruno","valentina",.14,False),
+("25-tomas-puntas","tomas","Yo me pongo en puntas de pie.","tomas","group",.16,True),
+("26-ernesto-catering","ernesto","¿La foto es antes o después del catering?","ernesto","mora",.12,False),
+("27-mora-ernesto","mora","Ernesto...","mora","ernesto",.10,False),
+("28-ernesto-organizacion","ernesto","Es para organizarme.","ernesto","mora",.18,True),
+("29-mora-orgullo","mora","La verdad, salió mejor de lo que esperaba.","mora","group",.14,False),
+("30-bruno-gente","bruno","¿Viste? La gente vino por mí.","bruno","group",.12,False),
+("31-valentina-ingredora","valentina","La gente vino por Ingredora.","valentina","bruno",.12,False),
+("32-bruno-se-quedo","bruno","Bueno, pero se quedó por mí.","bruno","group",.20,True),
 ]
 
 def run(cmd):
@@ -76,7 +68,7 @@ def duration_ms(path: Path) -> int:
 
 async def ensure_voice(item,index):
     ident,speaker,text,*_=item
-    path=AUDIO_DIR/("line-"+str(index).zfill(2)+".mp3")
+    path=AUDIO_DIR/("line-"+ident+".mp3")
     if path.is_file() and path.stat().st_size>=1024:
         return path
     voice=CAST[speaker]
@@ -104,20 +96,17 @@ async def main():
     outro=AudioSegment.from_file(outro_path).set_frame_rate(48000).set_channels(2).apply_gain(-2)
 
     cues=[]; clips=[]; cursor=START_MS
-    countdown_start_ms=None
     for index,item in enumerate(RAW,1):
         ident,speaker,text,shot,look,pause,laugh_after=item
-        if ident=="26-mora-tiempo" and countdown_start_ms is not None:
-            # Hold the timer for its full 15 seconds, without overlapping dialogue.
-            cursor=max(cursor,countdown_start_ms+15000)
+        if ident == "01-mora-premio": shot = "winner"
+        elif ident == "20-mora-foto": shot = "group"
+        else: shot = speaker
         path=await ensure_voice(item,index)
         clip=AudioSegment.from_file(path).set_frame_rate(48000).set_channels(2)
         start=cursor; end=start+len(clip)
         cue={"id":ident,"speaker":speaker,"text":text,"shot":shot,"look":look,
              "start":round(start/1000,3),"end":round(end/1000,3),"laugh":bool(laugh_after)}
         cues.append(cue); clips.append((speaker,clip,start))
-        if ident=="19-mora-ya":
-            countdown_start_ms=end
         cursor=end+(80+len(laugh)+120 if laugh_after else 0)+round(pause*1000)
 
     last=round(cues[-1]["end"]*1000)
@@ -144,7 +133,6 @@ async def main():
         stem.export(path,format="mp3",bitrate="160k")
         stem_urls[speaker]="studio/audio/entre-partidas/event-04/stems/"+speaker+".mp3"
 
-    countdown_start=round(countdown_start_ms/1000,3) if countdown_start_ms is not None else None
     package={
       "schemaVersion":1,"engineVersion":"entre-partidas-event-1.0.0",
       "id":"ingredora-entre-partidas-t2e04-el-evento",
@@ -154,7 +142,6 @@ async def main():
       "fps":FPS,"width":720,"height":1280,
       "durationSeconds":round(total/1000,3),"endCardStart":round(end_card/1000,3),
       "seasonNumber":2,"dialogue":cues,
-      "countdownStart":countdown_start,"countdownDurationSeconds":15,
       "voiceoverUrl":"studio/audio/entre-partidas/event-04/voice-track.mp3",
       "wordTimingsUrl":"studio/audio/entre-partidas/event-04/word-timings.json",
       "voiceStems":stem_urls,"voiceCast":CAST,
@@ -162,7 +149,7 @@ async def main():
         "set":"New low-poly event hall and stage, separate from the approved apartment",
         "wardrobe":"Five creators keep their green Ingredora caps and existing outfits; Mora keeps her violet dress",
         "render":"Native MP4; 720x1280 at 30fps; no WebM intermediate",
-        "gameplay":"One genuine 15-second ingredient-discovery round; no fabricated result, score, ingredient or winner",
+        "gameplay":"Only a brief award moment for a previously completed public round; no simulated contestant gameplay or invented score",
         "budget":"USD 0; free Edge TTS and open-source tooling"
       }
     }
@@ -170,7 +157,7 @@ async def main():
     PACKAGE_PATH.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (AUDIO_DIR/"word-timings.json").write_text(json.dumps({
       "schemaVersion":1,"fps":FPS,"durationSeconds":package["durationSeconds"],
-      "endCardStart":package["endCardStart"],"countdownStart":countdown_start,
+      "endCardStart":package["endCardStart"],
       "dialogue":cues
     },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("T2E4_AUDIO_OK cues="+str(len(cues)))

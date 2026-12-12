@@ -98,15 +98,17 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - [Continuidad y producción](./04-continuidad-y-produccion.md)
 - [Registro visual canónico](./06-registro-visual-canonico.md)
 
-## 7. Capítulo 4 — «El evento»
+## 7. Capítulo 4 — «El evento» · revisión aplicada
 
-**Estado:** guion, storyboard y paquete de producción guardados para T2E4. El grupo participa por primera vez como creadores en un evento en vivo de Ingredora, anunciado al final de T2E3.
+**Estado:** versión revisada del guion y la puesta en escena para T2E4.
 
-- Los cinco creadores mantienen sus gorras verdes de Ingredora y los vestuarios que ya usaban en T2E3. Mora conserva su vestido violeta, pelo afro y apariencia aprobada; no usa gorra.
-- El episodio utiliza un salón de eventos 3D independiente: acceso, escenario, pantalla LED con marca Ingredora, atril, luces, público anónimo y sector de competencia. No alterar el edificio ni el departamento maestro de T2E1.
-- La competencia muestra una ronda de descubrimiento de ingredientes con 15 segundos. Usar un envase genérico sin marca ni etiqueta legible; no inventar ingredientes, resultados, puntajes, ganadores ni respuestas del Desafío Diario.
-- La historia aprovecha la dinámica del grupo: Bruno intenta quedarse con el micrófono, Martina ordena, Tomás improvisa un saludo, Valentina anima al público y Ernesto pregunta por la comida. Mora conduce el evento.
-- Conservar los seis rigs y voces existentes; el personaje voluntario es un extra visual anónimo, sin diálogo.
-- Entrega prevista: MP4 nativo, 720×1280, 30 FPS, menos de tres minutos, Edge TTS gratuito, seis stems, risa y outro originales. Presupuesto USD 0.
-- Fuente de producción: [guion y storyboard T2E4](./episodes/11-el-evento.md).
-- Rama de trabajo: `feature/entre-partidas-t2e04-el-evento`. No fusionar a `main` sin autorización expresa.
+- El primer bloque muestra a una persona del público que ganó una ronda anterior y recibe una gorra y una campera oficiales de Ingredora. Los protagonistas no son presentados como ganadores ni reciben un trofeo.
+- Después del premio, la historia retoma al equipo y salta directamente a la intervención de Ernesto: «Disculpen, ¿el descanso también es en vivo?». Se elimina la secuencia de presentación y juego de la concursante.
+- El diálogo de Mora queda corregido a «Todavía ni empezamos, ¿ya tenés hambre?».
+- El cierre usa «¡Todos al centro para la foto!» y bromas sobre la posición para la foto y el catering; no se habla de «foto de ganadores» ni de trofeos.
+- Martina debe estar visible. Martina y Valentina llevan musculosas sin mangas con hombros y brazos superiores descubiertos, sin modificar sus rostros ni peinados canónicos.
+- El antiguo extra con remera celeste a la derecha del escenario se elimina. El público nuevo combina mujeres, hombres y niños, con diferencias de altura, ropa, peinados y tonos de piel, además de movimientos idle y aplausos.
+- El escenario se enriquece con truss, luces, pantallas, parlantes y escalones. El departamento y el edificio aprobados de T2E01 no se modifican.
+- La cámara corta directamente al personaje que habla. No hace zoom out ni interpola a un plano general entre diálogos.
+- Guion y storyboard: [EP-T2E04 — El evento](./episodes/11-el-evento.md).
+- Rama de trabajo: \`feature/entre-partidas-t2e04-el-evento\`. No fusionar a \`main\` sin autorización expresa.

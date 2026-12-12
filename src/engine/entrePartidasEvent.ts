@@ -35,8 +35,6 @@ export type EventPackage = {
   height: number;
   durationSeconds: number;
   endCardStart: number;
-  countdownStart: number;
-  countdownDurationSeconds: number;
   dialogue: BlackoutCue[];
 };
 export type EventProgress = { frame: number; totalFrames: number; percent: number };
@@ -140,14 +138,57 @@ function makeStandingMora(x: number, z: number): MoraRig {
   return { name: "mora", root, head, mouth, leftArm, rightArm, x, z };
 }
 
+type AudienceRig = { root: THREE.Group; head: THREE.Group; leftArm: THREE.Group; rightArm: THREE.Group; phase: number; baseY: number; child: boolean; };
+type WinnerRig = { root: THREE.Group; head: THREE.Group; leftArm: THREE.Group; rightArm: THREE.Group; cap: THREE.Group; jacket: THREE.Group; };
 type EventSet = {
-  scene: THREE.Scene;
-  entry: THREE.Group;
-  stage: THREE.Group;
-  actors: EventActor[];
-  lights: THREE.SpotLight[];
-  logo: THREE.Texture;
+  scene: THREE.Scene; entry: THREE.Group; stage: THREE.Group; actors: EventActor[];
+  audience: AudienceRig[]; winner: WinnerRig; prizeDisplay: THREE.Group;
+  lights: THREE.SpotLight[]; logo: THREE.Texture;
 };
+function makeWinner(x: number, z: number, logo: THREE.Texture): WinnerRig {
+  const root = new THREE.Group(); root.position.set(x, -1.92, z);
+  const skin=mat("#c98f70",.88),hair=mat("#3a2925",.96),shirt=mat("#8a5d86",.9),pants=mat("#4c535d",.88),shoes=mat("#292d32",.62);
+  box(root,[.78,1.12,.56],shirt,[0,2.04,-.04]); box(root,[.72,.48,.56],pants,[0,1.28,.02]);
+  for(const side of [-1,1]){box(root,[.28,.64,.38],pants,[side*.20,.69,.03]);box(root,[.26,.54,.34],pants,[side*.20,.15,.045]);box(root,[.32,.17,.46],shoes,[side*.20,-.14,.14]);}
+  const head=new THREE.Group();head.position.set(0,3.02,.02);root.add(head);
+  box(head,[.76,.82,.68],skin,[0,0,0]);box(head,[.82,.25,.72],hair,[0,.34,-.025]);
+  box(head,[.15,.46,.42],hair,[-.34,.02,-.02]);box(head,[.15,.46,.42],hair,[.34,.02,-.02]);
+  for(const side of [-1,1]){box(head,[.13,.085,.022],mat("#fff5e8",.48),[side*.17,.04,.348],false);box(head,[.05,.064,.016],mat("#211a18",.62),[side*.17,.035,.366],false);}
+  box(head,[.19,.045,.025],mat("#713b37",.5),[0,-.25,.36],false);
+  const makeArm=(side:number)=>{const pivot=new THREE.Group();pivot.position.set(side*.48,2.48,.02);root.add(pivot);box(pivot,[.22,.48,.22],skin,[side*.02,-.20,.03]);box(pivot,[.19,.44,.20],skin,[side*.03,-.63,.075]);box(pivot,[.18,.16,.18],skin,[side*.03,-.91,.10]);return pivot;};
+  const leftArm=makeArm(-1),rightArm=makeArm(1);
+  const cap=creatorCap(logo);cap.position.set(0,.48,-.01);cap.visible=false;head.add(cap);
+  const jacket=new THREE.Group();jacket.visible=false;const green=mat("#234d3d",.82),edge=mat("#d7e8ad",.66);
+  box(jacket,[.86,1.18,.62],green,[0,2.05,-.045]);box(jacket,[.29,.86,.40],green,[-.55,2.18,-.015]);box(jacket,[.29,.86,.40],green,[.55,2.18,-.015]);box(jacket,[.035,.96,.025],edge,[0,2.03,.273],false);logoPatch(jacket,logo,.34,.13,[0,2.18,.284]);root.add(jacket);
+  return {root,head,leftArm,rightArm,cap,jacket};
+}
+function createAudienceMember(stage:THREE.Group,row:number,col:number,index:number):AudienceRig{
+  const child=(row===0&&(col===1||col===4))||(row===1&&col===5),woman=index%3===1||index%7===3;
+  const scale=child?.68:[.86,.91,.88,.94][index%4],x=-6.1+col*2.02+(row%2)*.30,z=4.6+row*2.25;
+  const root=new THREE.Group();root.position.set(x,-2.02,z);root.rotation.y=Math.PI+((index%5)-2)*.035;root.scale.setScalar(scale);stage.add(root);
+  const seat=mat(index%2?"#354044":"#46504f",.9);box(root,[1.38,.18,.76],seat,[0,.40,0],false);box(root,[1.38,.76,.13],seat,[0,.83,-.28],false);
+  const skins=["#bd8668","#d9a27f","#8f624b","#e0b18e","#a96f52","#efc3a0"],shirts=["#547e79","#9b765c","#657b9d","#8b6c8f","#8e8b65","#42665a","#aa624e","#b5a06d"],hairs=["#30251f","#514037","#23272b","#b4a08a","#6b3f2d","#27242b"];
+  const skin=mat(skins[index%skins.length],.9),clothes=mat(shirts[(index*3+row)%shirts.length],.94),hair=mat(hairs[(index*5+col)%hairs.length],.98),shoulder=woman?.66:.74;
+  box(root,[shoulder,.78,.44],clothes,[0,1.10,.10]);box(root,[.52,.18,.48],mat("#42474a",.94),[0,.62,.07]);
+  for(const side of [-1,1]){box(root,[.23,.48,.36],mat("#30363a",.9),[side*.20,.34,.20]);box(root,[.25,.14,.42],mat("#252a2d",.7),[side*.20,.10,.29]);}
+  const head=new THREE.Group();head.position.set(0,1.78,.13);root.add(head);const hw=child?.40:.48;
+  box(head,[hw,child?.46:.54,.43],skin,[0,0,0]);box(head,[hw+.055,.17,.46],hair,[0,.22,-.015]);
+  if(woman){box(head,[.14,.46,.30],hair,[-hw*.42,-.08,-.20]);box(head,[.14,.46,.30],hair,[hw*.42,-.08,-.20]);if(index%2===0)box(head,[.22,.26,.27],hair,[.15,-.08,-.37]);}
+  else{box(head,[.15,.25,.25],hair,[-hw*.38,.16,.12]);if(index%4===0)box(head,[.19,.12,.18],hair,[.18,.29,.05]);}
+  for(const side of [-1,1]){box(head,[.075,.06,.018],mat("#f8eee1",.52),[side*hw*.20,.02,.222],false);box(head,[.028,.048,.012],mat("#27211e",.62),[side*hw*.20,.02,.236],false);}
+  box(head,[.10,.035,.035],mat("#9d6458",.72),[0,-.15,.235],false);
+  const leftArm=new THREE.Group();leftArm.position.set(-shoulder*.56,1.43,.10);root.add(leftArm);
+  const rightArm=new THREE.Group();rightArm.position.set(shoulder*.56,1.43,.10);root.add(rightArm);
+  for(const [arm,side] of [[leftArm,-1],[rightArm,1]] as Array<[THREE.Group,number]>){box(arm,[.18,.43,.18],clothes,[side*.025,-.20,0]);box(arm,[.15,.37,.15],skin,[side*.03,-.57,.035]);box(arm,[.15,.14,.16],skin,[side*.03,-.82,.06]);}
+  return {root,head,leftArm,rightArm,phase:index*.83,baseY:-2.02,child};
+}
+function animateAudience(audience:AudienceRig[],time:number,applauding:boolean){
+  audience.forEach((person,index)=>{const phase=person.phase,idle=Math.sin(time*(person.child?1.25:.78)+phase);person.root.position.y=person.baseY+idle*(person.child?.018:.009);person.root.rotation.z=Math.sin(time*.55+phase)*.008;person.head.rotation.y=Math.sin(time*.72+phase)*.10+(index%6===0?.08:0);person.head.rotation.x=Math.sin(time*.53+phase)*.035;const clap=Math.sin(time*11.5+phase)*.12,active=applauding&&index%5!==2;person.leftArm.rotation.z=active?-.72-clap:-.045-Math.sin(time*.9+phase)*.035;person.rightArm.rotation.z=active?.72+clap:.045+Math.sin(time*.88+phase)*.035;person.leftArm.rotation.x=active?-.10:Math.sin(time*.8+phase)*.025;person.rightArm.rotation.x=active?-.10:Math.sin(time*.82+phase+.7)*.025;});
+}
+function animateWinner(winner:WinnerRig,time:number,awarded:boolean){
+  winner.root.position.y=-1.92+Math.sin(time*.8)*.006;winner.head.rotation.y=Math.sin(time*.5)*.035;winner.leftArm.rotation.z=awarded?-.05+Math.sin(time*1.2)*.025:-.28;winner.rightArm.rotation.z=awarded?.05+Math.sin(time*1.15+.8)*.025:.28;
+}
+
 function buildEventSet(): EventSet {
   const scene = new THREE.Scene(); scene.background = new THREE.Color("#0c121a");
   const entry = new THREE.Group(); scene.add(entry);
@@ -183,6 +224,29 @@ function buildEventSet(): EventSet {
     for (let y = 0; y < 4; y++) box(stage, [.82, .10, .04], bars, [x, .75 + y * .62, -7.57], false);
     panel.userData.decorative = true;
   }
+  // Expanded event truss, speaker towers and front steps give the stage a fuller live-show silhouette.
+  const trussMetal = mat("#303b3b", .42, .55);
+  rod(stage, new THREE.Vector3(-7.55, 6.65, -7.45), new THREE.Vector3(7.55, 6.65, -7.45), .12, trussMetal);
+  rod(stage, new THREE.Vector3(-7.55, -1.65, -7.45), new THREE.Vector3(-7.55, 6.65, -7.45), .12, trussMetal);
+  rod(stage, new THREE.Vector3(7.55, -1.65, -7.45), new THREE.Vector3(7.55, 6.65, -7.45), .12, trussMetal);
+  for (let i = 0; i < 9; i++) {
+    const x = -6.8 + i * 1.7;
+    box(stage, [.48, .25, .34], mat("#222a2b", .42, .5), [x, 6.38, -7.25], false);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(.105, 16), new THREE.MeshBasicMaterial({color:i%2?"#f6d99b":"#b8e7e3",toneMapped:false}));
+    lens.position.set(x, 6.18, -6.975); stage.add(lens);
+  }
+  for (const x of [-7.35, 7.35]) {
+    const speaker = new THREE.Group(); speaker.position.set(x, -1.86, -1.35); stage.add(speaker);
+    box(speaker, [.72, 2.75, .62], mat("#141a1c", .58), [0, 1.36, 0], false);
+    for (const y of [.65, 1.35, 2.02]) {
+      const cone = new THREE.Mesh(new THREE.CircleGeometry(.19, 18), mat("#515b5b", .52, .28));
+      cone.position.set(0, y, .32); speaker.add(cone);
+    }
+  }
+  for (let step = 0; step < 3; step++) {
+    box(stage, [4.2, .18, .58], mat(step % 2 ? "#2a493e" : "#b7955c", .62, .12),[0,-1.86-step*.16,1.08+step*.48],false);
+  }
+
   // Stage floor strips and restrained warm/cyan practicals.
   for (let i = 0; i < 11; i++) {
     const x = -7.0 + i * 1.4;
@@ -197,47 +261,37 @@ function buildEventSet(): EventSet {
   const micHead = new THREE.Mesh(new THREE.SphereGeometry(.095, 12, 10), mat("#687477", .38, .48));
   micHead.position.set(0, .68, 0); mic.add(micHead);
 
-  // Anonymous audience seated in staggered rows; no extra has dialogue or a named identity.
-  const audienceColors = ["#547e79","#9b765c","#657b9d","#8b6c8f","#8e8b65","#42665a"];
-  const seatMat = mat("#2b3439", .82), skinMats = ["#bd8668","#d9a27f","#8f624b","#e0b18e"].map(c => mat(c, .9));
+  // Diverse audience: adults, women, men and children with distinct silhouettes and idle motion.
+  const audience: AudienceRig[] = [];
+  let audienceIndex = 0;
   for (let row = 0; row < 3; row++) {
-    const z = 4.0 + row * 2.45;
     for (let col = 0; col < 7; col++) {
-      const x = -6.3 + col * 2.1 + (row % 2) * .42;
-      const seat = new THREE.Group(); seat.position.set(x, -2.02, z); stage.add(seat);
-      box(seat, [1.40, .18, .74], seatMat, [0, .40, 0], false);
-      box(seat, [1.40, .78, .12], seatMat, [0, .84, -.28], false);
-      const torsoMat = mat(audienceColors[(row * 7 + col) % audienceColors.length], .94);
-      box(seat, [.62, .75, .42], torsoMat, [0, 1.08, .12], false);
-      box(seat, [.48, .50, .48], skinMats[(row + col) % skinMats.length], [0, 1.72, .16], false);
-      const hairMat = mat(["#30251f","#514037","#23272b","#b4a08a"][(row * 3 + col) % 4], .98);
-      box(seat, [.52, .20, .50], hairMat, [0, 1.96, .12], false);
+      audience.push(createAudienceMember(stage, row, col, audienceIndex));
+      audienceIndex++;
     }
   }
-
-  // Five creators in their approved T2E3 clothes, with the green branded caps from T2E2.
+  // Five creators retain their approved rigs. Martina and Valentina wear sleeveless tank tops.
   const creatorNames: DinnerSpeaker[] = ["bruno","martina","tomas","valentina","ernesto"];
-  const positions: Array<[number, number]> = [[-3.7,-2.45],[-1.85,-2.45],[0,-2.45],[1.85,-2.45],[3.7,-2.45]];
+  const positions: Array<[number, number]> = [[-2.65,-2.45],[-1.33,-2.45],[0,-2.45],[1.33,-2.45],[2.65,-2.45]];
   const actors: EventActor[] = creatorNames.map((name,index) => {
-    const [x,z] = positions[index];
-    const actor = createDiner(name, x, z, 0, false, true, false, false, false, true);
-    actor.root.scale.setScalar(.80); stage.add(actor.root);
-    const cap = creatorCap(logo); cap.position.set(0, .47, -.02); actor.head.add(cap);
+    const [x,z] = positions[index],sleeveless=name==="martina"||name==="valentina";
+    const actor=createDiner(name,x,z,0,false,true,false,false,false,true,sleeveless);
+    actor.root.scale.setScalar(.80);stage.add(actor.root);
+    const cap=creatorCap(logo);cap.position.set(0,.47,-.02);actor.head.add(cap);
     return actor;
   });
-  const mora = makeStandingMora(-5.65, -3.1); mora.root.scale.setScalar(.80); stage.add(mora.root); actors.push(mora);
-  // A small anonymous volunteer stands beside the game pedestal.
-  const volunteer = new THREE.Group(); volunteer.position.set(5.65, -1.92, -4.25); stage.add(volunteer);
-  box(volunteer, [.62, 1.0, .46], mat("#547d9e", .88), [0, 1.75, 0]);
-  box(volunteer, [.52, .58, .52], mat("#c99473", .9), [0, 2.55, .02]);
-  box(volunteer, [.58, .18, .56], mat("#3b2922", .96), [0, 2.87, -.04]);
-  const gamePodium = new THREE.Group(); gamePodium.position.set(5.0, -2.03, -3.8); stage.add(gamePodium);
-  box(gamePodium, [1.5, 1.12, 1.12], mat("#23483b", .72), [0, .56, 0]);
-  box(gamePodium, [1.60, .10, 1.20], mat("#d2b16e", .4, .3), [0, 1.14, 0]);
-  const genericPack = new THREE.Group(); genericPack.position.set(0, 1.78, .1); gamePodium.add(genericPack);
-  box(genericPack, [.64, .84, .14], mat("#eee1c5", .78), [0, .40, 0]);
-  box(genericPack, [.64, .10, .15], mat("#4b7659", .72), [0, .78, .005]);
-  box(genericPack, [.42, .07, .02], mat("#8c765b", .76), [0, .44, .081], false);
+  const mora=makeStandingMora(-3.75,-3.05);mora.root.scale.setScalar(.80);stage.add(mora.root);actors.push(mora);
+  // Public winner receives the official green cap and branded jacket in the opening shot.
+  const winner=makeWinner(-5.15,-4.15,logo);winner.root.scale.setScalar(.82);stage.add(winner.root);
+  const prizeDisplay=new THREE.Group();prizeDisplay.position.set(-6.55,-2.02,-4.35);stage.add(prizeDisplay);
+  box(prizeDisplay,[1.15,1.04,.92],mat("#17382c",.62),[0,.52,0]);
+  box(prizeDisplay,[1.23,.10,1.0],mat("#d2b16e",.38,.3),[0,1.08,0]);
+  logoPatch(prizeDisplay,logo,.72,.22,[0,.62,.468]);
+  const foldedJacket=new THREE.Group();foldedJacket.position.set(0,1.20,0);prizeDisplay.add(foldedJacket);
+  box(foldedJacket,[.82,.18,.54],mat("#234d3d",.82),[0,.08,0]);
+  box(foldedJacket,[.24,.14,.24],mat("#2c614b",.82),[-.26,.22,.02]);
+  box(foldedJacket,[.24,.14,.24],mat("#2c614b",.82),[.26,.22,.02]);
+  const prizeCap=creatorCap(logo);prizeCap.position.set(0,.30,.08);foldedJacket.add(prizeCap);
 
   const lights: THREE.SpotLight[] = [];
   for (const [x, color] of [[-5.2,0xffd18b],[-1.8,0xc0e5e5],[1.8,0xd9e8bd],[5.2,0xffd18b]] as Array<[number,number]>) {
@@ -250,7 +304,7 @@ function buildEventSet(): EventSet {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), mat("#111b20", .94));
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, -2.18, 5.5); stage.add(floor);
   entry.visible = true; stage.visible = false;
-  return { scene, entry, stage, actors, lights, logo };
+  return { scene, entry, stage, actors, audience, winner, prizeDisplay, lights, logo };
 }
 
 function actorByName(actors: EventActor[], name: BlackoutSpeaker) {
@@ -274,11 +328,13 @@ function animateActors(actors: EventActor[], cue: BlackoutCue | undefined, time:
     actor.root.position.y = -1.92 + Math.sin(time*.72+phase)*.0035;
   });
 }
-function frameEventCamera(camera: THREE.PerspectiveCamera, actor: EventActor | undefined, group: boolean, exterior: boolean) {
+function frameEventCamera(camera: THREE.PerspectiveCamera, actor: EventActor | undefined, group: boolean, exterior: boolean, winnerShot = false) {
   if (exterior) {
     camera.position.set(0, 3.8, 15.6); camera.lookAt(0, 2.2, -7.2); camera.fov = 55;
+  } else if (winnerShot) {
+    camera.position.set(-4.75, 3.35, 6.45); camera.lookAt(-4.65, 1.28, -4.05); camera.fov = 46;
   } else if (group || !actor) {
-    camera.position.set(.1, 4.65, 18.4); camera.lookAt(0, 1.65, -2.55); camera.fov = 58;
+    camera.position.set(-.25, 5.25, 19.2); camera.lookAt(-.25, 1.48, -1.95); camera.fov = 61;
   } else {
     camera.position.set(actor.x * .72, 2.9, actor.z + 7.4);
     camera.lookAt(actor.x, 1.22, actor.z); camera.fov = 37;
@@ -299,15 +355,6 @@ function drawEventBranding(ctx: CanvasRenderingContext2D, pkg: EventPackage, tim
     ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.505);
     ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(25*scale)+"px Arial";
     ctx.fillText("CAPÍTULO 4 · EL EVENTO",pkg.width/2,pkg.height*.595);
-    ctx.restore();
-  }
-  if (time >= pkg.countdownStart && time <= pkg.countdownStart + pkg.countdownDurationSeconds) {
-    const remaining = Math.max(0,Math.ceil(pkg.countdownDurationSeconds-(time-pkg.countdownStart)));
-    const x=pkg.width*.79,y=pkg.height*.095,w=pkg.width*.14,h=pkg.height*.075;
-    ctx.save();ctx.fillStyle="rgba(8,24,19,.88)";ctx.fillRect(x-w/2,y-h/2,w,h);
-    ctx.strokeStyle="#d7e8ad";ctx.lineWidth=2*scale;ctx.strokeRect(x-w/2,y-h/2,w,h);
-    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fffaf0";
-    ctx.font="900 "+Math.round(42*scale)+"px Arial";ctx.fillText(String(remaining),x,y);
     ctx.restore();
   }
   if (time >= pkg.endCardStart) {
@@ -340,9 +387,8 @@ export async function renderEntrePartidasEventToMP4(
   if (pkg.width !== 720 || pkg.height !== 1280 || pkg.fps !== 30)
     throw new Error("T2E4 requiere 720×1280 a 30 FPS.");
   if (!pkg.dialogue.length || pkg.durationSeconds <= 0 ||
-      pkg.dialogue.some(cue => cue.end <= cue.start) ||
-      !Number.isFinite(pkg.countdownStart) || pkg.countdownDurationSeconds !== 15)
-    throw new Error("El capítulo necesita diálogos, duración y contador válidos.");
+      pkg.dialogue.some(cue => cue.end <= cue.start))
+    throw new Error("El capítulo necesita diálogos y una duración válida.");
 
   const format = new Mp4OutputFormat({ fastStart: "in-memory" });
   const quality = new Quality({ bitrate: 6_500_000 });
@@ -363,6 +409,7 @@ export async function renderEntrePartidasEventToMP4(
   const video=new CanvasSource(canvas,{codec,quality});output.addVideoTrack(video,{frameRate:pkg.fps});
   output.setMetadataTags({title:pkg.title,artist:"Ingredora — Entre Partidas",date:new Date(pkg.createdAt)});
   const totalFrames=Math.round(pkg.durationSeconds*pkg.fps),storyStart=pkg.dialogue[0].start;
+  const awardCue=pkg.dialogue.find(item=>item.id==="01-mora-premio");
   let started=false,previous="";
   try {
     await output.start();started=true;
@@ -379,14 +426,18 @@ export async function renderEntrePartidasEventToMP4(
         set.actors.forEach(actor=>{actor.root.visible=true;});
       }
       animateActors(set.actors,cue??held,time);
-      const subject=cue?actorByName(set.actors,cue.speaker):undefined;
-      frameEventCamera(desired,subject,shot==="group"||shot==="wide",exterior);
-      const shotId=exterior?"entry":(shot==="group"||shot==="wide"?"group":shot);
+      const awarded=awardCue?time>=awardCue.end:false;
+      set.prizeDisplay.visible=!awarded;set.winner.cap.visible=awarded;set.winner.jacket.visible=awarded;
+      animateWinner(set.winner,time,awarded);
+      const applauding=Boolean(awardCue&&time>=awardCue.start&&time<awardCue.end+2.2);
+      animateAudience(set.audience,time,applauding);
+      const winnerShot=shot==="winner";
+      const subject=cue&&!winnerShot?actorByName(set.actors,cue.speaker):undefined;
+      frameEventCamera(desired,subject,shot==="group"||shot==="wide",exterior,winnerShot);
+      const shotId=exterior?"entry":winnerShot?"winner":(cue?.shot??held?.shot??shot);
+      // Hard cut to the next speaker. Do not zoom out or interpolate the camera between characters.
       if(shotId!==previous||frame===0){
         camera.position.copy(desired.position);camera.quaternion.copy(desired.quaternion);camera.fov=desired.fov;previous=shotId;
-      }else{
-        camera.position.lerp(desired.position,.12);camera.quaternion.slerp(desired.quaternion,.12);
-        camera.fov=THREE.MathUtils.lerp(camera.fov,desired.fov,.12);
       }
       camera.updateProjectionMatrix();
       renderer.render(set.scene,camera);

@@ -24,7 +24,7 @@ const texture=(draw:(ctx:CanvasRenderingContext2D,w:number,h:number)=>void,w=512
   draw(ctx,w,h);const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;return map;
 };
 
-export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,includeChair=true,standing=false,groundSeated=false,rooftopMartina=false,busStopValentina=false,articulatedStanding=false):DinerRig{
+export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,includeChair=true,standing=false,groundSeated=false,rooftopMartina=false,busStopValentina=false,articulatedStanding=false,sleevelessTop=false):DinerRig{
   const root=new THREE.Group();root.position.set(x,groundSeated?-2.08:-1.92,z);root.rotation.y=turn;
   const skinColors:Record<DinnerSpeaker,string>={bruno:"#c98e6e",martina:"#d6a080",tomas:"#e1b18e",valentina:"#dfaa8b",ernesto:"#c99a79"};
   const hairColors:Record<DinnerSpeaker,string>={bruno:"#30241f",martina:"#30201c",tomas:"#4b3328",valentina:"#211b1a",ernesto:"#8b8a82"};
@@ -41,23 +41,24 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
   }
   // Bruno's standing pose is a complete body; the seated silhouettes remain unchanged for the four diners.
   if(standing){
-    if(name==="martina"&&rooftopMartina){
+    if(name==="martina"&&(rooftopMartina||sleevelessTop)){
       box(root,[.76,1.12,.52],shirt,[0,2.05,-.04]);
       box(root,[.105,.31,.52],shirt,[-.205,2.62,-.04]);
       box(root,[.105,.31,.52],shirt,[.205,2.62,-.04]);
       box(root,[.78,.38,.55],pants,[0,1.27,.02]);
-      for(const side of [-1,1]){
+      if(!articulatedStanding)for(const side of [-1,1]){
         box(root,[.29,.68,.39],skin,[side*.195,.69,.045]);
         box(root,[.26,.49,.35],skin,[side*.195,.16,.035]);
         box(root,[.31,.18,.46],shoes,[side*.195,-.12,.14]);
       }
-    }else if(name==="valentina"&&busStopValentina){
+    }else if(name==="valentina"&&(busStopValentina||sleevelessTop)){
       // Valentina: narrow sleeveless top, uncovered shoulders, short denim shorts and slim legs.
       box(root,[.70,1.08,.48],shirt,[0,2.02,-.035]);
       box(root,[.095,.29,.48],shirt,[-.185,2.65,-.035]);
       box(root,[.095,.29,.48],shirt,[.185,2.65,-.035]);
-      box(root,[.73,.36,.52],shorts,[0,1.29,.025]);
-      box(root,[.75,.065,.535],shorts,[0,1.465,.025]);
+      const lowerGarment=busStopValentina?shorts:pants;
+      box(root,[.73,.36,.52],lowerGarment,[0,1.29,.025]);
+      box(root,[.75,.065,.535],lowerGarment,[0,1.465,.025]);
     }else{
       box(root,[1.04,1.32,.58],shirt,[0,2.08,-.04]);
       box(root,[.90,.62,.60],pants,[0,1.17,.015]);
@@ -151,8 +152,8 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
   const mouth=box(head,[.16,.026,.02],mat("#713b37"),[0,-.25,.36],false);
   const makeArm=(side:number)=>{
     const pivot=new THREE.Group();
-    const bareShoulders=standing&&((name==="martina"&&rooftopMartina)||(name==="valentina"&&busStopValentina));
-    pivot.position.set(side*(name==="valentina"&&busStopValentina ? .37 : name==="martina"&&rooftopMartina ? .40 : standing ? .48 : .52),standing?2.44:(groundSeated?1.82:2.54),.02);root.add(pivot);
+    const bareShoulders=standing&&(sleevelessTop||(name==="martina"&&rooftopMartina)||(name==="valentina"&&busStopValentina));
+    pivot.position.set(side*(name==="valentina"&&(busStopValentina||sleevelessTop) ? .37 : name==="martina"&&(rooftopMartina||sleevelessTop) ? .40 : standing ? .48 : .52),standing?2.44:(groundSeated?1.82:2.54),.02);root.add(pivot);
     if(bareShoulders){
       // Bare, narrower arms keep the tank-top shoulders visibly uncovered.
       box(pivot,[.23,.54,.25],skin,[side*.025,-.07,.02]);

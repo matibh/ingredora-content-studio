@@ -104,7 +104,7 @@ jobs:
       - name: Extract visual QA frames
         run: |
           mkdir -p /tmp/t2e4-qa-frames
-          for timestamp in 1.2 8 25 45 65 85 105 125 145; do
+          for timestamp in 1.2 8 16 26 38 50 62 74 86 98; do
             ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i /tmp/ingredora-entre-partidas-t2e04-el-evento.mp4 -frames:v 1 "/tmp/t2e4-qa-frames/frame-$timestamp.jpg" || true
           done
           test "$(find /tmp/t2e4-qa-frames -type f -size +5k | wc -l)" -ge 5
