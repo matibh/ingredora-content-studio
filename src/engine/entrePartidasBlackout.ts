@@ -102,6 +102,18 @@ function makeMora(x: number, z: number, turn: number): MoraRig {
   const dressShade = mat("#5d2e78", .78);
   const shoe = mat("#2a2630", .62);
   const gold = mat("#d7ad55", .42, .55);
+  // Mora has the same visible dining chair as the other five characters.
+  // Her seated pose already matches the shared chair seat height; build the chair
+  // as part of her rig so it stays aligned in both T2E2 and T2E3.
+  const chairWood = mat("#6e5038", .58);
+  const chairFabric = mat("#7d6550", .95);
+  box(root, [.96, 1.58, .16], chairWood, [0, 1.40, -.72]);
+  box(root, [.82, 1.35, .08], chairFabric, [0, 1.43, -.615]);
+  box(root, [1.02, .16, .96], chairWood, [0, .78, -.12]);
+  for (const side of [-1, 1]) {
+    box(root, [.10, .90, .10], chairWood, [side * .41, .32, -.43]);
+    box(root, [.10, .90, .10], chairWood, [side * .41, .32, .25]);
+  }
   const face = new THREE.Group();
   face.position.set(0, 3.02, .02);
   root.add(face);
