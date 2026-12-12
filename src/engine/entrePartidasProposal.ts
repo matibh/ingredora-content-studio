@@ -25,7 +25,7 @@ export type ProposalProgress = { frame: number; totalFrames: number; percent: nu
 type Extras = {
   merch: THREE.Group;
   tripod: THREE.Group;
-  caps: THREE.Group[];
+  caps: Array<{ cap: THREE.Group; badge: THREE.Group }>;
   revealAt: number;
   capsAt: number;
   recordingAt: number;
@@ -136,7 +136,7 @@ function makeExtras(set: BlackoutSet, pkg: ProposalPackage): Extras {
   box(mount, [.12, .026, .018], mat("#e34e4b", .38), [0, .29, .052], false);
 
   // Las cinco personas creadoras incorporan la gorra; Mora mantiene su vestuario.
-  const caps: THREE.Group[] = [];
+  const caps: Array<{ cap: THREE.Group; badge: THREE.Group }> = [];
   for (const actor of set.actors) {
     if (actor.name === "mora") continue;
     const cap = creatorCap(logo, .92); cap.visible = false; cap.position.set(0, .52, -.005); actor.head.add(cap);
@@ -145,7 +145,7 @@ function makeExtras(set: BlackoutSet, pkg: ProposalPackage): Extras {
       map: logo, side: THREE.DoubleSide, toneMapped: false,
     }));
     patch.position.set(0, 2.12, .305); badge.add(patch); actor.root.add(badge);
-    const combined = new THREE.Group(); combined.add(cap, badge); caps.push(combined);
+    caps.push({ cap, badge });
   }
   const merchCue = pkg.dialogue.find(cue => cue.id === "27-mora-merch");
   const capCue = pkg.dialogue.find(cue => cue.id === "28-bruno-gorra");
@@ -251,8 +251,7 @@ export async function renderEntrePartidasProposalToMP4(
         const eased = t * t * (3 - 2 * t); extras.merch.scale.set(1, .94 + eased * .06, 1);
       }
       extras.tripod.visible = time >= extras.recordingAt;
-      extras.caps.forEach((combined, index) => {
-        const cap = combined.children[0], badge = combined.children[1];
+      extras.caps.forEach(({ cap, badge }, index) => {
         const t = Math.max(0, Math.min(1, (time - extras.capsAt) / .42));
         cap.visible = t > 0; badge.visible = t > 0;
         if (cap.visible) cap.position.y = .52 + (1 - t * t * (3 - 2 * t)) * .14 + Math.sin(time * 5 + index) * .006;
