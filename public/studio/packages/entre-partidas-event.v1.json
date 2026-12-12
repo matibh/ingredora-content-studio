@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "entre-partidas-event-1.0.0",
+  "id": "ingredora-entre-partidas-t2e04-el-evento",
+  "title": "Entre Partidas — T2E4: El evento",
+  "chapterNumber": 4,
+  "chapterTitle": "El evento",
+  "outputFileName": "ingredora-entre-partidas-t2e04-el-evento.mp4",
+  "createdAt": "2026-12-12T00:00:00Z",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "durationSeconds": 0,
+  "endCardStart": 0,
+  "seasonNumber": 2,
+  "countdown": { "cueId": "19-mora-ya", "seconds": 15 },
+  "dialogue": [],
+  "voiceoverUrl": "studio/audio/entre-partidas/event-04/voice-track.mp3",
+  "wordTimingsUrl": "studio/audio/entre-partidas/event-04/word-timings.json",
+  "voiceStems": {
+    "bruno": "studio/audio/entre-partidas/event-04/stems/bruno.mp3",
+    "martina": "studio/audio/entre-partidas/event-04/stems/martina.mp3",
+    "tomas": "studio/audio/entre-partidas/event-04/stems/tomas.mp3",
+    "valentina": "studio/audio/entre-partidas/event-04/stems/valentina.mp3",
+    "ernesto": "studio/audio/entre-partidas/event-04/stems/ernesto.mp3",
+    "mora": "studio/audio/entre-partidas/event-04/stems/mora.mp3"
+  },
+  "voiceCast": {
+    "bruno": { "voice": "es-AR-TomasNeural", "rate": "+7%", "pitch": "+4Hz", "volume": "+7%" },
+    "martina": { "voice": "es-AR-ElenaNeural", "rate": "-3%", "pitch": "-2Hz", "volume": "+5%" },
+    "tomas": { "voice": "es-UY-MateoNeural", "rate": "+9%", "pitch": "+7Hz", "volume": "+5%" },
+    "valentina": { "voice": "es-UY-ValentinaNeural", "rate": "-5%", "pitch": "-1Hz", "volume": "+5%" },
+    "ernesto": { "voice": "es-CL-LorenzoNeural", "rate": "-12%", "pitch": "-6Hz", "volume": "+6%" },
+    "mora": { "voice": "es-CL-CatalinaNeural", "rate": "-2%", "pitch": "+0Hz", "volume": "+5%" }
+  },
+  "productionNotes": {
+    "set": "New low-poly event hall with stage, LED screen, podium and audience; do not alter the approved T2 apartment",
+    "wardrobe": "Five creators retain their green Ingredora caps and T2E3 outfits; Mora keeps her violet dress",
+    "render": "Native MP4, 720x1280 at 30fps; no WebM intermediate",
+    "gameplay": "One 15-second ingredient-discovery round; no fabricated ingredients, scores or winners",
+    "budget": "USD 0; free Edge TTS and open-source tooling"
+  }
+}
