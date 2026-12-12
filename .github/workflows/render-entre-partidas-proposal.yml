@@ -56,6 +56,8 @@ jobs:
         run: |
           python -m venv /tmp/entre-partidas-proposal
           /tmp/entre-partidas-proposal/bin/python -m pip install --disable-pip-version-check --no-cache-dir edge-tts pydub
+      - name: Validate split audio generator syntax
+        run: python -m py_compile scripts/generate-entre-partidas-proposal-audio.py
       - name: Reuse original season-one chapter 4 opening music
         env:
           GH_TOKEN: ${{ github.token }}
