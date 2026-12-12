@@ -10,7 +10,6 @@ on:
       - "render-event.html"
       - "scripts/render-event.mjs"
       - "scripts/generate-entre-partidas-event-audio.py"
-      - "public/studio/packages/entre-partidas-event.v1.json"
       - ".github/workflows/render-entre-partidas-event.yml"
   workflow_dispatch:
 permissions:
