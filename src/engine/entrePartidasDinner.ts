@@ -113,7 +113,17 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     // Original seated silhouettes from Chapter 2.
     if(name==="bruno"){box(root,[1.04,1.34,.58],shirt,[0,2.08,-.04]);box(root,[.22,.16,.035],mat("#a95637"),[0,1.42,.262],false);}
     else if(name==="ernesto"){box(root,[1.08,1.28,.62],shirt,[0,2.05,-.04]);box(root,[.05,.80,.035],mat("#d3c7a9"),[0,2.10,.284],false);box(root,[.10,.38,.04],mat("#d3c7a9"),[0,1.80,.29],false);}
-    else{box(root,[.94,1.28,.54],shirt,[0,2.05,-.04]);if(name==="martina")box(root,[.14,.80,.035],mat("#e5c3a7"),[0,2.12,.278],false);else if(name==="valentina")box(root,[.09,.64,.035],mat("#d6d7d0"),[0,2.10,.278],false);else{box(root,[.08,.92,.035],mat("#d9d3c4"),[0,2.08,.278],false);box(root,[.44,.10,.04],mat("#d9d3c4"),[0,2.48,.30],false);}}
+    else{
+      const femaleSleeveless=sleevelessTop&&(name==="martina"||name==="valentina");
+      box(root,[femaleSleeveless?.76:.94,1.28,.54],shirt,[0,2.05,-.04]);
+      if(femaleSleeveless){
+        box(root,[.105,.26,.52],shirt,[-.205,2.62,-.04]);
+        box(root,[.105,.26,.52],shirt,[.205,2.62,-.04]);
+      }
+      if(name==="martina")box(root,[.14,.80,.035],mat("#e5c3a7"),[0,2.12,.278],false);
+      else if(name==="valentina")box(root,[.09,.64,.035],mat("#d6d7d0"),[0,2.10,.278],false);
+      else{box(root,[.08,.92,.035],mat("#d9d3c4"),[0,2.08,.278],false);box(root,[.44,.10,.04],mat("#d9d3c4"),[0,2.48,.30],false);}
+    }
     box(root,[.64,.42,.54],pants,[0,1.32,.16]);
     for(const side of [-1,1]){const thigh=box(root,[.38,.42,.88],pants,[side*.25,.93,.53]);thigh.rotation.x=-.09;box(root,[.38,.18,.75],shoes,[side*.25,.73,1.02]);}
   }
@@ -152,7 +162,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
   const mouth=box(head,[.16,.026,.02],mat("#713b37"),[0,-.25,.36],false);
   const makeArm=(side:number)=>{
     const pivot=new THREE.Group();
-    const bareShoulders=standing&&(sleevelessTop||(name==="martina"&&rooftopMartina)||(name==="valentina"&&busStopValentina));
+    const bareShoulders=sleevelessTop||(standing&&((name==="martina"&&rooftopMartina)||(name==="valentina"&&busStopValentina)));
     pivot.position.set(side*(name==="valentina"&&(busStopValentina||sleevelessTop) ? .37 : name==="martina"&&(rooftopMartina||sleevelessTop) ? .40 : standing ? .48 : .52),standing?2.44:(groundSeated?1.82:2.54),.02);root.add(pivot);
     if(bareShoulders){
       // Bare, narrower arms keep the tank-top shoulders visibly uncovered.

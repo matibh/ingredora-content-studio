@@ -69,6 +69,26 @@ function logoTexture() {
   const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   return map;
 }
+function sunnyWindowTexture() {
+  const canvas = document.createElement("canvas"); canvas.width = 800; canvas.height = 520;
+  const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("No se pudo crear el cielo de la ventana.");
+  const sky = ctx.createLinearGradient(0, 0, 0, 520);
+  sky.addColorStop(0, "#4aa9e6"); sky.addColorStop(.62, "#79c8f2"); sky.addColorStop(1, "#c1eaff");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, 800, 520);
+  const glow = ctx.createRadialGradient(640, 115, 12, 640, 115, 105);
+  glow.addColorStop(0, "rgba(255,250,210,.98)"); glow.addColorStop(.42, "rgba(255,239,170,.72)");
+  glow.addColorStop(1, "rgba(255,239,170,0)");
+  ctx.fillStyle = glow; ctx.fillRect(520, 0, 220, 230);
+  ctx.fillStyle = "#fff2b8"; ctx.beginPath(); ctx.arc(640, 115, 34, 0, Math.PI * 2); ctx.fill();
+  const cloud = (x: number, y: number, scale: number) => {
+    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.fillStyle = "rgba(255,255,255,.88)";
+    ctx.beginPath(); ctx.arc(0, 18, 35, Math.PI, 0); ctx.arc(39, 4, 43, Math.PI, 0);
+    ctx.arc(82, 20, 31, Math.PI, 0); ctx.lineTo(112, 43); ctx.lineTo(-35, 43); ctx.closePath(); ctx.fill(); ctx.restore();
+  };
+  cloud(120, 170, 1.0); cloud(440, 290, .72);
+  const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 8;
+  return texture;
+}
 function logoPatch(parent: THREE.Object3D, logo: THREE.Texture, w: number, h: number, pos: [number, number, number]) {
   const patch = new THREE.Group(); patch.position.set(...pos);
   patch.add(new THREE.Mesh(new THREE.PlaneGeometry(w, h),
@@ -197,7 +217,8 @@ function buildLoftSet(): LoftSet {
   // Oversized exposed structural beams and columns make the architecture unmistakably brutalist.
   for (const x of [-15, -7.5, 7.5, 15]) {
     box(stage, [1.05, 15.3, 1.05], concreteLight, [x, 5.55, -14.5], false);
-    box(stage, [1.05, 15.3, 1.05], concreteLight, [x, 5.55, 8.5], false);
+    // This front-left column blocked the Ingredora arcade from its dedicated camera angle.
+    if (x !== -7.5) box(stage, [1.05, 15.3, 1.05], concreteLight, [x, 5.55, 8.5], false);
   }
   for (const z of [-14.5, -6.8, 1.0, 8.5]) box(stage, [36, .95, .95], concreteLight, [0, 12.65, z], false);
   // Tall glazed wall and distant city skyline; the windows remain a dominant visual feature.
@@ -226,32 +247,32 @@ function buildLoftSet(): LoftSet {
   // Kitchen and dining zone: left side, visually open to the living room.
   const kitchenGreen = mat("#286c58", .58);
   const wood = mat("#9a6847", .5);
-  const stone = mat("#e2ded0", .33);
   for (let i = 0; i < 4; i++) {
     box(stage, [2.1, 2.4, .78], kitchenGreen, [-13.1 + i * 2.15, -.78, -8.5], false);
     box(stage, [2.12, .10, .82], wood, [-13.1 + i * 2.15, .48, -8.5], false);
   }
-  box(stage, [9.2, .24, 1.4], stone, [-10.0, .0, -3.8], false);
-  box(stage, [8.9, 1.22, 1.22], kitchenGreen, [-10.0, -.78, -3.8], false);
-  for (const x of [-13.1, -10.0, -6.9]) {
-    box(stage, [.72, .08, .78], mat("#e8e1d3", .48), [x, .18, -3.8], false);
-    box(stage, [.14, .65, .14], charcoal, [x, -.98, -3.8], false);
-  }
   const fridge = new THREE.Group(); fridge.position.set(-15.0, -2.0, -6.0); stage.add(fridge);
   box(fridge, [1.75, 4.3, 1.5], mat("#d6ddd8", .28, .22), [0, 2.15, 0], false);
   box(fridge, [.055, 1.7, .07], charcoal, [.73, 2.8, .79], false);
-  box(stage, [3.5, 2.5, .12], charcoal, [-10.0, 4.2, -10.3], false);
-  box(stage, [3.2, 2.25, .10], mat("#d6b96f", .4), [-10.0, 4.2, -10.20], false);
+  // Replace the yellow wall picture with a real window and a bright, sunny blue sky.
+  const sunnyWindow = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.42, 2.38),
+    new THREE.MeshBasicMaterial({ map: sunnyWindowTexture(), side: THREE.DoubleSide, toneMapped: false }),
+  );
+  sunnyWindow.position.set(-10.0, 4.2, -10.17); stage.add(sunnyWindow);
+  box(stage, [3.62, .085, .10], charcoal, [-10.0, 5.44, -10.08], false);
+  box(stage, [3.62, .085, .10], charcoal, [-10.0, 2.96, -10.08], false);
+  box(stage, [.085, 2.56, .10], charcoal, [-11.77, 4.2, -10.08], false);
+  box(stage, [.085, 2.56, .10], charcoal, [-8.23, 4.2, -10.08], false);
+  box(stage, [.055, 2.38, .075], charcoal, [-10.0, 4.2, -10.035], false);
 
   // Living zone with a generous sectional sofa, soft sculptural rug, coffee table and media wall.
   const sofaFabric = mat("#226e70", .91);
   const sofaDark = mat("#174c50", .86);
-  const sofaSeat = mat("#318387", .94);
   const rug = mat("#d4c89f", .98);
   box(stage, [12.2, .10, 7.2], rug, [0, -1.98, -.35], false);
   box(stage, [10.6, .82, 2.0], sofaDark, [0, -1.34, -1.75]);
   box(stage, [10.6, 2.85, .52], sofaFabric, [0, -.20, -2.72]);
-  box(stage, [10.1, .34, 1.72], sofaSeat, [0, -.82, -1.10]);
   box(stage, [1.0, 1.55, 2.0], sofaDark, [-5.0, -.96, -.85]);
   box(stage, [1.0, 1.55, 2.0], sofaDark, [5.0, -.96, -.85]);
   for (const [x, color] of [[-3.5, "#e47a50"], [-1.2, "#d9ab4c"], [1.2, "#9dbb79"], [3.5, "#e47a50"]] as Array<[number,string]>) {
@@ -263,13 +284,8 @@ function buildLoftSet(): LoftSet {
   for (const x of [-2.1, 2.1]) box(stage, [.16, .72, .16], charcoal, [x, -1.52, 2.25], false);
   box(stage, [2.2, .10, 1.25], mat("#d5e2d5", .6), [-.55, -.88, 2.25], false);
   box(stage, [1.0, .10, .65], mat("#e1a34c", .72), [1.45, -.88, 2.25], false);
-  // Media wall and large television.
-  box(stage, [7.0, 5.3, .38], concreteDark, [0, 1.0, -8.8], false);
-  box(stage, [5.9, 3.35, .15], mat("#111c20", .22, .18), [0, 1.7, -8.54], false);
-  box(stage, [5.62, 3.05, .035], mat("#263b3c", .2, .14), [0, 1.7, -8.44], false);
-  box(stage, [2.0, .14, .6], wood, [0, -1.1, -8.25], false);
   // Tall plants, a low sculptural sideboard and one large wall artwork.
-  for (const [x,z] of [[-7.1,-2.0],[6.8,-5.4],[13.4,3.6]] as Array<[number,number]>) {
+  for (const [x,z] of [[-7.1,-2.0],[7.35,-5.4],[13.4,3.6]] as Array<[number,number]>) {
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(.55,.42,.78,14), mat("#c87a4e", .86));
     pot.position.set(x,-1.52,z); stage.add(pot);
     for (let leaf=0;leaf<7;leaf++) {
@@ -309,7 +325,6 @@ function buildLoftSet(): LoftSet {
   const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(8.1,6.7,.08),glass);
   frontGlass.position.set(10.5,1.78,-3.76); studioShell.add(frontGlass);
   for (const x of [7.2,10.5,13.8]) box(studioShell,[.10,6.7,.15],charcoal,[x,1.78,-3.68],false);
-  box(studioShell,[1.4,2.6,.16],charcoal,[8.9,1.2,-3.65],false);
   // Acoustic wall panels, studio floor line and logo, visible through the glass.
   for (let x=7.4;x<=13.8;x+=.75) box(studioShell,[.18,3.4,.16],mat(x%2?"#254b42":"#315a50",.92),[x,2.6,-14.92],false);
   box(studioShell,[5.3,3.4,.12],mat("#142e27",.72),[10.5,4.0,-14.78],false);
@@ -368,7 +383,7 @@ function buildLoftSet(): LoftSet {
   const names: DinnerSpeaker[] = ["bruno","martina","tomas","valentina","ernesto"];
   const spots: Array<[number,number]> = [[-4.2,2.8],[-2.1,2.8],[0,2.8],[2.1,2.8],[4.2,2.8]];
   names.forEach((name,index)=>{
-    const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,false);
+    const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.82);
     const cap=creatorCap(logo);cap.position.set(0,.47,-.02);actor.head.add(cap);
     stage.add(actor.root);actors.push(actor);
@@ -379,7 +394,7 @@ function buildLoftSet(): LoftSet {
   const sofaActors: DinerRig[]=[];
   names.forEach((name,index)=>{
     const x=-4.0+index*2.0;
-    const actor=createDiner(name,x,-.92,0,false,false);
+    const actor=createDiner(name,x,-.92,0,false,false,false,false,false,false,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.76);actor.root.visible=false;stage.add(actor.root);sofaActors.push(actor);
   });
 

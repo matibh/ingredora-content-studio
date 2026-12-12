@@ -65,9 +65,9 @@ RAW = [
 ("sofa-12-martina-turnos","martina","Por turnos. Una partida cada uno.","martina","bruno",.12,False),
 ("sofa-13-bruno-inauguro","bruno","Perfecto. Yo inauguro y después hacemos los turnos.","bruno","valentina",.12,False),
 ("sofa-14-valentina-no","valentina","¡No! ¡Eso no es por turnos!","valentina","bruno",.14,False),
-("sofa-15-ernesto-empece","ernesto","Muchachos, tranquilos. Ya empecé.","ernesto","bruno",.14,False),
+("sofa-15-ernesto-no-peleemos","ernesto","Muchachos, no peleemos el primer día. Mejor juego yo.","ernesto","bruno",.12,False),
 ("sofa-16-bruno-ernesto","bruno","¡ERNESTO!","bruno","ernesto",.10,False),
-("sofa-17-ernesto-inaugurar","ernesto","¿Qué? Había que inaugurarla.","ernesto","bruno",.16,False),
+("sofa-17-ernesto-ordenados","ernesto","¿Qué? Hay que ser ordenados.","ernesto","bruno",.14,False),
 ("sofa-18-valentina-duramos","valentina","Duramos un día.","valentina","martina",.24,True),
 ]
 

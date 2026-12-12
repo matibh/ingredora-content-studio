@@ -115,7 +115,7 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 
 ## 8. Capítulo 5 — «La mudanza» · nueva locación maestra
 
-**Estado:** guion y nueva locación brutalista preparados para render.
+**Estado:** guion y locación brutalista revisados; render actualizado pendiente de validación visual.
 
 - Los cinco protagonistas se mudan juntos a un departamento-loft brutalista enorme. Es su casa, no una oficina ni un espacio prestado.
 - Arquitectura obligatoria: hormigón visto, columnas y vigas expuestas, techos muy altos, ventanales enormes, piso continuo de concreto y amplias zonas vacías alrededor del mobiliario. No llenar el espacio ni reducirlo a un living convencional.
@@ -128,3 +128,13 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - El departamento anterior sigue preservado como una locación distinta; no modificarlo ni sustituirlo.
 - Narrativamente, la mudanza es alegre y el grupo está genuinamente contento. La primera discusión pequeña aparece al final por quién inaugura el arcade; Ernesto empieza a jugar y Valentina remata «Duramos un día».
 - Guion y storyboard: [EP-T2E05 — La mudanza](./episodes/12-la-mudanza.md).
+
+
+### Revisión visual y continuidad de vestuario
+
+- El living no lleva televisor gigante; el sofá mantiene sus almohadones decorativos, pero no el cojín claro independiente de la superficie de asiento.
+- El arcade debe quedar completamente despejado, sin la columna frontal que antes lo ocultaba.
+- El estudio conserva su cartel y equipamiento, sin el rectángulo negro opaco del frente; la planta interior se coloca un poco más hacia el centro para no atravesar el muro izquierdo.
+- La ventana interior muestra cielo celeste soleado; se elimina el panel/cuadro amarillo.
+- Las modelos femeninas siguen siempre el diseño aprobado: hombros totalmente descubiertos, sin mangas, sin hombreras y con los brazos desnudos. No agregar mangas cortas, largas ni piezas que cubran los hombros. Esta regla se aplica a Martina, Valentina, Mora y futuras personajes femeninas, salvo cambio explícito de vestuario escrito y aprobado.
+- El cierre revisado de T2E5 queda: Ernesto «Muchachos, no peleemos el primer día. Mejor juego yo»; Bruno «¡Ernesto!»; Ernesto «¿Qué? Hay que ser ordenados»; Valentina «Duramos un día».

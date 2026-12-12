@@ -153,13 +153,13 @@ La primera discusión de la convivencia es una pavada: quién tiene derecho a ju
 —¡No! ¡Eso no es por turnos!
 
 **ERNESTO:**  
-—Muchachos, tranquilos. Ya empecé.
+—Muchachos, no peleemos el primer día. Mejor juego yo.
 
 **BRUNO:**  
 —¡ERNESTO!
 
 **ERNESTO:**  
-—¿Qué? Había que inaugurarla.
+—¿Qué? Hay que ser ordenados.
 
 **VALENTINA:**  
 —Duramos un día.
@@ -186,7 +186,7 @@ El departamento es el nuevo hogar compartido de los cinco protagonistas y un set
 
 1. **Living principal:** sofá seccional grande, mesa ratona, alfombra amplia, plantas y espacio libre alrededor. Es la locación más importante para las conversaciones del grupo.
 2. **Arcade Ingredora:** máquina recreativa permanente y claramente reconocible en un rincón del living. Usarla como decoración y como fuente de situaciones futuras; no moverla entre capítulos salvo que la historia lo requiera.
-3. **Cocina/comedor:** cocina abierta con isla amplia, alacenas, heladera y mesa de comedor. Mantenerla conectada visualmente al living.
+3. **Cocina/comedor:** cocina abierta con mesada lateral, alacenas, heladera y mesa de comedor. Mantenerla conectada visualmente al living.
 4. **Estudio de grabación:** habitación propia con frente vidriado, cartel luminoso Ingredora, cámara/trípode, luces, micrófonos, escritorio/PC, estantes y productos para videos.
 5. **Pasillo y habitaciones:** puertas y circulación que permitan escenas de entradas, salidas y encuentros entre personajes.
 6. **Balcón/terraza:** espacio exterior conectado a los ventanales, con vista urbana y lugar para conversaciones más tranquilas.
@@ -227,3 +227,13 @@ El departamento es el nuevo hogar compartido de los cinco protagonistas y un set
 - Reutilizar música original de apertura, risa y outro de Entre Partidas.
 - Presupuesto USD 0. No sumar APIs ni servicios pagos.
 - Guardar el código y el render en una rama dedicada; no modificar ni fusionar a `main` sin autorización.
+
+
+### Revisión visual aplicada para el render actualizado
+
+- Living sin televisor gigante ni mueble de TV; se conserva el sofá, sus almohadones decorativos y su ubicación, pero se elimina el cojín claro que cubría la superficie de asiento.
+- Arcade de Ingredora despejado: se retira únicamente la columna frontal que lo ocultaba desde su plano dedicado; el mueble debe verse entero.
+- Se elimina la isla verde/blanca/naranja que aparecía detrás de Bruno. La cocina conserva sus alacenas y mesada lateral.
+- El antiguo cuadro amarillo de la pared se sustituye por una ventana con cielo celeste y luz de día soleada.
+- Estudio sin el rectángulo negro opaco del frente; la planta interior se desplaza apenas hacia la derecha para quedar completamente dentro del ambiente.
+- Martina y Valentina conservan sus modelos reconocibles, con hombros y brazos descubiertos y prendas sin mangas ni hombreras.
