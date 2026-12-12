@@ -27,13 +27,14 @@ El diálogo temporizado del episodio está guardado en su paquete de producción
 - Risa grupal y outro original de Entre Partidas.
 
 ## Producción
-- Reutilizar exactamente el exterior nocturno y el departamento aprobados en T2E01.
-- Departamento con las luces encendidas; misma arquitectura, ventana, muebles, distribución y escala.
+- La historia transcurre a la mañana siguiente: cambiar el opening exterior nocturno por el mismo edificio y encuadre aprobados, ahora de día soleado.
+- El departamento conserva exactamente arquitectura, muebles, distribución y escala; la ventana queda abierta visualmente, con cielo azul y sol visible.
+- Luz solar cálida entrando desde la ventana e iluminando claramente todo el departamento y a los personajes; no debe parecer una escena nocturna ni depender solo de lámparas.
 - Mantener eliminados la franja marrón sobre las lámparas y el estante retirado.
 - Reutilizar los seis rigs, rostros, vestuarios y voces existentes.
 - Insertos propios para el teléfono y la caja de merchandising; mantener las caras libres.
 - Opening exterior de la serie, rótulo propio «CAPÍTULO 2 · LA PROPUESTA» y outro completo.
-- Tratamiento de color levemente más saturado, luminoso y cálido; se conserva la paleta aprobada de personajes, vestuario y departamento.
+- Tratamiento de color más saturado, luminoso y cálido; se conserva la paleta aprobada de personajes, vestuario y departamento.
 - 720×1280, 30 FPS, 9:16.
 - MP4 nativo vía Mediabunny; no WebM intermedio.
 - Presupuesto objetivo USD 0; Edge TTS gratuito y assets originales reutilizados.
