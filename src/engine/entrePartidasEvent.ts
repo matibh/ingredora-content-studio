@@ -164,15 +164,18 @@ function makeWinner(x: number, z: number, logo: THREE.Texture): WinnerRig {
 }
 function createAudienceMember(stage:THREE.Group,row:number,col:number,index:number):AudienceRig{
   const child=(row===0&&(col===1||col===4))||(row===1&&col===5),woman=index%3===1||index%7===3;
-  const scale=child?.68:[.86,.91,.88,.94][index%4],x=-6.1+col*2.02+(row%2)*.30,z=4.6+row*2.25;
-  const root=new THREE.Group();root.position.set(x,-2.02,z);root.rotation.y=Math.PI+((index%5)-2)*.035;root.scale.setScalar(scale);stage.add(root);
+  const scale=child ? .68 : [.86,.91,.88,.94][index%4];
+  const x=-6.1+col*2.02+(row%2)*.30,z=4.6+row*2.25;
+  // Most people face the stage, while a few are naturally turned toward neighbors or the aisle.
+  const facingAngle=index%6===0?-.55:index%6===3?.48:((index%5)-2)*.12;
+  const root=new THREE.Group();root.position.set(x,-2.02,z);root.rotation.y=Math.PI+facingAngle;root.scale.setScalar(scale);stage.add(root);
   const seat=mat(index%2?"#354044":"#46504f",.9);box(root,[1.38,.18,.76],seat,[0,.40,0],false);box(root,[1.38,.76,.13],seat,[0,.83,-.28],false);
   const skins=["#bd8668","#d9a27f","#8f624b","#e0b18e","#a96f52","#efc3a0"],shirts=["#547e79","#9b765c","#657b9d","#8b6c8f","#8e8b65","#42665a","#aa624e","#b5a06d"],hairs=["#30251f","#514037","#23272b","#b4a08a","#6b3f2d","#27242b"];
-  const skin=mat(skins[index%skins.length],.9),clothes=mat(shirts[(index*3+row)%shirts.length],.94),hair=mat(hairs[(index*5+col)%hairs.length],.98),shoulder=woman?.66:.74;
+  const skin=mat(skins[index%skins.length],.9),clothes=mat(shirts[(index*3+row)%shirts.length],.94),hair=mat(hairs[(index*5+col)%hairs.length],.98),shoulder=woman ? .66 : .74;
   box(root,[shoulder,.78,.44],clothes,[0,1.10,.10]);box(root,[.52,.18,.48],mat("#42474a",.94),[0,.62,.07]);
   for(const side of [-1,1]){box(root,[.23,.48,.36],mat("#30363a",.9),[side*.20,.34,.20]);box(root,[.25,.14,.42],mat("#252a2d",.7),[side*.20,.10,.29]);}
   const head=new THREE.Group();head.position.set(0,1.78,.13);root.add(head);const hw=child?.40:.48;
-  box(head,[hw,child?.46:.54,.43],skin,[0,0,0]);box(head,[hw+.055,.17,.46],hair,[0,.22,-.015]);
+  box(head,[hw,child ? .46 : .54,.43],skin,[0,0,0]);box(head,[hw+.055,.17,.46],hair,[0,.22,-.015]);
   if(woman){box(head,[.14,.46,.30],hair,[-hw*.42,-.08,-.20]);box(head,[.14,.46,.30],hair,[hw*.42,-.08,-.20]);if(index%2===0)box(head,[.22,.26,.27],hair,[.15,-.08,-.37]);}
   else{box(head,[.15,.25,.25],hair,[-hw*.38,.16,.12]);if(index%4===0)box(head,[.19,.12,.18],hair,[.18,.29,.05]);}
   for(const side of [-1,1]){box(head,[.075,.06,.018],mat("#f8eee1",.52),[side*hw*.20,.02,.222],false);box(head,[.028,.048,.012],mat("#27211e",.62),[side*hw*.20,.02,.236],false);}
@@ -183,7 +186,7 @@ function createAudienceMember(stage:THREE.Group,row:number,col:number,index:numb
   return {root,head,leftArm,rightArm,phase:index*.83,baseY:-2.02,child};
 }
 function animateAudience(audience:AudienceRig[],time:number,applauding:boolean){
-  audience.forEach((person,index)=>{const phase=person.phase,idle=Math.sin(time*(person.child?1.25:.78)+phase);person.root.position.y=person.baseY+idle*(person.child?.018:.009);person.root.rotation.z=Math.sin(time*.55+phase)*.008;person.head.rotation.y=Math.sin(time*.72+phase)*.10+(index%6===0?.08:0);person.head.rotation.x=Math.sin(time*.53+phase)*.035;const clap=Math.sin(time*11.5+phase)*.12,active=applauding&&index%5!==2;person.leftArm.rotation.z=active?-.72-clap:-.045-Math.sin(time*.9+phase)*.035;person.rightArm.rotation.z=active?.72+clap:.045+Math.sin(time*.88+phase)*.035;person.leftArm.rotation.x=active?-.10:Math.sin(time*.8+phase)*.025;person.rightArm.rotation.x=active?-.10:Math.sin(time*.82+phase+.7)*.025;});
+  audience.forEach((person,index)=>{const phase=person.phase,idle=Math.sin(time*(person.child?1.25:.78)+phase);person.root.position.y=person.baseY+idle*(person.child?.018:.009);person.root.rotation.z=Math.sin(time*.55+phase)*.008;person.head.rotation.y=Math.sin(time*.72+phase)*.17+(index%6===0?.18:index%6===3?-.14:0);person.head.rotation.x=Math.sin(time*.53+phase)*.05;const clap=Math.sin(time*11.5+phase)*.12,active=applauding&&index%5!==2;person.leftArm.rotation.z=active?-.72-clap:-.045-Math.sin(time*.9+phase)*.035;person.rightArm.rotation.z=active?.72+clap:.045+Math.sin(time*.88+phase)*.035;person.leftArm.rotation.x=active?-.10:Math.sin(time*.8+phase)*.025;person.rightArm.rotation.x=active?-.10:Math.sin(time*.82+phase+.7)*.025;});
 }
 function animateWinner(winner:WinnerRig,time:number,awarded:boolean){
   winner.root.position.y=-1.92+Math.sin(time*.8)*.006;winner.head.rotation.y=Math.sin(time*.5)*.035;winner.leftArm.rotation.z=awarded?-.05+Math.sin(time*1.2)*.025:-.28;winner.rightArm.rotation.z=awarded?.05+Math.sin(time*1.15+.8)*.025:.28;
