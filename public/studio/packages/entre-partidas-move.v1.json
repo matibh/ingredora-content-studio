@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "entre-partidas-move-1.0.0",
+  "id": "ingredora-entre-partidas-t2e05-la-mudanza",
+  "title": "Entre Partidas — T2E5: La mudanza",
+  "chapterNumber": 5,
+  "chapterTitle": "La mudanza",
+  "outputFileName": "ingredora-entre-partidas-t2e05-la-mudanza.mp4",
+  "createdAt": "2026-12-12T19:55:49Z",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "durationSeconds": 236.933,
+  "endCardStart": 227.474,
+  "seasonNumber": 2,
+  "dialogue": [
+    {
+      "id": "01-bruno-llegada",
+      "speaker": "bruno",
+      "text": "¡No puede ser! ¡Miren el tamaño de esto!",
+      "shot": "bruno",
+      "look": "tomas",
+      "start": 4.45,
+      "end": 8.146,
+      "laugh": false
+    },
+    {
+      "id": "02-tomas-eco",
+      "speaker": "tomas",
+      "text": "¿Podemos hablar más fuerte? Quiero escuchar cómo vuelve mi voz.",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 8.286,
+      "end": 12.726,
+      "laugh": false
+    },
+    {
+      "id": "03-tomas-hola",
+      "speaker": "tomas",
+      "text": "¡HOLA!",
+      "shot": "tomas",
+      "look": "ernesto",
+      "start": 12.846,
+      "end": 14.718,
+      "laugh": false
+    },
+    {
+      "id": "04-ernesto-voces",
+      "speaker": "ernesto",
+      "text": "Buenísimo. Ahora tenemos cinco habitaciones y seis voces.",
+      "shot": "ernesto",
+      "look": "tomas",
+      "start": 14.878,
+      "end": 20.35,
+      "laugh": true
+    },
+    {
+      "id": "05-valentina-sexta",
+      "speaker": "valentina",
+      "text": "La sexta es la de Tomás, que todavía está volviendo.",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 21.99,
+      "end": 26.19,
+      "laugh": true
+    },
+    {
+      "id": "06-martina-espacio",
+      "speaker": "martina",
+      "text": "Tenemos espacio de sobra. Por una vez no vamos a tener que acomodarnos unos arriba de otros.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 27.87,
+      "end": 35.07,
+      "laugh": false
+    },
+    {
+      "id": "07-bruno-invitar",
+      "speaker": "bruno",
+      "text": "¡Y podemos invitar gente!",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 35.21,
+      "end": 37.418,
+      "laugh": false
+    },
+    {
+      "id": "08-ernesto-muebles",
+      "speaker": "ernesto",
+      "text": "Sí, pero primero tenemos que conseguir muebles para nosotros.",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 37.538,
+      "end": 42.362,
+      "laugh": false
+    },
+    {
+      "id": "09-tomas-habitacion",
+      "speaker": "tomas",
+      "text": "Yo quiero la del fondo. Tiene el mejor eco para pensar.",
+      "shot": "tomas",
+      "look": "valentina",
+      "start": 42.562,
+      "end": 46.618,
+      "laugh": false
+    },
+    {
+      "id": "10-valentina-reboten",
+      "speaker": "valentina",
+      "text": "¿Necesitás que tus ideas reboten para que se te ocurran otras?",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 46.738,
+      "end": 51.106,
+      "laugh": false
+    },
+    {
+      "id": "11-tomas-exacto",
+      "speaker": "tomas",
+      "text": "Exactamente.",
+      "shot": "tomas",
+      "look": "valentina",
+      "start": 51.246,
+      "end": 53.118,
+      "laugh": true
+    },
+    {
+      "id": "12-ernesto-cocina",
+      "speaker": "ernesto",
+      "text": "Yo quiero la que esté más cerca de la cocina.",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 54.818,
+      "end": 58.25,
+      "laugh": false
+    },
+    {
+      "id": "13-bruno-por-que",
+      "speaker": "bruno",
+      "text": "¿Por qué?",
+      "shot": "bruno",
+      "look": "ernesto",
+      "start": 58.37,
+      "end": 60.242,
+      "laugh": false
+    },
+    {
+      "id": "14-ernesto-hambre",
+      "speaker": "ernesto",
+      "text": "Porque uno no puede estar caminando tanto cada vez que tiene hambre.",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 60.342,
+      "end": 64.902,
+      "laugh": false
+    },
+    {
+      "id": "15-martina-diez",
+      "speaker": "martina",
+      "text": "Son diez metros.",
+      "shot": "martina",
+      "look": "ernesto",
+      "start": 65.042,
+      "end": 67.322,
+      "laugh": false
+    },
+    {
+      "id": "16-ernesto-manana",
+      "speaker": "ernesto",
+      "text": "Hoy son diez. Mañana no sabemos.",
+      "shot": "ernesto",
+      "look": "martina",
+      "start": 67.442,
+      "end": 71.81,
+      "laugh": true
+    },
+    {
+      "id": "17-bruno-arcade",
+      "speaker": "bruno",
+      "text": "Y tenemos lugar para el arcade de Ingredora.",
+      "shot": "bruno",
+      "look": "tomas",
+      "start": 73.53,
+      "end": 76.458,
+      "laugh": false
+    },
+    {
+      "id": "18-tomas-arcade",
+      "speaker": "tomas",
+      "text": "¡Ahí está! Ahora sí parece nuestra casa.",
+      "shot": "arcade",
+      "look": "bruno",
+      "start": 76.578,
+      "end": 80.13,
+      "laugh": false
+    },
+    {
+      "id": "19-tomas-mueble",
+      "speaker": "tomas",
+      "text": "Es como tener un mueble, pero que además te hace perder.",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 80.27,
+      "end": 83.702,
+      "laugh": false
+    },
+    {
+      "id": "20-valentina-mueble",
+      "speaker": "valentina",
+      "text": "Entonces es el mueble perfecto para Bruno.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 83.822,
+      "end": 87.23,
+      "laugh": true
+    },
+    {
+      "id": "21-bruno-no-pierdo",
+      "speaker": "bruno",
+      "text": "Yo no pierdo.",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 88.91,
+      "end": 90.782,
+      "laugh": false
+    },
+    {
+      "id": "22-martina-prendido",
+      "speaker": "martina",
+      "text": "Ni siquiera lo prendimos.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 90.882,
+      "end": 93.45,
+      "laugh": false
+    },
+    {
+      "id": "23-bruno-experiencias",
+      "speaker": "bruno",
+      "text": "Estoy hablando de experiencias anteriores.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 93.57,
+      "end": 96.474,
+      "laugh": true
+    },
+    {
+      "id": "24-mora-regalos",
+      "speaker": "mora",
+      "text": "Bueno, esto es de parte de Ingredora. Para que puedan armar su propio estudio.",
+      "shot": "studio",
+      "look": "bruno",
+      "start": 98.194,
+      "end": 104.29,
+      "laugh": false
+    },
+    {
+      "id": "25-bruno-nuestro",
+      "speaker": "bruno",
+      "text": "¿Todo esto es nuestro?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 104.45,
+      "end": 106.562,
+      "laugh": false
+    },
+    {
+      "id": "26-mora-sucursal",
+      "speaker": "mora",
+      "text": "Sí. Pero por favor, no conviertan toda la casa en una sucursal de Ingredora.",
+      "shot": "mora",
+      "look": "tomas",
+      "start": 106.682,
+      "end": 112.994,
+      "laugh": true
+    },
+    {
+      "id": "27-tomas-cartel",
+      "speaker": "tomas",
+      "text": "¿Y el cartel luminoso?",
+      "shot": "tomas",
+      "look": "mora",
+      "start": 114.654,
+      "end": 116.622,
+      "laugh": false
+    },
+    {
+      "id": "28-mora-estudio",
+      "speaker": "mora",
+      "text": "Para el estudio.",
+      "shot": "mora",
+      "look": "tomas",
+      "start": 116.742,
+      "end": 118.614,
+      "laugh": false
+    },
+    {
+      "id": "29-tomas-habitacion2",
+      "speaker": "tomas",
+      "text": "Ya estaba pensando dónde ponerlo en mi habitación.",
+      "shot": "tomas",
+      "look": "valentina",
+      "start": 118.714,
+      "end": 121.762,
+      "laugh": false
+    },
+    {
+      "id": "30-valentina-franquicia",
+      "speaker": "valentina",
+      "text": "¡Todavía no terminamos de mudarnos y ya quiere abrir una franquicia!",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 121.902,
+      "end": 126.582,
+      "laugh": true
+    },
+    {
+      "id": "31-ernesto-grabar",
+      "speaker": "ernesto",
+      "text": "¿Y acá podemos grabar cualquier cosa?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 128.282,
+      "end": 131.45,
+      "laugh": false
+    },
+    {
+      "id": "32-mora-libertad",
+      "speaker": "mora",
+      "text": "Sí. La idea es que tengan libertad para crear contenido.",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 131.57,
+      "end": 136.658,
+      "laugh": false
+    },
+    {
+      "id": "33-ernesto-cocina",
+      "speaker": "ernesto",
+      "text": "Perfecto. Yo quiero proponer un programa de cocina.",
+      "shot": "ernesto",
+      "look": "valentina",
+      "start": 136.798,
+      "end": 141.838,
+      "laugh": false
+    },
+    {
+      "id": "34-valentina-cocinando",
+      "speaker": "valentina",
+      "text": "¿Vos cocinando?",
+      "shot": "valentina",
+      "look": "ernesto",
+      "start": 141.958,
+      "end": 143.95,
+      "laugh": false
+    },
+    {
+      "id": "35-ernesto-probando",
+      "speaker": "ernesto",
+      "text": "No. Yo probando.",
+      "shot": "ernesto",
+      "look": "valentina",
+      "start": 144.05,
+      "end": 147.266,
+      "laugh": true
+    },
+    {
+      "id": "sofa-01-bruno-quedo",
+      "speaker": "bruno",
+      "text": "Che... quedó buenísimo.",
+      "shot": "wide",
+      "look": "martina",
+      "start": 148.986,
+      "end": 151.17,
+      "laugh": false
+    },
+    {
+      "id": "sofa-02-martina-gusta",
+      "speaker": "martina",
+      "text": "Sí. Me gusta mucho cómo quedó todo.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 151.33,
+      "end": 155.578,
+      "laugh": false
+    },
+    {
+      "id": "sofa-03-tomas-tenemos",
+      "speaker": "tomas",
+      "text": "Tenemos casa, estudio, arcade... ¡Tenemos de todo!",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 155.738,
+      "end": 160.25,
+      "laugh": false
+    },
+    {
+      "id": "sofa-04-valentina-dia",
+      "speaker": "valentina",
+      "text": "Y lo mejor es que hoy no discutimos ni una sola vez.",
+      "shot": "valentina",
+      "look": "martina",
+      "start": 160.43,
+      "end": 164.438,
+      "laugh": false
+    },
+    {
+      "id": "sofa-05-ernesto-contento",
+      "speaker": "ernesto",
+      "text": "Yo estoy muy contento. Hace mucho que no tenía tantas ganas de quedarme en un lugar.",
+      "shot": "ernesto",
+      "look": "valentina",
+      "start": 164.618,
+      "end": 171.458,
+      "laugh": false
+    },
+    {
+      "id": "sofa-06-bruno-estrenar",
+      "speaker": "bruno",
+      "text": "Bueno... ¿estrenamos el arcade?",
+      "shot": "bruno",
+      "look": "tomas",
+      "start": 171.698,
+      "end": 174.434,
+      "laugh": false
+    },
+    {
+      "id": "sofa-07-bruno-primero",
+      "speaker": "bruno",
+      "text": "Yo primero, obviamente.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 174.574,
+      "end": 176.854,
+      "laugh": false
+    },
+    {
+      "id": "sofa-08-martina-porque",
+      "speaker": "martina",
+      "text": "¿Por qué vos?",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 176.954,
+      "end": 178.826,
+      "laugh": false
+    },
+    {
+      "id": "sofa-09-bruno-traje",
+      "speaker": "bruno",
+      "text": "Porque lo traje.",
+      "shot": "bruno",
+      "look": "tomas",
+      "start": 178.926,
+      "end": 180.798,
+      "laugh": false
+    },
+    {
+      "id": "sofa-10-tomas-enchufe",
+      "speaker": "tomas",
+      "text": "Yo lo enchufé.",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 180.898,
+      "end": 182.77,
+      "laugh": false
+    },
+    {
+      "id": "sofa-11-valentina-encontre",
+      "speaker": "valentina",
+      "text": "Yo encontré el enchufe.",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 182.87,
+      "end": 185.246,
+      "laugh": false
+    },
+    {
+      "id": "sofa-12-martina-dije",
+      "speaker": "martina",
+      "text": "Y yo dije dónde ponerlo.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 185.346,
+      "end": 187.914,
+      "laugh": false
+    },
+    {
+      "id": "sofa-13-ernesto-mire",
+      "speaker": "ernesto",
+      "text": "Yo lo miré mientras ustedes trabajaban.",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 188.014,
+      "end": 191.23,
+      "laugh": false
+    },
+    {
+      "id": "sofa-14-bruno-alguien",
+      "speaker": "bruno",
+      "text": "¡Bueno, pero alguien tiene que jugar!",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 191.39,
+      "end": 194.174,
+      "laugh": false
+    },
+    {
+      "id": "sofa-15-martina-turnos",
+      "speaker": "martina",
+      "text": "Por turnos. Una partida cada uno.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 194.294,
+      "end": 198.542,
+      "laugh": false
+    },
+    {
+      "id": "sofa-16-bruno-inauguro",
+      "speaker": "bruno",
+      "text": "Perfecto. Yo inauguro y después hacemos los turnos.",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 198.662,
+      "end": 203.102,
+      "laugh": false
+    },
+    {
+      "id": "sofa-17-valentina-no",
+      "speaker": "valentina",
+      "text": "¡No! ¡Eso no es por turnos!",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 203.222,
+      "end": 206.87,
+      "laugh": false
+    },
+    {
+      "id": "sofa-18-tomas-competencia",
+      "speaker": "tomas",
+      "text": "Podemos hacer una competencia para decidir quién empieza.",
+      "shot": "tomas",
+      "look": "martina",
+      "start": 207.01,
+      "end": 210.37,
+      "laugh": false
+    },
+    {
+      "id": "sofa-19-martina-otra",
+      "speaker": "martina",
+      "text": "¡No vamos a organizar otra competencia!",
+      "shot": "martina",
+      "look": "tomas",
+      "start": 210.51,
+      "end": 213.822,
+      "laugh": false
+    },
+    {
+      "id": "sofa-20-ernesto-empece",
+      "speaker": "ernesto",
+      "text": "Muchachos, tranquilos. Ya empecé.",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 213.982,
+      "end": 218.47,
+      "laugh": false
+    },
+    {
+      "id": "sofa-21-bruno-ernesto",
+      "speaker": "bruno",
+      "text": "¡ERNESTO!",
+      "shot": "bruno",
+      "look": "ernesto",
+      "start": 218.61,
+      "end": 220.482,
+      "laugh": false
+    },
+    {
+      "id": "sofa-22-ernesto-inaugurar",
+      "speaker": "ernesto",
+      "text": "¿Qué? Había que inaugurarla.",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 220.582,
+      "end": 224.326,
+      "laugh": false
+    },
+    {
+      "id": "sofa-23-valentina-duramos",
+      "speaker": "valentina",
+      "text": "Duramos un día.",
+      "shot": "valentina",
+      "look": "martina",
+      "start": 224.486,
+      "end": 226.574,
+      "laugh": true
+    }
+  ],
+  "voiceoverUrl": "studio/audio/entre-partidas/move-05/voice-track.mp3",
+  "wordTimingsUrl": "studio/audio/entre-partidas/move-05/word-timings.json",
+  "voiceStems": {
+    "bruno": "studio/audio/entre-partidas/move-05/stems/bruno.mp3",
+    "martina": "studio/audio/entre-partidas/move-05/stems/martina.mp3",
+    "tomas": "studio/audio/entre-partidas/move-05/stems/tomas.mp3",
+    "valentina": "studio/audio/entre-partidas/move-05/stems/valentina.mp3",
+    "ernesto": "studio/audio/entre-partidas/move-05/stems/ernesto.mp3",
+    "mora": "studio/audio/entre-partidas/move-05/stems/mora.mp3"
+  },
+  "voiceCast": {
+    "bruno": {
+      "voice": "es-AR-TomasNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz",
+      "volume": "+7%"
+    },
+    "martina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "tomas": {
+      "voice": "es-UY-MateoNeural",
+      "rate": "+9%",
+      "pitch": "+7Hz",
+      "volume": "+5%"
+    },
+    "valentina": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "-5%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "ernesto": {
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-12%",
+      "pitch": "-6Hz",
+      "volume": "+6%"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz",
+      "volume": "+5%"
+    }
+  },
+  "productionNotes": {
+    "set": "New oversized brutalist shared apartment loft with tall concrete walls, exposed columns, expansive windows, open living room, Ingredora arcade cabinet and a dedicated recording studio",
+    "story": "The five protagonists move in together. Ingredora supplies merchandise and studio decoration/equipment; the previous apartment remains preserved as a separate recurring location",
+    "visual": "Saturated warm accents against raw concrete, wide uncluttered spatial composition, high ceilings and abundant negative space",
+    "render": "Native MP4; vertical 9:16; 720x1280 at 30fps; no WebM intermediate",
+    "budget": "USD 0; free Edge TTS and open-source tooling"
+  }
+}
