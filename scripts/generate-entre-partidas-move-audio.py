@@ -26,7 +26,7 @@ CAST = {
 # id, speaker, text, shot, look, pause-before-next-line, laugh-after
 RAW = [
 ("01-bruno-llegada","bruno","¡No puede ser! ¡Miren el tamaño de esto!","bruno","tomas",.14,False),
-("02-tomas-eco","tomas","¿Podemos hablar más fuerte? Quiero escuchar cómo vuelve mi voz. ¡HOLA!","tomas","bruno",.16,False),
+("02-tomas-eco-hola","tomas","¿Podemos hablar más fuerte? Quiero escuchar cómo vuelve mi voz. ¡HOLA!","tomas","bruno",.16,False),
 ("03-ernesto-voces","ernesto","Buenísimo. Ahora tenemos cinco habitaciones y seis voces.","ernesto","tomas",.14,True),
 ("04-valentina-eco","valentina","La sexta es la de Tomás, que todavía está volviendo.","valentina","tomas",.18,True),
 ("05-ernesto-cocina","ernesto","Yo quiero la que esté más cerca de la cocina.","ernesto","bruno",.12,False),
@@ -42,11 +42,11 @@ RAW = [
 
 ("14-mora-regalos","mora","Bueno, esto es de parte de Ingredora. Para que puedan armar su propio estudio.","mora","group",.15,False),
 ("15-bruno-nuestro","bruno","¿Todo esto es nuestro?","bruno","mora",.12,False),
-("16-mora-sucursal","mora","Sí. Pero no conviertan la casa en una sucursal de Ingredora; el cartel y el equipo van al estudio.","mora","tomas",.16,False),
-("17-tomas-cartel","tomas","¿Y el cartel luminoso? Yo lo quería en mi habitación.","tomas","mora",.14,False),
+("16-mora-sucursal-estudio","mora","Sí. Pero no conviertan la casa en una sucursal de Ingredora; el cartel y el equipo van al estudio.","mora","tomas",.16,False),
+("17-tomas-cartel-habitacion","tomas","¿Y el cartel luminoso? Yo lo quería en mi habitación.","tomas","mora",.14,False),
 ("18-mora-estudio","mora","Va en el estudio, Tomás.","mora","tomas",.12,False),
 ("19-valentina-franquicia","valentina","¡Todavía no terminamos de mudarnos y ya quiere abrir una franquicia!","valentina","tomas",.18,True),
-("20-ernesto-cocina","ernesto","¿Y acá podemos grabar cualquier cosa? Quiero hacer un programa de cocina.","ernesto","mora",.12,False),
+("20-ernesto-cocina-propuesta","ernesto","¿Y acá podemos grabar cualquier cosa? Quiero hacer un programa de cocina.","ernesto","mora",.12,False),
 ("21-valentina-cocinando","valentina","¿Vos cocinando?","valentina","ernesto",.10,False),
 ("22-ernesto-probando","ernesto","No. Yo probando.","ernesto","valentina",.20,True),
 
@@ -54,13 +54,13 @@ RAW = [
 ("sofa-02-martina-gusta","martina","Sí. Me gusta mucho cómo quedó todo.","martina","bruno",.16,False),
 ("sofa-03-tomas-tenemos","tomas","Tenemos casa, estudio, arcade... ¡Tenemos de todo!","tomas","bruno",.18,False),
 ("sofa-04-valentina-dia","valentina","Y lo mejor es que hoy no discutimos ni una sola vez.","valentina","martina",.18,False),
-("sofa-05-ernesto-contento","ernesto","Estoy muy contento. Se siente como un hogar.","ernesto","valentina",.24,False),
+("sofa-05-ernesto-contento-hogar","ernesto","Estoy muy contento. Se siente como un hogar.","ernesto","valentina",.24,False),
 ("sofa-06-bruno-estrenar","bruno","Bueno... ¿estrenamos el arcade?","bruno","tomas",.14,False),
 
 ("sofa-07-bruno-primero","bruno","Yo primero, obviamente.","bruno","martina",.10,False),
 ("sofa-08-martina-porque","martina","¿Por qué vos?","martina","bruno",.10,False),
 ("sofa-09-bruno-traje","bruno","Porque lo traje.","bruno","martina",.10,False),
-("sofa-10-tomas-enchufe","tomas","Yo lo enchufé, Valentina encontró el enchufe y Martina decidió dónde ponerlo.","tomas","valentina",.16,False),
+("sofa-10-tomas-enchufe-creditos","tomas","Yo lo enchufé, Valentina encontró el enchufe y Martina decidió dónde ponerlo.","tomas","valentina",.16,False),
 ("sofa-11-ernesto-mire","ernesto","Yo lo miré mientras ustedes trabajaban.","ernesto","group",.14,False),
 ("sofa-12-martina-turnos","martina","Por turnos. Una partida cada uno.","martina","bruno",.12,False),
 ("sofa-13-bruno-inauguro","bruno","Perfecto. Yo inauguro y después hacemos los turnos.","bruno","valentina",.12,False),
