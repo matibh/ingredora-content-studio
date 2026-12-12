@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 1,
+  "fps": 30,
+  "durationSeconds": 339.009,
+  "endCardStart": 332.924,
+  "dialogue": [
+    {
+      "id": "01-bruno-bateria",
+      "speaker": "bruno",
+      "text": "Lo dejé cargando toda la noche y sigue en uno por ciento.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 4.45,
+      "end": 8.122,
+      "laugh": false
+    },
+    {
+      "id": "02-martina-cargador",
+      "speaker": "martina",
+      "text": "Porque el cargador está desenchufado.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 8.282,
+      "end": 11.378,
+      "laugh": false
+    },
+    {
+      "id": "03-bruno-fe",
+      "speaker": "bruno",
+      "text": "Lo estoy cargando por fe.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 11.538,
+      "end": 13.674,
+      "laugh": false
+    },
+    {
+      "id": "04-tomas-electricidad",
+      "speaker": "tomas",
+      "text": "Eso consume menos electricidad.",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 13.814,
+      "end": 16.142,
+      "laugh": false
+    },
+    {
+      "id": "05-valentina-resultados",
+      "speaker": "valentina",
+      "text": "Y da los mismos resultados.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 16.282,
+      "end": 18.922,
+      "laugh": true
+    },
+    {
+      "id": "06-ernesto-tecnologia",
+      "speaker": "ernesto",
+      "text": "Por lo menos ya sabemos quién no se va a encargar de la tecnología.",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 20.792,
+      "end": 25.52,
+      "laugh": false
+    },
+    {
+      "id": "07-bruno-cien",
+      "speaker": "bruno",
+      "text": "Cuando llegue al cien por ciento, van a ver.",
+      "shot": "bruno",
+      "look": "phone",
+      "start": 25.7,
+      "end": 28.676,
+      "laugh": false
+    },
+    {
+      "id": "08-martina-plan",
+      "speaker": "martina",
+      "text": "¿Y qué vas a hacer?",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 28.816,
+      "end": 30.784,
+      "laugh": false
+    },
+    {
+      "id": "09-bruno-cargarlo",
+      "speaker": "bruno",
+      "text": "Primero voy a cargarlo.",
+      "shot": "bruno",
+      "look": "phone",
+      "start": 30.904,
+      "end": 32.992,
+      "laugh": false
+    },
+    {
+      "id": "10-valentina-ambicioso",
+      "speaker": "valentina",
+      "text": "Es un plan ambicioso.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 33.152,
+      "end": 35.504,
+      "laugh": true
+    },
+    {
+      "id": "11-mora-idea",
+      "speaker": "mora",
+      "text": "Bueno, traje la idea que les prometí ayer.",
+      "shot": "mora",
+      "look": "group",
+      "start": 37.414,
+      "end": 41.11,
+      "laugh": false
+    },
+    {
+      "id": "12-bruno-generador",
+      "speaker": "bruno",
+      "text": "¿Trajiste el generador?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 41.23,
+      "end": 43.294,
+      "laugh": false
+    },
+    {
+      "id": "13-mora-propuesta",
+      "speaker": "mora",
+      "text": "No, Bruno. Algo mejor. En Ingredora queremos sumar creadores de contenido y quiero que sean ustedes.",
+      "shot": "mora",
+      "look": "group",
+      "start": 43.414,
+      "end": 51.862,
+      "laugh": false
+    },
+    {
+      "id": "14-bruno-yo",
+      "speaker": "bruno",
+      "text": "¿Yo?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 52.042,
+      "end": 53.914,
+      "laugh": false
+    },
+    {
+      "id": "15-valentina-caja",
+      "speaker": "valentina",
+      "text": "No, Bruno. La caja.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 54.014,
+      "end": 57.662,
+      "laugh": true
+    },
+    {
+      "id": "16-mora-todos",
+      "speaker": "mora",
+      "text": "¡Todos! Quiero que hagan videos, desafíos y situaciones divertidas, mostrando cómo juegan y lo que pasa entre ustedes.",
+      "shot": "group",
+      "look": "group",
+      "start": 59.532,
+      "end": 68.22,
+      "laugh": false
+    },
+    {
+      "id": "17-martina-organizacion",
+      "speaker": "martina",
+      "text": "Antes de aceptar, habría que saber cómo nos vamos a organizar, qué esperan y quién aprueba las ideas.",
+      "shot": "martina",
+      "look": "mora",
+      "start": 68.38,
+      "end": 75.268,
+      "laugh": false
+    },
+    {
+      "id": "18-mora-pregunta",
+      "speaker": "mora",
+      "text": "Esa es exactamente la clase de pregunta que necesito que alguien haga.",
+      "shot": "mora",
+      "look": "martina",
+      "start": 75.408,
+      "end": 80.256,
+      "laugh": false
+    },
+    {
+      "id": "19-ernesto-bailar",
+      "speaker": "ernesto",
+      "text": "Yo tengo una pregunta. ¿Hay que bailar?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 80.396,
+      "end": 84.692,
+      "laugh": false
+    },
+    {
+      "id": "20-mora-no",
+      "speaker": "mora",
+      "text": "No.",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 84.812,
+      "end": 86.684,
+      "laugh": false
+    },
+    {
+      "id": "21-ernesto-adentro",
+      "speaker": "ernesto",
+      "text": "Estoy adentro.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 86.784,
+      "end": 88.824,
+      "laugh": true
+    },
+    {
+      "id": "22-valentina-por-que",
+      "speaker": "valentina",
+      "text": "¿Y por qué nosotros?",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 90.694,
+      "end": 92.878,
+      "laugh": false
+    },
+    {
+      "id": "23-mora-quimica",
+      "speaker": "mora",
+      "text": "Porque ayer podrían haberse quedado mirando el teléfono apagado. En cambio, jugaron, discutieron y se rieron. Tienen algo que funciona cuando están juntos.",
+      "shot": "mora",
+      "look": "group",
+      "start": 92.998,
+      "end": 104.59,
+      "laugh": false
+    },
+    {
+      "id": "24-bruno-talento",
+      "speaker": "bruno",
+      "text": "Es talento natural.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 104.77,
+      "end": 106.642,
+      "laugh": false
+    },
+    {
+      "id": "25-martina-organizacion2",
+      "speaker": "martina",
+      "text": "Es falta de organización.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 106.762,
+      "end": 109.354,
+      "laugh": false
+    },
+    {
+      "id": "26-tomas-ambas",
+      "speaker": "tomas",
+      "text": "Puede ser las dos cosas.",
+      "shot": "tomas",
+      "look": "martina",
+      "start": 109.474,
+      "end": 111.61,
+      "laugh": false
+    },
+    {
+      "id": "27-mora-merch",
+      "speaker": "mora",
+      "text": "Y no podían empezar sin esto.",
+      "shot": "merch",
+      "look": "group",
+      "start": 111.77,
+      "end": 114.434,
+      "laugh": false
+    },
+    {
+      "id": "28-bruno-gorra",
+      "speaker": "bruno",
+      "text": "¡Esta gorra es mía!",
+      "shot": "bruno",
+      "look": "merch",
+      "start": 114.614,
+      "end": 116.654,
+      "laugh": false
+    },
+    {
+      "id": "29-valentina-sesion",
+      "speaker": "valentina",
+      "text": "Ni empezamos y ya se está haciendo una sesión de fotos.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 116.774,
+      "end": 120.926,
+      "laugh": false
+    },
+    {
+      "id": "30-bruno-imagen",
+      "speaker": "bruno",
+      "text": "Hay que cuidar la imagen de la marca.",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 121.066,
+      "end": 123.586,
+      "laugh": false
+    },
+    {
+      "id": "31-martina-logo",
+      "speaker": "martina",
+      "text": "Primero habría que ver que el logo esté bien colocado.",
+      "shot": "martina",
+      "look": "merch",
+      "start": 123.706,
+      "end": 127.57,
+      "laugh": false
+    },
+    {
+      "id": "32-tomas-gorra-dentro",
+      "speaker": "tomas",
+      "text": "¿Y si hacemos una gorra que tenga una segunda gorra adentro? Para cuando se te pierde la primera.",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 127.71,
+      "end": 133.278,
+      "laugh": false
+    },
+    {
+      "id": "33-ernesto-bolsillos",
+      "speaker": "ernesto",
+      "text": "Yo prefiero una que tenga bolsillos.",
+      "shot": "ernesto",
+      "look": "merch",
+      "start": 133.418,
+      "end": 136.61,
+      "laugh": false
+    },
+    {
+      "id": "34-mora-es-gorra",
+      "speaker": "mora",
+      "text": "¡Es una gorra, Ernesto!",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 136.73,
+      "end": 139.274,
+      "laugh": false
+    },
+    {
+      "id": "35-ernesto-utilidad",
+      "speaker": "ernesto",
+      "text": "Bueno, pero hay que pensar en la utilidad.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 139.394,
+      "end": 142.874,
+      "laugh": true
+    },
+    {
+      "id": "36-mora-grabacion",
+      "speaker": "mora",
+      "text": "Vamos a grabar el primer video. Una presentación sencilla: todos se presentan y dicen algo cortito.",
+      "shot": "recording",
+      "look": "group",
+      "start": 144.744,
+      "end": 152.16,
+      "laugh": false
+    },
+    {
+      "id": "37-bruno-arranco",
+      "speaker": "bruno",
+      "text": "Perfecto. Yo arranco.",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 152.3,
+      "end": 155.3,
+      "laugh": false
+    },
+    {
+      "id": "38-martina-por-que",
+      "speaker": "martina",
+      "text": "¿Por qué vos?",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 155.42,
+      "end": 157.292,
+      "laugh": false
+    },
+    {
+      "id": "39-bruno-presentable",
+      "speaker": "bruno",
+      "text": "Porque soy el más presentable.",
+      "shot": "bruno",
+      "look": "group",
+      "start": 157.392,
+      "end": 159.792,
+      "laugh": false
+    },
+    {
+      "id": "40-valentina-no-pregunto",
+      "speaker": "valentina",
+      "text": "Eso tampoco te lo preguntó nadie.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 159.912,
+      "end": 162.816,
+      "laugh": true
+    },
+    {
+      "id": "41-mora-grabando",
+      "speaker": "mora",
+      "text": "Tres, dos, uno... ¡grabando!",
+      "shot": "recording",
+      "look": "group",
+      "start": 164.706,
+      "end": 168.114,
+      "laugh": false
+    },
+    {
+      "id": "42-bruno-intro",
+      "speaker": "bruno",
+      "text": "¡Hola! Somos los nuevos creadores de Ingredora y yo soy Bruno, el que va a...",
+      "shot": "bruno",
+      "look": "recording",
+      "start": 168.274,
+      "end": 173.746,
+      "laugh": false
+    },
+    {
+      "id": "43-martina-no",
+      "speaker": "martina",
+      "text": "¡No!",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 173.866,
+      "end": 175.738,
+      "laugh": false
+    },
+    {
+      "id": "44-bruno-que-hice",
+      "speaker": "bruno",
+      "text": "¡Bueno! ¿Qué hice?",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 175.858,
+      "end": 178.546,
+      "laugh": false
+    },
+    {
+      "id": "45-martina-adjudica",
+      "speaker": "martina",
+      "text": "Ya te estabas adjudicando todo el programa.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 178.666,
+      "end": 182.17,
+      "laugh": false
+    },
+    {
+      "id": "46-valentina-marca",
+      "speaker": "valentina",
+      "text": "Faltaba que dijeras que Ingredora era tuya.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 182.29,
+      "end": 185.746,
+      "laugh": false
+    },
+    {
+      "id": "47-tomas-era",
+      "speaker": "tomas",
+      "text": "¿No era?",
+      "shot": "tomas",
+      "look": "valentina",
+      "start": 185.866,
+      "end": 187.738,
+      "laugh": false
+    },
+    {
+      "id": "48-ernesto-pensaba",
+      "speaker": "ernesto",
+      "text": "Yo pensé que sí.",
+      "shot": "ernesto",
+      "look": "tomas",
+      "start": 187.838,
+      "end": 189.95,
+      "laugh": true
+    },
+    {
+      "id": "49-mora-sin-competir",
+      "speaker": "mora",
+      "text": "A ver, otra vez. Pero esta vez entre todos y sin competir.",
+      "shot": "group",
+      "look": "group",
+      "start": 191.82,
+      "end": 197.244,
+      "laugh": false
+    },
+    {
+      "id": "50-martina-equipo",
+      "speaker": "martina",
+      "text": "Somos un equipo de creadores de Ingredora...",
+      "shot": "martina",
+      "look": "group",
+      "start": 197.384,
+      "end": 200.72,
+      "laugh": false
+    },
+    {
+      "id": "51-tomas-prueba",
+      "speaker": "tomas",
+      "text": "En etapa de prueba.",
+      "shot": "tomas",
+      "look": "martina",
+      "start": 200.84,
+      "end": 202.712,
+      "laugh": false
+    },
+    {
+      "id": "52-ernesto-prueba",
+      "speaker": "ernesto",
+      "text": "¿Cómo que en prueba? ¿No nos habían contratado?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 202.832,
+      "end": 207.392,
+      "laugh": true
+    },
+    {
+      "id": "53-valentina-contenido",
+      "speaker": "valentina",
+      "text": "La idea es crear contenido divertido...",
+      "shot": "valentina",
+      "look": "group",
+      "start": 209.262,
+      "end": 212.43,
+      "laugh": false
+    },
+    {
+      "id": "54-bruno-competencias",
+      "speaker": "bruno",
+      "text": "Y ganar todas las competencias.",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 212.55,
+      "end": 215.118,
+      "laugh": false
+    },
+    {
+      "id": "55-martina-no-competencia",
+      "speaker": "martina",
+      "text": "No hay ninguna competencia ahora.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 215.238,
+      "end": 218.214,
+      "laugh": false
+    },
+    {
+      "id": "56-bruno-todavia",
+      "speaker": "bruno",
+      "text": "¡Todavía!",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 218.334,
+      "end": 220.206,
+      "laugh": true
+    },
+    {
+      "id": "57-mora-sean-ustedes",
+      "speaker": "mora",
+      "text": "Paren. No necesito una publicidad perfecta. Necesito que sean ustedes, como son siempre.",
+      "shot": "mora",
+      "look": "group",
+      "start": 222.096,
+      "end": 230.208,
+      "laugh": false
+    },
+    {
+      "id": "58-tomas-producto",
+      "speaker": "tomas",
+      "text": "Yo puedo hacer de producto.",
+      "shot": "tomas",
+      "look": "mora",
+      "start": 230.388,
+      "end": 232.476,
+      "laugh": false
+    },
+    {
+      "id": "59-valentina-vencimiento",
+      "speaker": "valentina",
+      "text": "Vos ya venís con vencimiento.",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 232.576,
+      "end": 235.384,
+      "laugh": true
+    },
+    {
+      "id": "60-ernesto-grabando",
+      "speaker": "ernesto",
+      "text": "Yo sigo sin saber qué estamos grabando.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 237.254,
+      "end": 240.566,
+      "laugh": false
+    },
+    {
+      "id": "61-bruno-grabamos",
+      "speaker": "bruno",
+      "text": "Estamos grabando esto, Ernesto.",
+      "shot": "bruno",
+      "look": "ernesto",
+      "start": 240.686,
+      "end": 243.494,
+      "laugh": false
+    },
+    {
+      "id": "62-ernesto-hermana",
+      "speaker": "ernesto",
+      "text": "Ah, entonces saludo a mi hermana.",
+      "shot": "recording",
+      "look": "group",
+      "start": 243.614,
+      "end": 246.758,
+      "laugh": true
+    },
+    {
+      "id": "63-mora-eso",
+      "speaker": "mora",
+      "text": "¡Eso! ¡Sigan, sigan!",
+      "shot": "recording",
+      "look": "group",
+      "start": 248.628,
+      "end": 252.06,
+      "laugh": false
+    },
+    {
+      "id": "64-mora-este-es",
+      "speaker": "mora",
+      "text": "¡Este es! El video que acabamos de grabar.",
+      "shot": "mora",
+      "look": "group",
+      "start": 252.2,
+      "end": 256.376,
+      "laugh": false
+    },
+    {
+      "id": "65-bruno-no-dijimos",
+      "speaker": "bruno",
+      "text": "¿Pero si no dijimos nada?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 256.496,
+      "end": 258.656,
+      "laugh": false
+    },
+    {
+      "id": "66-mora-parecian",
+      "speaker": "mora",
+      "text": "Exactamente. No parecía un anuncio. Parecían ustedes.",
+      "shot": "mora",
+      "look": "group",
+      "start": 258.776,
+      "end": 265.04,
+      "laugh": false
+    },
+    {
+      "id": "67-valentina-discutir",
+      "speaker": "valentina",
+      "text": "¿Entonces nuestro trabajo es discutir?",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 265.18,
+      "end": 268.276,
+      "laugh": false
+    },
+    {
+      "id": "68-mora-experiencia",
+      "speaker": "mora",
+      "text": "Bueno... tienen bastante experiencia.",
+      "shot": "mora",
+      "look": "valentina",
+      "start": 268.396,
+      "end": 271.66,
+      "laugh": false
+    },
+    {
+      "id": "69-tomas-profesion",
+      "speaker": "tomas",
+      "text": "¡Al fin una profesión para mí!",
+      "shot": "tomas",
+      "look": "group",
+      "start": 271.78,
+      "end": 273.94,
+      "laugh": true
+    },
+    {
+      "id": "70-ernesto-cobro",
+      "speaker": "ernesto",
+      "text": "¿Y cuándo se cobra?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 275.79,
+      "end": 277.902,
+      "laugh": false
+    },
+    {
+      "id": "71-mora-organizar",
+      "speaker": "mora",
+      "text": "Primero hay que definir las condiciones y la planificación. Lo vamos a organizar.",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 278.022,
+      "end": 284.19,
+      "laugh": false
+    },
+    {
+      "id": "72-bruno-ver-video",
+      "speaker": "bruno",
+      "text": "¡Bueno! ¡Quiero ver ese video!",
+      "shot": "bruno",
+      "look": "recording",
+      "start": 284.33,
+      "end": 287.522,
+      "laugh": false
+    },
+    {
+      "id": "73-mora-evento",
+      "speaker": "mora",
+      "text": "Y tengo otra noticia: se viene un evento de Ingredora, en vivo, con competencia y público. Quiero que estén ahí como creadores.",
+      "shot": "group",
+      "look": "group",
+      "start": 287.702,
+      "end": 297.254,
+      "laugh": false
+    },
+    {
+      "id": "74-bruno-evento",
+      "speaker": "bruno",
+      "text": "¿Con escenario? ¿Con público? ¿Y voy a poder competir?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 297.414,
+      "end": 302.55,
+      "laugh": false
+    },
+    {
+      "id": "75-mora-no-prometi",
+      "speaker": "mora",
+      "text": "Eso último todavía no te lo prometí.",
+      "shot": "mora",
+      "look": "bruno",
+      "start": 302.67,
+      "end": 305.766,
+      "laugh": false
+    },
+    {
+      "id": "76-valentina-entrena",
+      "speaker": "valentina",
+      "text": "Ya empezó a entrenar.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 305.906,
+      "end": 308.282,
+      "laugh": true
+    },
+    {
+      "id": "77-martina-reglas",
+      "speaker": "martina",
+      "text": "Ni siquiera sabemos de qué se trata la competencia.",
+      "shot": "martina",
+      "look": "mora",
+      "start": 310.132,
+      "end": 313.972,
+      "laugh": false
+    },
+    {
+      "id": "78-tomas-saludo",
+      "speaker": "tomas",
+      "text": "Yo ya estoy practicando mi saludo internacional.",
+      "shot": "tomas",
+      "look": "group",
+      "start": 314.092,
+      "end": 317.068,
+      "laugh": false
+    },
+    {
+      "id": "79-ernesto-comida",
+      "speaker": "ernesto",
+      "text": "¿Y hay comida en el evento?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 317.188,
+      "end": 319.708,
+      "laugh": false
+    },
+    {
+      "id": "80-mora-ernesto",
+      "speaker": "mora",
+      "text": "Ernesto...",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 319.808,
+      "end": 321.68,
+      "laugh": false
+    },
+    {
+      "id": "81-ernesto-organizacion",
+      "speaker": "ernesto",
+      "text": "Bueno, pregunto por organización.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 321.78,
+      "end": 325.02,
+      "laugh": true
+    },
+    {
+      "id": "82-mora-dificil",
+      "speaker": "mora",
+      "text": "Esto va a ser más difícil de lo que pensé.",
+      "shot": "mora",
+      "look": "group",
+      "start": 326.89,
+      "end": 330.01,
+      "laugh": false
+    },
+    {
+      "id": "83-valentina-te-escuchamos",
+      "speaker": "valentina",
+      "text": "Te escuchamos.",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 330.13,
+      "end": 332.074,
+      "laugh": true
+    }
+  ]
+}
