@@ -42,7 +42,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
   // Bruno's standing pose is a complete body; the seated silhouettes remain unchanged for the four diners.
   if(standing){
     if(name==="martina"&&(rooftopMartina||sleevelessTop)){
-      const torsoWidth=balancedProportions?.98:.96;
+      const torsoWidth=balancedProportions ? .98 : .96;
       box(root,[torsoWidth,1.12,.56],shirt,[0,2.05,-.04]);
       box(root,[.12,.31,.56],shirt,[-.24,2.62,-.04]);
       box(root,[.12,.31,.56],shirt,[.24,2.62,-.04]);
@@ -55,7 +55,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
         box(root,[legWidth*1.02,.18,.46],shoes,[side*legX,-.12,.14]);
       }
     }else if(name==="valentina"&&(busStopValentina||sleevelessTop)){
-      const torsoWidth=balancedProportions?.98:.96;
+      const torsoWidth=balancedProportions ? .98 : .96;
       // Valentina keeps her approved sleeveless outfit; lower-body width follows the same body-width rule.
       box(root,[torsoWidth,1.08,.54],shirt,[0,2.02,-.035]);
       box(root,[.12,.29,.54],shirt,[-.24,2.65,-.035]);
@@ -110,11 +110,11 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     else {box(root,[.08,.72,.035],mat("#d9d3c4"),[0,1.40,.278],false);box(root,[.42,.10,.04],mat("#d9d3c4"),[0,1.75,.30],false);}
     // Broad hip block closes the waist-to-thigh junction; generous overlap avoids a pinched crotch.
     box(root,[balancedProportions?torsoWidth:torsoWidth*.98,.66,.68],pants,[0,.88,.10]);
-    box(root,[torsoWidth*(balancedProportions?.62:.46),.42,.58],pants,[0,.57,.50]);
+    box(root,[torsoWidth*(balancedProportions ? .62 : .46),.42,.58],pants,[0,.57,.50]);
     for(const side of [-1,1]){
       // The pair of thighs and the pelvis continue the torso's full silhouette, with no pinched hip.
-      const legWidth=torsoWidth*(balancedProportions?.5:.47);
-      const legX=side*torsoWidth*(balancedProportions?.25:.255);
+      const legWidth=torsoWidth*(balancedProportions ? .5 : .47);
+      const legX=side*torsoWidth*(balancedProportions ? .25 : .255);
       box(root,[legWidth,.38,.72],pants,[legX,.55,.55]);
       box(root,[legWidth,.58,.38],pants,[legX,.25,.94]);
       box(root,[legWidth*1.02,.18,.48],shoes,[legX,.02,1.03]);
@@ -136,9 +136,9 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     }
     const seatedBodyWidth=name==="ernesto"?1.08:name==="bruno"?1.04:.98;
     box(root,[balancedProportions?seatedBodyWidth:seatedBodyWidth*.98,.46,.60],pants,[0,1.32,.16]);
-    const seatedLegWidth=seatedBodyWidth*(balancedProportions?.5:.47);
+    const seatedLegWidth=seatedBodyWidth*(balancedProportions ? .5 : .47);
     for(const side of [-1,1]){
-      const legX=side*seatedBodyWidth*(balancedProportions?.25:.255);
+      const legX=side*seatedBodyWidth*(balancedProportions ? .25 : .255);
       const thigh=box(root,[seatedLegWidth,.42,.88],pants,[legX,.93,.53]);thigh.rotation.x=-.09;
       box(root,[seatedLegWidth,.18,.75],shoes,[legX,.73,1.02]);
     }
