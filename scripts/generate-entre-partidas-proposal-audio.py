@@ -222,8 +222,7 @@ async def build_chapter(chapter_number, indices):
     }
     package_path=PACKAGE_PATHS[chapter_number]
     package_path.parent.mkdir(parents=True,exist_ok=True)
-    package_path.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"
-",encoding="utf-8")
+    package_path.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     timings=audio_dir/"word-timings.json"
     timings.write_text(json.dumps({"schemaVersion":1,"fps":FPS,"durationSeconds":package["durationSeconds"],
       "endCardStart":package["endCardStart"],"dialogue":cues},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
