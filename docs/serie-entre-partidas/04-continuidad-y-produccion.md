@@ -49,3 +49,14 @@ Antes de escribir y producir, revisar biblia, fichas de personajes, episodios an
 - Remate final: Ernesto le asigna a Bruno lavar los platos después de su análisis de la Coca.
 - Audio: cinco voces del casting provisional, risas solo tras remates y el MP3 combinado subido para el cierre de créditos.
 - Estado: paquete 3D de cinco personajes, set de departamento y renderer de episodio incorporados; render pendiente de validación.
+
+
+## Registro de episodio — EP-T2E01 «Se cortó todo» (12 dic 2026)
+- Elenco: Bruno, Martina, Tomás, Valentina, Ernesto y Mora.
+- Situación: corte de luz, internet y batería; el grupo improvisa un juego casero de descubrir ingredientes con productos de la alacena.
+- No representar esa actividad como una partida oficial de Ingredora ni asignarle puntaje oficial.
+- Mora trabaja en Ingredora y deja planteada una idea para la marca como puente al siguiente episodio.
+- El opening exterior nocturno del edificio y el departamento quedan aprobados como sets maestros de la temporada 2.
+- El departamento debe usarse con las luces encendidas en escenas normales; el apagón solo corresponde a la situación narrativa del capítulo.
+- La franja marrón horizontal sobre las lámparas fue eliminada del set y no debe reaparecer.
+- Fuente completa de continuidad: [07 — Temporada 2: continuidad maestra](./07-temporada-2-continuidad-maestra.md).
