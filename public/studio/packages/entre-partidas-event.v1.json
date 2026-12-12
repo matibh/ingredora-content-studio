@@ -6,15 +6,417 @@
   "chapterNumber": 4,
   "chapterTitle": "El evento",
   "outputFileName": "ingredora-entre-partidas-t2e04-el-evento.mp4",
-  "createdAt": "2026-12-12T00:00:00Z",
+  "createdAt": "2026-12-12T18:32:19Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 0,
-  "endCardStart": 0,
+  "durationSeconds": 162.294,
+  "endCardStart": 154.474,
   "seasonNumber": 2,
-  "countdown": { "cueId": "19-mora-ya", "seconds": 15 },
-  "dialogue": [],
+  "dialogue": [
+    {
+      "id": "01-mora-repaso",
+      "speaker": "mora",
+      "text": "Bien, equipo. En dos minutos salimos en vivo. Acompañamos al público, explicamos el desafío y dejamos que jueguen.",
+      "shot": "mora",
+      "look": "group",
+      "start": 4.45,
+      "end": 14.218,
+      "laugh": false
+    },
+    {
+      "id": "02-bruno-nombre",
+      "speaker": "bruno",
+      "text": "Perfecto. ¿En qué momento digo mi nombre?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 14.378,
+      "end": 18.122,
+      "laugh": false
+    },
+    {
+      "id": "03-martina-cuando",
+      "speaker": "martina",
+      "text": "Cuando alguien te lo pregunte.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 18.262,
+      "end": 20.806,
+      "laugh": false
+    },
+    {
+      "id": "04-tomas-saludo",
+      "speaker": "tomas",
+      "text": "Yo preparé un saludo internacional.",
+      "shot": "tomas",
+      "look": "group",
+      "start": 20.966,
+      "end": 23.486,
+      "laugh": false
+    },
+    {
+      "id": "05-valentina-a-quien",
+      "speaker": "valentina",
+      "text": "¿A quién vas a saludar?",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 23.626,
+      "end": 25.834,
+      "laugh": false
+    },
+    {
+      "id": "06-tomas-todos",
+      "speaker": "tomas",
+      "text": "A todos. No sé de dónde vienen.",
+      "shot": "tomas",
+      "look": "group",
+      "start": 25.954,
+      "end": 29.194,
+      "laugh": true
+    },
+    {
+      "id": "07-ernesto-comida",
+      "speaker": "ernesto",
+      "text": "¿La comida está incluida para los creadores?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 30.874,
+      "end": 34.378,
+      "laugh": false
+    },
+    {
+      "id": "08-mora-puertas",
+      "speaker": "mora",
+      "text": "Ernesto, todavía no abrimos las puertas.",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 34.518,
+      "end": 38.262,
+      "laugh": false
+    },
+    {
+      "id": "09-ernesto-tiempo",
+      "speaker": "ernesto",
+      "text": "Por eso pregunto con tiempo.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 38.382,
+      "end": 41.046,
+      "laugh": true
+    },
+    {
+      "id": "10-mora-bienvenidos",
+      "speaker": "mora",
+      "text": "¡Bienvenidos al evento en vivo de Ingredora!",
+      "shot": "group",
+      "look": "group",
+      "start": 42.726,
+      "end": 46.014,
+      "laugh": false
+    },
+    {
+      "id": "11-bruno-persona",
+      "speaker": "bruno",
+      "text": "Y ahora, la persona que estaban esperando...",
+      "shot": "bruno",
+      "look": "group",
+      "start": 46.194,
+      "end": 49.314,
+      "laugh": false
+    },
+    {
+      "id": "12-martina-persona",
+      "speaker": "martina",
+      "text": "No hay una persona que estén esperando.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 49.454,
+      "end": 52.55,
+      "laugh": false
+    },
+    {
+      "id": "13-valentina-cinco",
+      "speaker": "valentina",
+      "text": "Pero hay cinco que están intentando trabajar.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 52.67,
+      "end": 55.982,
+      "laugh": true
+    },
+    {
+      "id": "14-mora-reglas",
+      "speaker": "mora",
+      "text": "Hoy vamos a descubrir ingredientes. Tienen quince segundos para escribir los que reconozcan. ¿Preparados?",
+      "shot": "mora",
+      "look": "group",
+      "start": 57.662,
+      "end": 66.038,
+      "laugh": false
+    },
+    {
+      "id": "15-bruno-preparado",
+      "speaker": "bruno",
+      "text": "¡Yo estoy preparado desde anoche!",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 66.178,
+      "end": 68.674,
+      "laugh": false
+    },
+    {
+      "id": "16-tomas-desayuno",
+      "speaker": "tomas",
+      "text": "Yo desde el desayuno.",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 68.794,
+      "end": 70.714,
+      "laugh": false
+    },
+    {
+      "id": "17-valentina-nota",
+      "speaker": "valentina",
+      "text": "Se nota.",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 70.834,
+      "end": 72.706,
+      "laugh": true
+    },
+    {
+      "id": "18-mora-participante",
+      "speaker": "mora",
+      "text": "Tenemos a nuestra primera participante. ¿Lista?",
+      "shot": "mora",
+      "look": "group",
+      "start": 74.386,
+      "end": 78.778,
+      "laugh": false
+    },
+    {
+      "id": "19-mora-ya",
+      "speaker": "mora",
+      "text": "Quince segundos. ¡Ya!",
+      "shot": "mora",
+      "look": "group",
+      "start": 78.898,
+      "end": 82.138,
+      "laugh": false
+    },
+    {
+      "id": "20-bruno-ayuda",
+      "speaker": "bruno",
+      "text": "Si quiere, puedo ayudarla desde acá.",
+      "shot": "bruno",
+      "look": "group",
+      "start": 82.238,
+      "end": 85.238,
+      "laugh": false
+    },
+    {
+      "id": "21-martina-soplar",
+      "speaker": "martina",
+      "text": "Eso no es ayudar. Es soplar.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 85.338,
+      "end": 89.226,
+      "laugh": true
+    },
+    {
+      "id": "22-valentina-publico",
+      "speaker": "valentina",
+      "text": "¡Vamos, que el público también puede jugar!",
+      "shot": "valentina",
+      "look": "group",
+      "start": 90.826,
+      "end": 94.45,
+      "laugh": false
+    },
+    {
+      "id": "23-tomas-entusiasmo",
+      "speaker": "tomas",
+      "text": "¡Vamos, vamos, que esto se juega con entusiasmo!",
+      "shot": "tomas",
+      "look": "group",
+      "start": 94.55,
+      "end": 98.27,
+      "laugh": false
+    },
+    {
+      "id": "24-ernesto-asi",
+      "speaker": "ernesto",
+      "text": "¿Así se dice?",
+      "shot": "ernesto",
+      "look": "tomas",
+      "start": 98.37,
+      "end": 100.314,
+      "laugh": false
+    },
+    {
+      "id": "25-mora-energia",
+      "speaker": "mora",
+      "text": "¡Así no, pero me gusta la energía!",
+      "shot": "mora",
+      "look": "group",
+      "start": 100.414,
+      "end": 103.63,
+      "laugh": true
+    },
+    {
+      "id": "26-mora-tiempo",
+      "speaker": "mora",
+      "text": "¡Tiempo!",
+      "shot": "mora",
+      "look": "group",
+      "start": 105.23,
+      "end": 107.102,
+      "laugh": false
+    },
+    {
+      "id": "27-bruno-respuesta",
+      "speaker": "bruno",
+      "text": "Yo tenía la respuesta.",
+      "shot": "bruno",
+      "look": "group",
+      "start": 107.242,
+      "end": 109.306,
+      "laugh": false
+    },
+    {
+      "id": "28-martina-no-participaba",
+      "speaker": "martina",
+      "text": "No estabas participando.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 109.426,
+      "end": 111.898,
+      "laugh": false
+    },
+    {
+      "id": "29-bruno-clara",
+      "speaker": "bruno",
+      "text": "Por eso la tenía tan clara.",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 112.018,
+      "end": 114.202,
+      "laugh": true
+    },
+    {
+      "id": "30-ernesto-descanso",
+      "speaker": "ernesto",
+      "text": "Disculpen, ¿el descanso también es en vivo?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 115.882,
+      "end": 119.626,
+      "laugh": false
+    },
+    {
+      "id": "31-valentina-competencia",
+      "speaker": "valentina",
+      "text": "Vos no viniste por la competencia.",
+      "shot": "valentina",
+      "look": "ernesto",
+      "start": 119.746,
+      "end": 122.746,
+      "laugh": false
+    },
+    {
+      "id": "32-ernesto-equipo",
+      "speaker": "ernesto",
+      "text": "Vine por el equipo. Y por lo que está atrás del equipo.",
+      "shot": "ernesto",
+      "look": "group",
+      "start": 122.866,
+      "end": 127.858,
+      "laugh": true
+    },
+    {
+      "id": "33-mora-foto",
+      "speaker": "mora",
+      "text": "¡Equipo, al centro para la foto!",
+      "shot": "mora",
+      "look": "group",
+      "start": 129.538,
+      "end": 132.466,
+      "laugh": false
+    },
+    {
+      "id": "34-bruno-ganadores",
+      "speaker": "bruno",
+      "text": "¿La foto oficial de los ganadores?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 132.606,
+      "end": 135.174,
+      "laugh": false
+    },
+    {
+      "id": "35-martina-equipo",
+      "speaker": "martina",
+      "text": "La foto oficial del equipo.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 135.294,
+      "end": 137.886,
+      "laugh": false
+    },
+    {
+      "id": "36-tomas-trofeo",
+      "speaker": "tomas",
+      "text": "Bueno, en la próxima salimos con trofeo.",
+      "shot": "tomas",
+      "look": "group",
+      "start": 138.006,
+      "end": 141.078,
+      "laugh": false
+    },
+    {
+      "id": "37-mora-orgullo",
+      "speaker": "mora",
+      "text": "La verdad, salió mejor de lo que esperaba.",
+      "shot": "mora",
+      "look": "group",
+      "start": 141.218,
+      "end": 144.698,
+      "laugh": false
+    },
+    {
+      "id": "38-bruno-gente",
+      "speaker": "bruno",
+      "text": "¿Viste? La gente vino por mí.",
+      "shot": "bruno",
+      "look": "group",
+      "start": 144.838,
+      "end": 148.15,
+      "laugh": false
+    },
+    {
+      "id": "39-valentina-ingredora",
+      "speaker": "valentina",
+      "text": "La gente vino por Ingredora.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 148.27,
+      "end": 150.958,
+      "laugh": false
+    },
+    {
+      "id": "40-bruno-se-quedo",
+      "speaker": "bruno",
+      "text": "Bueno, pero se quedó por mí.",
+      "shot": "bruno",
+      "look": "group",
+      "start": 151.078,
+      "end": 153.574,
+      "laugh": true
+    }
+  ],
+  "countdownStart": 82.138,
+  "countdownDurationSeconds": 15,
   "voiceoverUrl": "studio/audio/entre-partidas/event-04/voice-track.mp3",
   "wordTimingsUrl": "studio/audio/entre-partidas/event-04/word-timings.json",
   "voiceStems": {
@@ -26,18 +428,48 @@
     "mora": "studio/audio/entre-partidas/event-04/stems/mora.mp3"
   },
   "voiceCast": {
-    "bruno": { "voice": "es-AR-TomasNeural", "rate": "+7%", "pitch": "+4Hz", "volume": "+7%" },
-    "martina": { "voice": "es-AR-ElenaNeural", "rate": "-3%", "pitch": "-2Hz", "volume": "+5%" },
-    "tomas": { "voice": "es-UY-MateoNeural", "rate": "+9%", "pitch": "+7Hz", "volume": "+5%" },
-    "valentina": { "voice": "es-UY-ValentinaNeural", "rate": "-5%", "pitch": "-1Hz", "volume": "+5%" },
-    "ernesto": { "voice": "es-CL-LorenzoNeural", "rate": "-12%", "pitch": "-6Hz", "volume": "+6%" },
-    "mora": { "voice": "es-CL-CatalinaNeural", "rate": "-2%", "pitch": "+0Hz", "volume": "+5%" }
+    "bruno": {
+      "voice": "es-AR-TomasNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz",
+      "volume": "+7%"
+    },
+    "martina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "tomas": {
+      "voice": "es-UY-MateoNeural",
+      "rate": "+9%",
+      "pitch": "+7Hz",
+      "volume": "+5%"
+    },
+    "valentina": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "-5%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "ernesto": {
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-12%",
+      "pitch": "-6Hz",
+      "volume": "+6%"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz",
+      "volume": "+5%"
+    }
   },
   "productionNotes": {
-    "set": "New low-poly event hall with stage, LED screen, podium and audience; do not alter the approved T2 apartment",
-    "wardrobe": "Five creators retain their green Ingredora caps and T2E3 outfits; Mora keeps her violet dress",
-    "render": "Native MP4, 720x1280 at 30fps; no WebM intermediate",
-    "gameplay": "One 15-second ingredient-discovery round; no fabricated ingredients, scores or winners",
+    "set": "New low-poly event hall and stage, separate from the approved apartment",
+    "wardrobe": "Five creators keep their green Ingredora caps and existing outfits; Mora keeps her violet dress",
+    "render": "Native MP4; 720x1280 at 30fps; no WebM intermediate",
+    "gameplay": "One genuine 15-second ingredient-discovery round; no fabricated result, score, ingredient or winner",
     "budget": "USD 0; free Edge TTS and open-source tooling"
   }
 }
