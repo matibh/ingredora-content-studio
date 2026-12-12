@@ -108,12 +108,12 @@ function makeStandingMora(x: number, z: number): MoraRig {
   const dress = mat("#783f98", .72), dressShade = mat("#5d2e78", .78);
   const shoe = mat("#2a2630", .62), gold = mat("#d7ad55", .42, .55);
   box(root, [.88, 1.30, .56], dress, [0, 2.05, -.035]);
-  box(root, [.84, .38, .60], dressShade, [0, 1.34, .02]);
+  box(root, [.88, .38, .60], dressShade, [0, 1.34, .02]);
   const makeLeg = (side: number) => {
-    const leg = new THREE.Group(); leg.position.set(side * .23, .82, .025); root.add(leg);
-    box(leg, [.30, .72, .39], skin, [0, 0, 0]);
-    box(leg, [.28, .58, .34], skin, [0, -.41, .025]);
-    box(leg, [.32, .18, .48], shoe, [0, -.91, .14]);
+    const leg = new THREE.Group(); leg.position.set(side * .22, .82, .025); root.add(leg);
+    box(leg, [.43, .72, .39], skin, [0, 0, 0]);
+    box(leg, [.41, .58, .34], skin, [0, -.41, .025]);
+    box(leg, [.44, .18, .48], shoe, [0, -.91, .14]);
   };
   makeLeg(-1); makeLeg(1);
   const head = new THREE.Group(); head.position.set(0, 3.02, .02); root.add(head);
