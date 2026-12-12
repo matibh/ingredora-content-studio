@@ -279,36 +279,57 @@ function buildBlackoutSet(): BlackoutSet {
   });
 
   // The T1 apartment scene already contains the full front facade at x=35.
-  // A separate sky group adds visible stars and a crescent moon behind the building.
+  // A wide, dense star field fills the entire visible night sky behind the buildings.
   const nightSky = new THREE.Group();
   nightSky.position.set(35, 0, -34);
-  const starPositions: Array<[number, number, number]> = [
-    [-14,20,.055],[-11,25,.075],[-8,30,.055],[-5,22,.045],[-2,28,.065],
-    [1,24,.05],[4,31,.06],[7,21,.05],[11,30,.07],[14,25,.05],
-    [-13,32,.045],[-9,18,.05],[-6,26,.045],[-3,33,.06],[2,19,.045],
-    [5,27,.05],[10,22,.045],[13,33,.06],[-1,17,.04],[8,34,.045],
-    [-15,28,.05],[-7,34,.04],[3,22,.045],[12,18,.04],
-  ];
-  starPositions.forEach(([x,y,radius]) => {
-    const star = new THREE.Mesh(
-      new THREE.SphereGeometry(radius,6,6),
-      new THREE.MeshBasicMaterial({color:"#f8f3df",fog:false,toneMapped:false}),
+
+  // Deterministic pseudo-random points keep every render identical.
+  let seed = 20261212;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const makeStarField = (count: number, size: number, opacity: number, spread = 1) => {
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      // Spread stars well beyond both neighboring buildings and over the full upper sky.
+      positions[i * 3] = (random() * 76 - 38) * spread;
+      positions[i * 3 + 1] = 7 + random() * 62;
+      positions[i * 3 + 2] = (random() - .5) * .15;
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const points = new THREE.Points(
+      geometry,
+      new THREE.PointsMaterial({
+        color: "#f8f3df",
+        size,
+        sizeAttenuation: false,
+        transparent: true,
+        opacity,
+        depthWrite: false,
+        fog: false,
+        toneMapped: false,
+      }),
     );
-    star.position.set(x,y,0);
-    nightSky.add(star);
-  });
-  const moon = new THREE.Mesh(
-    new THREE.SphereGeometry(1.35,20,14),
-    new THREE.MeshBasicMaterial({color:"#f3ebce",fog:false,toneMapped:false}),
+    points.frustumCulled = false;
+    nightSky.add(points);
+  };
+  makeStarField(560, 2.5, .88);
+  makeStarField(115, 4.0, .98, .92);
+
+  // One large, fully illuminated moon (not a crescent), clearly above the rooftops.
+  const fullMoon = new THREE.Mesh(
+    new THREE.SphereGeometry(2.45, 32, 24),
+    new THREE.MeshBasicMaterial({
+      color: "#fff2d0",
+      fog: false,
+      toneMapped: false,
+    }),
   );
-  moon.position.set(8.5,27.5,0);
-  nightSky.add(moon);
-  const moonShade = new THREE.Mesh(
-    new THREE.SphereGeometry(1.22,20,14),
-    new THREE.MeshBasicMaterial({color:"#0b1321",fog:false,toneMapped:false}),
-  );
-  moonShade.position.set(9.05,27.85,.08);
-  nightSky.add(moonShade);
+  fullMoon.position.set(9.5, 30.5, 0);
+  nightSky.add(fullMoon);
+
   scene.add(nightSky);
 
   // Neighbor buildings frame the apartment from the same street-level perspective.
