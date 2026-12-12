@@ -556,7 +556,11 @@ function buildBlackoutSet(): BlackoutSet {
   const blackoutHiddenObjects: THREE.Object3D[] = [];
   scene.traverse(object => {
     if (object instanceof THREE.PointLight && object.position.x < 24) roomLights.push(object);
-    if (object.userData.blackoutHideOnOutage === true) blackoutHiddenObjects.push(object);
+    // The beige placeholder behind the window is replaced by the night-sky plane permanently.
+    if (object.userData.blackoutHideOnOutage === true &&
+        object.userData.blackoutReplaceWithNightView !== true) {
+      blackoutHiddenObjects.push(object);
+    }
   });
 
   const ambient = new THREE.HemisphereLight(0xc8d9ee, 0x4c4036, .92);
