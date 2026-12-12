@@ -138,3 +138,17 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - La ventana interior muestra cielo celeste soleado; se elimina el panel/cuadro amarillo.
 - Las modelos femeninas siguen siempre el diseño aprobado: hombros totalmente descubiertos, sin mangas, sin hombreras y con los brazos desnudos. No agregar mangas cortas, largas ni piezas que cubran los hombros. Esta regla se aplica a Martina, Valentina, Mora y futuras personajes femeninas, salvo cambio explícito de vestuario escrito y aprobado.
 - El cierre revisado de T2E5 queda: Ernesto «Muchachos, no peleemos el primer día. Mejor juego yo»; Bruno «¡Ernesto!»; Ernesto «¿Qué? Hay que ser ordenados»; Valentina «Duramos un día».
+
+
+### Regla general de proporciones de los modelos
+
+- Mantener coherencia de ancho entre torso, pelvis/cadera y piernas: la cadera no puede quedar más angosta que el torso y el conjunto de las dos piernas debe continuar esa misma silueta.
+- En especial, las poses sentadas deben tener pelvis y muslos de ancho equivalente al torso. Evitar torso ancho con caderas pequeñas, entrepierna estrecha o piernas desproporcionadamente finas/gruesas.
+- Esta proporción debe conservarse en todos los personajes y en futuros rigs reutilizados, no solo en una toma o episodio.
+
+### Pared panorámica del loft T2E5
+
+- Toda la pared posterior se construye como un ventanal panorámico de piso a techo, no como pared de hormigón con ventanas aisladas.
+- La vista exterior es un cielo celeste, soleado y abierto: sin skyline, edificios ni filas de ventanas de otros edificios.
+- Debe verse un único sol en toda la imagen panorámica. No duplicar el sol en diferentes paneles ni añadir discos luminosos que parezcan otros soles.
+- Los montantes del ventanal se mantienen mínimos y finos; el cristal y el cielo deben dominar el fondo.

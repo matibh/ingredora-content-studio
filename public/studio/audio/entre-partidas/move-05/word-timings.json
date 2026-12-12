@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 178.467,
-  "endCardStart": 169.0,
+  "durationSeconds": 177.367,
+  "endCardStart": 167.912,
   "dialogue": [
     {
       "id": "01-bruno-llegada",
@@ -365,13 +365,13 @@
       "laugh": false
     },
     {
-      "id": "sofa-15-ernesto-no-peleemos",
+      "id": "sofa-15-ernesto-empece",
       "speaker": "ernesto",
-      "text": "Muchachos, no peleemos el primer día. Mejor juego yo.",
+      "text": "Muchachos, tranquilos. Ya empecé.",
       "shot": "ernesto",
       "look": "bruno",
       "start": 154.42,
-      "end": 160.084,
+      "end": 158.908,
       "laugh": false
     },
     {
@@ -380,18 +380,18 @@
       "text": "¡ERNESTO!",
       "shot": "bruno",
       "look": "ernesto",
-      "start": 160.204,
-      "end": 162.076,
+      "start": 159.048,
+      "end": 160.92,
       "laugh": false
     },
     {
-      "id": "sofa-17-ernesto-ordenados",
+      "id": "sofa-17-ernesto-inaugurar",
       "speaker": "ernesto",
-      "text": "¿Qué? Hay que ser ordenados.",
+      "text": "¿Qué? Había que inaugurarla.",
       "shot": "ernesto",
       "look": "bruno",
-      "start": 162.176,
-      "end": 165.872,
+      "start": 161.02,
+      "end": 164.764,
       "laugh": false
     },
     {
@@ -400,8 +400,8 @@
       "text": "Duramos un día.",
       "shot": "valentina",
       "look": "martina",
-      "start": 166.012,
-      "end": 168.1,
+      "start": 164.924,
+      "end": 167.012,
       "laugh": true
     }
   ]

@@ -142,8 +142,3 @@ Para cada protagonista se debe crear y aprobar una hoja de modelo que incluya:
 - Referencia de voz y comportamiento.
 
 Hasta que estas fichas sean aprobadas, las imágenes de referencia no deben tratarse como diseños canónicos.
-
-
-## Continuidad visual obligatoria — modelos femeninos
-
-Martina, Valentina, Mora y los futuros personajes femeninos mantienen los modelos con hombros y brazos completamente descubiertos. La ropa debe ser sin mangas y sin hombreras: no agregar mangas cortas o largas, cubrehombros, piezas acolchadas ni volúmenes que parezcan mangas. Se conservan los colores, peinados, rostros y proporciones propios de cada personaje. En caso de cambiar el vestuario por una razón narrativa, el cambio debe quedar escrito y aprobado; el diseño base sigue siendo sin mangas y con los brazos desnudos.

@@ -237,3 +237,12 @@ El departamento es el nuevo hogar compartido de los cinco protagonistas y un set
 - El antiguo cuadro amarillo de la pared se sustituye por una ventana con cielo celeste y luz de día soleada.
 - Estudio sin el rectángulo negro opaco del frente; la planta interior se desplaza apenas hacia la derecha para quedar completamente dentro del ambiente.
 - Martina y Valentina conservan sus modelos reconocibles, con hombros y brazos descubiertos y prendas sin mangas ni hombreras.
+
+
+### Corrección de proporciones y pared panorámica
+
+- En todos los rigs, torso, cadera y conjunto de ambas piernas deben conservar un ancho visual coherente. No dibujar una pelvis angosta bajo un torso ancho ni dos piernas finas que parezcan separadas de la cadera.
+- En poses sentadas, la pelvis y los muslos deben tener prácticamente el mismo ancho total que el torso. La continuidad de anchura se mantiene también en rodillas y calzado, sin exagerar ninguna zona.
+- La pared posterior completa es un ventanal panorámico de piso a techo, continuo, con vista abierta al cielo celeste de día soleado. No hay pared maciza, edificios ni skyline detrás.
+- El cielo muestra un solo sol visible en toda la panorámica. No repetir soles, discos luminosos ni círculos que puedan parecer otros soles.
+- Mantener los marcos estructurales del loft finos y mínimos para que el ventanal siga leyéndose como una única superficie abierta.

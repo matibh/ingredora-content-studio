@@ -168,27 +168,35 @@ type LoftSet = {
   logo: THREE.Texture;
 };
 
-function makeCityBackdrop(stage: THREE.Group) {
-  const sky = new THREE.Mesh(
-    new THREE.PlaneGeometry(48, 22),
-    new THREE.MeshBasicMaterial({ color: "#68b6e6", toneMapped: false }),
+function makePanoramicSky(stage: THREE.Group) {
+  const canvas = document.createElement("canvas"); canvas.width = 1920; canvas.height = 900;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("No se pudo crear el cielo panorámico.");
+  const sky = ctx.createLinearGradient(0, 0, 0, 900);
+  sky.addColorStop(0, "#368fda"); sky.addColorStop(.52, "#69b9ec"); sky.addColorStop(1, "#c6eaff");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, 1920, 900);
+  // One single visible sun across the entire panoramic wall.
+  const glow = ctx.createRadialGradient(1530, 170, 10, 1530, 170, 190);
+  glow.addColorStop(0, "rgba(255,249,213,1)");
+  glow.addColorStop(.22, "rgba(255,239,174,.76)");
+  glow.addColorStop(1, "rgba(255,239,174,0)");
+  ctx.fillStyle = glow; ctx.fillRect(1300, 0, 460, 430);
+  ctx.fillStyle = "#fff3bf"; ctx.beginPath(); ctx.arc(1530, 170, 62, 0, Math.PI * 2); ctx.fill();
+  const cloud = (x: number, y: number, scale: number) => {
+    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(255,255,255,.84)";
+    ctx.beginPath(); ctx.arc(0, 30, 62, Math.PI, 0); ctx.arc(75, 5, 78, Math.PI, 0);
+    ctx.arc(150, 32, 58, Math.PI, 0); ctx.lineTo(210, 76); ctx.lineTo(-58, 76); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  };
+  cloud(110, 180, 1.12); cloud(790, 390, .82); cloud(1510, 565, .72);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 8;
+  const panorama = new THREE.Mesh(
+    new THREE.PlaneGeometry(52, 25),
+    new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, toneMapped: false }),
   );
-  sky.position.set(0, 6.0, -22.5); stage.add(sky);
-  const palettes = ["#91aebb", "#7d9eae", "#b5c4be", "#7893a0", "#a2afb0"];
-  const widths = [3.2, 4.4, 2.8, 5.1, 3.7, 4.0, 3.0, 4.4];
-  let x = -22;
-  widths.forEach((width, index) => {
-    const height = 4.5 + (index * 7 % 9);
-    box(stage, [width, height, .65], mat(palettes[index % palettes.length], .98), [x + width / 2, -1.4 + height / 2, -21.9], false);
-    for (let y = 0; y < Math.floor(height / 1.25); y++) {
-      for (let col = 0; col < Math.max(1, Math.floor(width / 1.15)); col++) {
-        const window = box(stage, [.34, .42, .025], mat((col + y + index) % 3 ? "#c4d9df" : "#e3c991", .5, .1),
-          [x + .48 + col * 1.05, -1.0 + y * 1.22, -21.52], false);
-        window.userData.decor = true;
-      }
-    }
-    x += width + .55;
-  });
+  panorama.position.set(0, 5.6, -27.0); stage.add(panorama);
 }
 
 function buildLoftSet(): LoftSet {
@@ -210,7 +218,7 @@ function buildLoftSet(): LoftSet {
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, -2.08, -2); floor.receiveShadow = true; stage.add(floor);
   for (let x = -17; x <= 17; x += 4.25) box(stage, [.022, .012, 50], mat("#858c88", .88), [x, -2.065, -2], false);
   for (let z = -25; z <= 19; z += 4.4) box(stage, [40, .012, .022], mat("#858c88", .88), [0, -2.064, z], false);
-  box(stage, [36, 15.8, .8], concrete, [0, 5.75, -19.1], false);
+  // The rear elevation is all glass from floor to ceiling; there is no solid concrete rear wall.
   box(stage, [.85, 15.5, 51], concrete, [-18.15, 5.7, -2], false);
   box(stage, [.85, 15.5, 51], concrete, [18.15, 5.7, -2], false);
   box(stage, [36, .8, 52], concreteDark, [0, 13.3, -2], false);
@@ -221,28 +229,20 @@ function buildLoftSet(): LoftSet {
     if (x !== -7.5) box(stage, [1.05, 15.3, 1.05], concreteLight, [x, 5.55, 8.5], false);
   }
   for (const z of [-14.5, -6.8, 1.0, 8.5]) box(stage, [36, .95, .95], concreteLight, [0, 12.65, z], false);
-  // Tall glazed wall and distant city skyline; the windows remain a dominant visual feature.
-  makeCityBackdrop(stage);
-  for (const [x, width] of [[-11.4, 6.5], [-3.6, 7.0], [4.6, 7.0], [12.1, 5.2]] as Array<[number, number]>) {
-    box(stage, [width, 10.5, .16], glass, [x, 5.4, -18.54], false);
-    box(stage, [.12, 10.8, .20], charcoal, [x - width / 2, 5.4, -18.42], false);
-    box(stage, [.12, 10.8, .20], charcoal, [x + width / 2, 5.4, -18.42], false);
-    box(stage, [width, .13, .20], charcoal, [x, .15, -18.42], false);
-    box(stage, [width, .13, .20], charcoal, [x, 10.65, -18.42], false);
-    box(stage, [.09, 10.2, .18], charcoal, [x, 5.4, -18.40], false);
+  // One uninterrupted floor-to-ceiling glass façade across the whole rear elevation.
+  makePanoramicSky(stage);
+  const rearGlass = new THREE.Mesh(new THREE.PlaneGeometry(36, 15.3), glass);
+  rearGlass.position.set(0, 5.65, -18.62); stage.add(rearGlass);
+  // Minimal dark mullions retain the brutalist rhythm without breaking the panoramic view.
+  for (const x of [-18, -12, -6, 0, 6, 12, 18]) {
+    box(stage, [.075, 15.3, .16], charcoal, [x, 5.65, -18.48], false);
   }
-  // Broad sliding glass access to the balcony on the far-right wall of windows.
-  box(stage, [5.3, 9.5, .14], glass, [9.2, 5.3, -18.25], false);
+  box(stage, [36, .10, .18], charcoal, [0, -1.98, -18.48], false);
+  box(stage, [36, .10, .18], charcoal, [0, 13.28, -18.48], false);
   const balconyFloor = box(stage, [7.8, .28, 4.3], mat("#707b78", .82), [9.0, -1.74, -21.0], false);
   balconyFloor.userData.decor = true;
   for (const x of [5.2, 12.8]) box(stage, [.10, 2.8, 4.2], charcoal, [x, -.15, -21.0], false);
   box(stage, [7.8, .12, 4.2], concreteLight, [9.0, 1.18, -21.0], false);
-
-  // A few warm architectural accents: sculpted wall lighting and recessed linear light strips.
-  for (const x of [-14.2, -6.3, 6.0, 14.1]) {
-    box(stage, [.17, 1.05, .18], mat("#e1c28e", .3, .5), [x, 5.3, -18.25], false);
-    const lamp = new THREE.PointLight(0xffd092, 9, 8, 1.8); lamp.position.set(x, 5.3, -16.8); stage.add(lamp);
-  }
 
   // Kitchen and dining zone: left side, visually open to the living room.
   const kitchenGreen = mat("#286c58", .58);
