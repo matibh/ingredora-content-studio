@@ -233,7 +233,12 @@ async def main():
     SOURCE_AUDIO.mkdir(parents=True,exist_ok=True)
     # Keep the original T2E2 audio clips and synthesize only the five new final-joke lines.
     await build_chapter(2,list(range(1,36))+list(range(84,89)))
-    await build_chapter(3,list(range(36,84)))
+    # Compacta el capítulo 3: elimina reacciones laterales, conservando
+    # el primer intento fallido, la improvisación natural, el pago y el evento.
+    # Estos índices originales se mantienen para reutilizar los audios existentes.
+    removed_chapter3_lines={40,46,51,52,69,77,78}
+    chapter3_indices=[index for index in range(36,84) if index not in removed_chapter3_lines]
+    await build_chapter(3,chapter3_indices)
 
 if __name__=="__main__":
     asyncio.run(main())

@@ -275,7 +275,11 @@ export async function renderEntrePartidasProposalToMP4(
       }
       camera.updateProjectionMatrix();
       renderer.render(set.scene, camera);
+      // A small warm/saturated grade makes both episodes brighter and richer
+      // while keeping the approved character, costume and set palette intact.
+      ctx.filter = "saturate(1.18) sepia(0.04) brightness(1.025) contrast(1.025)";
       ctx.drawImage(renderer.domElement, 0, 0, pkg.width, pkg.height);
+      ctx.filter = "none";
       drawCaptions(ctx, pkg, time);
       drawProposalBranding(ctx, pkg, time);
       await video.add(time, 1 / pkg.fps);

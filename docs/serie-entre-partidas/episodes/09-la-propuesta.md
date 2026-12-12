@@ -33,6 +33,7 @@ El diálogo temporizado del episodio está guardado en su paquete de producción
 - Reutilizar los seis rigs, rostros, vestuarios y voces existentes.
 - Insertos propios para el teléfono y la caja de merchandising; mantener las caras libres.
 - Opening exterior de la serie, rótulo propio «CAPÍTULO 2 · LA PROPUESTA» y outro completo.
+- Tratamiento de color levemente más saturado, luminoso y cálido; se conserva la paleta aprobada de personajes, vestuario y departamento.
 - 720×1280, 30 FPS, 9:16.
 - MP4 nativo vía Mediabunny; no WebM intermedio.
 - Presupuesto objetivo USD 0; Edge TTS gratuito y assets originales reutilizados.
