@@ -65,12 +65,12 @@ jobs:
           python -m venv /tmp/entre-partidas-blackout
           /tmp/entre-partidas-blackout/bin/python -m pip install --disable-pip-version-check --no-cache-dir edge-tts pydub
 
-      - name: Reuse the original series opening sting
+      - name: Reuse the original season-one chapter 4 opening music
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/entre-partidas-t1-intro
-          if gh run download 45046758167 --repo "$GITHUB_REPOSITORY" --name ingredora-entre-partidas-cena-mp4 --dir /tmp/entre-partidas-t1-intro; then
+          if gh run download 45248560887 --repo "$GITHUB_REPOSITORY" --name ingredora-entre-partidas-no-entra-ni-a-palos-mp4 --dir /tmp/entre-partidas-t1-intro; then
             source="$(find /tmp/entre-partidas-t1-intro -type f -name '*.mp4' | head -n 1)"
           else
             source=""
@@ -81,7 +81,7 @@ jobs:
               -ar 48000 -ac 2 -c:a pcm_s16le \
               public/studio/audio/entre-partidas/blackout-01/chapter-intro.wav
           else
-            echo "Original T1 intro artifact unavailable; generating a short free fallback sting."
+            echo "Season-one chapter 4 opening artifact unavailable; generating a short free fallback sting."
             ffmpeg -hide_banner -loglevel error -y \
               -f lavfi -i "aevalsrc=0.10*sin(2*PI*261.63*t)+0.08*sin(2*PI*329.63*t)+0.07*sin(2*PI*392.00*t)+0.04*sin(2*PI*523.25*t):s=48000:d=3.15" \
               -af "afade=t=in:st=0:d=0.12,afade=t=out:st=2.80:d=0.35,volume=0.75" \
