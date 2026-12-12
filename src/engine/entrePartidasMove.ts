@@ -324,12 +324,12 @@ function buildLoftSet(): LoftSet {
   const tripod = new THREE.Group(); tripod.position.set(10.5,-1.98,-6.0); studioShell.add(tripod);
   box(tripod,[.62,.44,.36],charcoal,[0,2.55,0],false);
   box(tripod,[.42,.28,.15],mat("#162427",.24,.24),[0,2.58,.24],false);
-  for (const side of [-1,1]) rod(tripod,[0,2.35,0],[side*.52,0,.05],.035,charcoal);
-  rod(tripod,[0,2.35,0],[0,0,-.4],.035,charcoal);
+  for (const side of [-1,1]) rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(side*.52,0,.05),.035,charcoal);
+  rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(0,0,-.4),.035,charcoal);
   // Two large softboxes are ready for the recording setup.
   for (const x of [7.4,13.6]) {
     const light = new THREE.Group(); light.position.set(x,-1.95,-7.8); studioShell.add(light);
-    rod(light,[0,0,0],[0,3.7,0],.05,charcoal);
+    rod(light,new THREE.Vector3(0,0,0),new THREE.Vector3(0,3.7,0),.05,charcoal);
     box(light,[1.25,1.7,.18],mat("#f4e8c9",.25),[0,3.9,0],false);
     box(light,[1.42,1.88,.10],mat("#1d292b",.5),[0,3.9,-.08],false);
   }
@@ -351,7 +351,7 @@ function buildLoftSet(): LoftSet {
   box(studioProps,[.28,2.4,.20],mat("#244e3d",.75),[12.8,2.8,-11.4],false);
   const merchSign=logoPatch(studioProps,logo,4.6,1.15,[10.5,4.1,-14.56]);merchSign.visible=true;
   const microphone= new THREE.Group();microphone.position.set(10.5,1.8,-8.9);studioProps.add(microphone);
-  rod(microphone,[0,0,0],[0,1.25,0],.045,charcoal);
+  rod(microphone,new THREE.Vector3(0,0,0),new THREE.Vector3(0,1.25,0),.045,charcoal);
   const micHead=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),mat("#b5bdba",.3,.5));
   micHead.position.set(0,1.32,0);microphone.add(micHead);
 
@@ -369,7 +369,9 @@ function buildLoftSet(): LoftSet {
   const spots: Array<[number,number]> = [[-4.2,2.8],[-2.1,2.8],[0,2.8],[2.1,2.8],[4.2,2.8]];
   names.forEach((name,index)=>{
     const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,false);
-    actor.root.scale.setScalar(.82);stage.add(actor.root);actors.push(actor);
+    actor.root.scale.setScalar(.82);
+    const cap=creatorCap(logo);cap.position.set(0,.47,-.02);actor.head.add(cap);
+    stage.add(actor.root);actors.push(actor);
   });
   const mora=makeStandingMora(6.4,2.6);mora.root.scale.setScalar(.82);stage.add(mora.root);actors.push(mora);
 
