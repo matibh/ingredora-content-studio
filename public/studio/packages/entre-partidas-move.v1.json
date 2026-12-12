@@ -6,12 +6,12 @@
   "chapterNumber": 5,
   "chapterTitle": "La mudanza",
   "outputFileName": "ingredora-entre-partidas-t2e05-la-mudanza.mp4",
-  "createdAt": "2026-12-12T20:13:47Z",
+  "createdAt": "2026-12-12T20:15:57Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 175.833,
-  "endCardStart": 166.352,
+  "durationSeconds": 177.367,
+  "endCardStart": 167.912,
   "seasonNumber": 2,
   "dialogue": [
     {
@@ -25,13 +25,13 @@
       "laugh": false
     },
     {
-      "id": "02-tomas-eco",
+      "id": "02-tomas-eco-hola",
       "speaker": "tomas",
       "text": "¿Podemos hablar más fuerte? Quiero escuchar cómo vuelve mi voz. ¡HOLA!",
       "shot": "tomas",
       "look": "bruno",
       "start": 8.286,
-      "end": 12.726,
+      "end": 13.782,
       "laugh": false
     },
     {
@@ -40,8 +40,8 @@
       "text": "Buenísimo. Ahora tenemos cinco habitaciones y seis voces.",
       "shot": "ernesto",
       "look": "tomas",
-      "start": 12.886,
-      "end": 18.358,
+      "start": 13.942,
+      "end": 19.414,
       "laugh": true
     },
     {
@@ -50,8 +50,8 @@
       "text": "La sexta es la de Tomás, que todavía está volviendo.",
       "shot": "valentina",
       "look": "tomas",
-      "start": 19.998,
-      "end": 24.198,
+      "start": 21.054,
+      "end": 25.254,
       "laugh": true
     },
     {
@@ -60,8 +60,8 @@
       "text": "Yo quiero la que esté más cerca de la cocina.",
       "shot": "ernesto",
       "look": "bruno",
-      "start": 25.878,
-      "end": 29.31,
+      "start": 26.934,
+      "end": 30.366,
       "laugh": false
     },
     {
@@ -70,8 +70,8 @@
       "text": "Son diez metros.",
       "shot": "martina",
       "look": "ernesto",
-      "start": 29.43,
-      "end": 31.71,
+      "start": 30.486,
+      "end": 32.766,
       "laugh": false
     },
     {
@@ -80,8 +80,8 @@
       "text": "Hoy son diez. Mañana no sabemos.",
       "shot": "ernesto",
       "look": "martina",
-      "start": 31.81,
-      "end": 36.178,
+      "start": 32.866,
+      "end": 37.234,
       "laugh": true
     },
     {
@@ -90,8 +90,8 @@
       "text": "Y tenemos lugar para el arcade de Ingredora.",
       "shot": "bruno",
       "look": "tomas",
-      "start": 37.858,
-      "end": 40.786,
+      "start": 38.914,
+      "end": 41.842,
       "laugh": false
     },
     {
@@ -100,8 +100,8 @@
       "text": "¡Ahora sí parece nuestra casa! Es como tener un mueble que además te hace perder.",
       "shot": "arcade",
       "look": "bruno",
-      "start": 40.906,
-      "end": 46.09,
+      "start": 41.962,
+      "end": 47.146,
       "laugh": false
     },
     {
@@ -110,8 +110,8 @@
       "text": "Entonces es el mueble perfecto para Bruno.",
       "shot": "valentina",
       "look": "bruno",
-      "start": 46.23,
-      "end": 49.638,
+      "start": 47.286,
+      "end": 50.694,
       "laugh": true
     },
     {
@@ -120,8 +120,8 @@
       "text": "Yo no pierdo.",
       "shot": "bruno",
       "look": "valentina",
-      "start": 51.318,
-      "end": 53.19,
+      "start": 52.374,
+      "end": 54.246,
       "laugh": false
     },
     {
@@ -130,8 +130,8 @@
       "text": "Ni siquiera lo prendimos.",
       "shot": "martina",
       "look": "bruno",
-      "start": 53.29,
-      "end": 55.858,
+      "start": 54.346,
+      "end": 56.914,
       "laugh": false
     },
     {
@@ -140,8 +140,8 @@
       "text": "Estoy hablando de experiencias anteriores.",
       "shot": "bruno",
       "look": "martina",
-      "start": 55.978,
-      "end": 58.882,
+      "start": 57.034,
+      "end": 59.938,
       "laugh": true
     },
     {
@@ -150,8 +150,8 @@
       "text": "Bueno, esto es de parte de Ingredora. Para que puedan armar su propio estudio.",
       "shot": "mora",
       "look": "group",
-      "start": 60.562,
-      "end": 66.658,
+      "start": 61.618,
+      "end": 67.714,
       "laugh": false
     },
     {
@@ -160,28 +160,28 @@
       "text": "¿Todo esto es nuestro?",
       "shot": "bruno",
       "look": "mora",
-      "start": 66.808,
-      "end": 68.92,
+      "start": 67.864,
+      "end": 69.976,
       "laugh": false
     },
     {
-      "id": "16-mora-sucursal",
+      "id": "16-mora-sucursal-estudio",
       "speaker": "mora",
       "text": "Sí. Pero no conviertan la casa en una sucursal de Ingredora; el cartel y el equipo van al estudio.",
       "shot": "mora",
       "look": "tomas",
-      "start": 69.04,
-      "end": 76.264,
+      "start": 70.096,
+      "end": 77.32,
       "laugh": false
     },
     {
-      "id": "17-tomas-cartel",
+      "id": "17-tomas-cartel-habitacion",
       "speaker": "tomas",
       "text": "¿Y el cartel luminoso? Yo lo quería en mi habitación.",
       "shot": "tomas",
       "look": "mora",
-      "start": 76.424,
-      "end": 80.432,
+      "start": 77.48,
+      "end": 81.488,
       "laugh": false
     },
     {
@@ -190,8 +190,8 @@
       "text": "Va en el estudio, Tomás.",
       "shot": "mora",
       "look": "tomas",
-      "start": 80.572,
-      "end": 83.308,
+      "start": 81.628,
+      "end": 84.364,
       "laugh": false
     },
     {
@@ -200,18 +200,18 @@
       "text": "¡Todavía no terminamos de mudarnos y ya quiere abrir una franquicia!",
       "shot": "valentina",
       "look": "tomas",
-      "start": 83.428,
-      "end": 88.108,
+      "start": 84.484,
+      "end": 89.164,
       "laugh": true
     },
     {
-      "id": "20-ernesto-cocina",
+      "id": "20-ernesto-cocina-propuesta",
       "speaker": "ernesto",
       "text": "¿Y acá podemos grabar cualquier cosa? Quiero hacer un programa de cocina.",
       "shot": "ernesto",
       "look": "mora",
-      "start": 89.788,
-      "end": 95.716,
+      "start": 90.844,
+      "end": 96.772,
       "laugh": false
     },
     {
@@ -220,8 +220,8 @@
       "text": "¿Vos cocinando?",
       "shot": "valentina",
       "look": "ernesto",
-      "start": 95.836,
-      "end": 97.828,
+      "start": 96.892,
+      "end": 98.884,
       "laugh": false
     },
     {
@@ -230,8 +230,8 @@
       "text": "No. Yo probando.",
       "shot": "ernesto",
       "look": "valentina",
-      "start": 97.928,
-      "end": 101.144,
+      "start": 98.984,
+      "end": 102.2,
       "laugh": true
     },
     {
@@ -240,8 +240,8 @@
       "text": "Che... quedó buenísimo.",
       "shot": "sofa",
       "look": "martina",
-      "start": 102.844,
-      "end": 105.028,
+      "start": 103.9,
+      "end": 106.084,
       "laugh": false
     },
     {
@@ -250,8 +250,8 @@
       "text": "Sí. Me gusta mucho cómo quedó todo.",
       "shot": "martina",
       "look": "bruno",
-      "start": 105.188,
-      "end": 109.436,
+      "start": 106.244,
+      "end": 110.492,
       "laugh": false
     },
     {
@@ -260,8 +260,8 @@
       "text": "Tenemos casa, estudio, arcade... ¡Tenemos de todo!",
       "shot": "tomas",
       "look": "bruno",
-      "start": 109.596,
-      "end": 114.108,
+      "start": 110.652,
+      "end": 115.164,
       "laugh": false
     },
     {
@@ -270,18 +270,18 @@
       "text": "Y lo mejor es que hoy no discutimos ni una sola vez.",
       "shot": "valentina",
       "look": "martina",
-      "start": 114.288,
-      "end": 118.296,
+      "start": 115.344,
+      "end": 119.352,
       "laugh": false
     },
     {
-      "id": "sofa-05-ernesto-contento",
+      "id": "sofa-05-ernesto-contento-hogar",
       "speaker": "ernesto",
       "text": "Estoy muy contento. Se siente como un hogar.",
       "shot": "ernesto",
       "look": "valentina",
-      "start": 118.476,
-      "end": 125.316,
+      "start": 119.532,
+      "end": 124.284,
       "laugh": false
     },
     {
@@ -290,8 +290,8 @@
       "text": "Bueno... ¿estrenamos el arcade?",
       "shot": "bruno",
       "look": "tomas",
-      "start": 125.556,
-      "end": 128.292,
+      "start": 124.524,
+      "end": 127.26,
       "laugh": false
     },
     {
@@ -300,8 +300,8 @@
       "text": "Yo primero, obviamente.",
       "shot": "bruno",
       "look": "martina",
-      "start": 128.432,
-      "end": 130.712,
+      "start": 127.4,
+      "end": 129.68,
       "laugh": false
     },
     {
@@ -310,8 +310,8 @@
       "text": "¿Por qué vos?",
       "shot": "martina",
       "look": "bruno",
-      "start": 130.812,
-      "end": 132.684,
+      "start": 129.78,
+      "end": 131.652,
       "laugh": false
     },
     {
@@ -320,18 +320,18 @@
       "text": "Porque lo traje.",
       "shot": "bruno",
       "look": "martina",
-      "start": 132.784,
-      "end": 134.656,
+      "start": 131.752,
+      "end": 133.624,
       "laugh": false
     },
     {
-      "id": "sofa-10-tomas-enchufe",
+      "id": "sofa-10-tomas-enchufe-creditos",
       "speaker": "tomas",
       "text": "Yo lo enchufé, Valentina encontró el enchufe y Martina decidió dónde ponerlo.",
       "shot": "tomas",
       "look": "valentina",
-      "start": 134.756,
-      "end": 136.628,
+      "start": 133.724,
+      "end": 138.188,
       "laugh": false
     },
     {
@@ -340,8 +340,8 @@
       "text": "Yo lo miré mientras ustedes trabajaban.",
       "shot": "ernesto",
       "look": "group",
-      "start": 136.788,
-      "end": 140.004,
+      "start": 138.348,
+      "end": 141.564,
       "laugh": false
     },
     {
@@ -350,8 +350,8 @@
       "text": "Por turnos. Una partida cada uno.",
       "shot": "martina",
       "look": "bruno",
-      "start": 140.144,
-      "end": 144.392,
+      "start": 141.704,
+      "end": 145.952,
       "laugh": false
     },
     {
@@ -360,8 +360,8 @@
       "text": "Perfecto. Yo inauguro y después hacemos los turnos.",
       "shot": "bruno",
       "look": "valentina",
-      "start": 144.512,
-      "end": 148.952,
+      "start": 146.072,
+      "end": 150.512,
       "laugh": false
     },
     {
@@ -370,8 +370,8 @@
       "text": "¡No! ¡Eso no es por turnos!",
       "shot": "valentina",
       "look": "bruno",
-      "start": 149.072,
-      "end": 152.72,
+      "start": 150.632,
+      "end": 154.28,
       "laugh": false
     },
     {
@@ -380,8 +380,8 @@
       "text": "Muchachos, tranquilos. Ya empecé.",
       "shot": "ernesto",
       "look": "bruno",
-      "start": 152.86,
-      "end": 157.348,
+      "start": 154.42,
+      "end": 158.908,
       "laugh": false
     },
     {
@@ -390,8 +390,8 @@
       "text": "¡ERNESTO!",
       "shot": "bruno",
       "look": "ernesto",
-      "start": 157.488,
-      "end": 159.36,
+      "start": 159.048,
+      "end": 160.92,
       "laugh": false
     },
     {
@@ -400,8 +400,8 @@
       "text": "¿Qué? Había que inaugurarla.",
       "shot": "ernesto",
       "look": "bruno",
-      "start": 159.46,
-      "end": 163.204,
+      "start": 161.02,
+      "end": 164.764,
       "laugh": false
     },
     {
@@ -410,8 +410,8 @@
       "text": "Duramos un día.",
       "shot": "valentina",
       "look": "martina",
-      "start": 163.364,
-      "end": 165.452,
+      "start": 164.924,
+      "end": 167.012,
       "laugh": true
     }
   ],
