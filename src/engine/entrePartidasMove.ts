@@ -69,17 +69,14 @@ function logoTexture() {
   const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   return map;
 }
-function sunnyWindowTexture() {
+function clearDayWindowTexture() {
   const canvas = document.createElement("canvas"); canvas.width = 800; canvas.height = 520;
   const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("No se pudo crear el cielo de la ventana.");
   const sky = ctx.createLinearGradient(0, 0, 0, 520);
   sky.addColorStop(0, "#4aa9e6"); sky.addColorStop(.62, "#79c8f2"); sky.addColorStop(1, "#c1eaff");
   ctx.fillStyle = sky; ctx.fillRect(0, 0, 800, 520);
-  const glow = ctx.createRadialGradient(640, 115, 12, 640, 115, 105);
-  glow.addColorStop(0, "rgba(255,250,210,.98)"); glow.addColorStop(.42, "rgba(255,239,170,.72)");
-  glow.addColorStop(1, "rgba(255,239,170,0)");
-  ctx.fillStyle = glow; ctx.fillRect(520, 0, 220, 230);
-  ctx.fillStyle = "#fff2b8"; ctx.beginPath(); ctx.arc(640, 115, 34, 0, Math.PI * 2); ctx.fill();
+  // This secondary kitchen-side window shows only blue sky and clouds.
+  // The single visible sun belongs exclusively to the panoramic rear façade.
   const cloud = (x: number, y: number, scale: number) => {
     ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.fillStyle = "rgba(255,255,255,.88)";
     ctx.beginPath(); ctx.arc(0, 18, 35, Math.PI, 0); ctx.arc(39, 4, 43, Math.PI, 0);
@@ -257,7 +254,7 @@ function buildLoftSet(): LoftSet {
   // Replace the yellow wall picture with a real window and a bright, sunny blue sky.
   const sunnyWindow = new THREE.Mesh(
     new THREE.PlaneGeometry(3.42, 2.38),
-    new THREE.MeshBasicMaterial({ map: sunnyWindowTexture(), side: THREE.DoubleSide, toneMapped: false }),
+    new THREE.MeshBasicMaterial({ map: clearDayWindowTexture(), side: THREE.DoubleSide, toneMapped: false }),
   );
   sunnyWindow.position.set(-10.0, 4.2, -10.17); stage.add(sunnyWindow);
   box(stage, [3.62, .085, .10], charcoal, [-10.0, 5.44, -10.08], false);
