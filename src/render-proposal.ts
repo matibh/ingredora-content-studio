@@ -16,9 +16,7 @@ try {
     if (value.percent >= last + 5) { last = value.percent; console.log("PROGRESS T2E" + chapterNumber + " " + value.percent + "% (" + value.frame + "/" + value.totalFrames + ")"); }
   });
   if (!blob.size) throw new Error("El renderer devolvió un MP4 vacío.");
-  const url = URL.createObjectURL(blob), anchor = document.createElement("a");
-  anchor.href = url; anchor.download = pkg.outputFileName;
-  document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 120000);
+  (window as Window & { __renderedMp4?: Blob }).__renderedMp4 = blob;
   status.textContent = "RENDER COMPLETADO";
   document.title = "RENDER COMPLETADO";
 } catch (error) {
