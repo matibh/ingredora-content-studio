@@ -137,3 +137,5 @@ jobs:
         run: cat /tmp/vite-move.log || true
 
 # Re-run after the T2E5 type and timing corrections.
+
+# Force fresh voice generation for revised cue IDs.
