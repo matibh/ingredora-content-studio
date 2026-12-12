@@ -3,12 +3,12 @@
   "engineVersion": "entre-partidas-blackout-1.0.0",
   "id": "ingredora-entre-partidas-t2e01-blackout",
   "title": "Entre Partidas — T2E1: Se cortó todo",
-  "createdAt": "2026-12-12T00:08:53Z",
+  "createdAt": "2026-12-12T02:33:53Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 128.766,
-  "endCardStart": 120.982,
+  "durationSeconds": 123.552,
+  "endCardStart": 115.698,
   "seasonNumber": 2,
   "chapterNumber": 1,
   "dialogue": [
@@ -18,8 +18,8 @@
       "text": "Hoy les gano a todos. Cuando vuelva la luz, quiero que quede registrado.",
       "shot": "bruno",
       "look": "martina",
-      "start": 3.85,
-      "end": 9.322,
+      "start": 4.85,
+      "end": 10.322,
       "laugh": false
     },
     {
@@ -28,8 +28,8 @@
       "text": "Eso dijiste las últimas cuatro veces.",
       "shot": "martina",
       "look": "bruno",
-      "start": 9.462,
-      "end": 12.798,
+      "start": 10.462,
+      "end": 13.798,
       "laugh": false
     },
     {
@@ -38,8 +38,8 @@
       "text": "Bueno… oficialmente pasamos a modo supervivencia.",
       "shot": "group",
       "look": "valentina",
-      "start": 12.978,
-      "end": 16.362,
+      "start": 13.978,
+      "end": 17.362,
       "laugh": false
     },
     {
@@ -48,8 +48,8 @@
       "text": "Justo hoy que había invitado gente.",
       "shot": "valentina",
       "look": "mora",
-      "start": 16.542,
-      "end": 19.662,
+      "start": 17.542,
+      "end": 20.662,
       "laugh": false
     },
     {
@@ -58,8 +58,8 @@
       "text": "No hay Wi-Fi. No hay datos. No hay nada.",
       "shot": "phone",
       "look": "phone",
-      "start": 19.812,
-      "end": 24.588,
+      "start": 20.812,
+      "end": 25.588,
       "laugh": false
     },
     {
@@ -68,8 +68,8 @@
       "text": "Mora, vos que trabajás en Ingredora, ¿tenés un plan de emergencia?",
       "shot": "valentina",
       "look": "mora",
-      "start": 24.748,
-      "end": 29.836,
+      "start": 25.748,
+      "end": 30.836,
       "laugh": false
     },
     {
@@ -78,8 +78,8 @@
       "text": "Sí. Esperar a que vuelva la luz.",
       "shot": "mora",
       "look": "valentina",
-      "start": 29.956,
-      "end": 33.628,
+      "start": 30.956,
+      "end": 34.628,
       "laugh": false
     },
     {
@@ -88,8 +88,8 @@
       "text": "Excelente. ¿Y la segunda etapa?",
       "shot": "ernesto",
       "look": "mora",
-      "start": 33.828,
-      "end": 37.812,
+      "start": 34.828,
+      "end": 38.812,
       "laugh": false
     },
     {
@@ -98,8 +98,8 @@
       "text": "Mi teléfono murió haciendo lo que amaba: no hacer nada.",
       "shot": "tomas",
       "look": "phone",
-      "start": 37.962,
-      "end": 41.538,
+      "start": 38.962,
+      "end": 42.538,
       "laugh": false
     },
     {
@@ -108,8 +108,8 @@
       "text": "Podemos hacer lo mismo, pero a nuestra manera. Agarramos un producto, adivinan los ingredientes y después dan vuelta el paquete.",
       "shot": "group",
       "look": "group",
-      "start": 41.718,
-      "end": 50.526,
+      "start": 42.718,
+      "end": 51.526,
       "laugh": false
     },
     {
@@ -118,8 +118,8 @@
       "text": "Sin puntaje oficial, sin aplicación y sin discusión de reglas.",
       "shot": "martina",
       "look": "mora",
-      "start": 50.646,
-      "end": 55.974,
+      "start": 51.646,
+      "end": 56.974,
       "laugh": false
     },
     {
@@ -128,8 +128,8 @@
       "text": "O sea, vas a discutir igual.",
       "shot": "valentina",
       "look": "martina",
-      "start": 56.094,
-      "end": 59.214,
+      "start": 57.094,
+      "end": 60.214,
       "laugh": false
     },
     {
@@ -138,8 +138,8 @@
       "text": "Probablemente.",
       "shot": "martina",
       "look": "valentina",
-      "start": 59.334,
-      "end": 61.374,
+      "start": 60.334,
+      "end": 62.374,
       "laugh": false
     },
     {
@@ -148,8 +148,8 @@
       "text": "Harina, azúcar, cacao…",
       "shot": "package",
       "look": "package",
-      "start": 61.594,
-      "end": 64.378,
+      "start": 62.594,
+      "end": 65.378,
       "laugh": false
     },
     {
@@ -158,8 +158,8 @@
       "text": "No viste ni el paquete.",
       "shot": "martina",
       "look": "bruno",
-      "start": 64.498,
-      "end": 66.994,
+      "start": 65.498,
+      "end": 67.994,
       "laugh": false
     },
     {
@@ -168,8 +168,8 @@
       "text": "Tengo experiencia.",
       "shot": "bruno",
       "look": "martina",
-      "start": 67.114,
-      "end": 69.01,
+      "start": 68.114,
+      "end": 70.01,
       "laugh": false
     },
     {
@@ -178,8 +178,8 @@
       "text": "Tenés hambre. No es lo mismo.",
       "shot": "valentina",
       "look": "bruno",
-      "start": 69.13,
-      "end": 72.754,
+      "start": 70.13,
+      "end": 73.754,
       "laugh": true
     },
     {
@@ -188,28 +188,18 @@
       "text": "Y algo que solo se activa con luna llena.",
       "shot": "tomas",
       "look": "package",
-      "start": 74.634,
-      "end": 77.37,
+      "start": 75.634,
+      "end": 78.37,
       "laugh": false
     },
     {
       "id": "19-ernesto-etiqueta",
       "speaker": "ernesto",
-      "text": "Eso no figura en la etiqueta, Tomás.",
+      "text": "Eso no figura en ningún paquete.",
       "shot": "ernesto",
       "look": "tomas",
-      "start": 77.51,
-      "end": 80.942,
-      "laugh": false
-    },
-    {
-      "id": "20-ernesto-letra-chica",
-      "speaker": "ernesto",
-      "text": "¡Qué letra chica! La próxima traigan una lupa o un escribano.",
-      "shot": "candle",
-      "look": "package",
-      "start": 81.082,
-      "end": 86.746,
+      "start": 78.51,
+      "end": 81.462,
       "laugh": false
     },
     {
@@ -218,8 +208,8 @@
       "text": "Bueno, ¿cuántos acerté?",
       "shot": "bruno",
       "look": "martina",
-      "start": 86.886,
-      "end": 89.286,
+      "start": 81.602,
+      "end": 84.002,
       "laugh": false
     },
     {
@@ -228,8 +218,8 @@
       "text": "Todavía estamos contando cuántos inventaste.",
       "shot": "martina",
       "look": "bruno",
-      "start": 89.406,
-      "end": 93.03,
+      "start": 84.122,
+      "end": 87.746,
       "laugh": true
     },
     {
@@ -238,8 +228,8 @@
       "text": "Ustedes se pelean hasta sin Wi-Fi.",
       "shot": "mora",
       "look": "group",
-      "start": 94.91,
-      "end": 97.67,
+      "start": 89.626,
+      "end": 92.386,
       "laugh": false
     },
     {
@@ -248,8 +238,8 @@
       "text": "Es un talento que tenemos.",
       "shot": "valentina",
       "look": "mora",
-      "start": 97.79,
-      "end": 100.31,
+      "start": 92.506,
+      "end": 95.026,
       "laugh": false
     },
     {
@@ -258,8 +248,8 @@
       "text": "Che… mañana les tengo que contar algo. Creo que se me acaba de ocurrir una idea para Ingredora.",
       "shot": "mora",
       "look": "valentina",
-      "start": 100.43,
-      "end": 107.462,
+      "start": 95.146,
+      "end": 102.178,
       "laugh": false
     },
     {
@@ -268,8 +258,8 @@
       "text": "¿Un generador eléctrico?",
       "shot": "bruno",
       "look": "mora",
-      "start": 107.582,
-      "end": 109.646,
+      "start": 102.298,
+      "end": 104.362,
       "laugh": false
     },
     {
@@ -278,8 +268,8 @@
       "text": "No. Algo mejor.",
       "shot": "mora",
       "look": "bruno",
-      "start": 109.766,
-      "end": 112.67,
+      "start": 104.482,
+      "end": 107.386,
       "laugh": false
     },
     {
@@ -288,8 +278,8 @@
       "text": "¡Volvió la luz! ¡Mi teléfono sigue muerto!",
       "shot": "bruno",
       "look": "phone",
-      "start": 112.83,
-      "end": 116.79,
+      "start": 107.546,
+      "end": 111.506,
       "laugh": false
     },
     {
@@ -298,8 +288,8 @@
       "text": "Por lo menos uno de los dos descansó.",
       "shot": "martina",
       "look": "bruno",
-      "start": 116.91,
-      "end": 119.982,
+      "start": 111.626,
+      "end": 114.698,
       "laugh": true
     }
   ],
