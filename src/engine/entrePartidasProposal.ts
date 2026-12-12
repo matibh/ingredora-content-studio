@@ -218,7 +218,7 @@ export async function renderEntrePartidasProposalToMP4(
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: "high-performance" });
   renderer.setSize(pkg.width, pkg.height, false); renderer.setPixelRatio(1); renderer.shadowMap.enabled = false;
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .98;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = pkg.chapterNumber === 2 ? 1.10 : .98;
   const set = buildBlackoutSet();
   const extras = makeExtras(set, pkg);
   const camera = new THREE.PerspectiveCamera(48, pkg.width / pkg.height, .1, 100);
@@ -245,6 +245,12 @@ export async function renderEntrePartidasProposalToMP4(
       const shot = cue?.shot ?? held?.shot ?? "wide";
       const exterior = time < startAt;
       updateBlackoutSet(set, time, cue, -1, -2, startAt);
+      // T2E2 gets a brighter, warmer apartment grade; T2E3 keeps the approved softer grade.
+      if (pkg.chapterNumber === 2) {
+        set.roomLights.forEach(light => { light.intensity = 12.2; });
+        set.ambient.intensity = 1.12;
+        set.key.intensity = .68;
+      }
       if (!exterior) {
         (set.scene.background as THREE.Color).set("#e8decd");
         if (set.scene.fog) set.scene.fog.color.set("#e8decd");
@@ -275,9 +281,10 @@ export async function renderEntrePartidasProposalToMP4(
       }
       camera.updateProjectionMatrix();
       renderer.render(set.scene, camera);
-      // A small warm/saturated grade makes both episodes brighter and richer
-      // while keeping the approved character, costume and set palette intact.
-      ctx.filter = "saturate(1.18) sepia(0.04) brightness(1.025) contrast(1.025)";
+      // Richer T2E2 colors and a stronger lift; preserve the approved palette and T2E3 grade.
+      ctx.filter = pkg.chapterNumber === 2
+        ? "saturate(1.36) sepia(0.045) brightness(1.085) contrast(1.045)"
+        : "saturate(1.18) sepia(0.04) brightness(1.025) contrast(1.025)";
       ctx.drawImage(renderer.domElement, 0, 0, pkg.width, pkg.height);
       ctx.filter = "none";
       drawCaptions(ctx, pkg, time);
