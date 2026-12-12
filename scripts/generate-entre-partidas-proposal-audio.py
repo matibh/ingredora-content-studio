@@ -111,7 +111,6 @@ RAW=[
 ("81-ernesto-organizacion","ernesto","Bueno, pregunto por organización.","ernesto","mora",.20,True),
 ("82-mora-dificil","mora","Esto va a ser más difícil de lo que pensé.","mora","group",.12,False),
 ("83-valentina-te-escuchamos","valentina","Te escuchamos.","valentina","mora",.20,True),
-,
 ("84-mora-manana","mora","Mañana grabamos el primer video. Una presentación sencilla.","mora","group",.14,False),
 ("85-bruno-discurso","bruno","Perfecto. Yo ya tengo preparado mi discurso.","bruno","mora",.12,False),
 ("86-martina-discurso","martina","¿Tu discurso?","martina","bruno",.12,False),
