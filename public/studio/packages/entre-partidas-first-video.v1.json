@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "entre-partidas-proposal-1.0.0",
+  "id": "ingredora-entre-partidas-t2e03-el-primer-video",
+  "title": "Entre Partidas — T2E3: El primer video",
+  "chapterNumber": 3,
+  "chapterTitle": "El primer video",
+  "outputFileName": "ingredora-entre-partidas-t2e03-el-primer-video.mp4",
+  "createdAt": "2026-12-12T11:44:54Z",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "durationSeconds": 200.112,
+  "endCardStart": 192.63,
+  "seasonNumber": 2,
+  "dialogue": [
+    {
+      "id": "36-mora-grabacion",
+      "speaker": "mora",
+      "text": "Vamos a grabar el primer video. Una presentación sencilla: todos se presentan y dicen algo cortito.",
+      "shot": "recording",
+      "look": "group",
+      "start": 4.45,
+      "end": 11.866,
+      "laugh": false
+    },
+    {
+      "id": "37-bruno-arranco",
+      "speaker": "bruno",
+      "text": "Perfecto. Yo arranco.",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 12.006,
+      "end": 15.006,
+      "laugh": false
+    },
+    {
+      "id": "38-martina-por-que",
+      "speaker": "martina",
+      "text": "¿Por qué vos?",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 15.126,
+      "end": 16.998,
+      "laugh": false
+    },
+    {
+      "id": "39-bruno-presentable",
+      "speaker": "bruno",
+      "text": "Porque soy el más presentable.",
+      "shot": "bruno",
+      "look": "group",
+      "start": 17.098,
+      "end": 19.498,
+      "laugh": false
+    },
+    {
+      "id": "40-valentina-no-pregunto",
+      "speaker": "valentina",
+      "text": "Eso tampoco te lo preguntó nadie.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 19.618,
+      "end": 22.522,
+      "laugh": true
+    },
+    {
+      "id": "41-mora-grabando",
+      "speaker": "mora",
+      "text": "Tres, dos, uno... ¡grabando!",
+      "shot": "recording",
+      "look": "group",
+      "start": 24.412,
+      "end": 27.82,
+      "laugh": false
+    },
+    {
+      "id": "42-bruno-intro",
+      "speaker": "bruno",
+      "text": "¡Hola! Somos los nuevos creadores de Ingredora y yo soy Bruno, el que va a...",
+      "shot": "bruno",
+      "look": "recording",
+      "start": 27.98,
+      "end": 33.452,
+      "laugh": false
+    },
+    {
+      "id": "43-martina-no",
+      "speaker": "martina",
+      "text": "¡No!",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 33.572,
+      "end": 35.444,
+      "laugh": false
+    },
+    {
+      "id": "44-bruno-que-hice",
+      "speaker": "bruno",
+      "text": "¡Bueno! ¿Qué hice?",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 35.564,
+      "end": 38.252,
+      "laugh": false
+    },
+    {
+      "id": "45-martina-adjudica",
+      "speaker": "martina",
+      "text": "Ya te estabas adjudicando todo el programa.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 38.372,
+      "end": 41.876,
+      "laugh": false
+    },
+    {
+      "id": "46-valentina-marca",
+      "speaker": "valentina",
+      "text": "Faltaba que dijeras que Ingredora era tuya.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 41.996,
+      "end": 45.452,
+      "laugh": false
+    },
+    {
+      "id": "47-tomas-era",
+      "speaker": "tomas",
+      "text": "¿No era?",
+      "shot": "tomas",
+      "look": "valentina",
+      "start": 45.572,
+      "end": 47.444,
+      "laugh": false
+    },
+    {
+      "id": "48-ernesto-pensaba",
+      "speaker": "ernesto",
+      "text": "Yo pensé que sí.",
+      "shot": "ernesto",
+      "look": "tomas",
+      "start": 47.544,
+      "end": 49.656,
+      "laugh": true
+    },
+    {
+      "id": "49-mora-sin-competir",
+      "speaker": "mora",
+      "text": "A ver, otra vez. Pero esta vez entre todos y sin competir.",
+      "shot": "group",
+      "look": "group",
+      "start": 51.526,
+      "end": 56.95,
+      "laugh": false
+    },
+    {
+      "id": "50-martina-equipo",
+      "speaker": "martina",
+      "text": "Somos un equipo de creadores de Ingredora...",
+      "shot": "martina",
+      "look": "group",
+      "start": 57.09,
+      "end": 60.426,
+      "laugh": false
+    },
+    {
+      "id": "51-tomas-prueba",
+      "speaker": "tomas",
+      "text": "En etapa de prueba.",
+      "shot": "tomas",
+      "look": "martina",
+      "start": 60.546,
+      "end": 62.418,
+      "laugh": false
+    },
+    {
+      "id": "52-ernesto-prueba",
+      "speaker": "ernesto",
+      "text": "¿Cómo que en prueba? ¿No nos habían contratado?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 62.538,
+      "end": 67.098,
+      "laugh": true
+    },
+    {
+      "id": "53-valentina-contenido",
+      "speaker": "valentina",
+      "text": "La idea es crear contenido divertido...",
+      "shot": "valentina",
+      "look": "group",
+      "start": 68.968,
+      "end": 72.136,
+      "laugh": false
+    },
+    {
+      "id": "54-bruno-competencias",
+      "speaker": "bruno",
+      "text": "Y ganar todas las competencias.",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 72.256,
+      "end": 74.824,
+      "laugh": false
+    },
+    {
+      "id": "55-martina-no-competencia",
+      "speaker": "martina",
+      "text": "No hay ninguna competencia ahora.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 74.944,
+      "end": 77.92,
+      "laugh": false
+    },
+    {
+      "id": "56-bruno-todavia",
+      "speaker": "bruno",
+      "text": "¡Todavía!",
+      "shot": "bruno",
+      "look": "martina",
+      "start": 78.04,
+      "end": 79.912,
+      "laugh": true
+    },
+    {
+      "id": "57-mora-sean-ustedes",
+      "speaker": "mora",
+      "text": "Paren. No necesito una publicidad perfecta. Necesito que sean ustedes, como son siempre.",
+      "shot": "mora",
+      "look": "group",
+      "start": 81.802,
+      "end": 89.914,
+      "laugh": false
+    },
+    {
+      "id": "58-tomas-producto",
+      "speaker": "tomas",
+      "text": "Yo puedo hacer de producto.",
+      "shot": "tomas",
+      "look": "mora",
+      "start": 90.094,
+      "end": 92.182,
+      "laugh": false
+    },
+    {
+      "id": "59-valentina-vencimiento",
+      "speaker": "valentina",
+      "text": "Vos ya venís con vencimiento.",
+      "shot": "valentina",
+      "look": "tomas",
+      "start": 92.282,
+      "end": 95.09,
+      "laugh": true
+    },
+    {
+      "id": "60-ernesto-grabando",
+      "speaker": "ernesto",
+      "text": "Yo sigo sin saber qué estamos grabando.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 96.96,
+      "end": 100.272,
+      "laugh": false
+    },
+    {
+      "id": "61-bruno-grabamos",
+      "speaker": "bruno",
+      "text": "Estamos grabando esto, Ernesto.",
+      "shot": "bruno",
+      "look": "ernesto",
+      "start": 100.392,
+      "end": 103.2,
+      "laugh": false
+    },
+    {
+      "id": "62-ernesto-hermana",
+      "speaker": "ernesto",
+      "text": "Ah, entonces saludo a mi hermana.",
+      "shot": "recording",
+      "look": "group",
+      "start": 103.32,
+      "end": 106.464,
+      "laugh": true
+    },
+    {
+      "id": "63-mora-eso",
+      "speaker": "mora",
+      "text": "¡Eso! ¡Sigan, sigan!",
+      "shot": "recording",
+      "look": "group",
+      "start": 108.334,
+      "end": 111.766,
+      "laugh": false
+    },
+    {
+      "id": "64-mora-este-es",
+      "speaker": "mora",
+      "text": "¡Este es! El video que acabamos de grabar.",
+      "shot": "mora",
+      "look": "group",
+      "start": 111.906,
+      "end": 116.082,
+      "laugh": false
+    },
+    {
+      "id": "65-bruno-no-dijimos",
+      "speaker": "bruno",
+      "text": "¿Pero si no dijimos nada?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 116.202,
+      "end": 118.362,
+      "laugh": false
+    },
+    {
+      "id": "66-mora-parecian",
+      "speaker": "mora",
+      "text": "Exactamente. No parecía un anuncio. Parecían ustedes.",
+      "shot": "mora",
+      "look": "group",
+      "start": 118.482,
+      "end": 124.746,
+      "laugh": false
+    },
+    {
+      "id": "67-valentina-discutir",
+      "speaker": "valentina",
+      "text": "¿Entonces nuestro trabajo es discutir?",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 124.886,
+      "end": 127.982,
+      "laugh": false
+    },
+    {
+      "id": "68-mora-experiencia",
+      "speaker": "mora",
+      "text": "Bueno... tienen bastante experiencia.",
+      "shot": "mora",
+      "look": "valentina",
+      "start": 128.102,
+      "end": 131.366,
+      "laugh": false
+    },
+    {
+      "id": "69-tomas-profesion",
+      "speaker": "tomas",
+      "text": "¡Al fin una profesión para mí!",
+      "shot": "tomas",
+      "look": "group",
+      "start": 131.486,
+      "end": 133.646,
+      "laugh": true
+    },
+    {
+      "id": "70-ernesto-cobro",
+      "speaker": "ernesto",
+      "text": "¿Y cuándo se cobra?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 135.496,
+      "end": 137.608,
+      "laugh": false
+    },
+    {
+      "id": "71-mora-organizar",
+      "speaker": "mora",
+      "text": "Primero hay que definir las condiciones y la planificación. Lo vamos a organizar.",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 137.728,
+      "end": 143.896,
+      "laugh": false
+    },
+    {
+      "id": "72-bruno-ver-video",
+      "speaker": "bruno",
+      "text": "¡Bueno! ¡Quiero ver ese video!",
+      "shot": "bruno",
+      "look": "recording",
+      "start": 144.036,
+      "end": 147.228,
+      "laugh": false
+    },
+    {
+      "id": "73-mora-evento",
+      "speaker": "mora",
+      "text": "Y tengo otra noticia: se viene un evento de Ingredora, en vivo, con competencia y público. Quiero que estén ahí como creadores.",
+      "shot": "group",
+      "look": "group",
+      "start": 147.408,
+      "end": 156.96,
+      "laugh": false
+    },
+    {
+      "id": "74-bruno-evento",
+      "speaker": "bruno",
+      "text": "¿Con escenario? ¿Con público? ¿Y voy a poder competir?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 157.12,
+      "end": 162.256,
+      "laugh": false
+    },
+    {
+      "id": "75-mora-no-prometi",
+      "speaker": "mora",
+      "text": "Eso último todavía no te lo prometí.",
+      "shot": "mora",
+      "look": "bruno",
+      "start": 162.376,
+      "end": 165.472,
+      "laugh": false
+    },
+    {
+      "id": "76-valentina-entrena",
+      "speaker": "valentina",
+      "text": "Ya empezó a entrenar.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 165.612,
+      "end": 167.988,
+      "laugh": true
+    },
+    {
+      "id": "77-martina-reglas",
+      "speaker": "martina",
+      "text": "Ni siquiera sabemos de qué se trata la competencia.",
+      "shot": "martina",
+      "look": "mora",
+      "start": 169.838,
+      "end": 173.678,
+      "laugh": false
+    },
+    {
+      "id": "78-tomas-saludo",
+      "speaker": "tomas",
+      "text": "Yo ya estoy practicando mi saludo internacional.",
+      "shot": "tomas",
+      "look": "group",
+      "start": 173.798,
+      "end": 176.774,
+      "laugh": false
+    },
+    {
+      "id": "79-ernesto-comida",
+      "speaker": "ernesto",
+      "text": "¿Y hay comida en el evento?",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 176.894,
+      "end": 179.414,
+      "laugh": false
+    },
+    {
+      "id": "80-mora-ernesto",
+      "speaker": "mora",
+      "text": "Ernesto...",
+      "shot": "mora",
+      "look": "ernesto",
+      "start": 179.514,
+      "end": 181.386,
+      "laugh": false
+    },
+    {
+      "id": "81-ernesto-organizacion",
+      "speaker": "ernesto",
+      "text": "Bueno, pregunto por organización.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 181.486,
+      "end": 184.726,
+      "laugh": true
+    },
+    {
+      "id": "82-mora-dificil",
+      "speaker": "mora",
+      "text": "Esto va a ser más difícil de lo que pensé.",
+      "shot": "mora",
+      "look": "group",
+      "start": 186.596,
+      "end": 189.716,
+      "laugh": false
+    },
+    {
+      "id": "83-valentina-te-escuchamos",
+      "speaker": "valentina",
+      "text": "Te escuchamos.",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 189.836,
+      "end": 191.78,
+      "laugh": true
+    }
+  ],
+  "voiceoverUrl": "studio/audio/entre-partidas/first-video-03/voice-track.mp3",
+  "wordTimingsUrl": "studio/audio/entre-partidas/first-video-03/word-timings.json",
+  "voiceStems": {
+    "bruno": "studio/audio/entre-partidas/first-video-03/stems/bruno.mp3",
+    "martina": "studio/audio/entre-partidas/first-video-03/stems/martina.mp3",
+    "tomas": "studio/audio/entre-partidas/first-video-03/stems/tomas.mp3",
+    "valentina": "studio/audio/entre-partidas/first-video-03/stems/valentina.mp3",
+    "ernesto": "studio/audio/entre-partidas/first-video-03/stems/ernesto.mp3",
+    "mora": "studio/audio/entre-partidas/first-video-03/stems/mora.mp3"
+  },
+  "voiceCast": {
+    "bruno": {
+      "voice": "es-AR-TomasNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz",
+      "volume": "+7%"
+    },
+    "martina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "tomas": {
+      "voice": "es-UY-MateoNeural",
+      "rate": "+9%",
+      "pitch": "+7Hz",
+      "volume": "+5%"
+    },
+    "valentina": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "-5%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "ernesto": {
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-12%",
+      "pitch": "-6Hz",
+      "volume": "+6%"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz",
+      "volume": "+5%"
+    }
+  },
+  "productionNotes": {
+    "set": "Approved T2E1 exterior and illuminated apartment reused",
+    "render": "Native MP4; no WebM intermediate",
+    "split": "Independent opening, branded title, final laugh and original outro per chapter"
+  }
+}
