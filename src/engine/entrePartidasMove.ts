@@ -111,8 +111,9 @@ function makeStandingMora(x: number, z: number): MoraRig {
   box(root, [.88, .38, .60], dressShade, [0, 1.34, .02]);
   const makeLeg = (side: number) => {
     const leg = new THREE.Group(); leg.position.set(side * .22, .82, .025); root.add(leg);
-    box(leg, [.43, .72, .39], skin, [0, 0, 0]);
-    box(leg, [.41, .58, .34], skin, [0, -.41, .025]);
+    // Mora's hips and both legs keep the same total width as her torso and skirt.
+    box(leg, [.44, .72, .39], skin, [0, 0, 0]);
+    box(leg, [.44, .58, .34], skin, [0, -.41, .025]);
     box(leg, [.44, .18, .48], shoe, [0, -.91, .14]);
   };
   makeLeg(-1); makeLeg(1);
