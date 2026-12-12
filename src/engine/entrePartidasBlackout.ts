@@ -558,7 +558,9 @@ function buildBlackoutSet(): BlackoutSet {
     if (object instanceof THREE.PointLight && object.position.x < 24) roomLights.push(object);
     // The beige placeholder behind the window is replaced by the night-sky plane permanently.
     if (object.userData.blackoutHideOnOutage === true &&
-        object.userData.blackoutReplaceWithNightView !== true) {
+        object.userData.blackoutReplaceWithNightView !== true &&
+        object.userData.blackoutCreamCeiling !== true) {
+      // The ceiling slab is removed for the entire episode, including after power returns.
       blackoutHiddenObjects.push(object);
     }
   });
