@@ -59,3 +59,13 @@ Antes de producir un capítulo nuevo:
 5. Entregar guion, storyboard, assets, audio, subtítulos y metadatos según el protocolo general del Studio.
 
 La guía general del Content Studio sigue en [docs/GUIA_MAESTRA_PRODUCCION_VIDEO.md](../GUIA_MAESTRA_PRODUCCION_VIDEO.md).
+
+
+## Continuidad vigente — Temporada 2
+
+El opening exterior nocturno y el departamento del EP-T2E01 quedaron aprobados como sets maestros para reutilizar en toda la temporada 2. El estado normal del departamento es **con luz encendida** y la franja marrón del techo permanece eliminada.
+
+- [07 — Temporada 2: continuidad maestra](./07-temporada-2-continuidad-maestra.md): historia, set aprobado, casting/sonido, referencias del render y reglas de reutilización.
+- [Set y opening preservados](../entre-partidas/temporada-2-set-y-opening-preservados.md): referencia breve de aprobación visual.
+
+Leer estos documentos antes de producir el siguiente episodio. No tocar `main` sin autorización explícita.
