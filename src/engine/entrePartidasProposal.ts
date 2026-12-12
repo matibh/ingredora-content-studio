@@ -245,6 +245,29 @@ export async function renderEntrePartidasProposalToMP4(
       const shot = cue?.shot ?? held?.shot ?? "wide";
       const exterior = time < startAt;
       updateBlackoutSet(set, time, cue, -1, -2, startAt);
+      if (pkg.chapterNumber === 2) {
+        // T2E2 is the sunny morning after the blackout: open, bright window and daylight both outside and inside.
+        set.nightSky.visible = false;
+        set.daySky.visible = true;
+        set.windowNightView.visible = false;
+        set.windowDayView.visible = true;
+        set.daylight.visible = true;
+        set.daylight.intensity = exterior ? 2.4 : 3.8;
+        set.daylight.position.set(4.5, 8.5, -10.5);
+        set.roomLights.forEach(light => { light.intensity = 12.2; });
+        set.ambient.intensity = 1.35;
+        set.key.intensity = 1.05;
+        set.streetLampLight.intensity = 0;
+        (set.streetLampBulb.material as THREE.MeshBasicMaterial).color.set("#66716f");
+        set.exteriorWindows.forEach(window => (window.material as THREE.MeshBasicMaterial).color.set("#9edcff"));
+        if (exterior) {
+          set.scene.background = new THREE.Color("#69c2f7");
+          if (set.scene.fog) set.scene.fog.color.set("#b8e2fb");
+        } else {
+          set.scene.background = new THREE.Color("#dceef8");
+          if (set.scene.fog) set.scene.fog.color.set("#dceef8");
+        }
+      }
       // T2E2 gets a brighter, warmer apartment grade; T2E3 keeps the approved softer grade.
       if (pkg.chapterNumber === 2) {
         set.roomLights.forEach(light => { light.intensity = 12.2; });
