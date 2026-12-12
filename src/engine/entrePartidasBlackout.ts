@@ -265,18 +265,34 @@ function buildBlackoutSet(): BlackoutSet {
   scene.fog = new THREE.Fog("#111722", 24, 55);
   createDinnerRoom(scene);
 
-  // In this episode only, tint the underside of the ceiling a slightly deeper cream.
-  // Clone first so the shared wall plaster material remains unchanged.
+  // Remove the horizontal ceiling slab completely; it appeared as a brown band
+  // across the upper part of the interior framing.
   scene.traverse(object => {
-    if (!(object instanceof THREE.Mesh) || object.userData.blackoutCreamCeiling !== true) return;
-    const materials = Array.isArray(object.material) ? object.material : [object.material];
-    const tinted = materials.map(material => {
-      const clone = material.clone();
-      if (clone instanceof THREE.MeshStandardMaterial) clone.color.set("#c7b9a4");
-      return clone;
-    });
-    object.material = Array.isArray(object.material) ? tinted : tinted[0];
+    if (object.userData.blackoutCreamCeiling === true) object.visible = false;
   });
+
+  // A continuous oversized rear wall fills the full frame behind the apartment
+  // in every interior shot, including close-ups and medium shots.
+  const fullFrameWall = box(
+    scene,
+    [120, 58, .32],
+    mat("#d4c8b7", .98),
+    [0, 25, -18.4],
+    false,
+  );
+  fullFrameWall.userData.blackoutInteriorBackdrop = true;
+
+  // Extend the floor well beyond the original room footprint so the lower frame
+  // never reveals the sky or the edge of the set.
+  const fullFrameFloor = new THREE.Mesh(
+    new THREE.PlaneGeometry(180, 180),
+    mat("#b9ad9a", .90),
+  );
+  fullFrameFloor.rotation.x = -Math.PI / 2;
+  fullFrameFloor.position.set(0, -2.018, -2);
+  fullFrameFloor.receiveShadow = false;
+  fullFrameFloor.userData.blackoutInteriorBackdrop = true;
+  scene.add(fullFrameFloor);
 
   // The T1 apartment scene already contains the full front facade at x=35.
   // A wide, dense star field fills the entire visible night sky behind the buildings.
@@ -348,18 +364,24 @@ function buildBlackoutSet(): BlackoutSet {
   box(neighborhood,[8.8,9.2,1.05],lowerFacade,[lowerX,streetBase+4.6,-4.95],false);
   box(neighborhood,[9.1,.34,1.16],lowerAccent,[lowerX,streetBase+9.22,-4.95],false);
   box(neighborhood,[8.95,.16,1.08],trimMat,[lowerX,streetBase+.12,-4.95],false);
+  const leftFrontZ = -4.39;
   for(let floor=0;floor<3;floor++){
     const y=streetBase+1.72+floor*2.78;
     for(let column=0;column<3;column++){
+      if(floor===0 && column===1) continue;
       const x=lowerX+(column-1)*2.55;
-      box(neighborhood,[1.42,1.56,.09],trimMat,[x,y,-5.515],false);
-      const pane=box(neighborhood,[1.28,1.40,.025],warmWindow(),[x,y,-5.572],false);
+      box(neighborhood,[1.42,1.56,.09],trimMat,[x,y,leftFrontZ],false);
+      const pane=box(neighborhood,[1.28,1.40,.025],warmWindow(),[x,y,leftFrontZ+.065],false);
       neighborhoodWindows.push(pane);
-      box(neighborhood,[.055,1.42,.06],lowerAccent,[x,y,-5.59],false);
-      box(neighborhood,[1.32,.055,.06],lowerAccent,[x,y,-5.59],false);
+      box(neighborhood,[.055,1.42,.06],lowerAccent,[x,y,leftFrontZ+.10],false);
+      box(neighborhood,[1.32,.055,.06],lowerAccent,[x,y,leftFrontZ+.10],false);
     }
   }
-  box(neighborhood,[1.35,2.25,.12],trimMat,[lowerX-3.15,-.98,-5.58],false);
+  // A clearly visible street-facing entrance on the lower left building.
+  box(neighborhood,[1.48,2.34,.13],trimMat,[lowerX,-.98,leftFrontZ+.015],false);
+  box(neighborhood,[1.22,2.12,.045],mat("#594a3e",.9),[lowerX,-1.00,leftFrontZ+.105],false);
+  box(neighborhood,[.08,.08,.055],mat("#d7b46c",.55,.3),[lowerX+.42,-1.00,leftFrontZ+.145],false);
+  box(neighborhood,[1.58,.18,.35],lowerAccent,[lowerX,-2.02,leftFrontZ+.27],false);
 
   // Right: a separate two-storey house with a pitched terracotta roof.
   const houseX=12.25;
@@ -382,22 +404,25 @@ function buildBlackoutSet(): BlackoutSet {
   roofLeft.rotation.z=.42;
   const roofRight=box(neighborhood,[5.25,.24,9.1],roofMat,[houseX+2.32,streetBase+6.18,-.62],false);
   roofRight.rotation.z=-.42;
-  box(neighborhood,[.20,2.05,.12],houseTrim,[houseX+2.75,-1.0,-4.94],false);
-  box(neighborhood,[1.10,2.18,.13],houseTrim,[houseX+2.78,-.98,-4.98],false);
+  const houseFrontZ = 3.70;
   for(let floor=0;floor<2;floor++){
     const y=streetBase+1.65+floor*2.78;
     for(const side of [-1,1]){
       const x=houseX+side*2.28;
-      box(neighborhood,[1.48,1.50,.09],houseTrim,[x,y,-4.895],false);
-      const pane=box(neighborhood,[1.34,1.36,.025],warmWindow(),[x,y,-4.952],false);
+      box(neighborhood,[1.48,1.50,.09],houseTrim,[x,y,houseFrontZ],false);
+      const pane=box(neighborhood,[1.34,1.36,.025],warmWindow(),[x,y,houseFrontZ+.065],false);
       neighborhoodWindows.push(pane);
-      box(neighborhood,[.055,1.38,.06],lowerAccent,[x,y,-4.97],false);
-      box(neighborhood,[1.38,.055,.06],lowerAccent,[x,y,-4.97],false);
+      box(neighborhood,[.055,1.38,.06],lowerAccent,[x,y,houseFrontZ+.10],false);
+      box(neighborhood,[1.38,.055,.06],lowerAccent,[x,y,houseFrontZ+.10],false);
     }
   }
+  // Front door, visible from the street, placed between the ground-floor windows.
+  box(neighborhood,[1.58,2.34,.13],houseTrim,[houseX,-.98,houseFrontZ+.015],false);
+  box(neighborhood,[1.32,2.12,.045],mat("#624b3b",.9),[houseX,-1.00,houseFrontZ+.105],false);
+  box(neighborhood,[.08,.08,.055],mat("#d7b46c",.55,.3),[houseX+.47,-1.00,houseFrontZ+.145],false);
   // Short front path and garden beds make the right-hand building read as a house.
-  box(neighborhood,[1.7,.08,3.3],lowerAccent,[houseX+2.8,-2.06,-2.35],false);
-  box(neighborhood,[2.0,.48,1.1],mat("#7b8060",.97),[houseX-3.55,-1.88,-4.15],false);
+  box(neighborhood,[1.7,.08,3.3],lowerAccent,[houseX,-2.06,5.25],false);
+  box(neighborhood,[2.0,.48,1.1],mat("#7b8060",.97),[houseX-3.55,-1.88,4.6],false);
   scene.add(neighborhood);
 
   // Add warm window panels which visibly switch off during the establishing shot.
@@ -576,9 +601,9 @@ function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
   // Front-facing street-level view, tilted upward with room for the night sky.
   // Pull back enough to include the lower block at left and the two-storey house at right.
   // Keep the viewpoint from the opposite sidewalk and tilt upward toward the night sky.
-  camera.position.set(35, -0.35, 52);
+  camera.position.set(35, -0.35, 49.5);
   camera.lookAt(35, 10.7, -4.72);
-  camera.fov = 58;
+  camera.fov = 56;
   camera.updateProjectionMatrix();
 }
 
@@ -596,11 +621,8 @@ function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: B
     camera.position.set(2.9, 1.55, 5.4);
     camera.lookAt(1.9, -.62, -.05);
     camera.fov = 32;
-  } else if (shot === "wide") {
-    camera.position.set(0, 5.45, 22.2);
-    camera.lookAt(0, 1.15, -1.0);
-    camera.fov = 68;
-  } else if (shot === "group") {
+  } else if (shot === "wide" || shot === "group") {
+    // Keep a single, closer group-wide composition; the old far-wide was redundant.
     camera.position.set(.15, 4.45, 19.2);
     camera.lookAt(0, 1.12, -1.1);
     camera.fov = 64;
@@ -816,15 +838,12 @@ export async function renderEntrePartidasBlackoutToMP4(
       }
       updateBlackoutSet(set, time, cue, powerBackAt, powerOffAt, storyStartAt);
       const powerIsOff = time >= powerOffAt && time < powerBackAt;
-      const isOpenGeneral = shot === "wide" || shot === "group";
-      // The pale cream sky backdrop is limited to open room-wide shots after power returns.
-      // During the outage the background stays completely black, including on group shots.
-      if (!exteriorShot && isOpenGeneral && !powerIsOff) {
+      // The larger cream wall and floor backdrops fill every indoor framing.
+      // Keep the established black void during the outage, when only candle/phone
+      // illumination is visible; after power returns, no shot exposes a night sky.
+      if (!exteriorShot && !powerIsOff) {
         (set.scene.background as THREE.Color).set("#e8decd");
         if (set.scene.fog) set.scene.fog.color.set("#e8decd");
-      } else if (!exteriorShot && !powerIsOff) {
-        (set.scene.background as THREE.Color).set("#111722");
-        if (set.scene.fog) set.scene.fog.color.set("#111722");
       }
       if (exteriorShot) frameExteriorCamera(desiredCamera);
       else frameCamera(desiredCamera, shot, set, cue ?? heldCue);
