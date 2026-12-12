@@ -66,6 +66,8 @@ type BlackoutSet = {
   interiorObjects: THREE.Object3D[];
   exteriorWindows: THREE.Mesh[];
   blackoutHiddenObjects: THREE.Object3D[];
+  streetLampLight: THREE.PointLight;
+  streetLampBulb: THREE.Mesh;
 };
 
 const mat = (color: string, roughness = .82, metalness = 0) =>
@@ -265,34 +267,113 @@ function buildBlackoutSet(): BlackoutSet {
   scene.fog = new THREE.Fog("#111722", 24, 55);
   createDinnerRoom(scene);
 
-  // Remove the horizontal ceiling slab completely; it appeared as a brown band
-  // across the upper part of the interior framing.
+  // The episode uses its own open night window; hide the opaque placeholder glass,
+  // wallpaper panel and the floating shelf/books that read as a thick brown bar.
   scene.traverse(object => {
-    if (object.userData.blackoutCreamCeiling === true) object.visible = false;
+    if (object.userData.blackoutCreamCeiling === true ||
+        object.userData.blackoutWindowGlass === true ||
+        object.userData.blackoutReplaceWithNightView === true ||
+        object.userData.blackoutRemoveInEpisode === true) {
+      object.visible = false;
+    }
   });
 
-  // A continuous oversized rear wall fills the full frame behind the apartment
-  // in every interior shot, including close-ups and medium shots.
+  // Oversized cream back wall fills the top and both sides of every interior frame.
   const fullFrameWall = box(
     scene,
-    [120, 58, .32],
+    [240, 116, .32],
     mat("#d4c8b7", .98),
-    [0, 25, -18.4],
+    [0, 46, -18.4],
     false,
   );
   fullFrameWall.userData.blackoutInteriorBackdrop = true;
 
-  // Extend the floor well beyond the original room footprint so the lower frame
-  // never reveals the sky or the edge of the set.
+  // A tiled floor texture repeated over a much larger plane reaches the bottom edge
+  // even in the closer group framing and individual character close-ups.
+  const tileCanvas = document.createElement("canvas");
+  tileCanvas.width = 512;
+  tileCanvas.height = 512;
+  const tileContext = tileCanvas.getContext("2d");
+  if (!tileContext) throw new Error("No se pudo crear la textura del piso.");
+  const tileSize = 64;
+  for (let row = 0; row < 8; row++) {
+    for (let column = 0; column < 8; column++) {
+      tileContext.fillStyle = (row + column) % 2 === 0 ? "#c5c1b8" : "#bbb7ae";
+      tileContext.fillRect(column * tileSize, row * tileSize, tileSize, tileSize);
+    }
+  }
+  tileContext.strokeStyle = "#918d85";
+  tileContext.lineWidth = 3;
+  for (let grid = 0; grid <= 8; grid++) {
+    const p = grid * tileSize;
+    tileContext.beginPath();
+    tileContext.moveTo(p, 0);
+    tileContext.lineTo(p, 512);
+    tileContext.stroke();
+    tileContext.beginPath();
+    tileContext.moveTo(0, p);
+    tileContext.lineTo(512, p);
+    tileContext.stroke();
+  }
+  const tileMap = new THREE.CanvasTexture(tileCanvas);
+  tileMap.colorSpace = THREE.SRGBColorSpace;
+  tileMap.wrapS = THREE.RepeatWrapping;
+  tileMap.wrapT = THREE.RepeatWrapping;
+  tileMap.repeat.set(22, 22);
+  tileMap.anisotropy = 4;
   const fullFrameFloor = new THREE.Mesh(
-    new THREE.PlaneGeometry(180, 180),
-    mat("#b9ad9a", .90),
+    new THREE.PlaneGeometry(220, 220),
+    new THREE.MeshStandardMaterial({ map: tileMap, roughness: .94 }),
   );
   fullFrameFloor.rotation.x = -Math.PI / 2;
-  fullFrameFloor.position.set(0, -2.018, -2);
+  fullFrameFloor.position.set(0, -1.985, -2);
   fullFrameFloor.receiveShadow = false;
   fullFrameFloor.userData.blackoutInteriorBackdrop = true;
   scene.add(fullFrameFloor);
+
+  // Through the rear window there is now a genuine night-sky view, not a beige panel.
+  const windowNightView = new THREE.Group();
+  windowNightView.position.set(3.9, 2.5, -12.60);
+  const windowSkyPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.20, 3.05),
+    new THREE.MeshBasicMaterial({ color: "#111b2a", fog: false, toneMapped: false }),
+  );
+  windowNightView.add(windowSkyPlane);
+  let windowSeed = 73129;
+  const windowRandom = () => {
+    windowSeed = (windowSeed * 1664525 + 1013904223) >>> 0;
+    return windowSeed / 4294967296;
+  };
+  const windowStarPositions = new Float32Array(150 * 3);
+  for (let i = 0; i < 150; i++) {
+    windowStarPositions[i * 3] = (windowRandom() - .5) * 4.95;
+    windowStarPositions[i * 3 + 1] = (windowRandom() - .5) * 2.80;
+    windowStarPositions[i * 3 + 2] = .055;
+  }
+  const windowStarGeometry = new THREE.BufferGeometry();
+  windowStarGeometry.setAttribute("position", new THREE.BufferAttribute(windowStarPositions, 3));
+  const windowStars = new THREE.Points(
+    windowStarGeometry,
+    new THREE.PointsMaterial({
+      color: "#fff3dc",
+      size: 2.8,
+      sizeAttenuation: false,
+      transparent: true,
+      opacity: .96,
+      depthWrite: false,
+      fog: false,
+      toneMapped: false,
+    }),
+  );
+  windowStars.frustumCulled = false;
+  windowNightView.add(windowStars);
+  const windowMoon = new THREE.Mesh(
+    new THREE.SphereGeometry(.38, 20, 16),
+    new THREE.MeshBasicMaterial({ color: "#fff0cd", fog: false, toneMapped: false }),
+  );
+  windowMoon.position.set(1.55, .82, .075);
+  windowNightView.add(windowMoon);
+  scene.add(windowNightView);
 
   // The T1 apartment scene already contains the full front facade at x=35.
   // A wide, dense star field fills the entire visible night sky behind the buildings.
@@ -343,7 +424,7 @@ function buildBlackoutSet(): BlackoutSet {
       toneMapped: false,
     }),
   );
-  fullMoon.position.set(9.5, 30.5, 0);
+  fullMoon.position.set(9.5, 32.4, 0);
   nightSky.add(fullMoon);
 
   scene.add(nightSky);
@@ -448,6 +529,29 @@ function buildBlackoutSet(): BlackoutSet {
   exteriorKey.target.position.set(35, 6, -4.5);
   scene.add(exteriorKey, exteriorKey.target);
 
+  // A traditional streetlamp at the sidewalk edge; its bulb and light follow the blackout.
+  const streetLamp = new THREE.Group();
+  streetLamp.position.set(35, 0, 0);
+  const lampX = -7.6;
+  const lampZ = 1.0;
+  const lampMetal = mat("#292e31", .56, .42);
+  box(streetLamp, [.20, 7.35, .20], lampMetal, [lampX, 1.72, lampZ], false);
+  box(streetLamp, [.72, .24, .72], mat("#4b4d4b", .78), [lampX, -1.88, lampZ], false);
+  const lampArm = box(streetLamp, [1.35, .16, .16], lampMetal, [lampX + .62, 5.22, lampZ], false);
+  lampArm.rotation.z = -.05;
+  box(streetLamp, [.78, .16, .46], lampMetal, [lampX + 1.12, 5.08, lampZ], false);
+  const streetLampBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(.22, 16, 12),
+    new THREE.MeshBasicMaterial({ color: "#ffe2a8", fog: false, toneMapped: false }),
+  );
+  streetLampBulb.position.set(lampX + 1.12, 4.88, lampZ);
+  streetLamp.add(streetLampBulb);
+  scene.add(streetLamp);
+  const streetLampLight = new THREE.PointLight(0xffd58a, 4.2, 18, 1.65);
+  streetLampLight.position.set(35 + lampX + 1.12, 4.88, lampZ);
+  streetLampLight.castShadow = false;
+  scene.add(streetLampLight);
+
   const roomLights: THREE.PointLight[] = [];
   const blackoutHiddenObjects: THREE.Object3D[] = [];
   scene.traverse(object => {
@@ -499,6 +603,8 @@ function buildBlackoutSet(): BlackoutSet {
     interiorObjects,
     exteriorWindows,
     blackoutHiddenObjects,
+    streetLampLight,
+    streetLampBulb,
   };
 }
 
@@ -521,6 +627,12 @@ function updateBlackoutSet(
       (time < powerOffAt && Math.sin((time - exteriorFlickerStart) * 92 + index * .8) > -.15);
     (window.material as THREE.MeshBasicMaterial).color.set(flickerOn ? "#f1c982" : "#111a27");
   });
+  const streetLampOn = time < exteriorFlickerStart ||
+    (time < powerOffAt && Math.sin((time - exteriorFlickerStart) * 92 + 1.7) > -.15);
+  set.streetLampLight.intensity = streetLampOn ? 4.2 : 0;
+  (set.streetLampBulb.material as THREE.MeshBasicMaterial).color.set(
+    streetLampOn ? "#ffe2a8" : "#373b3e",
+  );
 
   const introOffset = Math.max(0, storyStartAt - 1.55);
   let roomFactor = outage ? 0 : 1;
@@ -601,9 +713,9 @@ function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
   // Front-facing street-level view, tilted upward with room for the night sky.
   // Pull back enough to include the lower block at left and the two-storey house at right.
   // Keep the viewpoint from the opposite sidewalk and tilt upward toward the night sky.
-  camera.position.set(35, -0.35, 49.5);
+  camera.position.set(35, -0.35, 39);
   camera.lookAt(35, 10.7, -4.72);
-  camera.fov = 56;
+  camera.fov = 54;
   camera.updateProjectionMatrix();
 }
 
@@ -622,10 +734,10 @@ function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: B
     camera.lookAt(1.9, -.62, -.05);
     camera.fov = 32;
   } else if (shot === "wide" || shot === "group") {
-    // Keep a single, closer group-wide composition; the old far-wide was redundant.
-    camera.position.set(.15, 4.45, 19.2);
+    // One closer group-wide composition only; no second distant general shot.
+    camera.position.set(.15, 4.25, 17.5);
     camera.lookAt(0, 1.12, -1.1);
-    camera.fov = 64;
+    camera.fov = 60;
   } else {
     camera.position.set(subject.x * .66, 2.75, subject.z + 7.7);
     camera.lookAt(subject.x, 1.16, subject.z);
@@ -831,9 +943,7 @@ export async function renderEntrePartidasBlackoutToMP4(
       );
       let shot = cue?.shot ?? heldCue?.shot ?? "wide";
       const exteriorShot = time < storyStartAt;
-      if (!exteriorShot && time >= powerBackAt && time < lightReturnsCue.start - 1.05) {
-        shot = "wide";
-      } else if (!exteriorShot && time >= lightReturnsCue.start - 1.05 && time < lightReturnsCue.start + 1.55) {
+      if (!exteriorShot && time >= powerBackAt && time <= lightReturnsCue.end) {
         shot = "group";
       }
       updateBlackoutSet(set, time, cue, powerBackAt, powerOffAt, storyStartAt);
@@ -847,7 +957,8 @@ export async function renderEntrePartidasBlackoutToMP4(
       }
       if (exteriorShot) frameExteriorCamera(desiredCamera);
       else frameCamera(desiredCamera, shot, set, cue ?? heldCue);
-      const cameraShot = exteriorShot ? "exterior" : shot;
+      const cameraShot = exteriorShot ? "exterior" :
+        (shot === "wide" || shot === "group" ? "group" : shot);
       if (cameraShot !== previousShot || frame === 0) {
         camera.position.copy(desiredCamera.position);
         camera.quaternion.copy(desiredCamera.quaternion);

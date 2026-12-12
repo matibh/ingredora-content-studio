@@ -223,13 +223,16 @@ export function createDinnerRoom(world:THREE.Scene){
   box(world,[18,1.05,.3],sage,[0,-1.15,-8],false);
   box(world,[18,.11,.34],brass,[0,-.57,-7.82],false);
   // The curtained window behind Ernesto is finished in the same plaster color as the apartment walls; no blue exterior color is visible in the interior shot.
-  box(world,[5.7,3.5,.12],darkWood,[3.9,2.5,-7.99],false);box(world,[5.38,3.18,.07],glass,[3.9,2.5,-7.88],false);
+  box(world,[5.7,3.5,.12],darkWood,[3.9,2.5,-7.99],false);
+  const blackoutWindowGlass=box(world,[5.38,3.18,.07],glass,[3.9,2.5,-7.88],false);
+  blackoutWindowGlass.userData.blackoutWindowGlass=true;
   box(world,[.12,3.2,.13],darkWood,[2.05,2.5,-7.8],false);box(world,[.12,3.2,.13],darkWood,[5.75,2.5,-7.8],false);
   box(world,[5.45,.11,.14],darkWood,[3.9,.92,-7.79],false);box(world,[5.45,.11,.14],darkWood,[3.9,4.08,-7.79],false);box(world,[.08,3.1,.13],darkWood,[3.9,2.5,-7.75],false);
   const wallBackdrop=texture((ctx,w,h)=>{ctx.fillStyle="#d9cdb9";ctx.fillRect(0,0,w,h);ctx.fillStyle="rgba(255,255,255,.10)";for(let y=0;y<h;y+=48)ctx.fillRect(0,y,w,2);ctx.fillStyle="rgba(117,102,82,.035)";for(let x=0;x<w;x+=64)ctx.fillRect(x,0,1,h);},1024,640);
   const windowBackdrop=new THREE.Mesh(new THREE.PlaneGeometry(8.2,5.2),new THREE.MeshBasicMaterial({map:wallBackdrop,side:THREE.DoubleSide,toneMapped:false}));
   windowBackdrop.position.set(3.9,2.5,-12.72);
   windowBackdrop.userData.blackoutHideOnOutage=true;
+  windowBackdrop.userData.blackoutReplaceWithNightView=true;
   world.add(windowBackdrop);
   // Cozy apartment details: patterned rug under the dining area and a warm framed gallery wall.
   const rug=mat("#718276",.98);box(world,[10.8,.035,5.2],rug,[0,-1.965,.65],false);
@@ -242,8 +245,12 @@ export function createDinnerRoom(world:THREE.Scene){
     for(let fold=0;fold<3;fold++)box(world,[.035,3.12,.13],mat("#aab39d",.96),[x-.10+fold*.10,2.43,-7.48],false);
   }
   // A floating shelf, books and small framed art make the apartment feel inhabited.
-  box(world,[2.9,.12,.42],wood,[-2.7,3.45,-7.78],false);
-  for(let i=0;i<5;i++)box(world,[.16,.52,.22],mat(["#b66c4d","#d0ad70","#627d70","#9b7657","#c5b99f"][i],.9),[-3.75+i*.28,3.76,-7.72],false);
+  const floatingShelf=box(world,[2.9,.12,.42],wood,[-2.7,3.45,-7.78],false);
+  floatingShelf.userData.blackoutRemoveInEpisode=true;
+  for(let i=0;i<5;i++){
+    const floatingBook=box(world,[.16,.52,.22],mat(["#b66c4d","#d0ad70","#627d70","#9b7657","#c5b99f"][i],.9),[-3.75+i*.28,3.76,-7.72],false);
+    floatingBook.userData.blackoutRemoveInEpisode=true;
+  }
   const martinaLeftPictureFrame=box(world,[1.05,.78,.08],darkWood,[-.42,3.25,-7.78],false);
   martinaLeftPictureFrame.userData.blackoutHideOnOutage=true;
   const martinaLeftPictureBacking=box(world,[.91,.64,.035],mat("#d8b77e",.9),[-.42,3.25,-7.72],false);
@@ -326,10 +333,32 @@ export function createDinnerRoom(world:THREE.Scene){
   box(world,[1.45,.42,.08],facadeLight,[bx,1.12,frontZ-.04],false);
   const buildingNumber=texture((ctx,w,h)=>{ctx.fillStyle="#344b40";ctx.fillRect(0,0,w,h);ctx.fillStyle="#f7e9cc";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 92px Arial";ctx.fillText("284",w/2,h/2);},256,128);
   const numberPlate=new THREE.Mesh(new THREE.PlaneGeometry(1.35,.34),new THREE.MeshBasicMaterial({map:buildingNumber}));numberPlate.position.set(bx,1.12,frontZ+.012);world.add(numberPlate);
-  const streetGround=mat("#414344",.99),sidewalk=mat("#aaa69d",.96);
-  box(world,[34,.12,40],streetGround,[bx,-2.24,-7],false);
-  box(world,[18,.18,3.2],sidewalk,[bx,-2.13,2.2],false);
-  for(let i=0;i<6;i++)box(world,[1.5,.025,.09],mat("#d0c8b5",.9),[bx-4.5+i*1.8,-2.035,3.05],false);
+  const streetGround=mat("#3b3d40",.99),sidewalk=mat("#aaa69d",.96);
+  const roadPaint=mat("#eee9df",.88);
+  const curbMat=mat("#817f7a",.92);
+  const sidewalkGrout=mat("#8d8a83",.95);
+  // Continuous asphalt runs from the building to the camera; it no longer ends mid-frame.
+  box(world,[42,.16,100],streetGround,[bx,-2.24,16],false);
+  // Raised curb and full-width tiled sidewalk in front of the apartment entrance.
+  box(world,[27,.28,.34],curbMat,[bx,-2.08,-.95],false);
+  box(world,[27,.18,4.7],sidewalk,[bx,-2.12,1.55],false);
+  for(let x=-13;x<=13;x+=1.25){
+    box(world,[.025,.025,4.48],sidewalkGrout,[bx+x,-2.015,1.55],false);
+  }
+  for(let z=-.65;z<=3.85;z+=.82){
+    box(world,[26.7,.025,.025],sidewalkGrout,[bx,-2.015,z],false);
+  }
+  // Two-way street: long edge lines and repeated dashed centre markings.
+  for(const side of [-1,1]){
+    box(world,[.12,.025,82],roadPaint,[bx+side*8.6,-2.153,18],false);
+  }
+  for(let z=5;z<=56;z+=7.2){
+    box(world,[.17,.028,3.25],roadPaint,[bx,-2.15,z],false);
+  }
+  // A visible zebra crossing connects the sidewalk to the opposite side of the street.
+  for(let i=-5;i<=5;i++){
+    box(world,[.82,.026,.42],roadPaint,[bx+i*1.05,-2.145,5.15],false);
+  }
   // Warm interior windows and discreet wall sconces bring the facade to life.
   for(const [x,y] of [[bx-3.85,2.47],[bx+3.85,5.29],[bx,11.0],[bx-3.85,13.82]] as Array<[number,number]>){
     sphere(world,[.16,.18,.06],new THREE.MeshStandardMaterial({color:"#ffd48b",emissive:"#ffbb65",emissiveIntensity:1.4}),[x,y,frontZ-.02],10);
