@@ -139,3 +139,5 @@ jobs:
 # Re-run after the T2E5 type and timing corrections.
 
 # Force fresh voice generation for revised cue IDs.
+
+# Re-render after the 2026-12-12 T2E5 set, wardrobe and dialogue revision.
