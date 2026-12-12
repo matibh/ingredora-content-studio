@@ -298,8 +298,76 @@ function buildBlackoutSet(): BlackoutSet {
   nightSky.add(moonShade);
   scene.add(nightSky);
 
+  // Neighbor buildings frame the apartment from the same street-level perspective.
+  // Group origin stays at x=35 so the full exterior neighborhood hides with the opening shot.
+  const neighborhood = new THREE.Group();
+  neighborhood.position.set(35,0,0);
+  const neighborhoodWindows: THREE.Mesh[] = [];
+  const warmWindow = () => new THREE.MeshBasicMaterial({color:"#f1c982",toneMapped:false});
+  const trimMat = mat("#655d53",.82);
+  const lowerFacade = mat("#b7aa97",.94);
+  const lowerAccent = mat("#d5c8b3",.92);
+  const lowerX = -12.25;
+  const streetBase = -2.13;
+
+  // Left: a noticeably lower three-storey residential block.
+  box(neighborhood,[8.8,9.2,1.05],lowerFacade,[lowerX,streetBase+4.6,-4.95],false);
+  box(neighborhood,[9.1,.34,1.16],lowerAccent,[lowerX,streetBase+9.22,-4.95],false);
+  box(neighborhood,[8.95,.16,1.08],trimMat,[lowerX,streetBase+.12,-4.95],false);
+  for(let floor=0;floor<3;floor++){
+    const y=streetBase+1.72+floor*2.78;
+    for(let column=0;column<3;column++){
+      const x=lowerX+(column-1)*2.55;
+      box(neighborhood,[1.42,1.56,.09],trimMat,[x,y,-5.515],false);
+      const pane=box(neighborhood,[1.28,1.40,.025],warmWindow(),[x,y,-5.572],false);
+      neighborhoodWindows.push(pane);
+      box(neighborhood,[.055,1.42,.06],lowerAccent,[x,y,-5.59],false);
+      box(neighborhood,[1.32,.055,.06],lowerAccent,[x,y,-5.59],false);
+    }
+  }
+  box(neighborhood,[1.35,2.25,.12],trimMat,[lowerX-3.15,-.98,-5.58],false);
+
+  // Right: a separate two-storey house with a pitched terracotta roof.
+  const houseX=12.25;
+  const houseWall=mat("#e0d0b8",.94);
+  const houseTrim=mat("#765a48",.82);
+  const roofMat=mat("#8e4938",.88);
+  box(neighborhood,[9.15,5.75,8.45],houseWall,[houseX,streetBase+2.875,-.62],false);
+  // Front gable above the two-storey facade.
+  const gableShape=new THREE.Shape();
+  gableShape.moveTo(-4.62,0);
+  gableShape.lineTo(4.62,0);
+  gableShape.lineTo(0,2.0);
+  gableShape.closePath();
+  const gable=new THREE.Mesh(new THREE.ShapeGeometry(gableShape),houseWall);
+  gable.position.set(houseX,streetBase+5.75,-4.87);
+  gable.castShadow=false;
+  gable.receiveShadow=false;
+  neighborhood.add(gable);
+  const roofLeft=box(neighborhood,[5.25,.24,9.1],roofMat,[houseX-2.32,streetBase+6.18,-.62],false);
+  roofLeft.rotation.z=.42;
+  const roofRight=box(neighborhood,[5.25,.24,9.1],roofMat,[houseX+2.32,streetBase+6.18,-.62],false);
+  roofRight.rotation.z=-.42;
+  box(neighborhood,[.20,2.05,.12],houseTrim,[houseX+2.75,-1.0,-4.94],false);
+  box(neighborhood,[1.10,2.18,.13],houseTrim,[houseX+2.78,-.98,-4.98],false);
+  for(let floor=0;floor<2;floor++){
+    const y=streetBase+1.65+floor*2.78;
+    for(const side of [-1,1]){
+      const x=houseX+side*2.28;
+      box(neighborhood,[1.48,1.50,.09],houseTrim,[x,y,-4.895],false);
+      const pane=box(neighborhood,[1.34,1.36,.025],warmWindow(),[x,y,-4.952],false);
+      neighborhoodWindows.push(pane);
+      box(neighborhood,[.055,1.38,.06],lowerAccent,[x,y,-4.97],false);
+      box(neighborhood,[1.38,.055,.06],lowerAccent,[x,y,-4.97],false);
+    }
+  }
+  // Short front path and garden beds make the right-hand building read as a house.
+  box(neighborhood,[1.7,.08,3.3],lowerAccent,[houseX+2.8,-2.06,-2.35],false);
+  box(neighborhood,[2.0,.48,1.1],mat("#7b8060",.97),[houseX-3.55,-1.88,-4.15],false);
+  scene.add(neighborhood);
+
   // Add warm window panels which visibly switch off during the establishing shot.
-  const exteriorWindows: THREE.Mesh[] = [];
+  const exteriorWindows: THREE.Mesh[] = [...neighborhoodWindows];
   const windowMaterial = new THREE.MeshBasicMaterial({ color: "#f1c982", toneMapped: false });
   const windowPositions: Array<[number, number]> = [
     [31.15, 2.47], [35, 2.47], [38.85, 5.29],
@@ -472,9 +540,11 @@ function speakerPosition(set: BlackoutSet, speaker: BlackoutSpeaker) {
 
 function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
   // Front-facing street-level view, tilted upward with room for the night sky.
-  camera.position.set(35, -0.35, 34);
+  // Pull back enough to include the lower block at left and the two-storey house at right.
+  // Keep the viewpoint from the opposite sidewalk and tilt upward toward the night sky.
+  camera.position.set(35, -0.35, 52);
   camera.lookAt(35, 10.7, -4.72);
-  camera.fov = 56;
+  camera.fov = 58;
   camera.updateProjectionMatrix();
 }
 
