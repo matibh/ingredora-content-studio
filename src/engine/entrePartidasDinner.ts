@@ -348,16 +348,17 @@ export function createDinnerRoom(world:THREE.Scene){
   for(let z=-.65;z<=3.85;z+=.82){
     box(world,[26.7,.025,.025],sidewalkGrout,[bx,-2.015,z],false);
   }
-  // Two-way street: long edge lines and repeated dashed centre markings.
-  for(const side of [-1,1]){
-    box(world,[.12,.025,82],roadPaint,[bx+side*8.6,-2.153,18],false);
+  // The street lanes now read horizontally from left to right in the exterior shot.
+  // Solid lane boundaries and the dashed centre divider share the same horizontal axis.
+  for(const z of [8,22]){
+    box(world,[42,.025,.14],roadPaint,[bx,-2.153,z],false);
   }
-  for(let z=5;z<=56;z+=7.2){
-    box(world,[.17,.028,3.25],roadPaint,[bx,-2.15,z],false);
+  for(let x=-18;x<=18;x+=7.2){
+    box(world,[3.35,.028,.16],roadPaint,[bx+x,-2.15,15],false);
   }
-  // A visible zebra crossing connects the sidewalk to the opposite side of the street.
+  // The pedestrian crossing runs perpendicular to the horizontal lanes.
   for(let i=-5;i<=5;i++){
-    box(world,[.82,.026,.42],roadPaint,[bx+i*1.05,-2.145,5.15],false);
+    box(world,[.42,.026,3.0],roadPaint,[bx+i*1.05,-2.145,5.15],false);
   }
   // Warm interior windows and discreet wall sconces bring the facade to life.
   for(const [x,y] of [[bx-3.85,2.47],[bx+3.85,5.29],[bx,11.0],[bx-3.85,13.82]] as Array<[number,number]>){
