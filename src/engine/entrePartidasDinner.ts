@@ -24,7 +24,7 @@ const texture=(draw:(ctx:CanvasRenderingContext2D,w:number,h:number)=>void,w=512
   draw(ctx,w,h);const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;return map;
 };
 
-export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,includeChair=true,standing=false,groundSeated=false,rooftopMartina=false,busStopValentina=false,articulatedStanding=false,sleevelessTop=false,balancedProportions=false):DinerRig{
+export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,includeChair=true,standing=false,groundSeated=false,rooftopMartina=false,busStopValentina=false,articulatedStanding=false,sleevelessTop=false,balancedProportions=true):DinerRig{
   const root=new THREE.Group();root.position.set(x,groundSeated?-2.08:-1.92,z);root.rotation.y=turn;
   const skinColors:Record<DinnerSpeaker,string>={bruno:"#c98e6e",martina:"#d6a080",tomas:"#e1b18e",valentina:"#dfaa8b",ernesto:"#c99a79"};
   const hairColors:Record<DinnerSpeaker,string>={bruno:"#30241f",martina:"#30201c",tomas:"#4b3328",valentina:"#211b1a",ernesto:"#8b8a82"};
