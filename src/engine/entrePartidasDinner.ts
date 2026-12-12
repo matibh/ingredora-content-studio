@@ -214,6 +214,7 @@ export function createDinnerRoom(world:THREE.Scene){
   // Interior ceiling: same plaster tone as the walls, so the blue sky stays outside.
   const ceilingPanel=box(world,[18,.18,20],plaster,[0,6.12,-2],false);
   ceilingPanel.userData.blackoutHideOnOutage=true;
+  ceilingPanel.userData.blackoutCreamCeiling=true;
   // Rear wall with a real window opening behind Ernesto; the window looks outdoors.
   box(world,[11.0,8.2,.28],plaster,[-3.5,2,-8.2],false);
   box(world,[3.2,8.2,.28],plaster,[7.4,2,-8.2],false);

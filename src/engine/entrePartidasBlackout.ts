@@ -265,6 +265,19 @@ function buildBlackoutSet(): BlackoutSet {
   scene.fog = new THREE.Fog("#111722", 24, 55);
   createDinnerRoom(scene);
 
+  // In this episode only, tint the underside of the ceiling a slightly deeper cream.
+  // Clone first so the shared wall plaster material remains unchanged.
+  scene.traverse(object => {
+    if (!(object instanceof THREE.Mesh) || object.userData.blackoutCreamCeiling !== true) return;
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    const tinted = materials.map(material => {
+      const clone = material.clone();
+      if (clone instanceof THREE.MeshStandardMaterial) clone.color.set("#c7b9a4");
+      return clone;
+    });
+    object.material = Array.isArray(object.material) ? tinted : tinted[0];
+  });
+
   // The T1 apartment scene already contains the full front facade at x=35.
   // A separate sky group adds visible stars and a crescent moon behind the building.
   const nightSky = new THREE.Group();
@@ -781,6 +794,17 @@ export async function renderEntrePartidasBlackoutToMP4(
         shot = "group";
       }
       updateBlackoutSet(set, time, cue, powerBackAt, powerOffAt, storyStartAt);
+      const powerIsOff = time >= powerOffAt && time < powerBackAt;
+      const isOpenGeneral = shot === "wide" || shot === "group";
+      // The pale cream sky backdrop is limited to open room-wide shots after power returns.
+      // During the outage the background stays completely black, including on group shots.
+      if (!exteriorShot && isOpenGeneral && !powerIsOff) {
+        (set.scene.background as THREE.Color).set("#e8decd");
+        if (set.scene.fog) set.scene.fog.color.set("#e8decd");
+      } else if (!exteriorShot && !powerIsOff) {
+        (set.scene.background as THREE.Color).set("#111722");
+        if (set.scene.fog) set.scene.fog.color.set("#111722");
+      }
       if (exteriorShot) frameExteriorCamera(desiredCamera);
       else frameCamera(desiredCamera, shot, set, cue ?? heldCue);
       const cameraShot = exteriorShot ? "exterior" : shot;
