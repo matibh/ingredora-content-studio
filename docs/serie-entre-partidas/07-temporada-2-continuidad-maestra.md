@@ -97,3 +97,16 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - [Personajes](./02-personajes.md)
 - [Continuidad y producción](./04-continuidad-y-produccion.md)
 - [Registro visual canónico](./06-registro-visual-canonico.md)
+
+## 7. Capítulo 4 — «El evento»
+
+**Estado:** guion, storyboard y paquete de producción guardados para T2E4. El grupo participa por primera vez como creadores en un evento en vivo de Ingredora, anunciado al final de T2E3.
+
+- Los cinco creadores mantienen sus gorras verdes de Ingredora y los vestuarios que ya usaban en T2E3. Mora conserva su vestido violeta, pelo afro y apariencia aprobada; no usa gorra.
+- El episodio utiliza un salón de eventos 3D independiente: acceso, escenario, pantalla LED con marca Ingredora, atril, luces, público anónimo y sector de competencia. No alterar el edificio ni el departamento maestro de T2E1.
+- La competencia muestra una ronda de descubrimiento de ingredientes con 15 segundos. Usar un envase genérico sin marca ni etiqueta legible; no inventar ingredientes, resultados, puntajes, ganadores ni respuestas del Desafío Diario.
+- La historia aprovecha la dinámica del grupo: Bruno intenta quedarse con el micrófono, Martina ordena, Tomás improvisa un saludo, Valentina anima al público y Ernesto pregunta por la comida. Mora conduce el evento.
+- Conservar los seis rigs y voces existentes; el personaje voluntario es un extra visual anónimo, sin diálogo.
+- Entrega prevista: MP4 nativo, 720×1280, 30 FPS, menos de tres minutos, Edge TTS gratuito, seis stems, risa y outro originales. Presupuesto USD 0.
+- Fuente de producción: [guion y storyboard T2E4](./episodes/11-el-evento.md).
+- Rama de trabajo: `feature/entre-partidas-t2e04-el-evento`. No fusionar a `main` sin autorización expresa.
