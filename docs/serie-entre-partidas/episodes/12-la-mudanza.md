@@ -12,19 +12,19 @@ El living es el corazón de la vivienda: un sofá grande donde se reúnen a conv
 
 El episodio debe sentirse alegre y afectuoso. Por primera vez, durante casi toda la mudanza están contentos y no discuten. Los chistes surgen del eco, el tamaño del departamento, la cercanía de Ernesto a la cocina, la utilidad del arcade y las ideas de Tomás. La única discusión llega al final, cuando todos quieren inaugurar el arcade.
 
-## Guion dialogado
+## Guion dialogado — versión de producción (40 intervenciones)
 
 ### ESCENA 1 — LLEGAN A SU NUEVA CASA
 
-Plano de apertura amplio: el loft parece inmenso y casi vacío. La cámara deja leer la altura, el hormigón, las columnas y los ventanales. Los cinco entran juntos y miran el espacio.
+Plano de apertura amplio: el loft aparece enorme y casi vacío. Mostrar los techos altos, el hormigón visto, las columnas y los ventanales. Los cinco entran juntos y se detienen a mirar el lugar.
 
 **BRUNO:**  
 —¡No puede ser! ¡Miren el tamaño de esto!
 
 **TOMÁS:**  
-—¿Podemos hablar más fuerte? Quiero escuchar cómo vuelve mi voz.
+—¿Podemos hablar más fuerte? Quiero escuchar cómo vuelve mi voz. ¡HOLA!
 
-Tomás grita «¡HOLA!» y el eco responde visualmente con una breve pausa de los demás.
+Se escucha el eco. Los demás miran hacia el espacio y sonríen.
 
 **ERNESTO:**  
 —Buenísimo. Ahora tenemos cinco habitaciones y seis voces.
@@ -32,36 +32,8 @@ Tomás grita «¡HOLA!» y el eco responde visualmente con una breve pausa de lo
 **VALENTINA:**  
 —La sexta es la de Tomás, que todavía está volviendo.
 
-**MARTINA:**  
-—Tenemos espacio de sobra. Por una vez no vamos a tener que acomodarnos unos arriba de otros.
-
-**BRUNO:**  
-—¡Y podemos invitar gente!
-
-**ERNESTO:**  
-—Sí, pero primero tenemos que conseguir muebles para nosotros.
-
-### ESCENA 2 — LAS HABITACIONES
-
-Recorrido por el pasillo amplio. No hay pelea por las habitaciones: cada uno propone con humor y el grupo se lo toma con alegría.
-
-**TOMÁS:**  
-—Yo quiero la del fondo. Tiene el mejor eco para pensar.
-
-**VALENTINA:**  
-—¿Necesitás que tus ideas reboten para que se te ocurran otras?
-
-**TOMÁS:**  
-—Exactamente.
-
 **ERNESTO:**  
 —Yo quiero la que esté más cerca de la cocina.
-
-**BRUNO:**  
-—¿Por qué?
-
-**ERNESTO:**  
-—Porque uno no puede estar caminando tanto cada vez que tiene hambre.
 
 **MARTINA:**  
 —Son diez metros.
@@ -69,20 +41,17 @@ Recorrido por el pasillo amplio. No hay pelea por las habitaciones: cada uno pro
 **ERNESTO:**  
 —Hoy son diez. Mañana no sabemos.
 
-Risa breve. La elección de habitaciones queda resuelta sin conflicto.
+El reparto de habitaciones queda resuelto sin discusiones. Todos están contentos.
 
-### ESCENA 3 — EL ARCADE DE INGREDORA
+### ESCENA 2 — EL ARCADE DE INGREDORA
 
-El arcade entra al living y se coloca en un rincón visible, integrado al espacio como parte de la casa. No debe parecer una publicidad ni ocupar el centro del ambiente.
+Llevan el arcade al living y lo colocan en un rincón visible, sin bloquear el paso ni ocupar el centro del ambiente.
 
 **BRUNO:**  
 —Y tenemos lugar para el arcade de Ingredora.
 
 **TOMÁS:**  
-—¡Ahí está! Ahora sí parece nuestra casa.
-
-**TOMÁS:**  
-—Es como tener un mueble, pero que además te hace perder.
+—¡Ahora sí parece nuestra casa! Es como tener un mueble que además te hace perder.
 
 **VALENTINA:**  
 —Entonces es el mueble perfecto para Bruno.
@@ -96,11 +65,11 @@ El arcade entra al living y se coloca en un rincón visible, integrado al espaci
 **BRUNO:**  
 —Estoy hablando de experiencias anteriores.
 
-Risa breve.
+Risa breve. El arcade queda instalado como elemento permanente del living.
 
-### ESCENA 4 — LOS REGALOS DE INGREDORA
+### ESCENA 3 — LOS REGALOS DE INGREDORA
 
-Mora llega con cajas y equipamiento para convertir una habitación en el estudio. Se muestra la habitación todavía sencilla y cómo se encienden el cartel luminoso y las luces. La marca se concentra en ese estudio; el resto del departamento sigue sintiéndose como un hogar.
+Mora llega con cajas y equipamiento para transformar una habitación en el estudio de grabación. Mostrar el cartel luminoso, las luces, los micrófonos, los soportes y el merchandising. La marca se concentra en el estudio; el resto del departamento sigue sintiéndose como un hogar.
 
 **MORA:**  
 —Bueno, esto es de parte de Ingredora. Para que puedan armar su propio estudio.
@@ -109,28 +78,19 @@ Mora llega con cajas y equipamiento para convertir una habitación en el estudio
 —¿Todo esto es nuestro?
 
 **MORA:**  
-—Sí. Pero por favor, no conviertan toda la casa en una sucursal de Ingredora.
+—Sí. Pero no conviertan la casa en una sucursal de Ingredora; el cartel y el equipo van al estudio.
 
 **TOMÁS:**  
-—¿Y el cartel luminoso?
+—¿Y el cartel luminoso? Yo lo quería en mi habitación.
 
 **MORA:**  
-—Para el estudio.
-
-**TOMÁS:**  
-—Ya estaba pensando dónde ponerlo en mi habitación.
+—Va en el estudio, Tomás.
 
 **VALENTINA:**  
 —¡Todavía no terminamos de mudarnos y ya quiere abrir una franquicia!
 
 **ERNESTO:**  
-—¿Y acá podemos grabar cualquier cosa?
-
-**MORA:**  
-—Sí. La idea es que tengan libertad para crear contenido.
-
-**ERNESTO:**  
-—Perfecto. Yo quiero proponer un programa de cocina.
+—¿Y acá podemos grabar cualquier cosa? Quiero hacer un programa de cocina.
 
 **VALENTINA:**  
 —¿Vos cocinando?
@@ -140,9 +100,9 @@ Mora llega con cajas y equipamiento para convertir una habitación en el estudio
 
 Risa grupal.
 
-### ESCENA 5 — LA PRIMERA NOCHE
+### ESCENA 4 — LA PRIMERA NOCHE
 
-Atardecer/noche cálida. El estudio ya está decorado, el cartel de Ingredora está encendido y el arcade permanece en el living. Los cinco están sentados juntos en el sofá grande. La casa todavía conserva espacios vacíos y mucho aire alrededor de los muebles.
+Atardecer/noche cálida. El estudio ya está decorado y el cartel de Ingredora está encendido. El arcade permanece en el living. Los cinco están sentados juntos en el sofá grande, con mucho espacio vacío alrededor.
 
 **BRUNO:**  
 —Che... quedó buenísimo.
@@ -157,16 +117,16 @@ Atardecer/noche cálida. El estudio ya está decorado, el cartel de Ingredora es
 —Y lo mejor es que hoy no discutimos ni una sola vez.
 
 **ERNESTO:**  
-—Yo estoy muy contento. Hace mucho que no tenía tantas ganas de quedarme en un lugar.
+—Estoy muy contento. Se siente como un hogar.
 
 Pausa cálida. Se miran y sonríen.
 
 **BRUNO:**  
 —Bueno... ¿estrenamos el arcade?
 
-### ESCENA 6 — EL REMATE: LA INAUGURACIÓN
+### ESCENA 5 — EL REMATE: LA INAUGURACIÓN
 
-La cámara permanece en el living. La primera discusión de la convivencia es una pavada: quién tiene derecho a jugar primero.
+La primera discusión de la convivencia es una pavada: quién tiene derecho a jugar primero. En esta escena, cortar directamente al personaje que habla, manteniendo a los cinco sentados en el sofá.
 
 **BRUNO:**  
 —Yo primero, obviamente.
@@ -178,19 +138,10 @@ La cámara permanece en el living. La primera discusión de la convivencia es un
 —Porque lo traje.
 
 **TOMÁS:**  
-—Yo lo enchufé.
-
-**VALENTINA:**  
-—Yo encontré el enchufe.
-
-**MARTINA:**  
-—Y yo dije dónde ponerlo.
+—Yo lo enchufé, Valentina encontró el enchufe y Martina decidió dónde ponerlo.
 
 **ERNESTO:**  
 —Yo lo miré mientras ustedes trabajaban.
-
-**BRUNO:**  
-—¡Bueno, pero alguien tiene que jugar!
 
 **MARTINA:**  
 —Por turnos. Una partida cada uno.
@@ -200,14 +151,6 @@ La cámara permanece en el living. La primera discusión de la convivencia es un
 
 **VALENTINA:**  
 —¡No! ¡Eso no es por turnos!
-
-**TOMÁS:**  
-—Podemos hacer una competencia para decidir quién empieza.
-
-**MARTINA:**  
-—¡No vamos a organizar otra competencia!
-
-Ernesto ya está jugando.
 
 **ERNESTO:**  
 —Muchachos, tranquilos. Ya empecé.
