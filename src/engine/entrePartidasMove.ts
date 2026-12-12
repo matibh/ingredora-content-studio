@@ -492,8 +492,8 @@ export async function renderEntrePartidasMoveToMP4(
   const video=new CanvasSource(canvas,{codec,quality});output.addVideoTrack(video,{frameRate:pkg.fps});
   output.setMetadataTags({title:pkg.title,artist:"Ingredora — Entre Partidas",date:new Date(pkg.createdAt)});
   const totalFrames=Math.round(pkg.durationSeconds*pkg.fps),storyStart=pkg.dialogue[0].start;
-  const arcadeCue=pkg.dialogue.find(item=>item.id==="15-bruno-arcade");
-  const studioCue=pkg.dialogue.find(item=>item.id==="24-mora-regalos");
+  const arcadeCue=pkg.dialogue.find(item=>item.id==="08-bruno-arcade");
+  const studioCue=pkg.dialogue.find(item=>item.id==="14-mora-regalos");
   let started=false,previousShot="";
   try{
     await output.start();started=true;
@@ -515,7 +515,7 @@ export async function renderEntrePartidasMoveToMP4(
       const activeActors=sofaMode?set.sofaActors:set.actors;
       const subject=cue?actorByName(activeActors,cue.speaker):undefined;
       frameMoveCamera(desired,subject,shot,intro);
-      const shotId=intro?"loft-opening":sofaMode?"sofa":shot;
+      const shotId=intro?"loft-opening":shot;
       // Immediate camera cuts preserve the direct speaker-to-speaker rhythm of the series.
       if(shotId!==previousShot||frame===0){
         camera.position.copy(desired.position);camera.quaternion.copy(desired.quaternion);
