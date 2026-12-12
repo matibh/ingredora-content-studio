@@ -1,4 +1,4 @@
-name: Render Entre Partidas T2E2 — La propuesta
+name: Render Entre Partidas T2E2 + T2E3
 on:
   push:
     branches: ["feature/entre-partidas-t2e02-la-propuesta"]
@@ -28,13 +28,15 @@ jobs:
         with:
           ref: main
           path: _uploaded-audio-assets
-      - name: Stage original audio resources
+      - name: Stage original audio resources for both chapters
         run: |
-          mkdir -p public/studio/audio/entre-partidas/proposal-02
-          cp "_uploaded-audio-assets/risa.mp3" "public/studio/audio/entre-partidas/proposal-02/risa.mp3"
-          cp "_uploaded-audio-assets/risa y outro.mp3" "public/studio/audio/entre-partidas/proposal-02/risa-y-outro.mp3"
-          test -s "public/studio/audio/entre-partidas/proposal-02/risa.mp3"
-          test -s "public/studio/audio/entre-partidas/proposal-02/risa-y-outro.mp3"
+          for episode in proposal-02 first-video-03; do
+            mkdir -p "public/studio/audio/entre-partidas/$episode"
+            cp "_uploaded-audio-assets/risa.mp3" "public/studio/audio/entre-partidas/$episode/risa.mp3"
+            cp "_uploaded-audio-assets/risa y outro.mp3" "public/studio/audio/entre-partidas/$episode/risa-y-outro.mp3"
+            test -s "public/studio/audio/entre-partidas/$episode/risa.mp3"
+            test -s "public/studio/audio/entre-partidas/$episode/risa-y-outro.mp3"
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -56,7 +58,7 @@ jobs:
           /tmp/entre-partidas-proposal/bin/python -m pip install --disable-pip-version-check --no-cache-dir edge-tts pydub
       - name: Reuse original season-one chapter 4 opening music
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/entre-partidas-t1-intro
           if gh run download 45248560887 --repo "$GITHUB_REPOSITORY" --name ingredora-entre-partidas-no-entra-ni-a-palos-mp4 --dir /tmp/entre-partidas-t1-intro; then
@@ -69,15 +71,16 @@ jobs:
           else
             ffmpeg -hide_banner -loglevel error -y -f lavfi -i "aevalsrc=0.10*sin(2*PI*261.63*t)+0.08*sin(2*PI*329.63*t)+0.07*sin(2*PI*392.00*t)+0.04*sin(2*PI*523.25*t):s=48000:d=3.15" -af "afade=t=in:st=0:d=0.12,afade=t=out:st=2.80:d=0.35,volume=0.75" -c:a pcm_s16le -ar 48000 -ac 2 public/studio/audio/entre-partidas/proposal-02/chapter-intro.wav
           fi
-          test -s public/studio/audio/entre-partidas/proposal-02/chapter-intro.wav
-      - name: Generate voices, laughter, stems and T2E2 package
+          cp public/studio/audio/entre-partidas/proposal-02/chapter-intro.wav public/studio/audio/entre-partidas/first-video-03/chapter-intro.wav
+          test -s public/studio/audio/entre-partidas/first-video-03/chapter-intro.wav
+      - name: Generate separate audio tracks and chapter packages
         run: /tmp/entre-partidas-proposal/bin/python scripts/generate-entre-partidas-proposal-audio.py
-      - name: Save generated audio and package on this branch
+      - name: Save both generated audio packages on this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/studio/packages/entre-partidas-proposal.v1.json public/studio/audio/entre-partidas/proposal-02
-          git diff --cached --quiet || git commit -m "Generate T2E2 dialogue and audio assets"
+          git add public/studio/packages/entre-partidas-proposal.v1.json public/studio/packages/entre-partidas-first-video.v1.json public/studio/audio/entre-partidas/proposal-02 public/studio/audio/entre-partidas/first-video-03
+          git diff --cached --quiet || git commit -m "Generate separate T2E2 and T2E3 audio packages"
           git fetch origin "$GITHUB_REF_NAME"
           git rebase "origin/$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
@@ -88,42 +91,64 @@ jobs:
           npm run dev -- --host 0.0.0.0 --port 4173 > /tmp/vite-proposal.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 2; done
           curl -fsS http://127.0.0.1:4173/ingredora-content-studio/studio/packages/entre-partidas-proposal.v1.json >/dev/null
-      - name: Render directly to MP4 with Three.js and Mediabunny
+          curl -fsS http://127.0.0.1:4173/ingredora-content-studio/studio/packages/entre-partidas-first-video.v1.json >/dev/null
+      - name: Render both chapters sequentially to native MP4
         run: node scripts/render-proposal.mjs
-      - name: Mux dialogue and original outro into MP4 without re-encoding video
+      - name: Mux T2E2 dialogue and original outro into MP4
         run: |
           ffmpeg -hide_banner -loglevel error -y -i /tmp/ingredora-entre-partidas-t2e02-la-propuesta-video.mp4 -i public/studio/audio/entre-partidas/proposal-02/voice-track.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/ingredora-entre-partidas-t2e02-la-propuesta.mp4
           test -s /tmp/ingredora-entre-partidas-t2e02-la-propuesta.mp4
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 /tmp/ingredora-entre-partidas-t2e02-la-propuesta.mp4
-      - name: Extract visual review frames
+      - name: Mux T2E3 dialogue and original outro into MP4
         run: |
-          mkdir -p /tmp/t2e2-qa-frames
-          for timestamp in 1.2 8 35 65 95 130; do
-            ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i /tmp/ingredora-entre-partidas-t2e02-la-propuesta.mp4 -frames:v 1 "/tmp/t2e2-qa-frames/frame-$timestamp.jpg"
+          ffmpeg -hide_banner -loglevel error -y -i /tmp/ingredora-entre-partidas-t2e03-el-primer-video-video.mp4 -i public/studio/audio/entre-partidas/first-video-03/voice-track.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/ingredora-entre-partidas-t2e03-el-primer-video.mp4
+          test -s /tmp/ingredora-entre-partidas-t2e03-el-primer-video.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 /tmp/ingredora-entre-partidas-t2e03-el-primer-video.mp4
+      - name: Extract visual review frames from both chapters
+        run: |
+          mkdir -p /tmp/t2e2-qa-frames /tmp/t2e3-qa-frames
+          for timestamp in 1.2 8 35 65 95 125 145; do
+            ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i /tmp/ingredora-entre-partidas-t2e02-la-propuesta.mp4 -frames:v 1 "/tmp/t2e2-qa-frames/frame-$timestamp.jpg" || true
           done
-          find /tmp/t2e2-qa-frames -type f -size +5k | wc -l
-      - name: Upload final MP4
+          for timestamp in 1.2 8 35 65 95 125 155 180; do
+            ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i /tmp/ingredora-entre-partidas-t2e03-el-primer-video.mp4 -frames:v 1 "/tmp/t2e3-qa-frames/frame-$timestamp.jpg" || true
+          done
+          test "$(find /tmp/t2e2-qa-frames -type f -size +5k | wc -l)" -ge 5
+          test "$(find /tmp/t2e3-qa-frames -type f -size +5k | wc -l)" -ge 5
+      - name: Upload T2E2 final MP4
         uses: actions/upload-artifact@v4
         with:
           name: ingredora-entre-partidas-t2e02-la-propuesta-mp4
           path: /tmp/ingredora-entre-partidas-t2e02-la-propuesta.mp4
           if-no-files-found: error
           retention-days: 30
-      - name: Upload audio stems and timing package
+      - name: Upload T2E3 final MP4
         uses: actions/upload-artifact@v4
         with:
-          name: ingredora-entre-partidas-t2e02-audio-review
+          name: ingredora-entre-partidas-t2e03-el-primer-video-mp4
+          path: /tmp/ingredora-entre-partidas-t2e03-el-primer-video.mp4
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload chapter audio stems and timing packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingredora-entre-partidas-t2-audio-review
           path: |
             public/studio/audio/entre-partidas/proposal-02/voice-track.mp3
             public/studio/audio/entre-partidas/proposal-02/stems/
             public/studio/audio/entre-partidas/proposal-02/word-timings.json
+            public/studio/audio/entre-partidas/first-video-03/voice-track.mp3
+            public/studio/audio/entre-partidas/first-video-03/stems/
+            public/studio/audio/entre-partidas/first-video-03/word-timings.json
           if-no-files-found: error
           retention-days: 30
-      - name: Upload review frames
+      - name: Upload visual review frames
         uses: actions/upload-artifact@v4
         with:
-          name: ingredora-entre-partidas-t2e02-qa-frames
-          path: /tmp/t2e2-qa-frames/
+          name: ingredora-entre-partidas-t2-qa-frames
+          path: |
+            /tmp/t2e2-qa-frames/
+            /tmp/t2e3-qa-frames/
           if-no-files-found: error
           retention-days: 30
       - name: Print Vite diagnostics on failure

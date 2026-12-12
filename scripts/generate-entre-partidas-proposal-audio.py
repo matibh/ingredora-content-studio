@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate six timed voices, separate stems and the T2E2 episode package."""
+"""Build separate audio packages for Entre Partidas T2E2 and T2E3."""
 from __future__ import annotations
 import asyncio, json, math, subprocess
 from datetime import datetime, timezone
@@ -8,10 +8,16 @@ import edge_tts
 from pydub import AudioSegment
 from pydub.generators import Sine
 
-AUDIO=Path("public/studio/audio/entre-partidas/proposal-02")
-PACKAGE=Path("public/studio/packages/entre-partidas-proposal.v1.json")
-INTRO=AUDIO/"chapter-intro.wav"; LAUGH=AUDIO/"risa.mp3"; OUTRO=AUDIO/"risa-y-outro.mp3"
-VOICE_TRACK=AUDIO/"voice-track.mp3"; TIMINGS=AUDIO/"word-timings.json"
+ROOT=Path("public/studio/audio/entre-partidas")
+SOURCE_AUDIO=ROOT/"proposal-02"
+CHAPTER_AUDIO={
+  2: SOURCE_AUDIO,
+  3: ROOT/"first-video-03",
+}
+PACKAGE_PATHS={
+  2: Path("public/studio/packages/entre-partidas-proposal.v1.json"),
+  3: Path("public/studio/packages/entre-partidas-first-video.v1.json"),
+}
 FPS=30; START_MS=4450; INTRO_SECONDS=3.35; LAUGH_SECONDS=1.45
 CAST={
  "bruno":{"voice":"es-AR-TomasNeural","rate":"+7%","pitch":"+4Hz","volume":"+7%"},
@@ -21,7 +27,6 @@ CAST={
  "ernesto":{"voice":"es-CL-LorenzoNeural","rate":"-12%","pitch":"-6Hz","volume":"+6%"},
  "mora":{"voice":"es-CL-CatalinaNeural","rate":"-2%","pitch":"+0Hz","volume":"+5%"},
 }
-# id, speaker, text, shot, look, pause, laugh_after
 RAW=[
 ("01-bruno-bateria","bruno","Lo dejé cargando toda la noche y sigue en uno por ciento.","bruno","martina",.16,False),
 ("02-martina-cargador","martina","Porque el cargador está desenchufado.","martina","bruno",.16,False),
@@ -106,64 +111,131 @@ RAW=[
 ("81-ernesto-organizacion","ernesto","Bueno, pregunto por organización.","ernesto","mora",.20,True),
 ("82-mora-dificil","mora","Esto va a ser más difícil de lo que pensé.","mora","group",.12,False),
 ("83-valentina-te-escuchamos","valentina","Te escuchamos.","valentina","mora",.20,True),
+,
+("84-mora-manana","mora","Mañana grabamos el primer video. Una presentación sencilla.","mora","group",.14,False),
+("85-bruno-discurso","bruno","Perfecto. Yo ya tengo preparado mi discurso.","bruno","mora",.12,False),
+("86-martina-discurso","martina","¿Tu discurso?","martina","bruno",.12,False),
+("87-bruno-cara","bruno","Sí. Para cuando me presenten como la cara de Ingredora.","bruno","group",.12,False),
+("88-valentina-persona","valentina","¡Todavía no te presentamos ni como persona!","valentina","bruno",.22,True),
 ]
 
 def run(cmd):
     result=subprocess.run(cmd,check=True,text=True,capture_output=True)
     return result.stdout.strip()
-def duration(path):
+
+def media_duration(path):
     return float(run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(path)]))
-async def voice(item,index):
+
+async def ensure_voice(item,index):
     ident,speaker,text,*rest=item
-    v=CAST[speaker]; path=AUDIO/("line-"+str(index).zfill(2)+".mp3")
+    path=SOURCE_AUDIO/("line-"+str(index).zfill(2)+".mp3")
+    if path.is_file() and path.stat().st_size>=1024:
+        return path
+    v=CAST[speaker]
     await edge_tts.Communicate(text,v["voice"],rate=v["rate"],pitch=v["pitch"],volume=v["volume"]).save(str(path))
-    if not path.is_file() or path.stat().st_size<1024: raise RuntimeError("Falló TTS: "+ident)
+    if not path.is_file() or path.stat().st_size<1024:
+        raise RuntimeError("Falló TTS: "+ident)
     return path
 
-async def main():
-    AUDIO.mkdir(parents=True,exist_ok=True)
-    for p in (INTRO,LAUGH,OUTRO):
-        if not p.is_file() or p.stat().st_size<100: raise FileNotFoundError("Falta audio requerido: "+str(p))
-    if duration(LAUGH)<LAUGH_SECONDS or duration(OUTRO)<1: raise RuntimeError("Duración no válida de risa/outro.")
-    intro=AudioSegment.from_file(INTRO).set_frame_rate(48000).set_channels(2)[:int(INTRO_SECONDS*1000)].fade_in(120).fade_out(260).apply_gain(-2.5)
-    laugh=AudioSegment.from_file(LAUGH).set_frame_rate(48000).set_channels(2)[:int(LAUGH_SECONDS*1000)].fade_in(35).fade_out(260).apply_gain(-5)
-    outro=AudioSegment.from_file(OUTRO).set_frame_rate(48000).set_channels(2).apply_gain(-2)
+async def build_chapter(chapter_number, indices):
+    audio_dir=CHAPTER_AUDIO[chapter_number]
+    intro_path=audio_dir/"chapter-intro.wav"
+    laugh_path=audio_dir/"risa.mp3"
+    outro_path=audio_dir/"risa-y-outro.mp3"
+    for required in (intro_path,laugh_path,outro_path):
+        if not required.is_file() or required.stat().st_size<100:
+            raise FileNotFoundError("Falta audio requerido: "+str(required))
+    if media_duration(laugh_path)<LAUGH_SECONDS or media_duration(outro_path)<1:
+        raise RuntimeError("Duración no válida de risa/outro.")
+
+    intro=AudioSegment.from_file(intro_path).set_frame_rate(48000).set_channels(2)[:int(INTRO_SECONDS*1000)].fade_in(120).fade_out(260).apply_gain(-2.5)
+    laugh=AudioSegment.from_file(laugh_path).set_frame_rate(48000).set_channels(2)[:int(LAUGH_SECONDS*1000)].fade_in(35).fade_out(260).apply_gain(-5)
+    outro=AudioSegment.from_file(outro_path).set_frame_rate(48000).set_channels(2).apply_gain(-2)
     bell=(Sine(880).to_audio_segment(duration=180).apply_gain(-11)+Sine(659).to_audio_segment(duration=230).apply_gain(-12)).fade_in(10).fade_out(120).set_frame_rate(48000).set_channels(2)
+
     cues=[]; clips=[]; cursor=START_MS
-    for index,item in enumerate(RAW,1):
-        path=await voice(item,index); clip=AudioSegment.from_file(path).set_frame_rate(48000).set_channels(2)
-        ident,speaker,text,shot,look,pause,laugh_after=item; start=cursor; end=start+len(clip)
-        cues.append({"id":ident,"speaker":speaker,"text":text,"shot":shot,"look":look,"start":round(start/1000,3),"end":round(end/1000,3),"laugh":bool(laugh_after)})
+    selected=[(index,RAW[index-1]) for index in indices]
+    for index,item in selected:
+        path=await ensure_voice(item,index)
+        clip=AudioSegment.from_file(path).set_frame_rate(48000).set_channels(2)
+        ident,speaker,text,shot,look,pause,laugh_after=item
+        start=cursor; end=start+len(clip)
+        cues.append({"id":ident,"speaker":speaker,"text":text,"shot":shot,"look":look,
+                     "start":round(start/1000,3),"end":round(end/1000,3),"laugh":bool(laugh_after)})
         clips.append((speaker,clip,start))
         cursor=end+(80+len(laugh)+140 if laugh_after else 0)+round(pause*1000)
-    last=round(cues[-1]["end"]*1000); outro_start=last+350; end_card=last+850
-    total=math.ceil((outro_start+len(outro)+450)/(1000/FPS))*round(1000/FPS)
+
+    last=round(cues[-1]["end"]*1000)
+    outro_start=last+350
+    end_card=last+850
+    frame_ms=1000/FPS
+    total=math.ceil((outro_start+len(outro)+450)/frame_ms)*round(frame_ms)
     master=AudioSegment.silent(duration=total,frame_rate=48000).set_channels(2).overlay(intro,position=0)
-    doorbell_index=next(i for i,row in enumerate(RAW) if row[0]=="11-mora-idea")
-    master=master.overlay(bell,position=max(0,round(cues[doorbell_index]["start"]*1000)-330))
+
+    bell_cue=next((cue for cue in cues if cue["id"]=="11-mora-idea"),None)
+    if bell_cue:
+        master=master.overlay(bell,position=max(0,round(bell_cue["start"]*1000)-330))
+
     stems={name:AudioSegment.silent(duration=total,frame_rate=48000).set_channels(2) for name in CAST}
     for speaker,clip,start in clips:
-        master=master.overlay(clip,position=start); stems[speaker]=stems[speaker].overlay(clip,position=start)
+        master=master.overlay(clip,position=start)
+        stems[speaker]=stems[speaker].overlay(clip,position=start)
     for cue in cues:
-        if cue["laugh"]: master=master.overlay(laugh,position=round(cue["end"]*1000)+80)
+        if cue["laugh"]:
+            master=master.overlay(laugh,position=round(cue["end"]*1000)+80)
     master=master.overlay(outro,position=outro_start)
-    master.export(VOICE_TRACK,format="mp3",bitrate="192k")
-    stemdir=AUDIO/"stems"; stemdir.mkdir(exist_ok=True); urls={}
+
+    audio_dir.mkdir(parents=True,exist_ok=True)
+    voice_track=audio_dir/"voice-track.mp3"
+    master.export(voice_track,format="mp3",bitrate="192k")
+    stem_dir=audio_dir/"stems"; stem_dir.mkdir(exist_ok=True)
+    urls={}
+    folder=audio_dir.name
     for speaker,stem in stems.items():
-        path=stemdir/(speaker+".mp3"); stem.export(path,format="mp3",bitrate="160k")
-        urls[speaker]="studio/audio/entre-partidas/proposal-02/stems/"+speaker+".mp3"
-    package={"schemaVersion":1,"engineVersion":"entre-partidas-proposal-1.0.0",
-      "id":"ingredora-entre-partidas-t2e02-la-propuesta","title":"Entre Partidas — T2E2: La propuesta",
+        path=stem_dir/(speaker+".mp3")
+        stem.export(path,format="mp3",bitrate="160k")
+        urls[speaker]="studio/audio/entre-partidas/"+folder+"/stems/"+speaker+".mp3"
+
+    chapter_title="La propuesta" if chapter_number==2 else "El primer video"
+    slug="la-propuesta" if chapter_number==2 else "el-primer-video"
+    package={
+      "schemaVersion":1,
+      "engineVersion":"entre-partidas-proposal-1.0.0",
+      "id":"ingredora-entre-partidas-t2e0"+str(chapter_number)+"-"+slug,
+      "title":"Entre Partidas — T2E"+str(chapter_number)+": "+chapter_title,
+      "chapterNumber":chapter_number,
+      "chapterTitle":chapter_title,
+      "outputFileName":"ingredora-entre-partidas-t2e0"+str(chapter_number)+"-"+slug+".mp4",
       "createdAt":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),
-      "fps":FPS,"width":720,"height":1280,"durationSeconds":round(total/1000,3),"endCardStart":round(end_card/1000,3),
-      "seasonNumber":2,"chapterNumber":2,"dialogue":cues,"voiceoverUrl":"studio/audio/entre-partidas/proposal-02/voice-track.mp3",
-      "wordTimingsUrl":"studio/audio/entre-partidas/proposal-02/word-timings.json","voiceStems":urls,"voiceCast":CAST,
-      "productionNotes":{"set":"Approved T2E1 exterior and illuminated apartment reused","render":"Native MP4; no WebM intermediate"}}
-    PACKAGE.parent.mkdir(parents=True,exist_ok=True)
-    PACKAGE.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    TIMINGS.write_text(json.dumps({"schemaVersion":1,"fps":FPS,"durationSeconds":package["durationSeconds"],
+      "fps":FPS,"width":720,"height":1280,
+      "durationSeconds":round(total/1000,3),
+      "endCardStart":round(end_card/1000,3),
+      "seasonNumber":2,"dialogue":cues,
+      "voiceoverUrl":"studio/audio/entre-partidas/"+folder+"/voice-track.mp3",
+      "wordTimingsUrl":"studio/audio/entre-partidas/"+folder+"/word-timings.json",
+      "voiceStems":urls,"voiceCast":CAST,
+      "productionNotes":{
+        "set":"Approved T2E1 exterior and illuminated apartment reused",
+        "render":"Native MP4; no WebM intermediate",
+        "split":"Independent opening, branded title, final laugh and original outro per chapter"
+      }
+    }
+    package_path=PACKAGE_PATHS[chapter_number]
+    package_path.parent.mkdir(parents=True,exist_ok=True)
+    package_path.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"
+",encoding="utf-8")
+    timings=audio_dir/"word-timings.json"
+    timings.write_text(json.dumps({"schemaVersion":1,"fps":FPS,"durationSeconds":package["durationSeconds"],
       "endCardStart":package["endCardStart"],"dialogue":cues},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("T2E2_AUDIO_OK cues="+str(len(cues)))
-    print("VOICE_TRACK="+str(VOICE_TRACK)+" ("+str(round(duration(VOICE_TRACK),2))+"s)")
+    print("T2E"+str(chapter_number)+"_AUDIO_OK cues="+str(len(cues)))
+    print("VOICE_TRACK="+str(voice_track)+" ("+str(round(media_duration(voice_track),2))+"s)")
     print("PACKAGE_DURATION="+str(package["durationSeconds"])+"s")
-if __name__=="__main__": asyncio.run(main())
+
+async def main():
+    SOURCE_AUDIO.mkdir(parents=True,exist_ok=True)
+    # Keep the original T2E2 audio clips and synthesize only the five new final-joke lines.
+    await build_chapter(2,list(range(1,36))+list(range(84,89)))
+    await build_chapter(3,list(range(36,84)))
+
+if __name__=="__main__":
+    asyncio.run(main())

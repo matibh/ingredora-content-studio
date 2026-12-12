@@ -4,25 +4,36 @@
 **Continuidad:** continuación directa de EP-T2E01 «Se cortó todo».
 
 ## Premisa
-Al día siguiente del apagón, el grupo está reunido en el departamento aprobado. Mora vuelve con su idea: quiere sumar a los cinco protagonistas como creadores de contenido de Ingredora. Les entrega gorras y remeras y propone grabar una presentación. Los intentos formales fracasan por sus personalidades; cuando se comportan con naturalidad, Mora descubre que ese es el contenido que buscaba. Cierra anunciando un evento de Ingredora con una competencia en vivo.
+Al día siguiente del apagón, el grupo está reunido en el departamento aprobado. Mora vuelve con la propuesta: quiere sumar a los cinco protagonistas como creadores de contenido de Ingredora. Les explica que los eligió por la química espontánea que mostraron la noche anterior y les entrega gorras y remeras oficiales.
 
-## Guion y continuidad
-El diálogo temporizado del episodio está guardado en el paquete de producción. La versión debe conservar estos momentos:
-- Bruno intenta cargar el teléfono con el cargador desenchufado; Martina lo descubre.
-- Mora ofrece incorporar al grupo como creadores de Ingredora y explica que su química es la razón de elegirlos.
+El episodio se concentra en la propuesta, la reacción del grupo y la entrega del merchandising. La primera grabación queda para el capítulo siguiente.
+
+## Guion y cierre
+El diálogo temporizado del episodio está guardado en su paquete de producción. Debe conservar estos momentos:
+- Bruno sigue intentando cargar el teléfono con el cargador desenchufado.
+- Mora ofrece incorporar al grupo como creadores de Ingredora y explica por qué los eligió.
+- Martina pregunta por organización, expectativas y aprobación de ideas.
+- Ernesto pregunta si hay que bailar; al escuchar que no, acepta enseguida.
 - Se entrega merchandising: gorras verdes oscuras y remeras dobladas con logo Ingredora. Los cinco creadores usan gorra; Mora conserva su vestuario.
-- Se graba una presentación vertical con trípode; Bruno intenta adjudicarse el protagonismo y el grupo lo interrumpe.
-- El video espontáneo funciona precisamente porque dejan de actuar como publicidad.
-- Ernesto pregunta por el cobro; Mora explica que deben ordenar las condiciones y la planificación, sin inventar términos.
-- Mora anuncia el próximo evento en vivo de Ingredora; la competencia será el eje narrativo del capítulo 3.
+- La secuencia de gorras incluye los chistes de Bruno, Tomás y Ernesto.
+- Mora anuncia que al día siguiente harán una presentación sencilla para el primer video.
+
+**Remate final:**
+- Mora: «Mañana grabamos el primer video. Una presentación sencilla».
+- Bruno: «Perfecto. Yo ya tengo preparado mi discurso».
+- Martina: «¿Tu discurso?».
+- Bruno: «Sí. Para cuando me presenten como la cara de Ingredora».
+- Valentina: «¡Todavía no te presentamos ni como persona!».
+- Risa grupal y outro original de Entre Partidas.
 
 ## Producción
 - Reutilizar exactamente el exterior nocturno y el departamento aprobados en T2E01.
 - Departamento con las luces encendidas; misma arquitectura, ventana, muebles, distribución y escala.
-- La franja marrón sobre las lámparas y el estante retirado permanecen eliminados.
-- Reutilizar seis rigs y vestuarios existentes.
-- Insertos propios para el teléfono, la caja de merchandising y el trípode; mantener las caras libres.
+- Mantener eliminados la franja marrón sobre las lámparas y el estante retirado.
+- Reutilizar los seis rigs, rostros, vestuarios y voces existentes.
+- Insertos propios para el teléfono y la caja de merchandising; mantener las caras libres.
+- Opening exterior de la serie, rótulo propio «CAPÍTULO 2 · LA PROPUESTA» y outro completo.
 - 720×1280, 30 FPS, 9:16.
 - MP4 nativo vía Mediabunny; no WebM intermedio.
 - Presupuesto objetivo USD 0; Edge TTS gratuito y assets originales reutilizados.
-- Revisar frames del opening, living iluminado, merchandising, grabación y cierre antes de aprobar.
+- No incluir todavía trípode ni tomas de grabación: son parte del capítulo 3.

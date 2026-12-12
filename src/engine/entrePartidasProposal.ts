@@ -12,6 +12,9 @@ export type ProposalPackage = {
   engineVersion: "entre-partidas-proposal-1.0.0";
   id: string;
   title: string;
+  chapterNumber: number;
+  chapterTitle: string;
+  outputFileName: string;
   createdAt: string;
   fps: number;
   width: number;
@@ -150,11 +153,12 @@ function makeExtras(set: BlackoutSet, pkg: ProposalPackage): Extras {
   const merchCue = pkg.dialogue.find(cue => cue.id === "27-mora-merch");
   const capCue = pkg.dialogue.find(cue => cue.id === "28-bruno-gorra");
   const recordCue = pkg.dialogue.find(cue => cue.id === "36-mora-grabacion");
+  const chapterThree = pkg.chapterNumber === 3;
   return {
     merch, tripod, caps,
-    revealAt: merchCue?.start ?? 48,
-    capsAt: capCue?.start ?? 52,
-    recordingAt: recordCue?.start ?? 75,
+    revealAt: merchCue?.start ?? Number.POSITIVE_INFINITY,
+    capsAt: capCue?.start ?? (chapterThree ? 0 : Number.POSITIVE_INFINITY),
+    recordingAt: recordCue?.start ?? (chapterThree ? (pkg.dialogue[0]?.start ?? 0) : Number.POSITIVE_INFINITY),
   };
 }
 
@@ -172,7 +176,7 @@ function drawProposalBranding(ctx: CanvasRenderingContext2D, pkg: ProposalPackag
     ctx.fillStyle = "#fffaf0"; ctx.font = "900 " + Math.round(52 * scale) + "px Arial Black,Arial";
     ctx.fillText("ENTRE PARTIDAS", pkg.width / 2, pkg.height * .505);
     ctx.fillStyle = "#f0d18b"; ctx.font = "900 " + Math.round(25 * scale) + "px Arial";
-    ctx.fillText("CAPÍTULO 2 · LA PROPUESTA", pkg.width / 2, pkg.height * .595);
+    ctx.fillText("CAPÍTULO " + pkg.chapterNumber + " · " + pkg.chapterTitle, pkg.width / 2, pkg.height * .595);
     ctx.restore();
   }
   if (time >= pkg.endCardStart) {
@@ -188,7 +192,7 @@ function drawProposalBranding(ctx: CanvasRenderingContext2D, pkg: ProposalPackag
     ctx.fillStyle = "#fffaf0"; ctx.font = "900 " + Math.round(58 * scale) + "px Arial Black,Arial";
     ctx.fillText("ENTRE PARTIDAS", pkg.width / 2, pkg.height * .435);
     ctx.fillStyle = "#f0d18b"; ctx.font = "900 " + Math.round(24 * scale) + "px Arial";
-    ctx.fillText("CAPÍTULO 2 · LA PROPUESTA", pkg.width / 2, pkg.height * .54);
+    ctx.fillText("CAPÍTULO " + pkg.chapterNumber + " · " + pkg.chapterTitle, pkg.width / 2, pkg.height * .54);
     ctx.font = "900 " + Math.round(34 * scale) + "px Arial"; ctx.fillText("CONTINUARÁ…", pkg.width / 2, pkg.height * .66);
     ctx.restore();
   }
