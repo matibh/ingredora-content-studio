@@ -68,6 +68,11 @@ export type BlackoutSet = {
   blackoutHiddenObjects: THREE.Object3D[];
   streetLampLight: THREE.PointLight;
   streetLampBulb: THREE.Mesh;
+  nightSky: THREE.Group;
+  daySky: THREE.Group;
+  windowNightView: THREE.Group;
+  windowDayView: THREE.Group;
+  daylight: THREE.DirectionalLight;
 };
 
 const mat = (color: string, roughness = .82, metalness = 0) =>
@@ -375,6 +380,15 @@ export function buildBlackoutSet(): BlackoutSet {
   windowMoon.position.set(1.55, .82, .075);
   windowNightView.add(windowMoon);
   scene.add(windowNightView);
+  const windowDayView = new THREE.Group();
+  windowDayView.position.copy(windowNightView.position);
+  const windowDaySky = new THREE.Mesh(new THREE.PlaneGeometry(5.20,3.05),new THREE.MeshBasicMaterial({color:'#62b9f4',fog:false,toneMapped:false}));
+  windowDayView.add(windowDaySky);
+  const windowSunDisk = new THREE.Mesh(new THREE.CircleGeometry(.43,32),new THREE.MeshBasicMaterial({color:'#fff2a8',fog:false,toneMapped:false}));
+  windowSunDisk.position.set(1.55,.78,.08); windowDayView.add(windowSunDisk);
+  const windowCloudMat = new THREE.MeshBasicMaterial({color:'#fffdf3',fog:false,toneMapped:false});
+  [[-1.45,.55,.30],[.05,-.42,.23],[-1.0,-.65,.18]].forEach(([x,y,r])=>{const cloud=new THREE.Mesh(new THREE.CircleGeometry(r,20),windowCloudMat);cloud.position.set(x,y,.09);windowDayView.add(cloud);});
+  windowDayView.visible=false; scene.add(windowDayView);
 
   // The T1 apartment scene already contains the full front facade at x=35.
   // A wide, dense star field fills the entire visible night sky behind the buildings.
@@ -429,6 +443,14 @@ export function buildBlackoutSet(): BlackoutSet {
   nightSky.add(fullMoon);
 
   scene.add(nightSky);
+  const daySky = new THREE.Group(); daySky.position.set(35,0,-34);
+  const daySkyPlane = new THREE.Mesh(new THREE.PlaneGeometry(130,110),new THREE.MeshBasicMaterial({color:'#69c2f7',fog:false,toneMapped:false}));
+  daySkyPlane.position.set(0,42,0); daySky.add(daySkyPlane);
+  const exteriorSun = new THREE.Mesh(new THREE.CircleGeometry(4.2,48),new THREE.MeshBasicMaterial({color:'#fff0a5',fog:false,toneMapped:false}));
+  exteriorSun.position.set(19,35,.08); daySky.add(exteriorSun);
+  const exteriorCloudMat = new THREE.MeshBasicMaterial({color:'#fffdf5',fog:false,toneMapped:false});
+  [[-27,24,5],[-10,40,3.4],[25,20,4.4],[3,57,3.8]].forEach(([x,y,r])=>{const cloud=new THREE.Mesh(new THREE.CircleGeometry(r,24),exteriorCloudMat);cloud.position.set(x,y,.1);daySky.add(cloud);});
+  daySky.visible=false; scene.add(daySky);
 
   // Neighbor buildings frame the apartment from the same street-level perspective.
   // Group origin stays at x=35 so the full exterior neighborhood hides with the opening shot.
@@ -571,6 +593,9 @@ export function buildBlackoutSet(): BlackoutSet {
   const key = new THREE.DirectionalLight(0xffe6c6, .48);
   key.position.set(-5, 8, 5);
   scene.add(key);
+  const daylight = new THREE.DirectionalLight(0xffe7bd,2.8);
+  daylight.position.set(4.5,8.5,-10.5); daylight.target.position.set(-1.8,-.8,1.8); daylight.visible=false;
+  scene.add(daylight,daylight.target);
 
   const placements: Array<[DinnerSpeaker, number, number, number]> = [
     ["martina", -3.25, -1.55, .06],
@@ -617,6 +642,11 @@ export function buildBlackoutSet(): BlackoutSet {
     blackoutHiddenObjects,
     streetLampLight,
     streetLampBulb,
+    nightSky,
+    daySky,
+    windowNightView,
+    windowDayView,
+    daylight,
   };
 }
 
