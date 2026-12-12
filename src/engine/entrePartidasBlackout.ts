@@ -604,16 +604,15 @@ export async function renderEntrePartidasBlackoutToWebM(
 
   const totalFrames = Math.round(pkg.durationSeconds * pkg.fps);
   const renderer = new THREE.WebGLRenderer({
-    antialias: true,
+    antialias: false,
     alpha: false,
     powerPreference: "high-performance",
   });
   renderer.setSize(pkg.width, pkg.height, false);
   renderer.setPixelRatio(1);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate = false;
-  renderer.shadowMap.needsUpdate = true;
+  // SwiftShader in GitHub Actions is CPU-bound; avoid per-frame shadow work.
+  // The scene keeps its baked lighting, emissive candles and phone beams.
+  renderer.shadowMap.enabled = false;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .96;
