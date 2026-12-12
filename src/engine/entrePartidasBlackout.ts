@@ -15,7 +15,7 @@ import {
 } from "./entrePartidasDinner";
 
 export type BlackoutSpeaker = DinnerSpeaker | "mora";
-export type BlackoutShot = "wide" | "group" | "bruno" | "martina" | "tomas" | "valentina" | "ernesto" | "mora" | "phone" | "package" | "candle";
+export type BlackoutShot = "wide" | "group" | "bruno" | "martina" | "tomas" | "valentina" | "ernesto" | "mora" | "phone" | "package" | "candle" | "merch" | "recording";
 export type BlackoutCue = {
   id: string;
   speaker: BlackoutSpeaker;
@@ -53,7 +53,7 @@ type MoraRig = {
 };
 type ActorRig = DinerRig | MoraRig;
 type PhoneProp = { group: THREE.Group; screen: THREE.Mesh; light: THREE.SpotLight; target: THREE.Object3D; beam: THREE.Mesh; actor: ActorRig; index: number };
-type BlackoutSet = {
+export type BlackoutSet = {
   scene: THREE.Scene;
   actors: ActorRig[];
   roomLights: THREE.PointLight[];
@@ -253,6 +253,7 @@ function addTableAndProps(scene: THREE.Scene) {
 function addHandheldProduct(actor: ActorRig) {
   // The single blank pantry packet is held low by Bruno, never left on the table.
   const packet = new THREE.Group();
+  packet.name = "blackout-handheld-product";
   packet.position.set(-.56, 1.42, .56);
   packet.rotation.z = -.08;
   box(packet, [.48, .58, .12], mat("#b9854e", .68), [0, 0, 0]);
@@ -261,7 +262,7 @@ function addHandheldProduct(actor: ActorRig) {
   actor.root.add(packet);
 }
 
-function buildBlackoutSet(): BlackoutSet {
+export function buildBlackoutSet(): BlackoutSet {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#111722");
   scene.fog = new THREE.Fog("#111722", 24, 55);
@@ -619,7 +620,7 @@ function buildBlackoutSet(): BlackoutSet {
   };
 }
 
-function updateBlackoutSet(
+export function updateBlackoutSet(
   set: BlackoutSet,
   time: number,
   cue: BlackoutCue | undefined,
@@ -720,7 +721,7 @@ function speakerPosition(set: BlackoutSet, speaker: BlackoutSpeaker) {
   return new THREE.Vector3(actor.x, .95, actor.z);
 }
 
-function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
+export function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
   // Front-facing street-level view, tilted upward with room for the night sky.
   // Pull back enough to include the lower block at left and the two-storey house at right.
   // Keep the viewpoint from the opposite sidewalk and tilt upward toward the night sky.
@@ -730,7 +731,7 @@ function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
   camera.updateProjectionMatrix();
 }
 
-function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: BlackoutSet, cue?: BlackoutCue) {
+export function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: BlackoutSet, cue?: BlackoutCue) {
   const subject = cue ? speakerPosition(set, cue.speaker) : new THREE.Vector3(0, .95, -1.0);
   if (shot === "phone") {
     camera.position.set(-1.9, 2.15, 7.4);
@@ -740,6 +741,14 @@ function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: B
     camera.position.set(-1.72, 1.38, 6.2);
     camera.lookAt(-2.49, -.50, -1.25);
     camera.fov = 35;
+  } else if (shot === "merch") {
+    camera.position.set(-.15, 2.45, 7.7);
+    camera.lookAt(0, .36, -.18);
+    camera.fov = 38;
+  } else if (shot === "recording") {
+    camera.position.set(5.55, 3.0, 7.7);
+    camera.lookAt(3.45, 1.02, -.55);
+    camera.fov = 36;
   } else if (shot === "candle") {
     camera.position.set(2.9, 1.55, 5.4);
     camera.lookAt(1.9, -.62, -.05);
@@ -757,7 +766,7 @@ function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: B
   camera.updateProjectionMatrix();
 }
 
-function drawCaptions(ctx: CanvasRenderingContext2D, pkg: BlackoutPackage, time: number) {
+export function drawCaptions(ctx: CanvasRenderingContext2D, pkg: Pick<BlackoutPackage, "width" | "height" | "dialogue">, time: number) {
   const cue = pkg.dialogue.find(item => time >= item.start && time <= item.end);
   if (!cue) return;
   const names: Record<BlackoutSpeaker, string> = {
