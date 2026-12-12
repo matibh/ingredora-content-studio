@@ -212,7 +212,8 @@ export function createDinnerRoom(world:THREE.Scene){
   for(let x=-8;x<=8;x+=1.25)box(world,[.018,.008,20],mat("#a79b89",.96),[x,-1.993,-2],false);
   for(let z=-12;z<=8;z+=1.25)box(world,[18,.008,.018],mat("#a79b89",.96),[0,-1.992,z],false);
   // Interior ceiling: same plaster tone as the walls, so the blue sky stays outside.
-  box(world,[18,.18,20],plaster,[0,6.12,-2],false);
+  const ceilingPanel=box(world,[18,.18,20],plaster,[0,6.12,-2],false);
+  ceilingPanel.userData.blackoutHideOnOutage=true;
   // Rear wall with a real window opening behind Ernesto; the window looks outdoors.
   box(world,[11.0,8.2,.28],plaster,[-3.5,2,-8.2],false);
   box(world,[3.2,8.2,.28],plaster,[7.4,2,-8.2],false);
@@ -225,7 +226,10 @@ export function createDinnerRoom(world:THREE.Scene){
   box(world,[.12,3.2,.13],darkWood,[2.05,2.5,-7.8],false);box(world,[.12,3.2,.13],darkWood,[5.75,2.5,-7.8],false);
   box(world,[5.45,.11,.14],darkWood,[3.9,.92,-7.79],false);box(world,[5.45,.11,.14],darkWood,[3.9,4.08,-7.79],false);box(world,[.08,3.1,.13],darkWood,[3.9,2.5,-7.75],false);
   const wallBackdrop=texture((ctx,w,h)=>{ctx.fillStyle="#d9cdb9";ctx.fillRect(0,0,w,h);ctx.fillStyle="rgba(255,255,255,.10)";for(let y=0;y<h;y+=48)ctx.fillRect(0,y,w,2);ctx.fillStyle="rgba(117,102,82,.035)";for(let x=0;x<w;x+=64)ctx.fillRect(x,0,1,h);},1024,640);
-  const windowBackdrop=new THREE.Mesh(new THREE.PlaneGeometry(8.2,5.2),new THREE.MeshBasicMaterial({map:wallBackdrop,side:THREE.DoubleSide,toneMapped:false}));windowBackdrop.position.set(3.9,2.5,-12.72);world.add(windowBackdrop);
+  const windowBackdrop=new THREE.Mesh(new THREE.PlaneGeometry(8.2,5.2),new THREE.MeshBasicMaterial({map:wallBackdrop,side:THREE.DoubleSide,toneMapped:false}));
+  windowBackdrop.position.set(3.9,2.5,-12.72);
+  windowBackdrop.userData.blackoutHideOnOutage=true;
+  world.add(windowBackdrop);
   // Cozy apartment details: patterned rug under the dining area and a warm framed gallery wall.
   const rug=mat("#718276",.98);box(world,[10.8,.035,5.2],rug,[0,-1.965,.65],false);
   for(let x=-5.1;x<=5.1;x+=.34){box(world,[.018,.012,4.75],mat("#aeb49b",.96),[x,-1.94,.65],false);}
@@ -239,8 +243,10 @@ export function createDinnerRoom(world:THREE.Scene){
   // A floating shelf, books and small framed art make the apartment feel inhabited.
   box(world,[2.9,.12,.42],wood,[-2.7,3.45,-7.78],false);
   for(let i=0;i<5;i++)box(world,[.16,.52,.22],mat(["#b66c4d","#d0ad70","#627d70","#9b7657","#c5b99f"][i],.9),[-3.75+i*.28,3.76,-7.72],false);
-  box(world,[1.05,.78,.08],darkWood,[-.42,3.25,-7.78],false);
-  box(world,[.91,.64,.035],mat("#d8b77e",.9),[-.42,3.25,-7.72],false);
+  const martinaLeftPictureFrame=box(world,[1.05,.78,.08],darkWood,[-.42,3.25,-7.78],false);
+  martinaLeftPictureFrame.userData.blackoutHideOnOutage=true;
+  const martinaLeftPictureBacking=box(world,[.91,.64,.035],mat("#d8b77e",.9),[-.42,3.25,-7.72],false);
+  martinaLeftPictureBacking.userData.blackoutHideOnOutage=true;
   // Integrated kitchen, cabinets, fridge and the apartment sofa.
   box(world,[5.2,2.9,.35],warm,[-6.15,1.5,-7.9],false);box(world,[5.4,.58,1],wood,[-6,-.55,-5.65],false);box(world,[5.5,.12,1.08],mat("#d7d4c9",.28),[-6,-.18,-5.65],false);
   for(let i=0;i<4;i++){box(world,[1.18,.72,.3],wood,[-7.9+i*1.34,1.55,-7.38],false);box(world,[.04,.35,.035],brass,[-7.9+i*1.34+.42,1.55,-7.2],false);box(world,[.04,.35,.035],brass,[-7.9+i*1.34-.42,1.55,-7.2],false);box(world,[1.18,.72,.3],mat("#8a6949",.74),[-7.9+i*1.34,-.97,-7.35],false);}
@@ -250,15 +256,26 @@ export function createDinnerRoom(world:THREE.Scene){
   for(const x of [-7.45,-4.15])box(world,[.26,.48,.4],mat("#53665c"),[x,-.44,1],false);
   box(world,[1.8,1.25,.12],darkWood,[-5.65,2.7,-7.94],false);
   const pictureMap=texture((ctx,w,h)=>{ctx.fillStyle="#e7deca";ctx.fillRect(0,0,w,h);ctx.fillStyle="#638071";ctx.beginPath();ctx.arc(w*.5,h*.53,h*.28,0,Math.PI*2);ctx.fill();ctx.fillStyle="#d4a45a";ctx.beginPath();ctx.arc(w*.5,h*.53,h*.17,0,Math.PI*2);ctx.fill();});
-  const picture=new THREE.Mesh(new THREE.PlaneGeometry(1.64,1.08),new THREE.MeshBasicMaterial({map:pictureMap}));picture.position.set(-5.65,2.7,-7.85);world.add(picture);
+  const picture=new THREE.Mesh(new THREE.PlaneGeometry(1.64,1.08),new THREE.MeshBasicMaterial({map:pictureMap}));
+  picture.position.set(-5.65,2.7,-7.85);
+  picture.userData.blackoutHideOnOutage=true;
+  world.add(picture);
   const pot=new THREE.Mesh(new THREE.CylinderGeometry(.32,.27,.55,12),mat("#a65e45"));pot.position.set(7.45,-1.7,-4.7);world.add(pot);
   for(let i=0;i<8;i++){const a=i*Math.PI/4;const leaf=sphere(world,[.28,.62,.18],mat("#587d55",.95),[7.45+Math.cos(a)*.32,-1.02,-4.7+Math.sin(a)*.32],9);leaf.rotation.z=Math.cos(a)*.42;leaf.rotation.x=Math.sin(a)*.32;}
-  // Pendant lights.
+  // Pendant lights are hidden only during the outage and restored with the room lights.
   for(const x of [-2.3,2.3]){
-    rod(world,[x,5.7,-.2],[x,4.7,-.2],.026,mat("#bd9858",.34,.64));
-    const shade=new THREE.Mesh(new THREE.CylinderGeometry(.64,.34,.4,16,1,true),mat("#d4ad70",.38,.22));shade.position.set(x,4.55,-.2);world.add(shade);
-    sphere(world,[.24,.18,.24],new THREE.MeshStandardMaterial({color:"#fff1cf",emissive:"#ffe4a8",emissiveIntensity:2.1}),[x,4.31,-.2],12);
-    const light=new THREE.PointLight(0xffd8a5,22,12,1.8);light.position.set(x,4.25,-.2);world.add(light);
+    const pendantCord=rod(world,[x,5.7,-.2],[x,4.7,-.2],.026,mat("#bd9858",.34,.64));
+    pendantCord.userData.blackoutHideOnOutage=true;
+    const shade=new THREE.Mesh(new THREE.CylinderGeometry(.64,.34,.4,16,1,true),mat("#d4ad70",.38,.22));
+    shade.position.set(x,4.55,-.2);
+    shade.userData.blackoutHideOnOutage=true;
+    world.add(shade);
+    const bulb=sphere(world,[.24,.18,.24],new THREE.MeshStandardMaterial({color:"#fff1cf",emissive:"#ffe4a8",emissiveIntensity:2.1}),[x,4.31,-.2],12);
+    bulb.userData.blackoutHideOnOutage=true;
+    const light=new THREE.PointLight(0xffd8a5,22,12,1.8);
+    light.position.set(x,4.25,-.2);
+    light.userData.blackoutHideOnOutage=true;
+    world.add(light);
   }
   box(world,[3.1,.62,.72],wood,[1,-1.3,-6],false);box(world,[3.2,.09,.78],darkWood,[1,-.95,-6],false);
   const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.32,.22,.18,18,1,true),mat("#d5c6a8",.32));bowl.position.set(.15,-.78,-5.86);world.add(bowl);

@@ -20,7 +20,7 @@ OUTRO = AUDIO / "risa-y-outro.mp3"
 VOICE_TRACK = AUDIO / "voice-track.mp3"
 TIMINGS = AUDIO / "word-timings.json"
 FPS = 30
-INTRO_SECONDS = 3.85
+INTRO_SECONDS = 4.85
 LAUGH_SECONDS = 1.65
 
 CAST = {
@@ -52,8 +52,7 @@ SEGMENTS = [
     {"id":"16-bruno-experiencia","speaker":"bruno","text":"Tengo experiencia.","shot":"bruno","look":"martina","pause":.12},
     {"id":"17-valentina-hambre","speaker":"valentina","text":"Tenés hambre. No es lo mismo.","shot":"valentina","look":"bruno","laugh_after":True,"pause":.18},
     {"id":"18-tomas-luna","speaker":"tomas","text":"Y algo que solo se activa con luna llena.","shot":"tomas","look":"package","pause":.14},
-    {"id":"19-ernesto-etiqueta","speaker":"ernesto","text":"Eso no figura en la etiqueta, Tomás.","shot":"ernesto","look":"tomas","pause":.14},
-    {"id":"20-ernesto-letra-chica","speaker":"ernesto","text":"¡Qué letra chica! La próxima traigan una lupa o un escribano.","shot":"candle","look":"package","pause":.14},
+    {"id":"19-ernesto-etiqueta","speaker":"ernesto","text":"Eso no figura en ningún paquete.","shot":"ernesto","look":"tomas","pause":.14},
     {"id":"21-bruno-aciertos","speaker":"bruno","text":"Bueno, ¿cuántos acerté?","shot":"bruno","look":"martina","pause":.12},
     {"id":"22-martina-inventaste","speaker":"martina","text":"Todavía estamos contando cuántos inventaste.","shot":"martina","look":"bruno","laugh_after":True,"pause":.20},
     {"id":"23-mora-sin-wifi","speaker":"mora","text":"Ustedes se pelean hasta sin Wi-Fi.","shot":"mora","look":"group","pause":.12},

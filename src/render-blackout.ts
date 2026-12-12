@@ -1,4 +1,4 @@
-import { renderEntrePartidasBlackoutToWebM, type BlackoutPackage } from "./engine/entrePartidasBlackout";
+import { renderEntrePartidasBlackoutToMP4, type BlackoutPackage } from "./engine/entrePartidasBlackout";
 
 const status = document.querySelector<HTMLElement>("#status")!;
 const progress = document.querySelector<HTMLProgressElement>("#progress")!;
@@ -11,7 +11,7 @@ try {
   if (!response.ok) throw new Error("No se pudo cargar el paquete T2E1: " + response.status);
   const pkg = await response.json() as BlackoutPackage;
   let last = -1;
-  const blob = await renderEntrePartidasBlackoutToWebM(pkg, value => {
+  const blob = await renderEntrePartidasBlackoutToMP4(pkg, value => {
     progress.value = value.percent;
     status.textContent = "Renderizando T2E1 · fotograma " + value.frame + " / " + value.totalFrames + " (" + value.percent + "%)";
     if (value.percent >= last + 5) {
@@ -19,11 +19,11 @@ try {
       console.log("PROGRESS " + value.percent + "% (" + value.frame + "/" + value.totalFrames + ")");
     }
   });
-  if (!blob.size) throw new Error("El renderer devolvió un WebM vacío.");
+  if (!blob.size) throw new Error("El renderer devolvió un MP4 vacío.");
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "ingredora-entre-partidas-t2e01-se-corto-todo.webm";
+  anchor.download = "ingredora-entre-partidas-t2e01-se-corto-todo-video.mp4";
   document.body.append(anchor);
   anchor.click();
   anchor.remove();

@@ -48,11 +48,11 @@ try {
   }
 
   const result = await downloadPromise;
-  if (result.error) throw new Error("No se recibió el WebM: " + result.error.message);
+  if (result.error) throw new Error("No se recibió el MP4: " + result.error.message);
   const saved = await result.download.path();
   if (!saved) throw new Error("Chromium no entregó el archivo renderizado.");
-  await result.download.saveAs("/tmp/ingredora-entre-partidas-t2e01-se-corto-todo.webm");
-  console.log("RENDER_FILE=/tmp/ingredora-entre-partidas-t2e01-se-corto-todo.webm");
+  await result.download.saveAs("/tmp/ingredora-entre-partidas-t2e01-se-corto-todo-video.mp4");
+  console.log("RENDER_FILE=/tmp/ingredora-entre-partidas-t2e01-se-corto-todo-video.mp4");
 } finally {
   if (browser.isConnected()) await browser.close();
 }

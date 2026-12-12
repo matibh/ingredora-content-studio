@@ -116,22 +116,13 @@ jobs:
       - name: Render the 3D blackout episode in Three.js
         run: node scripts/render-blackout.mjs
 
-      - name: Preserve original WebM render
-        uses: actions/upload-artifact@v4
-        with:
-          name: ingredora-entre-partidas-t2e01-se-corto-todo-webm
-          path: /tmp/ingredora-entre-partidas-t2e01-se-corto-todo.webm
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Mux six character voices, laughter and outro into MP4
+      - name: Mux original music, six character voices, laughter and outro into MP4
         run: |
           ffmpeg -hide_banner -loglevel error -y \
-            -i /tmp/ingredora-entre-partidas-t2e01-se-corto-todo.webm \
+            -i /tmp/ingredora-entre-partidas-t2e01-se-corto-todo-video.mp4 \
             -i public/studio/audio/entre-partidas/blackout-01/voice-track.mp3 \
             -map 0:v:0 -map 1:a:0 \
-            -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 192k -shortest -movflags +faststart \
+            -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
             /tmp/ingredora-entre-partidas-t2e01-se-corto-todo.mp4
           test -s /tmp/ingredora-entre-partidas-t2e01-se-corto-todo.mp4
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 \

@@ -4,8 +4,8 @@ import {
   CanvasSource,
   Output,
   Quality,
-  WebMOutputFormat,
-  canEncodeVideo,
+  Mp4OutputFormat,
+  getFirstEncodableVideoCodec,
 } from "mediabunny";
 import {
   createDiner,
@@ -65,6 +65,7 @@ type BlackoutSet = {
   exteriorObjects: THREE.Object3D[];
   interiorObjects: THREE.Object3D[];
   exteriorWindows: THREE.Mesh[];
+  blackoutHiddenObjects: THREE.Object3D[];
 };
 
 const mat = (color: string, roughness = .82, metalness = 0) =>
@@ -114,7 +115,10 @@ function makeMora(x: number, z: number, turn: number): MoraRig {
 
   box(face, [.78, .84, .70], skin, [0, 0, 0]);
   // A rounded, textured afro built from small voxel curls rather than a smooth cap.
-  box(face, [.90, .68, .79], hair, [0, .25, -.045]);
+  // Keep the afro cap behind the skin plane; a separate hairline sits clearly in front.
+  // This removes the coplanar forehead surfaces that produced visible texture flicker.
+  box(face, [.90, .68, .79], hair, [0, .28, -.16]);
+  box(face, [.84, .11, .075], hair, [0, .31, .40], false);
   // All visible curls sit clearly in front of the face or above the crown.
   // This prevents coplanar surfaces from shimmering during phone-light close-ups.
   const curls: Array<[number, number, number, number]> = [
@@ -261,17 +265,40 @@ function buildBlackoutSet(): BlackoutSet {
   scene.fog = new THREE.Fog("#111722", 24, 55);
   createDinnerRoom(scene);
 
-  // Hide the two bright kitchen pendants; their bulbs intruded into Martina's close-up.
-  scene.traverse(object => {
-    if (!(object instanceof THREE.Mesh)) return;
-    const { x, y, z } = object.position;
-    if (y > 4 && Math.abs(Math.abs(x) - 2.3) < .12 && Math.abs(z + .2) < .12) {
-      object.visible = false;
-    }
+  // The T1 apartment scene already contains the full front facade at x=35.
+  // A separate sky group adds visible stars and a crescent moon behind the building.
+  const nightSky = new THREE.Group();
+  nightSky.position.set(35, 0, -34);
+  const starPositions: Array<[number, number, number]> = [
+    [-14,20,.055],[-11,25,.075],[-8,30,.055],[-5,22,.045],[-2,28,.065],
+    [1,24,.05],[4,31,.06],[7,21,.05],[11,30,.07],[14,25,.05],
+    [-13,32,.045],[-9,18,.05],[-6,26,.045],[-3,33,.06],[2,19,.045],
+    [5,27,.05],[10,22,.045],[13,33,.06],[-1,17,.04],[8,34,.045],
+    [-15,28,.05],[-7,34,.04],[3,22,.045],[12,18,.04],
+  ];
+  starPositions.forEach(([x,y,radius]) => {
+    const star = new THREE.Mesh(
+      new THREE.SphereGeometry(radius,6,6),
+      new THREE.MeshBasicMaterial({color:"#f8f3df",fog:false,toneMapped:false}),
+    );
+    star.position.set(x,y,0);
+    nightSky.add(star);
   });
+  const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(1.35,20,14),
+    new THREE.MeshBasicMaterial({color:"#f3ebce",fog:false,toneMapped:false}),
+  );
+  moon.position.set(8.5,27.5,0);
+  nightSky.add(moon);
+  const moonShade = new THREE.Mesh(
+    new THREE.SphereGeometry(1.22,20,14),
+    new THREE.MeshBasicMaterial({color:"#0b1321",fog:false,toneMapped:false}),
+  );
+  moonShade.position.set(9.05,27.85,.08);
+  nightSky.add(moonShade);
+  scene.add(nightSky);
 
-  // The T1 apartment scene already contains a complete exterior apartment facade at x=35.
-  // Add a few warm window panels that visibly switch off during the establishing shot.
+  // Add warm window panels which visibly switch off during the establishing shot.
   const exteriorWindows: THREE.Mesh[] = [];
   const windowMaterial = new THREE.MeshBasicMaterial({ color: "#f1c982", toneMapped: false });
   const windowPositions: Array<[number, number]> = [
@@ -295,8 +322,10 @@ function buildBlackoutSet(): BlackoutSet {
   scene.add(exteriorKey, exteriorKey.target);
 
   const roomLights: THREE.PointLight[] = [];
+  const blackoutHiddenObjects: THREE.Object3D[] = [];
   scene.traverse(object => {
     if (object instanceof THREE.PointLight && object.position.x < 24) roomLights.push(object);
+    if (object.userData.blackoutHideOnOutage === true) blackoutHiddenObjects.push(object);
   });
 
   const ambient = new THREE.HemisphereLight(0xc8d9ee, 0x4c4036, .92);
@@ -342,6 +371,7 @@ function buildBlackoutSet(): BlackoutSet {
     exteriorObjects,
     interiorObjects,
     exteriorWindows,
+    blackoutHiddenObjects,
   };
 }
 
@@ -357,22 +387,33 @@ function updateBlackoutSet(
   set.exteriorObjects.forEach(object => { object.visible = exteriorActive; });
   set.interiorObjects.forEach(object => { object.visible = !exteriorActive; });
 
-  const exteriorLightsOn = time < powerOffAt;
-  set.exteriorWindows.forEach(window => {
-    (window.material as THREE.MeshBasicMaterial).color.set(exteriorLightsOn ? "#f1c982" : "#111a27");
+  const outage = time >= powerOffAt && time < powerBackAt;
+  const exteriorFlickerStart = powerOffAt - .30;
+  set.exteriorWindows.forEach((window,index) => {
+    const flickerOn = time < exteriorFlickerStart ||
+      (time < powerOffAt && Math.sin((time - exteriorFlickerStart) * 92 + index * .8) > -.15);
+    (window.material as THREE.MeshBasicMaterial).color.set(flickerOn ? "#f1c982" : "#111a27");
   });
 
   const introOffset = Math.max(0, storyStartAt - 1.55);
-  let roomFactor = time < powerOffAt ? 1 : time >= powerBackAt ? 1 : .018;
-  if (time >= powerOffAt - .95 && time < powerOffAt) {
-    const flicker = Math.sin((time - (powerOffAt - .95)) * 25) > .05 ? 1 : .16;
+  let roomFactor = outage ? 0 : 1;
+  if (time >= powerOffAt - .30 && time < powerOffAt) {
+    const flicker = Math.sin((time - (powerOffAt - .30)) * 92) > -.15 ? 1 : .12;
     roomFactor *= flicker;
   }
   set.roomLights.forEach(light => { light.intensity = 9 * roomFactor; });
-  set.ambient.intensity = .92 * roomFactor;
-  set.key.intensity = .48 * roomFactor;
+  set.ambient.intensity = outage ? 0 : .92 * roomFactor;
+  set.key.intensity = outage ? 0 : .48 * roomFactor;
+  set.blackoutHiddenObjects.forEach(object => { object.visible = !outage; });
+  (set.scene.background as THREE.Color).set(outage ? "#020307" : "#111722");
+  if (exteriorActive) {
+    set.scene.fog = null;
+  } else {
+    if (!set.scene.fog) set.scene.fog = new THREE.Fog("#111722",24,55);
+    set.scene.fog.color.set(outage ? "#000000" : "#111722");
+  }
 
-  const candleOn = time >= 28.2 + introOffset && time < powerBackAt;
+  const candleOn = time >= powerOffAt && time < powerBackAt;
   set.candleLights.forEach((light, index) => {
     light.intensity = candleOn ? 2.45 + Math.sin(time * 9.2 + index) * .18 : 0;
   });
@@ -430,9 +471,10 @@ function speakerPosition(set: BlackoutSet, speaker: BlackoutSpeaker) {
 }
 
 function frameExteriorCamera(camera: THREE.PerspectiveCamera) {
-  camera.position.set(35, 6.2, 20);
-  camera.lookAt(35, 7.3, -4.65);
-  camera.fov = 44;
+  // Front-facing street-level view, tilted upward with room for the night sky.
+  camera.position.set(35, -0.35, 34);
+  camera.lookAt(35, 10.7, -4.72);
+  camera.fov = 56;
   camera.updateProjectionMatrix();
 }
 
@@ -451,13 +493,13 @@ function frameCamera(camera: THREE.PerspectiveCamera, shot: BlackoutShot, set: B
     camera.lookAt(1.9, -.62, -.05);
     camera.fov = 32;
   } else if (shot === "wide") {
-    camera.position.set(0, 5.10, 17.1);
+    camera.position.set(0, 5.45, 22.2);
     camera.lookAt(0, 1.15, -1.0);
-    camera.fov = 59;
+    camera.fov = 68;
   } else if (shot === "group") {
-    camera.position.set(.15, 4.05, 14.9);
+    camera.position.set(.15, 4.45, 19.2);
     camera.lookAt(0, 1.12, -1.1);
-    camera.fov = 54;
+    camera.fov = 64;
   } else {
     camera.position.set(subject.x * .66, 2.75, subject.z + 7.7);
     camera.lookAt(subject.x, 1.16, subject.z);
@@ -520,36 +562,34 @@ function drawCaptions(ctx: CanvasRenderingContext2D, pkg: BlackoutPackage, time:
 
 function drawBranding(ctx: CanvasRenderingContext2D, pkg: BlackoutPackage, time: number) {
   const scale = pkg.width / 720;
-  const cards = [
-    { start: 0, end: .88, kicker: "INGREDORA ORIGINALS", title: "" },
-    { start: .88, end: 1.68, kicker: "UNA SERIE DE INGREDORA", title: "ENTRE PARTIDAS" },
-    { start: 1.68, end: 2.42, kicker: "CAPÍTULO 1", title: "SE CORTÓ TODO" },
-  ];
-  const card = cards.find(item => time >= item.start && time < item.end);
-  if (card) {
-    const fadeIn = Math.min(1, (time - card.start) / .16);
-    const fadeOut = Math.min(1, (card.end - time) / .14);
+  // One unified title card, held long enough to read over the lit exterior.
+  const titleStart = .20;
+  const titleEnd = 3.35;
+  if (time >= titleStart && time < titleEnd) {
+    const fadeIn = Math.min(1,(time-titleStart)/.25);
+    const fadeOut = Math.min(1,(titleEnd-time)/.30);
     ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(fadeIn, fadeOut));
-    const background = ctx.createLinearGradient(0, 0, pkg.width, pkg.height);
-    background.addColorStop(0, "#0d1917");
-    background.addColorStop(.55, "#172b23");
-    background.addColorStop(1, "#0a1413");
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, pkg.width, pkg.height);
-    ctx.strokeStyle = "rgba(215,232,173,.55)";
+    ctx.globalAlpha = Math.max(0,Math.min(fadeIn,fadeOut));
+    const panelX = pkg.width * .07;
+    const panelY = pkg.height * .355;
+    const panelW = pkg.width * .86;
+    const panelH = pkg.height * .285;
+    ctx.fillStyle = "rgba(4,10,18,.78)";
+    ctx.fillRect(panelX,panelY,panelW,panelH);
+    ctx.strokeStyle = "rgba(215,232,173,.82)";
     ctx.lineWidth = 2 * scale;
-    ctx.strokeRect(pkg.width * .12, pkg.height * .37, pkg.width * .76, pkg.height * .26);
+    ctx.strokeRect(panelX,panelY,panelW,panelH);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#d7e8ad";
-    ctx.font = "900 " + Math.round(23 * scale) + "px Arial";
-    ctx.fillText(card.kicker, pkg.width / 2, pkg.height * (card.title ? .45 : .48));
-    if (card.title) {
-      ctx.fillStyle = "#fffaf0";
-      ctx.font = "900 " + Math.round((card.title === "ENTRE PARTIDAS" ? 48 : 43) * scale) + "px Arial Black,Arial";
-      ctx.fillText(card.title, pkg.width / 2, pkg.height * .545);
-    }
+    ctx.font = "900 " + Math.round(24 * scale) + "px Arial";
+    ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.405);
+    ctx.fillStyle = "#fffaf0";
+    ctx.font = "900 " + Math.round(51 * scale) + "px Arial Black,Arial";
+    ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.505);
+    ctx.fillStyle = "#f0d18b";
+    ctx.font = "900 " + Math.round(25 * scale) + "px Arial";
+    ctx.fillText("CAPÍTULO 1 · SE CORTÓ TODO",pkg.width/2,pkg.height*.595);
     ctx.restore();
   }
 
@@ -584,7 +624,7 @@ function drawBranding(ctx: CanvasRenderingContext2D, pkg: BlackoutPackage, time:
   }
 }
 
-export async function renderEntrePartidasBlackoutToWebM(
+export async function renderEntrePartidasBlackoutToMP4(
   pkg: BlackoutPackage,
   onProgress: (progress: BlackoutProgress) => void,
   signal?: AbortSignal,
@@ -598,8 +638,14 @@ export async function renderEntrePartidasBlackoutToWebM(
   if (!pkg.dialogue.length || pkg.durationSeconds <= 0 || pkg.dialogue.some(cue => cue.end <= cue.start)) {
     throw new Error("El capítulo necesita diálogos temporizados y una duración válida.");
   }
-  if (!(await canEncodeVideo("vp9", { width: pkg.width, height: pkg.height, frameRate: pkg.fps }))) {
-    throw new Error("El navegador de render no tiene codificador VP9 disponible.");
+  const format = new Mp4OutputFormat({ fastStart: "in-memory" });
+  const videoQuality = new Quality({ bitrate: 6_500_000 });
+  const videoCodec = await getFirstEncodableVideoCodec(
+    format.getSupportedVideoCodecs(),
+    { width: pkg.width, height: pkg.height, frameRate: pkg.fps, quality: videoQuality },
+  );
+  if (!videoCodec) {
+    throw new Error("El navegador de render no tiene un codificador compatible con MP4.");
   }
 
   const totalFrames = Math.round(pkg.durationSeconds * pkg.fps);
@@ -624,7 +670,7 @@ export async function renderEntrePartidasBlackoutToWebM(
   const powerOffAt = storyStartAt - .55;
   const lightReturnsCue = pkg.dialogue.find(item => item.id === "28-bruno-volvio-luz")
     ?? pkg.dialogue[pkg.dialogue.length - 1];
-  const powerBackAt = Math.max(28.6 + Math.max(0, storyStartAt - 1.55), lightReturnsCue.start - 2.1);
+  const powerBackAt = Math.max(28.6 + Math.max(0, storyStartAt - 1.55), lightReturnsCue.start - 2.8);
   const canvas = document.createElement("canvas");
   canvas.width = pkg.width;
   canvas.height = pkg.height;
@@ -632,10 +678,10 @@ export async function renderEntrePartidasBlackoutToWebM(
   if (!ctx) throw new Error("No se pudo crear el lienzo de T2E1.");
 
   const target = new BufferTarget();
-  const output = new Output({ format: new WebMOutputFormat(), target });
+  const output = new Output({ format, target });
   const videoSource = new CanvasSource(canvas, {
-    codec: "vp9",
-    quality: new Quality({ bitrate: 8_000_000 }),
+    codec: videoCodec,
+    quality: videoQuality,
   });
   output.addVideoTrack(videoSource, { frameRate: pkg.fps });
   output.setMetadataTags({
@@ -659,9 +705,9 @@ export async function renderEntrePartidasBlackoutToWebM(
       );
       let shot = cue?.shot ?? heldCue?.shot ?? "wide";
       const exteriorShot = time < storyStartAt;
-      if (!exteriorShot && time >= powerBackAt && time < lightReturnsCue.start - .85) {
+      if (!exteriorShot && time >= powerBackAt && time < lightReturnsCue.start - 1.05) {
         shot = "wide";
-      } else if (!exteriorShot && time >= lightReturnsCue.start - .85 && time < lightReturnsCue.start) {
+      } else if (!exteriorShot && time >= lightReturnsCue.start - 1.05 && time < lightReturnsCue.start + 1.55) {
         shot = "group";
       }
       updateBlackoutSet(set, time, cue, powerBackAt, powerOffAt, storyStartAt);
@@ -695,8 +741,8 @@ export async function renderEntrePartidasBlackoutToWebM(
     }
     videoSource.close();
     await output.finalize();
-    if (!target.buffer?.byteLength) throw new Error("El render terminó sin generar el WebM.");
-    return new Blob([target.buffer], { type: await output.getMimeType() });
+    if (!target.buffer?.byteLength) throw new Error("El render terminó sin generar el MP4.");
+    return new Blob([target.buffer], { type: "video/mp4" });
   } catch (error) {
     if (started && output.state !== "finalized" && output.state !== "canceled") {
       await output.cancel().catch(() => undefined);
