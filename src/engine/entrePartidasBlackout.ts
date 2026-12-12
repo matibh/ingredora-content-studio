@@ -595,7 +595,12 @@ function buildBlackoutSet(): BlackoutSet {
   const props = addTableAndProps(scene);
   const phones = actors.map((actor, index) => createPhone(actor, scene, index));
   const exteriorObjects = scene.children.filter(object => object.position.x > 24);
-  const interiorObjects = scene.children.filter(object => object.position.x <= 24);
+  // Keep the ceiling slab excluded from the interior visibility toggle.
+  // It was hidden during setup, but this broad list otherwise made it visible again
+  // as soon as the camera switched from the exterior opening to the apartment.
+  const interiorObjects = scene.children.filter(
+    object => object.position.x <= 24 && object.userData.blackoutCreamCeiling !== true,
+  );
   return {
     scene,
     actors,
