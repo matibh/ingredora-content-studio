@@ -51,3 +51,16 @@ Los escenarios se tratan como sets maestros persistentes, no como fondos descart
 ## Regla de producción
 
 **La continuidad tiene prioridad sobre la novedad visual.** La novedad de cada capítulo debe venir de la historia, la actuación, los props y los encuadres secundarios; no de cambiar el aspecto de los personajes ni reconstruir lugares ya establecidos.
+
+
+## Set maestro de temporada 2 — edificio nocturno y departamento (aprobado 12 dic 2026)
+
+Este set se incorpora al canon visual de la serie por aprobación expresa del usuario:
+- **Exterior:** opening nocturno del edificio con su fachada, calle, vereda, farol y entorno. Reutilizar el mismo modelo y encuadre.
+- **Calle:** las marcas de carril se leen horizontales en el encuadre (izquierda a derecha).
+- **Departamento:** reutilizar la misma arquitectura y distribución, ventana, cortinas, piso, alfombra, mesa, sillas, cocina y utilería.
+- **Iluminación estándar:** departamento con todas las luces encendidas. El apagón es una excepción narrativa del EP-T2E01.
+- **Elemento prohibido:** no volver a mostrar la franja/panel marrón horizontal del techo sobre las lámparas; quedó eliminada de la escena.
+- No reconstruir ni reinterpretar este set para nuevos capítulos. Partir de las funciones y geometría actuales del motor Three.js.
+
+Fuente técnica y render aprobado: [07 — Temporada 2: continuidad maestra](./07-temporada-2-continuidad-maestra.md).
