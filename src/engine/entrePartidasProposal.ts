@@ -216,8 +216,13 @@ export async function renderEntrePartidasProposalToMP4(
     { width: pkg.width, height: pkg.height, frameRate: pkg.fps, quality });
   if (!codec) throw new Error("El navegador de render no tiene un codificador MP4 compatible.");
 
+  // Render the 3D scene at 75% linear resolution to reduce SwiftShader work on GitHub runners.
+  // The final MP4 canvas remains full 720x1280, so delivery dimensions and frame rate do not change.
+  const renderScale = 0.75;
+  const renderWidth = Math.round(pkg.width * renderScale);
+  const renderHeight = Math.round(pkg.height * renderScale);
   const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: "high-performance" });
-  renderer.setSize(pkg.width, pkg.height, false); renderer.setPixelRatio(1); renderer.shadowMap.enabled = false;
+  renderer.setSize(renderWidth, renderHeight, false); renderer.setPixelRatio(1); renderer.shadowMap.enabled = false;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = pkg.chapterNumber === 2 ? 1.10 : .98;
   const set = buildBlackoutSet();
   const extras = makeExtras(set, pkg);
