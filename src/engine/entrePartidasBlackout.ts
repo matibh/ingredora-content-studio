@@ -15,7 +15,7 @@ import {
 } from "./entrePartidasDinner";
 
 export type BlackoutSpeaker = DinnerSpeaker | "mora";
-export type BlackoutShot = "wide" | "group" | "bruno" | "martina" | "tomas" | "valentina" | "ernesto" | "mora" | "phone" | "package" | "candle" | "merch" | "recording" | "winner";
+export type BlackoutShot = "wide" | "group" | "bruno" | "martina" | "tomas" | "valentina" | "ernesto" | "mora" | "phone" | "package" | "candle" | "merch" | "recording" | "winner" | "sofa" | "arcade" | "studio";
 export type BlackoutCue = {
   id: string;
   speaker: BlackoutSpeaker;
