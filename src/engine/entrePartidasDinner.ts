@@ -24,7 +24,7 @@ const texture=(draw:(ctx:CanvasRenderingContext2D,w:number,h:number)=>void,w=512
   draw(ctx,w,h);const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;return map;
 };
 
-export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,includeChair=true,standing=false,groundSeated=false,rooftopMartina=false,busStopValentina=false,articulatedStanding=false,sleevelessTop=false,balancedProportions=true):DinerRig{
+export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,includeChair=true,standing=false,groundSeated=false,rooftopMartina=false,busStopValentina=false,articulatedStanding=false,sleevelessTop=false,balancedProportions=true,moraBodyTemplate=false):DinerRig{
   const root=new THREE.Group();root.position.set(x,groundSeated?-2.08:-1.92,z);root.rotation.y=turn;
   const skinColors:Record<DinnerSpeaker,string>={bruno:"#c98e6e",martina:"#d6a080",tomas:"#e1b18e",valentina:"#dfaa8b",ernesto:"#c99a79"};
   const hairColors:Record<DinnerSpeaker,string>={bruno:"#30241f",martina:"#30201c",tomas:"#4b3328",valentina:"#211b1a",ernesto:"#8b8a82"};
@@ -42,11 +42,12 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
   // Bruno's standing pose is a complete body; the seated silhouettes remain unchanged for the four diners.
   if(standing){
     if(name==="martina"&&(rooftopMartina||sleevelessTop)){
-      const torsoWidth=balancedProportions ? .88 : .96;
-      box(root,[torsoWidth,1.12,.56],shirt,[0,2.05,-.04]);
+      const torsoWidth=moraBodyTemplate ? .88 : (balancedProportions ? .88 : .96);
+      // Exact Mora body volume: same torso width, height and depth; only the material differs.
+      box(root,[torsoWidth,moraBodyTemplate ? 1.30 : 1.12,.56],shirt,[0,2.05,-.035]);
       box(root,[.12,.31,.56],shirt,[-.24,2.62,-.04]);
       box(root,[.12,.31,.56],shirt,[.24,2.62,-.04]);
-      box(root,[torsoWidth,.38,.58],pants,[0,1.27,.02]);
+      box(root,[torsoWidth,.38,.60],pants,[0,1.34,.02]);
       if(!articulatedStanding)for(const side of [-1,1]){
         const legWidth=balancedProportions?torsoWidth*.5:.46;
         const legX=balancedProportions?torsoWidth*.25:.24;
@@ -55,14 +56,14 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
         box(root,[legWidth*1.02,.18,.46],shoes,[side*legX,-.12,.14]);
       }
     }else if(name==="valentina"&&(busStopValentina||sleevelessTop)){
-      const torsoWidth=balancedProportions ? .88 : .96;
-      // Valentina keeps her approved sleeveless outfit; lower-body width follows the same body-width rule.
-      box(root,[torsoWidth,1.08,.54],shirt,[0,2.02,-.035]);
+      const torsoWidth=moraBodyTemplate ? .88 : (balancedProportions ? .88 : .96);
+      // Exact Mora body volume, recoloured with Valentina's own shirt material.
+      box(root,[torsoWidth,moraBodyTemplate ? 1.30 : 1.08,.56],shirt,[0,2.05,-.035]);
       box(root,[.12,.29,.54],shirt,[-.24,2.65,-.035]);
       box(root,[.12,.29,.54],shirt,[.24,2.65,-.035]);
       const lowerGarment=busStopValentina?shorts:pants;
-      box(root,[torsoWidth,.36,.56],lowerGarment,[0,1.29,.025]);
-      box(root,[torsoWidth,.065,.575],lowerGarment,[0,1.465,.025]);
+      box(root,[torsoWidth,.38,.60],lowerGarment,[0,1.34,.02]);
+      box(root,[torsoWidth,.065,.60],lowerGarment,[0,1.465,.02]);
     }else{
       const torsoWidth=balancedProportions ? .96 : 1.04;
       box(root,[torsoWidth,1.32,.58],shirt,[0,2.08,-.04]);
@@ -80,14 +81,16 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     if(articulatedStanding){
       const makeStandingLeg=(side:number)=>{
         const leg=new THREE.Group();
-        const bodyWidth=(name==="martina"||name==="valentina") ? .88 : .96;
-        leg.position.set(side*(balancedProportions?bodyWidth*.25:.25),.82,.025);
+        const femaleCast=name==="martina"||name==="valentina";
+        const bodyWidth=moraBodyTemplate&&femaleCast ? .88 : (femaleCast ? .88 : .96);
+        const legOffset=moraBodyTemplate&&femaleCast ? .24 : (balancedProportions ? bodyWidth*.25 : .25);
+        leg.position.set(side*legOffset,.82,.025);
         root.add(leg);
         const legMaterial=name==="valentina"&&busStopValentina?skin:pants;
-        const width=balancedProportions?bodyWidth*.5:.46;
+        const width=moraBodyTemplate&&femaleCast ? .44 : (balancedProportions ? bodyWidth*.5 : .46);
         box(leg,[width,.72,.39],legMaterial,[0,0,0]);
-        box(leg,[width*.96,.58,.34],legMaterial,[0,-.41,.025]);
-        box(leg,[width*1.02,.18,.48],shoes,[0,-.91,.14]);
+        box(leg,[width,.58,.34],legMaterial,[0,-.41,.025]);
+        box(leg,[width,.18,.48],shoes,[0,-.91,.14]);
         return leg;
       };
       leftLeg=makeStandingLeg(-1);rightLeg=makeStandingLeg(1);
@@ -125,7 +128,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     else if(name==="ernesto"){box(root,[.96,1.28,.62],shirt,[0,2.05,-.04]);box(root,[.05,.80,.035],mat("#d3c7a9"),[0,2.10,.284],false);box(root,[.10,.38,.04],mat("#d3c7a9"),[0,1.80,.29],false);}
     else{
       const femaleSleeveless=sleevelessTop&&(name==="martina"||name==="valentina");
-      box(root,[(name==="martina"||name==="valentina") ? .88 : .96,1.28,.56],shirt,[0,2.05,-.04]);
+      box(root,[(name==="martina"||name==="valentina") ? .88 : .96,moraBodyTemplate ? 1.30 : 1.28,.56],shirt,[0,2.05,-.035]);
       if(femaleSleeveless){
         box(root,[.12,.26,.54],shirt,[-.245,2.62,-.04]);
         box(root,[.12,.26,.54],shirt,[.245,2.62,-.04]);
@@ -134,11 +137,17 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
       else if(name==="valentina")box(root,[.09,.64,.035],mat("#d6d7d0"),[0,2.10,.278],false);
       else{box(root,[.08,.92,.035],mat("#d9d3c4"),[0,2.08,.278],false);box(root,[.44,.10,.04],mat("#d9d3c4"),[0,2.48,.30],false);}
     }
-    const seatedBodyWidth=(name==="martina"||name==="valentina") ? .88 : .96;
-    box(root,[balancedProportions?seatedBodyWidth:seatedBodyWidth*.98,.46,.60],pants,[0,1.32,.16]);
-    const seatedLegWidth=seatedBodyWidth*(balancedProportions ? .5 : .47);
+    const femaleSeat=name==="martina"||name==="valentina";
+    const seatedBodyWidth=femaleSeat ? .88 : .96;
+    if(moraBodyTemplate&&femaleSeat){
+      // Keep the same waist/hip envelope as Mora while rotating the thighs into a seated pose.
+      box(root,[.88,.38,.60],pants,[0,1.34,.02]);
+    }else{
+      box(root,[balancedProportions?seatedBodyWidth:seatedBodyWidth*.98,.46,.60],pants,[0,1.32,.16]);
+    }
+    const seatedLegWidth=moraBodyTemplate&&femaleSeat ? .44 : seatedBodyWidth*(balancedProportions ? .5 : .47);
     for(const side of [-1,1]){
-      const legX=side*seatedBodyWidth*(balancedProportions ? .25 : .255);
+      const legX=side*(moraBodyTemplate&&femaleSeat ? .24 : seatedBodyWidth*(balancedProportions ? .25 : .255));
       const thigh=box(root,[seatedLegWidth,.42,.88],pants,[legX,.93,.53]);thigh.rotation.x=-.09;
       box(root,[seatedLegWidth,.18,.75],shoes,[legX,.73,1.02]);
     }
