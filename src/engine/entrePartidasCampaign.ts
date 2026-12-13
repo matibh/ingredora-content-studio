@@ -341,7 +341,7 @@ function buildLoftSet(): LoftSet {
   nctx.fillText("nut",184,124);nctx.fillStyle="#c83b32";nctx.fillText("ella",335,124);
   nctx.fillStyle="#76503a";nctx.font="bold 25px Arial";nctx.fillText("HAZELNUT SPREAD",256,210);
   const nutellaTexture=new THREE.CanvasTexture(nutellaCanvas);nutellaTexture.colorSpace=THREE.SRGBColorSpace;
-  const jar=new THREE.Group();jar.position.set(10.5,.02,-8.98);studioShell.add(jar);
+  const jar=new THREE.Group();jar.position.set(10.5,-.14,-8.98);studioShell.add(jar);
   const jarBody=new THREE.Mesh(new THREE.CylinderGeometry(.34,.36,.72,40,1,false),new THREE.MeshStandardMaterial({map:nutellaTexture,roughness:.55}));
   jarBody.position.y=.36;jar.add(jarBody);
   const jarShoulder=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.12,40),mat("#fffdf4",.45));jarShoulder.position.y=.76;jar.add(jarShoulder);
@@ -355,7 +355,7 @@ function buildLoftSet(): LoftSet {
   // Lighting is mounted high and out of frame; no boards or softbox panels obstruct the cast.
   for (const x of [8.0,10.5,13.0]) {
     const ceilingLamp=box(studioShell,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.08,-8.2],false);
-    ceilingLamp.material.emissive=new THREE.Color("#b9a77d");
+    (ceilingLamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#b9a77d");
     (ceilingLamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.38;
   }
 
