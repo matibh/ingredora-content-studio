@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the free voice, dialogue mix, character stems and timing package for T2E7."""
 from __future__ import annotations
-import asyncio, json, math, subprocess
+import asyncio, hashlib, json, math, subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 import edge_tts
@@ -35,29 +35,29 @@ RAW=[
 ("08-bruno-demostracion","bruno","Perfecto. Yo hago una demostración para que vean cómo se gana.","street","bruno","valentina",.12,False),
 ("09-valentina-festeja","valentina","Todavía no empezamos y ya está festejando.","street","valentina","bruno",.18,True),
 ("11-mora-llegada","mora","Llegamos. La plaza está ideal. Pongamos la mesa cerca del camino.","plaza","plaza-wide","group",.14,False),
-("13-tomas-camara","tomas","Estoy listo. Esta vez la cámara apunta a la gente, no al techo.","plaza","tomas","mora",.18,True),
+("13-tomas-camara","tomas","Estoy listo. Esta vez la cámara apunta a la gente, no al techo.","plaza","camera-setup","mora",.18,True),
 ("14-bruno-convoca","bruno","¡Buenas! ¿Quién se anima a descubrir los ingredientes?","plaza","bruno","group",.55,False),
 ("16-valentina-invita","valentina","Hola, ¿querés probar? Es un desafío cortito y jugamos todos con el mismo producto.","plaza","valentina","vecina",.12,False),
 ("17-vecina-pregunta","vecina","¿Y qué hay que hacer?","plaza","vecina","mora",.12,False),
 ("18-mora-explica","mora","Anotás los ingredientes que creés que tiene. Después damos vuelta el paquete y comparamos.","plaza","mora","vecina",.14,False),
-("20-bruno-seguro","bruno","Yo voy con todo. Esto lo tengo ganado.","plaza","bruno","vecina",.12,False),
-("22-bruno-termina","bruno","¡Listo! Terminé.","plaza","bruno","mora",.45,False),
-("23-vecina-termina","vecina","Yo también.","plaza","vecina","mora",.12,False),
+("20-bruno-seguro","bruno","Yo voy con todo. Esto lo tengo ganado.","plaza","table","vecina",.12,False),
+("22-bruno-termina","bruno","¡Listo! Terminé.","plaza" ,"table","paper",.45,False),
+("23-vecina-termina","vecina","Yo también.","plaza" ,"table","paper",.12,False),
 ("24-mora-revisa","mora","Vamos a revisar la etiqueta... y ya tenemos resultado.","plaza","table","group",.30,False),
-("26-mora-ganadora","mora","La ganadora es... ¡ella!","plaza","winner","vecina",.28,True),
-("27-vecina-lee","vecina","¿Viste, querido? Primero hay que leer.","plaza","vecina","bruno",.14,False),
-("28-bruno-excusa","bruno","Yo estaba evaluando el nivel de dificultad.","plaza","bruno","valentina",.12,True),
-("29-valentina-respuesta","valentina","Y la dificultad te evaluó a vos.","plaza","valentina","bruno",.18,True),
-("30-ernesto-experiencia","ernesto","Una victoria de la experiencia.","plaza","ernesto","vecina",.14,False),
-("31-mora-entrega-gorra","mora","Felicitaciones. Esta gorra de Ingredora es para vos.","plaza","winner","vecina",.14,False),
+("26-mora-ganadora","mora","La ganadora es... ¡ella!","plaza","table","vecina",.28,True),
+("27-vecina-lee","vecina","¿Viste, querido? Primero hay que leer.","plaza","table","bruno",.14,False),
+("28-bruno-excusa","bruno","Yo estaba evaluando el nivel de dificultad.","plaza","table","valentina",.12,True),
+("29-valentina-respuesta","valentina","Y la dificultad te evaluó a vos.","plaza","table","bruno",.18,True),
+("30-ernesto-experiencia","ernesto","Una victoria de la experiencia.","plaza","table","vecina",.14,False),
+("31-mora-entrega-gorra","mora","Felicitaciones. Esta gorra de Ingredora es para vos.","plaza","table","vecina",.14,False),
 ("35-tomas-se-junta-gente","tomas","Che, se está juntando más gente.","plaza","crowd","group",.12,False),
 ("37-bruno-convocatoria","bruno","Yo sabía que mi convocatoria iba a funcionar.","plaza","bruno","valentina",.12,False),
 ("38-ernesto-corrige","ernesto","La convocatoria la hizo Valentina.","plaza","ernesto","bruno",.22,True),
 ("39-mora-mensaje","mora","Me acaba de llegar un mensaje de la oficina. Quieren que vayamos mañana todos juntos.","plaza","mora","group",.14,False),
 ("40-martina-pregunta","martina","¿A la oficina? ¿Qué pasó?","plaza","martina","mora",.12,False),
-("42-bruno-grande","bruno","¿Algo grande?","plaza","bruno","mora",.12,False),
-("43-valentina-gorra","valentina","Que no sea otra gorra.","plaza","valentina","bruno",.18,True),
-("44-ernesto-cafe","ernesto","Mientras haya café, que nos muestren lo que quieran.","plaza","ernesto","group",.20,True),
+("42-bruno-grande","bruno","¿Y si me ofrecen conducir el próximo desafío?","plaza","bruno","valentina",.12,False),
+("43-valentina-gorra","valentina","Primero te tienen que ofrecer leer el guion.","plaza","valentina","bruno",.18,True),
+("44-ernesto-cafe","ernesto","Y que no sea en voz alta. Tenemos horario.","plaza","ernesto","bruno",.20,True),
 ("47-bruno-protagonista","bruno","Entonces mañana también soy protagonista.","plaza","bruno","valentina",.12,False),
 ("48-valentina-remate","valentina","Mañana vemos si primero leés el mensaje.","plaza","valentina","bruno",.26,True),
 ]
@@ -70,7 +70,8 @@ def duration_ms(path:Path)->int:
 
 async def ensure_voice(item):
     ident,speaker,text,*_=item
-    path=AUDIO_DIR/("line-"+ident+".mp3")
+    digest=hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+    path=AUDIO_DIR/("line-"+ident+"-"+digest+".mp3")
     if path.is_file() and path.stat().st_size>=1024:return path
     voice=CAST[speaker]
     await edge_tts.Communicate(text,voice["voice"],rate=voice["rate"],pitch=voice["pitch"],volume=voice["volume"]).save(str(path))
@@ -121,9 +122,9 @@ async def main():
       "wordTimingsUrl":"studio/audio/entre-partidas/street-07/word-timings.json",
       "voiceStems":stem_urls,"voiceCast":CAST,
       "productionNotes":{
-        "set":"Bright daytime city avenue with tall varied buildings, visible traffic, sidewalks and a busy urban plaza with trees, benches, paths, a fountain and a gradually growing crowd",
+        "set":"Clear sunny day; the creators walk along a foreground sidewalk, side-profile cars travel left-to-right across a horizontal road behind them, and a row of buildings sits beyond the traffic. The plaza has its own separating cross street between the park and the distant facades, detailed trees, planters, benches, lamps, fountain, a two-post Ingredora sign, visible tripod camera and a crowd that walks in from the sides.",
         "story":"Mora takes the six creators outside for a street challenge. Everyone receives the same generic product and rules; the activity is a one-off filmed street challenge, not a new Ingredora app mode. A local participant beats Bruno, then the office invites the group to visit the next day.",
-        "visual":"Saturated sunny colors, cinematic depth, distinct city and plaza stages, readable blocky cast, hard cuts between speakers and safe subtitle area",
+        "visual":"Bright direct sunshine, saturated color, side-on traffic, layered city street, detailed park foliage and pavement, two-person table challenge, visible filming tripod with Tomás operating it, direct speaker cuts and safe subtitle area",
         "render":"Native MP4; vertical 9:16; 720x1280 at 30fps; no WebM intermediate",
         "budget":"USD 0; free Edge TTS and open-source tooling"
       }

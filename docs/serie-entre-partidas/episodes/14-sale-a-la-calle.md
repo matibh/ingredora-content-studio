@@ -1,7 +1,7 @@
 # Entre Partidas — T2E07: Ingredora sale a la calle
 
 **Estado:** guion preparado para render.  
-**Locaciones:** avenida urbana de día y plaza pública rodeada de edificios.  
+**Locaciones:** avenida urbana soleada, vereda peatonal y plaza pública con una calle entre el parque y los edificios.  
 **Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto y Mora; una participante adulta de la plaza y extras de público.  
 **Duración objetivo:** 2:30–2:55.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.
@@ -18,13 +18,13 @@ Mora saca al equipo del loft para producir un desafío en la calle. Primero reco
 - El desafío de la plaza es una dinámica especial filmada para el episodio: todos miran el mismo producto y escriben lo que creen que son sus ingredientes; luego se revisa el paquete. **No es un modo nuevo de la aplicación ni una partida oficial de Ingredora.**
 - El paquete se representa genérico, sin marca ni lista de ingredientes legible. No se muestran ingredientes, puntuaciones, porcentajes o resultados inventados. La gracia está en la reacción y en que Bruno pierde.
 - Los extras aparecen de forma gradual, con diversidad de alturas, edades, ropa y peinados. No repetir un mismo modelo en primer plano.
-- Luz de día soleada, colores saturados, arquitectura urbana con profundidad y tráfico visible en la primera parte. La plaza debe sentirse amplia y pública, no un jardín vacío.
+- Día despejado y soleado, cielo azul, luz cálida y colores saturados. En la avenida, el elenco camina por la vereda en primer plano; detrás pasa el tránsito de costado por una calzada pintada en franjas horizontales, y detrás de los autos se alinean los edificios.
 - Los cortes entre personajes son directos; sin zoom-out o plano general intermedio para cambiar de quien habla. Los subtítulos mantienen margen inferior y no tapan rostros.
 
 ## Storyboard / guion
 
 ### Escena 1 — La ciudad no termina
-Apertura vertical de una avenida ancha y luminosa. Edificios de distintas alturas y fachadas de colores, tránsito en movimiento, un colectivo, autos, veredas y semáforo. El grupo camina por la vereda con el equipo de grabación.
+Apertura vertical de una avenida ancha, soleada y luminosa. El grupo camina por la vereda; detrás de ellos, los autos y el colectivo pasan de perfil, de lado a lado, por una calzada cuyas líneas de carril están pintadas horizontalmente. Más atrás de la calle se ve una fila de edificios de distintas alturas y fachadas saturadas.
 
 **MORA:** Bueno, equipo. Hoy cambiamos el estudio por la calle.  
 **BRUNO:** Me encanta. ¿La gente ya sabe que salimos?  
@@ -36,7 +36,7 @@ Apertura vertical de una avenida ancha y luminosa. Edificios de distintas altura
 **VALENTINA:** Todavía no empezamos y ya está festejando.  
 
 ### Escena 2 — Armando el puesto
-Corte a una plaza urbana. Se ven edificios alrededor, árboles frondosos, bancos, senderos pavimentados y una fuente. El grupo acomoda una mesa pequeña, hojas, un producto genérico y un micrófono. Tomás prepara la cámara desde el lado correcto.
+Corte a una plaza urbana amplia y soleada. En primer plano hay senderos, árboles de copas frondosas y ramas visibles, canteros con flores, faroles, bancos y una fuente. Al fondo del parque pasa otra calle; recién detrás de esa calle aparecen los edificios. El cartel de Ingredora está sostenido por dos postes. Bruno y la vecina se ubican juntos frente a la mesa; los demás forman un semicírculo cercano sin taparlos. Tomás está detrás de su cámara sobre trípode y los graba.
 
 **MORA:** Llegamos. La plaza está ideal. Pongamos la mesa cerca del camino.  
 **TOMÁS:** Estoy listo. Esta vez la cámara apunta a la gente, no al techo.  
@@ -51,7 +51,7 @@ No hay respuesta inmediata. Valentina se acerca con naturalidad a una mujer que 
 **BRUNO:** Yo voy con todo. Esto lo tengo ganado.  
 
 ### Escena 4 — Bruno contra la vecina
-Ambos escriben. Bruno entrega primero, convencido. La vecina termina tranquila. Mora revisa la etiqueta fuera del encuadre detallado y anuncia a la ganadora, sin mostrar listas ni puntajes falsos. La vecina recibe una gorra de Ingredora.
+Bruno y la vecina están uno al lado del otro en la mesa, mirando las hojas mientras escriben. El resto del equipo los rodea de cerca, con un espacio claro entre cada persona y sin que nadie tape a los participantes. Mora revisa la etiqueta fuera del encuadre detallado y anuncia a la ganadora, sin mostrar listas ni puntajes falsos. La vecina recibe una gorra de Ingredora con visera y parche frontal bien definido.
 
 **BRUNO:** ¡Listo! Terminé.  
 **VECINA:** Yo también.  
@@ -64,7 +64,7 @@ Ambos escriben. Bruno entrega primero, convencido. La vecina termina tranquila. 
 **MORA:** Felicitaciones. Esta gorra de Ingredora es para vos.  
 
 ### Escena 5 — La plaza se llena
-Mientras conversan, algunas personas se acercan por curiosidad. El encuadre abre para mostrar un grupo más grande de visitantes, pero conserva los rostros del elenco despejados.
+Mientras conversan, personas que vienen caminando por los senderos y desde las entradas laterales de la plaza se acercan al puesto. Se las ve recorrer el espacio y entrar al grupo gradualmente; nadie aparece de golpe. El encuadre abre para mostrar más público, conservando los rostros del elenco despejados.
 
 **TOMÁS:** Che, se está juntando más gente.  
 **BRUNO:** Yo sabía que mi convocatoria iba a funcionar.  
@@ -75,12 +75,10 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 
 **MORA:** Me acaba de llegar un mensaje de la oficina. Quieren que vayamos mañana todos juntos.  
 **MARTINA:** ¿A la oficina? ¿Qué pasó?  
-**BRUNO:** ¿Algo grande?  
-**VALENTINA:** Que no sea otra gorra.  
-**ERNESTO:** Mientras haya café, que nos muestren lo que quieran.  
-**BRUNO:** Entonces mañana también soy protagonista.  
-**VALENTINA:** Mañana vemos si primero leés el mensaje.
+**BRUNO:** ¿Y si me ofrecen conducir el próximo desafío?  
+**VALENTINA:** Primero te tienen que ofrecer leer el guion.  
+**ERNESTO:** Y que no sea en voz alta. Tenemos horario.
 
 ## Cierre y continuidad
 
-El capítulo termina con la plaza llena y el equipo celebrando su primera actividad pública. Bruno intenta atribuirse la convocatoria, pero Ernesto deja claro que fue Valentina quien consiguió público. La invitación a la oficina prepara T2E08 sin revelar todavía el anuncio del Creator Championship.
+El capítulo termina con el público acercándose caminando y el equipo celebrando su primera actividad pública. Bruno imagina que lo van a contratar como conductor, pero Valentina le recuerda que todavía tiene que aprender a leer el guion; Ernesto remata que no puede ser en voz alta porque tienen horario. La invitación a la oficina prepara T2E08 sin revelar todavía el anuncio del Creator Championship.
