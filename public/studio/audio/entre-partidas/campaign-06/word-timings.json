@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "fps": 30,
+  "durationSeconds": 157.633,
+  "endCardStart": 148.174,
+  "dialogue": [
+    {
+      "id": "01-mora-brief",
+      "speaker": "mora",
+      "text": "Bueno, equipo. Primera campaña oficial de Ingredora desde su nueva casa.",
+      "shot": "studio",
+      "look": "bruno",
+      "start": 4.45,
+      "end": 10.546,
+      "laugh": false
+    },
+    {
+      "id": "02-bruno-protagonista",
+      "speaker": "bruno",
+      "text": "Me gusta. ¿Yo soy el protagonista?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 10.726,
+      "end": 14.302,
+      "laugh": false
+    },
+    {
+      "id": "03-martina-guion",
+      "speaker": "martina",
+      "text": "Ni siquiera sabemos de qué es el video.",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 14.422,
+      "end": 17.686,
+      "laugh": false
+    },
+    {
+      "id": "04-mora-juego",
+      "speaker": "mora",
+      "text": "Vamos a mostrar cómo se juega: aparece un producto y hay que descubrir sus ingredientes.",
+      "shot": "studio",
+      "look": "group",
+      "start": 17.826,
+      "end": 23.85,
+      "laugh": false
+    },
+    {
+      "id": "05-martina-plan",
+      "speaker": "martina",
+      "text": "Traje un guion, un orden de escenas y un horario.",
+      "shot": "martina",
+      "look": "valentina",
+      "start": 24.03,
+      "end": 28.086,
+      "laugh": false
+    },
+    {
+      "id": "06-valentina-dirige",
+      "speaker": "valentina",
+      "text": "Perfecto. Yo dirijo.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 28.206,
+      "end": 31.566,
+      "laugh": false
+    },
+    {
+      "id": "07-bruno-actua",
+      "speaker": "bruno",
+      "text": "Entonces yo protagonizo.",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 31.666,
+      "end": 33.994,
+      "laugh": false
+    },
+    {
+      "id": "08-tomas-camara",
+      "speaker": "tomas",
+      "text": "Y yo manejo la cámara. Podemos filmar desde adentro de la heladera.",
+      "shot": "tomas",
+      "look": "mora",
+      "start": 34.094,
+      "end": 38.582,
+      "laugh": false
+    },
+    {
+      "id": "09-ernesto-comida",
+      "speaker": "ernesto",
+      "text": "¿Y la heladera tiene algo para comer?",
+      "shot": "ernesto",
+      "look": "tomas",
+      "start": 38.722,
+      "end": 41.77,
+      "laugh": false
+    },
+    {
+      "id": "10-valentina-trabajo",
+      "speaker": "valentina",
+      "text": "Ernesto, estamos trabajando.",
+      "shot": "valentina",
+      "look": "ernesto",
+      "start": 41.89,
+      "end": 45.01,
+      "laugh": false
+    },
+    {
+      "id": "11-ernesto-utileria",
+      "speaker": "ernesto",
+      "text": "Yo también. Estoy revisando la utilería.",
+      "shot": "ernesto",
+      "look": "valentina",
+      "start": 45.11,
+      "end": 49.55,
+      "laugh": true
+    },
+    {
+      "id": "12-valentina-toma1",
+      "speaker": "valentina",
+      "text": "Silencio. Primera toma. Bruno, cuando quieras.",
+      "shot": "studio",
+      "look": "bruno",
+      "start": 51.25,
+      "end": 57.322,
+      "laugh": false
+    },
+    {
+      "id": "13-bruno-grita",
+      "speaker": "bruno",
+      "text": "¿Creés que sabés qué estás comiendo? ¡Yo te voy a demostrar!",
+      "shot": "bruno",
+      "look": "group",
+      "start": 57.442,
+      "end": 61.906,
+      "laugh": false
+    },
+    {
+      "id": "14-martina-producto",
+      "speaker": "martina",
+      "text": "¡No le grites al producto!",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 62.006,
+      "end": 64.526,
+      "laugh": false
+    },
+    {
+      "id": "15-ernesto-defensa",
+      "speaker": "ernesto",
+      "text": "Además, el paquete no puede defenderse.",
+      "shot": "ernesto",
+      "look": "martina",
+      "start": 64.646,
+      "end": 68.39,
+      "laugh": true
+    },
+    {
+      "id": "16-valentina-toma2",
+      "speaker": "valentina",
+      "text": "Segunda toma. Más natural, menos teatro.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 70.09,
+      "end": 74.842,
+      "laugh": false
+    },
+    {
+      "id": "17-bruno-natural",
+      "speaker": "bruno",
+      "text": "¿Creés que sabés qué estás comiendo? Demostralo en Ingredora.",
+      "shot": "bruno",
+      "look": "studio",
+      "start": 74.962,
+      "end": 79.546,
+      "laugh": false
+    },
+    {
+      "id": "18-tomas-corte",
+      "speaker": "tomas",
+      "text": "¡Corte! Estaba filmando el techo.",
+      "shot": "tomas",
+      "look": "group",
+      "start": 79.666,
+      "end": 82.882,
+      "laugh": false
+    },
+    {
+      "id": "19-mora-techo",
+      "speaker": "mora",
+      "text": "Tomás, la cámara apunta al techo.",
+      "shot": "mora",
+      "look": "tomas",
+      "start": 83.002,
+      "end": 86.194,
+      "laugh": false
+    },
+    {
+      "id": "20-tomas-arquitectura",
+      "speaker": "tomas",
+      "text": "Bueno, quedó un plano arquitectónico espectacular.",
+      "shot": "tomas",
+      "look": "mora",
+      "start": 86.294,
+      "end": 89.75,
+      "laugh": true
+    },
+    {
+      "id": "21-mora-ultima",
+      "speaker": "mora",
+      "text": "Última toma. Bruno presenta, Valentina muestra el producto y Martina cierra.",
+      "shot": "studio",
+      "look": "group",
+      "start": 91.45,
+      "end": 97.786,
+      "laugh": false
+    },
+    {
+      "id": "22-bruno-final",
+      "speaker": "bruno",
+      "text": "¿Creés que sabés qué estás comiendo? Demostralo en Ingredora.",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 97.906,
+      "end": 102.49,
+      "laugh": false
+    },
+    {
+      "id": "23-valentina-producto",
+      "speaker": "valentina",
+      "text": "Agarrá el producto, descubrí sus ingredientes y comprobá cuántos conocías.",
+      "shot": "valentina",
+      "look": "studio",
+      "start": 102.61,
+      "end": 108.058,
+      "laugh": false
+    },
+    {
+      "id": "24-martina-cierre",
+      "speaker": "martina",
+      "text": "Jugá en Ingredora. Cada partida empieza con una pregunta.",
+      "shot": "martina",
+      "look": "group",
+      "start": 108.178,
+      "end": 113.578,
+      "laugh": false
+    },
+    {
+      "id": "25-mora-perfecta",
+      "speaker": "mora",
+      "text": "¡Esa es! Quedó perfecta.",
+      "shot": "mora",
+      "look": "bruno",
+      "start": 113.698,
+      "end": 117.154,
+      "laugh": true
+    },
+    {
+      "id": "26-bruno-como-sali",
+      "speaker": "bruno",
+      "text": "¿Cómo salí?",
+      "shot": "bruno",
+      "look": "tomas",
+      "start": 118.874,
+      "end": 120.746,
+      "laugh": false
+    },
+    {
+      "id": "27-tomas-video",
+      "speaker": "tomas",
+      "text": "Tengo el video. En realidad, Ernesto aparece más que vos.",
+      "shot": "tomas",
+      "look": "bruno",
+      "start": 120.846,
+      "end": 125.286,
+      "laugh": false
+    },
+    {
+      "id": "28-ernesto-natural",
+      "speaker": "ernesto",
+      "text": "Es que yo pasé por delante de la cámara. Muy natural.",
+      "shot": "ernesto",
+      "look": "mora",
+      "start": 125.406,
+      "end": 130.446,
+      "laugh": false
+    },
+    {
+      "id": "29-bruno-publicar",
+      "speaker": "bruno",
+      "text": "¿Y ese es el que vamos a publicar?",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 130.546,
+      "end": 133.162,
+      "laugh": false
+    },
+    {
+      "id": "30-mora-detras",
+      "speaker": "mora",
+      "text": "No. Pero guárdenlo. Es nuestro primer detrás de escena.",
+      "shot": "mora",
+      "look": "group",
+      "start": 133.282,
+      "end": 138.922,
+      "laugh": false
+    },
+    {
+      "id": "31-valentina-campana",
+      "speaker": "valentina",
+      "text": "La campaña salió bien. El equipo, más o menos.",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 139.042,
+      "end": 144.13,
+      "laugh": false
+    },
+    {
+      "id": "32-ernesto-comer",
+      "speaker": "ernesto",
+      "text": "Bueno, ¿y ahora podemos comer?",
+      "shot": "ernesto",
+      "look": "group",
+      "start": 144.25,
+      "end": 147.274,
+      "laugh": true
+    }
+  ]
+}
