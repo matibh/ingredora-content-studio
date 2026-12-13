@@ -12,7 +12,12 @@
 - Martina y Valentina mantienen el volumen corporal femenino emparejado con la plantilla de Mora.
 - Los seis personajes mantienen los brazos cerca del torso; los gestos al hablar son pequeños y no abren los codos hacia afuera.
 - El idle de cabeza/cuerpo y el movimiento suave de brazos se aplica igual a hombres y mujeres. Al hablar, el mismo ciclo recibe un poco más de amplitud.
-- El equipo de grabación se ve dentro del estudio, con Tomás junto al trípode y una toma lateral a nivel de los personajes. La mesa queda libre de productos; el encuadre alterna plano general y cortes directos, sin zoom de transición.
+- La apertura muestra la cabina desde afuera, a través del vidrio, con los seis personajes y el equipo ya ubicados y listos antes de que empiece el diálogo.
+- La pantalla gigante del fondo lleva únicamente la palabra INGREDORA sobre un fondo verde oscuro liso: sin marcos decorativos, estantes, franjas ni cartelería adicional.
+- El fondo del estudio se mantiene simple y despejado. El sillón y sus almohadones de colores no deben aparecer en ninguna toma de la cabina.
+- Tomás queda junto al trípode. Su cámara debe leerse como una cámara de video realista y sencilla, con cuerpo, lente circular y patas de trípode; Tomás gira 45 grados hacia la cámara lateral para mostrar parte del rostro.
+- Cuando habla Mora, usar un primer plano dedicado de ella a la altura de los ojos; nunca dejarla en un plano general ni cortada en el borde.
+- La mesa queda libre de productos; el encuadre alterna plano general y cortes directos, sin zoom de transición.
 
 ## Guion de render
 ### Escena 1 — El primer encargo
@@ -33,8 +38,8 @@
 ### Escena 3 — Primera toma
 **VALENTINA:** Silencio. Primera toma. Bruno, cuando quieras.
 **BRUNO:** ¿Creés que sabés qué estás comiendo? ¡Yo te voy a demostrar!
-**MARTINA:** ¡No le grites al producto!
-**ERNESTO:** Además, el paquete no puede defenderse.
+**MARTINA:** ¡No le grites a la gente!
+**ERNESTO:** Además, la gente no puede defenderse.
 
 ### Escena 4 — La cámara de Tomás
 **VALENTINA:** Segunda toma. Más natural, menos teatro.

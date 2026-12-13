@@ -69,6 +69,18 @@ function logoTexture() {
   const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   return map;
 }
+function studioDisplayTexture() {
+  const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 420;
+  const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("No se pudo crear la pantalla de Ingredora.");
+  const gradient = ctx.createLinearGradient(0, 0, 1200, 420);
+  gradient.addColorStop(0, "#123a2c"); gradient.addColorStop(.52, "#194b37"); gradient.addColorStop(1, "#102f25");
+  ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 420);
+  ctx.fillStyle = "#f7f5e8"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "900 172px Arial"; ctx.fillText("INGREDORA", 600, 220);
+  const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  return map;
+}
+
 function clearDayWindowTexture() {
   const canvas = document.createElement("canvas"); canvas.width = 800; canvas.height = 520;
   const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("No se pudo crear el cielo de la ventana.");
@@ -265,19 +277,8 @@ function buildLoftSet(): LoftSet {
   box(stage, [.085, 2.56, .10], charcoal, [-8.23, 4.2, -10.08], false);
   box(stage, [.055, 2.38, .075], charcoal, [-10.0, 4.2, -10.035], false);
 
-  // Living zone with a generous sectional sofa, soft sculptural rug, coffee table and media wall.
-  const sofaFabric = mat("#226e70", .91);
-  const sofaDark = mat("#174c50", .86);
-  const rug = mat("#d4c89f", .98);
-  box(stage, [12.2, .10, 7.2], rug, [0, -1.98, -.35], false);
-  box(stage, [10.6, .82, 2.0], sofaDark, [0, -1.34, -1.75]);
-  box(stage, [10.6, 2.25, .52], sofaFabric, [0, -.50, -2.72]);
-  box(stage, [.72, 1.55, 2.0], sofaDark, [-4.94, -.96, -.85]);
-  box(stage, [.72, 1.55, 2.0], sofaDark, [4.94, -.96, -.85]);
-  for (const [x, color] of [[-3.5, "#e47a50"], [-1.2, "#d9ab4c"], [1.2, "#9dbb79"], [3.5, "#e47a50"]] as Array<[number,string]>) {
-    const pillow = box(stage, [1.05, 1.0, .32], mat(color, .98), [x, -.25, -2.30], false);
-    pillow.rotation.z = x < 0 ? -.08 : .08;
-  }
+  // This episode stays visually focused on the recording studio. Keep the living-room
+  // foreground clear so the sofa and its colorful cushions cannot intrude into camera shots.
   // The coffee table and tabletop props are intentionally removed to keep a clear floor in front of the sofa.
   // Tall plants, a low sculptural sideboard and one large wall artwork.
   for (const [x,z] of [[-7.1,-2.0],[7.35,-5.4],[13.4,3.6]] as Array<[number,number]>) {
@@ -320,11 +321,13 @@ function buildLoftSet(): LoftSet {
   const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(8.1,6.7,.08),glass);
   frontGlass.position.set(10.5,1.78,-3.76); studioShell.add(frontGlass);
   for (const x of [7.2,10.5,13.8]) box(studioShell,[.10,6.7,.15],charcoal,[x,1.78,-3.68],false);
-  // Acoustic wall panels, studio floor line and logo, visible through the glass.
-  for (let x=7.4;x<=13.8;x+=.75) box(studioShell,[.18,3.4,.16],mat(x%2?"#254b42":"#315a50",.92),[x,2.6,-14.92],false);
-  box(studioShell,[5.3,3.4,.12],mat("#142e27",.72),[10.5,4.0,-14.78],false);
-  const studioLogo = new THREE.Mesh(new THREE.PlaneGeometry(4.8,1.25),new THREE.MeshBasicMaterial({map:logo,toneMapped:false,transparent:false}));
-  studioLogo.position.set(10.5,4.0,-14.68); studioShell.add(studioLogo);
+  // One large, simple LED display: no slat wall, shelf or decorative frame.
+  box(studioShell,[6.0,2.55,.16],mat("#102e24",.42,.12),[10.5,3.88,-14.78],false);
+  const studioLogo = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.78,2.38),
+    new THREE.MeshBasicMaterial({map:studioDisplayTexture(),toneMapped:false,transparent:false})
+  );
+  studioLogo.position.set(10.5,3.88,-14.68); studioShell.add(studioLogo);
   // Recording table: only two phones and loose script pages sit on top.
   box(studioShell,[4.5,.22,1.2],wood,[10.5,-.25,-9.0],false);
   for (const x of [8.7,12.3]) box(studioShell,[.15,2.4,.15],charcoal,[x,-1.27,-9.0],false);
@@ -333,10 +336,21 @@ function buildLoftSet(): LoftSet {
   box(studioShell,[.25,.045,.43],phoneMat,[12.05,-.105,-9.08],false);
   box(studioShell,[.62,.018,.78],paperMat,[9.72,-.105,-9.08],false).rotation.y=-.12;
   box(studioShell,[.62,.018,.78],paperMat,[11.25,-.105,-8.90],false).rotation.y=.10;
-  // Tomás operates the camera from the doorway, aiming into the table scene.
+  // A compact, recognizable video camera on a simple three-leg tripod, aimed at the table.
   const tripod = new THREE.Group(); tripod.position.set(13.75,-1.98,-5.02); tripod.rotation.y=-2.41; studioShell.add(tripod);
-  box(tripod,[.62,.44,.36],charcoal,[0,2.55,0],false);
-  box(tripod,[.42,.28,.15],mat("#162427",.24,.24),[0,2.58,.24],false);
+  const cameraBody = mat("#202a2e",.38,.28), cameraTrim = mat("#46545a",.32,.48);
+  box(tripod,[.76,.48,.54],cameraBody,[0,2.55,-.03],false);
+  box(tripod,[.34,.14,.25],cameraBody,[0,2.86,-.05],false);
+  box(tripod,[.30,.08,.12],cameraTrim,[0,2.98,-.06],false);
+  const lensBarrel = new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.36,24),cameraTrim);
+  lensBarrel.rotation.x=Math.PI/2; lensBarrel.position.set(0,2.55,.35); tripod.add(lensBarrel);
+  const lensGlass = new THREE.Mesh(new THREE.CylinderGeometry(.155,.155,.025,24),new THREE.MeshStandardMaterial({color:"#101d25",roughness:.18,metalness:.16}));
+  lensGlass.rotation.x=Math.PI/2; lensGlass.position.set(0,2.55,.545); tripod.add(lensGlass);
+  const lensRing = new THREE.Mesh(new THREE.TorusGeometry(.17,.025,8,24),cameraTrim);
+  lensRing.position.set(0,2.55,.565); tripod.add(lensRing);
+  box(tripod,[.16,.11,.22],cameraTrim,[-.31,2.58,-.02],false);
+  const tally = new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),new THREE.MeshStandardMaterial({color:"#d94438",emissive:"#8d211b",emissiveIntensity:.8}));
+  tally.position.set(.27,2.80,.20); tripod.add(tally);
   for (const side of [-1,1]) rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(side*.52,0,.05),.035,charcoal);
   rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(0,0,-.4),.035,charcoal);
   // Lighting is mounted high and out of frame; no boards or softbox panels obstruct the cast.
@@ -346,23 +360,8 @@ function buildLoftSet(): LoftSet {
     (ceilingLamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.38;
   }
 
-  // Gifts from Ingredora: merchandise, logo sign, lights, mics, storage shelves and product props.
-  const studioProps = new THREE.Group(); studioProps.visible=false; studioShell.add(studioProps);
-  const giftBoxes = ["#d5b56f","#356d53","#d17b52"];
-  giftBoxes.forEach((color,index)=>{
-    box(studioProps,[1.05,.9,.86],mat(color,.72),[7.3+index*1.15,-1.03,-5.4]);
-    box(studioProps,[1.08,.08,.90],mat("#eee6d1",.9),[7.3+index*1.15,-.53,-5.4],false);
-  });
-  // Gorras and folded shirts in their own display shelf.
-  for(let i=0;i<3;i++){
-    box(studioProps,[.68,.16,.48],mat("#24543e",.8),[12.2+i*.72,.0,-7.0]);
-    box(studioProps,[.72,.12,.52],mat(["#d9c36f","#c56d4d","#487d78"][i],.84),[12.2+i*.72,-.13,-7.0]);
-  }
-  box(studioProps,[5.5,.18,.50],wood,[10.5,1.45,-11.5],false);
-  box(studioProps,[.28,2.4,.20],mat("#244e3d",.75),[8.2,2.8,-11.4],false);
-  box(studioProps,[.28,2.4,.20],mat("#244e3d",.75),[12.8,2.8,-11.4],false);
-  const merchSign=logoPatch(studioProps,logo,4.6,1.15,[10.5,4.1,-14.56]);merchSign.visible=true;
-  // No extra props on the table: the Nutella jar, two phones and script pages are the only items.
+  // Keep the booth background uncluttered. Branding lives only on the single LED screen.
+  const studioProps = new THREE.Group(); studioProps.visible=true; studioShell.add(studioProps);
 
   // Small moving boxes stay by the entry, not scattered across the living-room floor.
   for (let i=0;i<4;i++) {
@@ -379,7 +378,7 @@ function buildLoftSet(): LoftSet {
   names.forEach((name,index)=>{
     const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.72);
-    if(name==="tomas")actor.root.rotation.y=Math.PI;
+    if(name==="tomas")actor.root.rotation.y=Math.PI+Math.PI/4;
     const cap=creatorCap(logo);cap.position.set(0,.47,-.02);actor.head.add(cap);
     stage.add(actor.root);actors.push(actor);
   });
@@ -427,14 +426,18 @@ function animateMoveActors(actors: MoveActor[], cue: BlackoutCue | undefined, ti
 }
 function frameMoveCamera(camera: THREE.PerspectiveCamera, actor: MoveActor | undefined, shot: string, intro: boolean) {
   if(intro){
-    // Opening view from inside the recording booth, at character eye level rather than overhead.
-    camera.position.set(10.5,1.22,-4.18);camera.lookAt(10.5,1.12,-10.0);camera.fov=72;
+    // Exterior establishing shot through the glass: the complete crew and booth are already ready.
+    camera.position.set(10.5,1.48,2.8);camera.lookAt(10.5,1.25,-9.3);camera.fov=78;
+  }else if(shot==="mora"){
+    // Dedicated eye-level close-up whenever Mora speaks; keep her face centered.
+    const x=actor?.x??13.25,z=actor?.z??-10.35;
+    camera.position.set(x,1.34,z+5.65);camera.lookAt(x,1.22,z);camera.fov=43;
   }else if(shot==="studio"||shot==="recording"){
     // Main program camera stays inside the booth and frames the table from eye level.
     camera.position.set(10.5,1.22,-4.18);camera.lookAt(10.5,1.12,-10.0);camera.fov=70;
   }else if(shot==="tomas"){
-    // Side-on, level camera shows Tomás operating the tripod beside the camera.
-    camera.position.set(8.95,1.15,-6.10);camera.lookAt(13.20,1.12,-5.82);camera.fov=58;
+    // Side-angle, eye-level shot includes Tomás and his camera without looking down on him.
+    camera.position.set(8.80,1.20,-6.55);camera.lookAt(13.28,1.20,-5.78);camera.fov=54;
   }else if(shot==="arcade"||shot==="package"){
     camera.position.set(-8.2,3.8,12.5);camera.lookAt(-7.2,.75,2.6);camera.fov=45;
   }else if(shot==="sofa"){
@@ -527,10 +530,10 @@ export async function renderEntrePartidasCampaignToMP4(
       const shot=cue?.shot??held?.shot??"group";
       const sofaMode=Boolean(cue?.id.startsWith("sofa-")||held?.id.startsWith("sofa-"));
       const intro=time<storyStart;
-      set.actors.forEach(actor=>{actor.root.visible=!intro&&!sofaMode;});
+      set.actors.forEach(actor=>{actor.root.visible=!sofaMode;});
       set.sofaActors.forEach(actor=>{actor.root.visible=sofaMode;});
       set.arcade.visible=Boolean(arcadeCue&&time>=arcadeCue.end);
-      set.studioProps.visible=Boolean(studioCue&&time>=studioCue.start);
+      set.studioProps.visible=true;
       set.studioGlow.intensity=studioPropsIntensity(studioCue,time);
       set.lights.forEach((light,index)=>{light.intensity=18+Math.sin(time*1.25+index)*.85;});
       animateMoveActors([...set.actors,...set.sofaActors],cue,time);
@@ -568,6 +571,6 @@ export async function renderEntrePartidasCampaignToMP4(
   }
 }
 function studioPropsIntensity(cue:BlackoutCue|undefined,time:number){
-  if(!cue||time<cue.start)return 0;
-  return 16+Math.sin(time*2.1)*1.3;
+  // Studio practical lighting is already on in the exterior opening shot.
+  return 16+Math.sin(time*2.1)*.8;
 }

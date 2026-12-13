@@ -25,10 +25,10 @@ CAST = {
 
 # id, speaker, text, shot, look, pause-before-next-line, laugh-after
 RAW = [
-("01-mora-brief","mora","Bueno, equipo. Primera campaña oficial de Ingredora desde su nueva casa.","studio","bruno",.18,False),
+("01-mora-brief","mora","Bueno, equipo. Primera campaña oficial de Ingredora desde su nueva casa.","mora","bruno",.18,False),
 ("02-bruno-protagonista","bruno","Me gusta. ¿Yo soy el protagonista?","bruno","mora",.12,False),
 ("03-martina-guion","martina","Ni siquiera sabemos de qué es el video.","martina","bruno",.14,False),
-("04-mora-juego","mora","Vamos a mostrar cómo se juega: aparece un producto y hay que descubrir sus ingredientes.","studio","group",.18,False),
+("04-mora-juego","mora","Vamos a mostrar cómo se juega: aparece un producto y hay que descubrir sus ingredientes.","mora","group",.18,False),
 ("05-martina-plan","martina","Traje un guion, un orden de escenas y un horario.","martina","valentina",.12,False),
 ("06-valentina-dirige","valentina","Perfecto. Yo dirijo.","valentina","bruno",.10,False),
 ("07-bruno-actua","bruno","Entonces yo protagonizo.","bruno","valentina",.10,False),
@@ -45,7 +45,7 @@ RAW = [
 ("18-tomas-corte","tomas","¡Corte! Estaba filmando el techo.","tomas","group",.12,False),
 ("19-mora-techo","mora","Tomás, la cámara apunta al techo.","mora","tomas",.10,False),
 ("20-tomas-arquitectura","tomas","Bueno, quedó un plano arquitectónico espectacular.","tomas","mora",.20,True),
-("21-mora-ultima","mora","Última toma. Bruno presenta, Valentina muestra el producto y Martina cierra.","studio","group",.12,False),
+("21-mora-ultima","mora","Última toma. Bruno presenta, Valentina muestra el producto y Martina cierra.","mora","group",.12,False),
 ("22-bruno-final","bruno","¿Creés que sabés qué estás comiendo? Demostralo en Ingredora.","bruno","valentina",.12,False),
 ("23-valentina-producto","valentina","Agarrá el producto, descubrí sus ingredientes y comprobá cuántos conocías.","valentina","studio",.12,False),
 ("24-martina-cierre","martina","Jugá en Ingredora. Cada partida empieza con una pregunta.","martina","group",.12,False),
