@@ -10,9 +10,9 @@
 - Reutilizar el mismo loft y el mismo estudio acristalado establecidos en T2E05.
 - El techo superior queda cerrado con una losa de hormigón del mismo color que las paredes; no debe quedar cielo abierto por encima de la casa.
 - Martina y Valentina mantienen el volumen corporal femenino emparejado con la plantilla de Mora.
-- Los seis personajes llevan los brazos ligeramente separados del torso para evitar que manos y antebrazos se intersequen.
+- Los seis personajes mantienen los brazos cerca del torso; los gestos al hablar son pequeños y no abren los codos hacia afuera.
 - El idle de cabeza/cuerpo y el movimiento suave de brazos se aplica igual a hombres y mujeres. Al hablar, el mismo ciclo recibe un poco más de amplitud.
-- El equipo de grabación, micrófono, luces y producto de campaña se muestran dentro del estudio. El encuadre alterna plano general del elenco y cortes directos al personaje que habla, sin zoom de transición.
+- El equipo de grabación se ve dentro del estudio, con Tomás junto al trípode y una toma lateral a nivel de los personajes. La mesa queda libre de productos; el encuadre alterna plano general y cortes directos, sin zoom de transición.
 
 ## Guion de render
 ### Escena 1 — El primer encargo
@@ -63,10 +63,12 @@
 Ernesto aparece por accidente más tiempo que el protagonista. El grupo se ríe; Mora conserva el detrás de escena como recuerdo de su primera campaña.
 
 
-## Correcciones de puesta en escena — revisión de cámara
-- Plano general inicial (desde 00:04): cámara a la altura de los personajes, desde dentro de la cabina, como la cámara real del programa; nunca cenital ni desde fuera del estudio.
-- Retirar las dos pizarras/softboxes que tapaban a Bruno y Mora. La iluminación pasa a estar montada arriba y fuera de cuadro.
-- Bruno queda en el centro de la mesa con un envase reconocible de Nutella. Mora queda a su lado ayudándolo con la toma.
-- Tomás queda de espaldas, operando el trípode junto a la puerta y apuntando hacia la mesa.
-- Sobre la mesa solo hay el envase de Nutella, celulares y hojas de papel. No agregar micrófonos, cajas ni utilería adicional sobre la mesa.
-- Mantener el mismo eje de cámara interior y los cortes directos entre personajes.
+## Correcciones de puesta en escena — revisión de cámara y bloqueo del elenco
+- Eliminar por completo el pote de Nutella. Sobre la mesa quedan únicamente dos celulares y hojas de papel.
+- Orden visual de izquierda a derecha: Ernesto un poco más a la izquierda y sin tapar a nadie; Martina cerca de Bruno; Bruno en el centro; Valentina a su derecha; Mora a continuación, con algo más de separación respecto de Valentina.
+- Tomás queda junto a la cámara/trípode, cerca de la puerta. El trípode apunta a la mesa y su plano se filma desde un costado, a nivel de los personajes, no desde arriba.
+- El plano general inicial y los planos del estudio se toman desde dentro de la cabina, a la altura de los ojos. No usar cámara cenital.
+- Acercar los brazos de hombres y mujeres al cuerpo. Los movimientos de diálogo deben ser discretos y no separar los brazos del torso.
+- En la primera toma, Martina dice: «¡No le grites a la gente!».
+- La respuesta de Ernesto es: «Además, la gente no puede defenderse.»
+- Mantener los cortes directos entre personajes, sin zoom de transición.

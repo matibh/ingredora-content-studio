@@ -189,7 +189,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     const pivot=new THREE.Group();
     const bareShoulders=sleevelessTop||(standing&&((name==="martina"&&rooftopMartina)||(name==="valentina"&&busStopValentina)));
     const femaleRig=name==="martina"||name==="valentina";
-    const shoulderOffset=standing?(femaleRig?.64:.69):(femaleRig?.60:.65);
+    const shoulderOffset=standing?(femaleRig?.56:.60):(femaleRig?.60:.65);
     pivot.position.set(side*shoulderOffset,standing?2.44:(groundSeated?1.82:2.54),.02);root.add(pivot);
     if(bareShoulders){
       // Bare, narrower arms keep the tank-top shoulders visibly uncovered.

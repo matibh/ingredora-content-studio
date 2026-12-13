@@ -139,7 +139,7 @@ function makeStandingMora(x: number, z: number): MoraRig {
   const mouth = box(head, [.25, .085, .035], mat("#a92742", .48), [0, -.25, .365], false);
   box(head, [.18, .018, .012], mat("#6f1d31", .5), [0, -.29, .37], false);
   const makeArm = (side: number) => {
-    const pivot = new THREE.Group(); pivot.position.set(side * .62, 2.52, .02); root.add(pivot);
+    const pivot = new THREE.Group(); pivot.position.set(side * .54, 2.52, .02); root.add(pivot);
     box(pivot, [.22, .48, .22], skin, [side * .02, -.20, .03]);
     box(pivot, [.19, .46, .20], skin, [side * .03, -.64, .075]);
     box(pivot, [.19, .16, .19], skin, [side * .03, -.91, .10]);
@@ -325,7 +325,7 @@ function buildLoftSet(): LoftSet {
   box(studioShell,[5.3,3.4,.12],mat("#142e27",.72),[10.5,4.0,-14.78],false);
   const studioLogo = new THREE.Mesh(new THREE.PlaneGeometry(4.8,1.25),new THREE.MeshBasicMaterial({map:logo,toneMapped:false,transparent:false}));
   studioLogo.position.set(10.5,4.0,-14.68); studioShell.add(studioLogo);
-  // Recording table: only the Nutella jar, phones and loose script pages sit on top.
+  // Recording table: only two phones and loose script pages sit on top.
   box(studioShell,[4.5,.22,1.2],wood,[10.5,-.25,-9.0],false);
   for (const x of [8.7,12.3]) box(studioShell,[.15,2.4,.15],charcoal,[x,-1.27,-9.0],false);
   const phoneMat=mat("#172326",.24,.18),paperMat=mat("#f4f0df",.96);
@@ -333,21 +333,8 @@ function buildLoftSet(): LoftSet {
   box(studioShell,[.25,.045,.43],phoneMat,[12.05,-.105,-9.08],false);
   box(studioShell,[.62,.018,.78],paperMat,[9.72,-.105,-9.08],false).rotation.y=-.12;
   box(studioShell,[.62,.018,.78],paperMat,[11.25,-.105,-8.90],false).rotation.y=.10;
-  // A recognizable Nutella jar is the hero prop, centered directly in front of Bruno.
-  const nutellaCanvas=document.createElement("canvas");nutellaCanvas.width=512;nutellaCanvas.height=256;
-  const nctx=nutellaCanvas.getContext("2d");if(!nctx)throw new Error("No se pudo crear la etiqueta de Nutella.");
-  nctx.fillStyle="#fffdf4";nctx.fillRect(0,0,512,256);
-  nctx.fillStyle="#30221c";nctx.font="900 112px Arial";nctx.textAlign="center";nctx.textBaseline="middle";
-  nctx.fillText("nut",184,124);nctx.fillStyle="#c83b32";nctx.fillText("ella",335,124);
-  nctx.fillStyle="#76503a";nctx.font="bold 25px Arial";nctx.fillText("HAZELNUT SPREAD",256,210);
-  const nutellaTexture=new THREE.CanvasTexture(nutellaCanvas);nutellaTexture.colorSpace=THREE.SRGBColorSpace;
-  const jar=new THREE.Group();jar.position.set(10.5,-.14,-8.98);studioShell.add(jar);
-  const jarBody=new THREE.Mesh(new THREE.CylinderGeometry(.34,.36,.72,40,1,false),new THREE.MeshStandardMaterial({map:nutellaTexture,roughness:.55}));
-  jarBody.position.y=.36;jar.add(jarBody);
-  const jarShoulder=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.12,40),mat("#fffdf4",.45));jarShoulder.position.y=.76;jar.add(jarShoulder);
-  const jarLid=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.15,40),mat("#f4f0df",.38));jarLid.position.y=.89;jar.add(jarLid);
   // Tomás operates the camera from the doorway, aiming into the table scene.
-  const tripod = new THREE.Group(); tripod.position.set(13.55,-1.98,-4.82); tripod.rotation.y=-2.52; studioShell.add(tripod);
+  const tripod = new THREE.Group(); tripod.position.set(13.75,-1.98,-5.02); tripod.rotation.y=-2.41; studioShell.add(tripod);
   box(tripod,[.62,.44,.36],charcoal,[0,2.55,0],false);
   box(tripod,[.42,.28,.15],mat("#162427",.24,.24),[0,2.58,.24],false);
   for (const side of [-1,1]) rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(side*.52,0,.05),.035,charcoal);
@@ -388,7 +375,7 @@ function buildLoftSet(): LoftSet {
 
   const actors: MoveActor[] = [];
   const names: DinnerSpeaker[] = ["bruno","martina","tomas","valentina","ernesto"];
-  const spots: Array<[number,number]> = [[10.5,-10.55],[8.35,-10.55],[13.55,-5.72],[12.55,-10.55],[8.85,-8.15]];
+  const spots: Array<[number,number]> = [[10.5,-10.35],[9.15,-10.35],[12.95,-5.82],[11.9,-10.35],[7.8,-10.35]];
   names.forEach((name,index)=>{
     const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.72);
@@ -396,7 +383,7 @@ function buildLoftSet(): LoftSet {
     const cap=creatorCap(logo);cap.position.set(0,.47,-.02);actor.head.add(cap);
     stage.add(actor.root);actors.push(actor);
   });
-  const mora=makeStandingMora(11.75,-10.55);mora.root.scale.setScalar(.72);mora.root.rotation.y=-.28;stage.add(mora.root);actors.push(mora);
+  const mora=makeStandingMora(13.25,-10.35);mora.root.scale.setScalar(.72);mora.root.rotation.y=-.18;stage.add(mora.root);actors.push(mora);
 
   // A second set of the same character rigs is seated on the sofa for the warm ending and arcade gag.
   const sofaActors: DinerRig[]=[];
@@ -428,9 +415,9 @@ function animateMoveActors(actors: MoveActor[], cue: BlackoutCue | undefined, ti
     actor.head.rotation.x=talking?Math.sin(time*3.1+phase)*.022:Math.sin(time*.62+phase)*.009;
     actor.head.rotation.z=Math.sin(time*.48+phase)*.004;
     // Identical subtle idle motion for men and women, slightly larger while speaking.
-    const amplitude=talking?.14:.055;
-    actor.leftArm.rotation.z=-.13-Math.sin(time*1.75+phase)*amplitude;
-    actor.rightArm.rotation.z=.13+Math.sin(time*1.75+phase+.65)*amplitude;
+    const amplitude=talking?.075:.025;
+    actor.leftArm.rotation.z=-.055-Math.sin(time*1.75+phase)*amplitude;
+    actor.rightArm.rotation.z=.055+Math.sin(time*1.75+phase+.65)*amplitude;
     actor.leftArm.rotation.x=-.10+Math.sin(time*1.25+phase)*.025-(talking?.04:0);
     actor.rightArm.rotation.x=-.10+Math.sin(time*1.30+phase+.6)*.025-(talking?.04:0);
     actor.leftArm.rotation.y=-.025+Math.sin(time*1.05+phase)*.018;
@@ -440,20 +427,25 @@ function animateMoveActors(actors: MoveActor[], cue: BlackoutCue | undefined, ti
 }
 function frameMoveCamera(camera: THREE.PerspectiveCamera, actor: MoveActor | undefined, shot: string, intro: boolean) {
   if(intro){
-    camera.position.set(0,9.8,40);camera.lookAt(0,4.0,-7.2);camera.fov=52;
+    // Opening view from inside the recording booth, at character eye level rather than overhead.
+    camera.position.set(10.5,1.22,-4.18);camera.lookAt(10.5,1.12,-10.0);camera.fov=72;
   }else if(shot==="studio"||shot==="recording"){
-    // Main program camera: inside the booth at eye level, looking toward Bruno and Mora at the table.
-    camera.position.set(10.5,1.82,-4.28);camera.lookAt(10.5,1.30,-10.0);camera.fov=55;
+    // Main program camera stays inside the booth and frames the table from eye level.
+    camera.position.set(10.5,1.22,-4.18);camera.lookAt(10.5,1.12,-10.0);camera.fov=70;
+  }else if(shot==="tomas"){
+    // Side-on, level camera shows Tomás operating the tripod beside the camera.
+    camera.position.set(8.95,1.15,-6.10);camera.lookAt(13.20,1.12,-5.82);camera.fov=58;
   }else if(shot==="arcade"||shot==="package"){
     camera.position.set(-8.2,3.8,12.5);camera.lookAt(-7.2,.75,2.6);camera.fov=45;
   }else if(shot==="sofa"){
     camera.position.set(0,4.6,18.2);camera.lookAt(0,.55,-.72);camera.fov=53;
   }else if(shot==="group"||shot==="wide"||!actor){
-    camera.position.set(10.5,1.82,-4.28);camera.lookAt(10.5,1.30,-10.0);camera.fov=55;
+    // Wider eye-level group framing; avoid overhead perspective.
+    camera.position.set(10.5,1.22,-4.18);camera.lookAt(10.5,1.12,-10.0);camera.fov=82;
   }else{
-    // Every character cut stays on the same inside-the-booth camera axis.
-    camera.position.set(10.5,1.82,-4.28);
-    camera.lookAt(actor.x,1.38,actor.z);camera.fov=46;
+    // Direct speaker cuts remain at eye level on the booth's side camera axis.
+    camera.position.set(10.5,1.22,-4.18);
+    camera.lookAt(actor.x,1.24,actor.z);camera.fov=48;
   }
   camera.updateProjectionMatrix();
 }
