@@ -570,7 +570,7 @@ export async function renderEntrePartidasCampaignToMP4(
     });
   }
 }
-function studioPropsIntensity(cue:BlackoutCue|undefined,time:number){
+function studioPropsIntensity(_cue:BlackoutCue|undefined,time:number){
   // Studio practical lighting is already on in the exterior opening shot.
   return 16+Math.sin(time*2.1)*.8;
 }
