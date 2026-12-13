@@ -259,7 +259,7 @@ function animateActors(actors:Actor[],cue:StreetCue|undefined,time:number,walkin
     actor.root.position.y=-1.92+(walking?Math.abs(Math.sin(time*7+phase))*.025:0);
   });
 }
-function setZonePositions(actors:Actor[],scene:"street"|"plaza") {
+function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor) {
   const positions:Record<string,[number,number]>=scene==="street"?{
     bruno:[-2.25,-2.8],martina:[-1.12,-3.0],tomas:[2.25,-2.8],valentina:[1.12,-3.0],ernesto:[0,-3.75],mora:[-3.35,-3.7],
   }:{
@@ -376,7 +376,7 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       const held=cue?undefined:pkg.dialogue.reduce<StreetCue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.scene??"street",sceneName=zone==="plaza"?"plaza":"street";
       set.street.visible=zone==="street";set.plaza.visible=zone==="plaza";
-      setZonePositions(set.actors,zone);
+      setZonePositions(set.actors,zone,set.guest);
       set.guest.root.visible=zone==="plaza"&&time>=guestEnter-1.25;
       const awardCap=set.guest.head.children.find(child=>child instanceof THREE.Group);
       if(awardCap)awardCap.visible=time>=awardStart;
