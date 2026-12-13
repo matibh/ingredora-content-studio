@@ -238,7 +238,7 @@ function makeFlowerBed(parent:THREE.Group,x:number,z:number) {
   }
 }
 function createPlazaCamera(plaza:THREE.Group) {
-  const rig=new THREE.Group();rig.name="tomas-tripod-camera";rig.position.set(4.75,-1.92,-1.10);plaza.add(rig);
+  const rig=new THREE.Group();rig.name="tomas-tripod-camera";rig.position.set(4.75,-1.92,-1.10);rig.rotation.y=-.94;plaza.add(rig);
   const metal=mat("#30383d",.52,.35),body=mat("#20282c",.48,.32),rubber=mat("#111719",.7),glass=mat("#6fa8bc",.22,.4);
   cyl(rig,.055,.075,1.95,metal,[0,1.48,0],10);
   for(const [x,z,rz,rx] of [[-.52,.38,-.27,.12],[.52,.38,.27,.12],[0,-.62,0,-.35]] as Array<[number,number,number,number]>){
@@ -358,8 +358,8 @@ function animateActors(actors:Actor[],cue:StreetCue|undefined,time:number,walkin
     actor.leftArm.rotation.z=-.045-Math.sin(time*1.55+phase)*amp;
     actor.rightArm.rotation.z=.045+Math.sin(time*1.55+phase+.6)*amp;
     if(actor.name==="tomas"&&cue?.id==="13-tomas-camara"){
-      actor.leftArm.rotation.x=1.02;actor.rightArm.rotation.x=1.02;
-      actor.leftArm.rotation.z=-.20;actor.rightArm.rotation.z=.20;
+      actor.leftArm.rotation.x=-2.15;actor.rightArm.rotation.x=-2.15;
+      actor.leftArm.rotation.z=.50;actor.rightArm.rotation.z=-.50;
     }
     if(actor.leftLeg&&actor.rightLeg){
       actor.leftLeg.rotation.x=isWalking?Math.sin(time*7+phase)*.34:Math.sin(time*.8+phase)*.012;
@@ -372,7 +372,7 @@ function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor,walk
   const positions:Record<string,[number,number]>=scene==="street"?{
     bruno:[-3.8,3.0],martina:[-2.1,3.15],tomas:[5.9,.45],valentina:[0.0,3.15],ernesto:[3.7,3.0],mora:[-5.5,3.05],
   }:{
-    bruno:[-1.15,-7.05],martina:[-4.55,-5.45],tomas:[4.30,1.20],valentina:[-4.05,-8.5],ernesto:[4.1,-8.45],mora:[0,-9.65],
+    bruno:[-1.15,-7.05],martina:[-4.55,-5.45],tomas:[4.75,-.40],valentina:[-4.05,-8.5],ernesto:[4.1,-8.45],mora:[0,-9.65],
   };
   for(const actor of actors){
     const p=positions[actor.name]??[actor.x,actor.z],x=p[0]+(scene==="street"?walkOffset:0);
