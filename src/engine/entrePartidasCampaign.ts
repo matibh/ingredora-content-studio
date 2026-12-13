@@ -325,23 +325,38 @@ function buildLoftSet(): LoftSet {
   box(studioShell,[5.3,3.4,.12],mat("#142e27",.72),[10.5,4.0,-14.78],false);
   const studioLogo = new THREE.Mesh(new THREE.PlaneGeometry(4.8,1.25),new THREE.MeshBasicMaterial({map:logo,toneMapped:false,transparent:false}));
   studioLogo.position.set(10.5,4.0,-14.68); studioShell.add(studioLogo);
-  // Recording desk and chair.
+  // Recording table: only the Nutella jar, phones and loose script pages sit on top.
   box(studioShell,[4.5,.22,1.2],wood,[10.5,-.25,-9.0],false);
   for (const x of [8.7,12.3]) box(studioShell,[.15,2.4,.15],charcoal,[x,-1.27,-9.0],false);
-  box(studioShell,[.72,1.4,.58],charcoal,[10.5,.68,-10.0],false);
-  box(studioShell,[.85,.16,.65],mat("#486965",.7),[10.5,1.43,-10.0],false);
-  // Camera on a tripod facing the branded background.
-  const tripod = new THREE.Group(); tripod.position.set(13.85,-1.98,-6.0); studioShell.add(tripod);
+  const phoneMat=mat("#172326",.24,.18),paperMat=mat("#f4f0df",.96);
+  box(studioShell,[.25,.045,.43],phoneMat,[8.95,-.105,-8.92],false);
+  box(studioShell,[.25,.045,.43],phoneMat,[12.05,-.105,-9.08],false);
+  box(studioShell,[.62,.018,.78],paperMat,[9.72,-.105,-9.08],false).rotation.y=-.12;
+  box(studioShell,[.62,.018,.78],paperMat,[11.25,-.105,-8.90],false).rotation.y=.10;
+  // A recognizable Nutella jar is the hero prop, centered directly in front of Bruno.
+  const nutellaCanvas=document.createElement("canvas");nutellaCanvas.width=512;nutellaCanvas.height=256;
+  const nctx=nutellaCanvas.getContext("2d");if(!nctx)throw new Error("No se pudo crear la etiqueta de Nutella.");
+  nctx.fillStyle="#fffdf4";nctx.fillRect(0,0,512,256);
+  nctx.fillStyle="#30221c";nctx.font="900 112px Arial";nctx.textAlign="center";nctx.textBaseline="middle";
+  nctx.fillText("nut",184,124);nctx.fillStyle="#c83b32";nctx.fillText("ella",335,124);
+  nctx.fillStyle="#76503a";nctx.font="bold 25px Arial";nctx.fillText("HAZELNUT SPREAD",256,210);
+  const nutellaTexture=new THREE.CanvasTexture(nutellaCanvas);nutellaTexture.colorSpace=THREE.SRGBColorSpace;
+  const jar=new THREE.Group();jar.position.set(10.5,.02,-8.98);studioShell.add(jar);
+  const jarBody=new THREE.Mesh(new THREE.CylinderGeometry(.34,.36,.72,40,1,false),new THREE.MeshStandardMaterial({map:nutellaTexture,roughness:.55}));
+  jarBody.position.y=.36;jar.add(jarBody);
+  const jarShoulder=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.12,40),mat("#fffdf4",.45));jarShoulder.position.y=.76;jar.add(jarShoulder);
+  const jarLid=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.15,40),mat("#f4f0df",.38));jarLid.position.y=.89;jar.add(jarLid);
+  // Tomás operates the camera from the doorway, aiming into the table scene.
+  const tripod = new THREE.Group(); tripod.position.set(13.55,-1.98,-4.82); tripod.rotation.y=-2.52; studioShell.add(tripod);
   box(tripod,[.62,.44,.36],charcoal,[0,2.55,0],false);
   box(tripod,[.42,.28,.15],mat("#162427",.24,.24),[0,2.58,.24],false);
   for (const side of [-1,1]) rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(side*.52,0,.05),.035,charcoal);
   rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(0,0,-.4),.035,charcoal);
-  // Two large softboxes are ready for the recording setup.
-  for (const x of [7.4,13.6]) {
-    const light = new THREE.Group(); light.position.set(x,-1.95,-7.8); studioShell.add(light);
-    rod(light,new THREE.Vector3(0,0,0),new THREE.Vector3(0,3.7,0),.05,charcoal);
-    box(light,[1.25,1.7,.18],mat("#f4e8c9",.25),[0,3.9,0],false);
-    box(light,[1.42,1.88,.10],mat("#1d292b",.5),[0,3.9,-.08],false);
+  // Lighting is mounted high and out of frame; no boards or softbox panels obstruct the cast.
+  for (const x of [8.0,10.5,13.0]) {
+    const ceilingLamp=box(studioShell,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.08,-8.2],false);
+    ceilingLamp.material.emissive=new THREE.Color("#b9a77d");
+    (ceilingLamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.38;
   }
 
   // Gifts from Ingredora: merchandise, logo sign, lights, mics, storage shelves and product props.
@@ -360,14 +375,7 @@ function buildLoftSet(): LoftSet {
   box(studioProps,[.28,2.4,.20],mat("#244e3d",.75),[8.2,2.8,-11.4],false);
   box(studioProps,[.28,2.4,.20],mat("#244e3d",.75),[12.8,2.8,-11.4],false);
   const merchSign=logoPatch(studioProps,logo,4.6,1.15,[10.5,4.1,-14.56]);merchSign.visible=true;
-  const microphone= new THREE.Group();microphone.position.set(13.85,1.8,-8.9);studioProps.add(microphone);
-  rod(microphone,new THREE.Vector3(0,0,0),new THREE.Vector3(0,1.25,0),.045,charcoal);
-  const micHead=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),mat("#b5bdba",.3,.5));
-  micHead.position.set(0,1.32,0);microphone.add(micHead);
-  // Product pack for the campaign recording.
-  box(studioProps,[.76,1.08,.42],mat("#d75c49",.66),[10.5,.43,-8.30]);
-  box(studioProps,[.57,.48,.025],mat("#f4e8c9",.46),[10.5,.50,-8.075],false);
-  box(studioProps,[.49,.095,.02],mat("#245541",.58),[10.5,.60,-8.055],false);
+  // No extra props on the table: the Nutella jar, two phones and script pages are the only items.
 
   // Small moving boxes stay by the entry, not scattered across the living-room floor.
   for (let i=0;i<4;i++) {
@@ -380,14 +388,15 @@ function buildLoftSet(): LoftSet {
 
   const actors: MoveActor[] = [];
   const names: DinnerSpeaker[] = ["bruno","martina","tomas","valentina","ernesto"];
-  const spots: Array<[number,number]> = [[7.05,-11.15],[8.40,-11.15],[9.75,-11.15],[11.10,-11.15],[12.45,-11.15]];
+  const spots: Array<[number,number]> = [[10.5,-10.55],[8.35,-10.55],[13.55,-5.72],[12.55,-10.55],[8.85,-8.15]];
   names.forEach((name,index)=>{
     const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.72);
+    if(name==="tomas")actor.root.rotation.y=Math.PI;
     const cap=creatorCap(logo);cap.position.set(0,.47,-.02);actor.head.add(cap);
     stage.add(actor.root);actors.push(actor);
   });
-  const mora=makeStandingMora(13.80,-11.15);mora.root.scale.setScalar(.72);stage.add(mora.root);actors.push(mora);
+  const mora=makeStandingMora(11.75,-10.55);mora.root.scale.setScalar(.72);mora.root.rotation.y=-.28;stage.add(mora.root);actors.push(mora);
 
   // A second set of the same character rigs is seated on the sofa for the warm ending and arcade gag.
   const sofaActors: DinerRig[]=[];
@@ -433,16 +442,18 @@ function frameMoveCamera(camera: THREE.PerspectiveCamera, actor: MoveActor | und
   if(intro){
     camera.position.set(0,9.8,40);camera.lookAt(0,4.0,-7.2);camera.fov=52;
   }else if(shot==="studio"||shot==="recording"){
-    camera.position.set(10.5,7.0,4.0);camera.lookAt(10.5,1.2,-11.1);camera.fov=47;
+    // Main program camera: inside the booth at eye level, looking toward Bruno and Mora at the table.
+    camera.position.set(10.5,1.82,-4.28);camera.lookAt(10.5,1.30,-10.0);camera.fov=55;
   }else if(shot==="arcade"||shot==="package"){
     camera.position.set(-8.2,3.8,12.5);camera.lookAt(-7.2,.75,2.6);camera.fov=45;
   }else if(shot==="sofa"){
     camera.position.set(0,4.6,18.2);camera.lookAt(0,.55,-.72);camera.fov=53;
   }else if(shot==="group"||shot==="wide"||!actor){
-    camera.position.set(10.5,7.8,6.0);camera.lookAt(10.5,1.3,-11.1);camera.fov=49;
+    camera.position.set(10.5,1.82,-4.28);camera.lookAt(10.5,1.30,-10.0);camera.fov=55;
   }else{
-    camera.position.set(actor.x*.90+1.0,2.75,actor.z+7.55);
-    camera.lookAt(actor.x,1.42,actor.z);camera.fov=38;
+    // Every character cut stays on the same inside-the-booth camera axis.
+    camera.position.set(10.5,1.82,-4.28);
+    camera.lookAt(actor.x,1.38,actor.z);camera.fov=46;
   }
   camera.updateProjectionMatrix();
 }

@@ -119,7 +119,7 @@ async def main():
     package={
       "schemaVersion":1,"engineVersion":"entre-partidas-campaign-1.0.0",
       "id":"ingredora-entre-partidas-t2e06-la-campana",
-      "title":"Entre Partidas — T2E6: La mudanza","chapterNumber":6,"chapterTitle":"La campaña perfecta",
+      "title":"Entre Partidas — T2E6: La campaña perfecta","chapterNumber":6,"chapterTitle":"La campaña perfecta",
       "outputFileName":"ingredora-entre-partidas-t2e06-la-campana.mp4",
       "createdAt":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),
       "fps":FPS,"width":720,"height":1280,"durationSeconds":round(total/1000,3),

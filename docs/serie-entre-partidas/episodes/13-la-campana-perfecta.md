@@ -61,3 +61,12 @@
 
 ## Remate
 Ernesto aparece por accidente más tiempo que el protagonista. El grupo se ríe; Mora conserva el detrás de escena como recuerdo de su primera campaña.
+
+
+## Correcciones de puesta en escena — revisión de cámara
+- Plano general inicial (desde 00:04): cámara a la altura de los personajes, desde dentro de la cabina, como la cámara real del programa; nunca cenital ni desde fuera del estudio.
+- Retirar las dos pizarras/softboxes que tapaban a Bruno y Mora. La iluminación pasa a estar montada arriba y fuera de cuadro.
+- Bruno queda en el centro de la mesa con un envase reconocible de Nutella. Mora queda a su lado ayudándolo con la toma.
+- Tomás queda de espaldas, operando el trípode junto a la puerta y apuntando hacia la mesa.
+- Sobre la mesa solo hay el envase de Nutella, celulares y hojas de papel. No agregar micrófonos, cajas ni utilería adicional sobre la mesa.
+- Mantener el mismo eje de cámara interior y los cortes directos entre personajes.
