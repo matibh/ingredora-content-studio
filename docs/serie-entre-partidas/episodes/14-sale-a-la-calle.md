@@ -30,21 +30,17 @@ Apertura vertical de una avenida ancha y luminosa. Edificios de distintas altura
 **BRUNO:** Me encanta. ¿La gente ya sabe que salimos?  
 **VALENTINA:** Sí. Lo anunció el semáforo. Está en rojo hace rato.  
 **TOMÁS:** Miren esos edificios. Parece que la ciudad no termina nunca.  
-**ERNESTO:** Y nosotros seguimos caminando. Espero que la fama tenga estacionamiento.  
 **MARTINA:** Primero llegamos a la plaza. Después armamos todo y recién ahí grabamos.  
 **MORA:** Vamos a invitar a la gente a descubrir los ingredientes de un producto. Mismo producto y mismas reglas para todos.  
 **BRUNO:** Perfecto. Yo hago una demostración para que vean cómo se gana.  
 **VALENTINA:** Todavía no empezamos y ya está festejando.  
-**ERNESTO:** Mientras no nos pida autógrafos.
 
 ### Escena 2 — Armando el puesto
 Corte a una plaza urbana. Se ven edificios alrededor, árboles frondosos, bancos, senderos pavimentados y una fuente. El grupo acomoda una mesa pequeña, hojas, un producto genérico y un micrófono. Tomás prepara la cámara desde el lado correcto.
 
 **MORA:** Llegamos. La plaza está ideal. Pongamos la mesa cerca del camino.  
-**MARTINA:** La cámara de frente, los papeles acá y dejamos libre la entrada.  
 **TOMÁS:** Estoy listo. Esta vez la cámara apunta a la gente, no al techo.  
 **BRUNO:** ¡Buenas! ¿Quién se anima a descubrir los ingredientes?  
-**ERNESTO:** Con esa voz, yo también seguiría de largo.
 
 ### Escena 3 — La primera participante
 No hay respuesta inmediata. Valentina se acerca con naturalidad a una mujer que pasa por la plaza. La mujer escucha, se detiene y acepta. La cámara alterna planos cortos y reacciones, sin tapar a los personajes.
@@ -52,9 +48,7 @@ No hay respuesta inmediata. Valentina se acerca con naturalidad a una mujer que 
 **VALENTINA:** Hola, ¿querés probar? Es un desafío cortito y jugamos todos con el mismo producto.  
 **VECINA:** ¿Y qué hay que hacer?  
 **MORA:** Anotás los ingredientes que creés que tiene. Después damos vuelta el paquete y comparamos.  
-**VECINA:** Ah, eso sí. Déjenme los anteojos bien puestos y empezamos.  
 **BRUNO:** Yo voy con todo. Esto lo tengo ganado.  
-**MARTINA:** Leé bien la consigna antes de arrancar.
 
 ### Escena 4 — Bruno contra la vecina
 Ambos escriben. Bruno entrega primero, convencido. La vecina termina tranquila. Mora revisa la etiqueta fuera del encuadre detallado y anuncia a la ganadora, sin mostrar listas ni puntajes falsos. La vecina recibe una gorra de Ingredora.
@@ -62,20 +56,17 @@ Ambos escriben. Bruno entrega primero, convencido. La vecina termina tranquila. 
 **BRUNO:** ¡Listo! Terminé.  
 **VECINA:** Yo también.  
 **MORA:** Vamos a revisar la etiqueta... y ya tenemos resultado.  
-**BRUNO:** Esperá. ¿No hay desempate?  
 **MORA:** La ganadora es... ¡ella!  
 **VECINA:** ¿Viste, querido? Primero hay que leer.  
 **BRUNO:** Yo estaba evaluando el nivel de dificultad.  
 **VALENTINA:** Y la dificultad te evaluó a vos.  
 **ERNESTO:** Una victoria de la experiencia.  
 **MORA:** Felicitaciones. Esta gorra de Ingredora es para vos.  
-**VECINA:** ¡Gracias! Me voy con premio y con tarea para la próxima.
 
 ### Escena 5 — La plaza se llena
 Mientras conversan, algunas personas se acercan por curiosidad. El encuadre abre para mostrar un grupo más grande de visitantes, pero conserva los rostros del elenco despejados.
 
 **TOMÁS:** Che, se está juntando más gente.  
-**VALENTINA:** Bueno, ahora sí tenemos público.  
 **BRUNO:** Yo sabía que mi convocatoria iba a funcionar.  
 **ERNESTO:** La convocatoria la hizo Valentina.
 
@@ -84,12 +75,9 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 
 **MORA:** Me acaba de llegar un mensaje de la oficina. Quieren que vayamos mañana todos juntos.  
 **MARTINA:** ¿A la oficina? ¿Qué pasó?  
-**MORA:** Dicen que quieren mostrarnos algo importante.  
 **BRUNO:** ¿Algo grande?  
 **VALENTINA:** Que no sea otra gorra.  
 **ERNESTO:** Mientras haya café, que nos muestren lo que quieran.  
-**VECINA:** ¿Y la próxima vez puedo traer a mi hermana?  
-**MORA:** Claro. Esto recién empieza.  
 **BRUNO:** Entonces mañana también soy protagonista.  
 **VALENTINA:** Mañana vemos si primero leés el mensaje.
 
