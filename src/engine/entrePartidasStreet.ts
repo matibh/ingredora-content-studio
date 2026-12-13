@@ -53,6 +53,7 @@ function simpleCap(parent: THREE.Object3D, logo?: THREE.Texture) {
     const patch=new THREE.Mesh(new THREE.PlaneGeometry(.40,.13),new THREE.MeshBasicMaterial({map:logo,side:THREE.DoubleSide,toneMapped:false}));
     patch.position.set(0,.12,.322);cap.add(patch);
   }
+  cap.position.set(0,.47,-.02);
   parent.add(cap);return cap;
 }
 function createMora(x:number,z:number):Actor {
