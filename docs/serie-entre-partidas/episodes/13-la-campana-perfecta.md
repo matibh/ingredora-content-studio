@@ -77,3 +77,11 @@ Ernesto aparece por accidente más tiempo que el protagonista. El grupo se ríe;
 - En la primera toma, Martina dice: «¡No le grites a la gente!».
 - La respuesta de Ernesto es: «Además, la gente no puede defenderse.»
 - Mantener los cortes directos entre personajes, sin zoom de transición.
+
+
+
+## Corrección adicional — logo y posición del camarógrafo
+- Retirar la columna estructural trasera ubicada a la izquierda de la pantalla del estudio, porque tapa parte del logo de Ingredora. Conservar las demás columnas del loft.
+- La cámara/trípode debe quedar delante de Tomás, orientada hacia la mesa. Tomás opera desde atrás, del lado de la puerta, sin quedar delante del lente.
+- La cámara física debe tener una inclinación ascendente visible, aproximadamente 18 grados, apuntando parcialmente al techo. Es un gag intencional: más adelante Tomás reconoce que estaba filmando el techo.
+- El plano dedicado de Tomás se toma de costado y a nivel de los ojos; la cámara aparece en primer término y Tomás queda detrás, claramente como camarógrafo.

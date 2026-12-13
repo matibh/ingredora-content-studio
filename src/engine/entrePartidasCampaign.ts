@@ -234,10 +234,13 @@ function buildLoftSet(): LoftSet {
   // Full concrete roof, same finish and color as the walls; no open sky above the home.
   box(stage, [42, .8, 56], concrete, [0, 13.3, -2], false);
   // Oversized exposed structural beams and columns make the architecture unmistakably brutalist.
-  for (const x of [-15, -7.5, 7.5, 15]) {
+  // Remove only the rear-right support at x=7.5: it sat directly in front of the Ingredora LED logo.
+  for (const x of [-15, -7.5, 15]) {
     box(stage, [1.05, 15.3, 1.05], concreteLight, [x, 5.55, -14.5], false);
-    // This front-left column blocked the Ingredora arcade from its dedicated camera angle.
-    if (x !== -7.5) box(stage, [1.05, 15.3, 1.05], concreteLight, [x, 5.55, 8.5], false);
+  }
+  // Keep the front structural rhythm while leaving the arcade entrance and screen sightline clear.
+  for (const x of [-15, 7.5, 15]) {
+    box(stage, [1.05, 15.3, 1.05], concreteLight, [x, 5.55, 8.5], false);
   }
   for (const z of [-14.5, -6.8, 1.0, 8.5]) box(stage, [36, .95, .95], concreteLight, [0, 12.65, z], false);
   // One uninterrupted floor-to-ceiling glass façade across the whole rear elevation.
@@ -336,21 +339,27 @@ function buildLoftSet(): LoftSet {
   box(studioShell,[.25,.045,.43],phoneMat,[12.05,-.105,-9.08],false);
   box(studioShell,[.62,.018,.78],paperMat,[9.72,-.105,-9.08],false).rotation.y=-.12;
   box(studioShell,[.62,.018,.78],paperMat,[11.25,-.105,-8.90],false).rotation.y=.10;
-  // A compact, recognizable video camera on a simple three-leg tripod, aimed at the table.
-  const tripod = new THREE.Group(); tripod.position.set(13.75,-1.98,-5.02); tripod.rotation.y=-2.41; studioShell.add(tripod);
+  // The tripod is between the filming direction and Tomás, as a real camera operator would stand.
+  // Its lens points toward the table but is visibly pitched upward: it accidentally records the ceiling.
+  const tripod = new THREE.Group(); tripod.position.set(12.05,-1.98,-6.35); tripod.rotation.y=-2.60; studioShell.add(tripod);
   const cameraBody = mat("#202a2e",.38,.28), cameraTrim = mat("#46545a",.32,.48);
-  box(tripod,[.76,.48,.54],cameraBody,[0,2.55,-.03],false);
-  box(tripod,[.34,.14,.25],cameraBody,[0,2.86,-.05],false);
-  box(tripod,[.30,.08,.12],cameraTrim,[0,2.98,-.06],false);
+  box(tripod,[.70,.10,.55],cameraTrim,[0,2.36,0],false);
+  const cameraTilt = new THREE.Group();
+  cameraTilt.position.set(0,2.55,0);
+  cameraTilt.rotation.x=-.32;
+  tripod.add(cameraTilt);
+  box(cameraTilt,[.76,.48,.54],cameraBody,[0,0,-.03],false);
+  box(cameraTilt,[.34,.14,.25],cameraBody,[0,.31,-.05],false);
+  box(cameraTilt,[.30,.08,.12],cameraTrim,[0,.43,-.06],false);
   const lensBarrel = new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.36,24),cameraTrim);
-  lensBarrel.rotation.x=Math.PI/2; lensBarrel.position.set(0,2.55,.35); tripod.add(lensBarrel);
+  lensBarrel.rotation.x=Math.PI/2; lensBarrel.position.set(0,0,.35); cameraTilt.add(lensBarrel);
   const lensGlass = new THREE.Mesh(new THREE.CylinderGeometry(.155,.155,.025,24),new THREE.MeshStandardMaterial({color:"#101d25",roughness:.18,metalness:.16}));
-  lensGlass.rotation.x=Math.PI/2; lensGlass.position.set(0,2.55,.545); tripod.add(lensGlass);
+  lensGlass.rotation.x=Math.PI/2; lensGlass.position.set(0,0,.545); cameraTilt.add(lensGlass);
   const lensRing = new THREE.Mesh(new THREE.TorusGeometry(.17,.025,8,24),cameraTrim);
-  lensRing.position.set(0,2.55,.565); tripod.add(lensRing);
-  box(tripod,[.16,.11,.22],cameraTrim,[-.31,2.58,-.02],false);
+  lensRing.position.set(0,0,.565); cameraTilt.add(lensRing);
+  box(cameraTilt,[.16,.11,.22],cameraTrim,[-.31,.03,-.02],false);
   const tally = new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),new THREE.MeshStandardMaterial({color:"#d94438",emissive:"#8d211b",emissiveIntensity:.8}));
-  tally.position.set(.27,2.80,.20); tripod.add(tally);
+  tally.position.set(.27,.25,.20); cameraTilt.add(tally);
   for (const side of [-1,1]) rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(side*.52,0,.05),.035,charcoal);
   rod(tripod,new THREE.Vector3(0,2.35,0),new THREE.Vector3(0,0,-.4),.035,charcoal);
   // Lighting is mounted high and out of frame; no boards or softbox panels obstruct the cast.
@@ -374,7 +383,7 @@ function buildLoftSet(): LoftSet {
 
   const actors: MoveActor[] = [];
   const names: DinnerSpeaker[] = ["bruno","martina","tomas","valentina","ernesto"];
-  const spots: Array<[number,number]> = [[10.5,-10.35],[9.15,-10.35],[12.95,-5.82],[11.9,-10.35],[7.8,-10.35]];
+  const spots: Array<[number,number]> = [[10.5,-10.35],[9.15,-10.35],[13.15,-5.05],[11.9,-10.35],[7.8,-10.35]];
   names.forEach((name,index)=>{
     const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.72);
@@ -436,8 +445,8 @@ function frameMoveCamera(camera: THREE.PerspectiveCamera, actor: MoveActor | und
     // Main program camera stays inside the booth and frames the table from eye level.
     camera.position.set(10.5,1.22,-4.18);camera.lookAt(10.5,1.12,-10.0);camera.fov=70;
   }else if(shot==="tomas"){
-    // Side-angle, eye-level shot includes Tomás and his camera without looking down on him.
-    camera.position.set(8.80,1.20,-6.55);camera.lookAt(13.28,1.20,-5.78);camera.fov=54;
+    // Camera occupies the foreground, aimed slightly upward; Tomás stands behind it toward the doorway.
+    camera.position.set(9.05,1.18,-8.15);camera.lookAt(13.15,1.12,-5.05);camera.fov=54;
   }else if(shot==="arcade"||shot==="package"){
     camera.position.set(-8.2,3.8,12.5);camera.lookAt(-7.2,.75,2.6);camera.fov=45;
   }else if(shot==="sofa"){
