@@ -152,3 +152,11 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - La vista exterior es un cielo celeste, soleado y abierto: sin skyline, edificios ni filas de ventanas de otros edificios.
 - Debe verse un único sol en toda la imagen panorámica. No duplicar el sol en diferentes paneles ni añadir discos luminosos que parezcan otros soles.
 - Los montantes del ventanal se mantienen mínimos y finos; el cristal y el cielo deben dominar el fondo.
+
+
+### Ajuste fino de proporciones y living — revisión T2E5
+
+- Martina y Valentina usan un ancho de referencia de 0.88 para torso, pelvis y conjunto de piernas, igual al ancho corporal de Mora. Mantener hombros y brazos exactamente como están: no estrechar, escalar ni reubicar hombros, brazos o manos.
+- Bruno, Tomás y Ernesto usan un ancho de referencia de 0.96 para torso, pelvis y conjunto de piernas. Es una reducción leve y uniforme respecto de la versión anterior; no modificar hombros ni brazos.
+- Mora conserva su ancho de torso y falda; las piernas tienen una separación mínima entre sí, sin ensanchar la silueta general.
+- El sofá del loft tiene respaldo más bajo y apoyabrazos laterales más delgados. No debe volver a incorporarse la mesa ratona ni objetos sobre ella: el piso delante del sofá queda libre para evitar intersecciones con Valentina y Mora.
