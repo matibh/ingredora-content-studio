@@ -110,7 +110,7 @@ function makeStandingMora(x: number, z: number): MoraRig {
   box(root, [.88, 1.30, .56], dress, [0, 2.05, -.035]);
   box(root, [.88, .38, .60], dressShade, [0, 1.34, .02]);
   const makeLeg = (side: number) => {
-    const leg = new THREE.Group(); leg.position.set(side * .22, .82, .025); root.add(leg);
+    const leg = new THREE.Group(); leg.position.set(side * .24, .82, .025); root.add(leg);
     // Mora's hips and both legs keep the same total width as her torso and skirt.
     box(leg, [.44, .72, .39], skin, [0, 0, 0]);
     box(leg, [.44, .58, .34], skin, [0, -.41, .025]);
@@ -270,18 +270,14 @@ function buildLoftSet(): LoftSet {
   const rug = mat("#d4c89f", .98);
   box(stage, [12.2, .10, 7.2], rug, [0, -1.98, -.35], false);
   box(stage, [10.6, .82, 2.0], sofaDark, [0, -1.34, -1.75]);
-  box(stage, [10.6, 2.85, .52], sofaFabric, [0, -.20, -2.72]);
-  box(stage, [1.0, 1.55, 2.0], sofaDark, [-5.0, -.96, -.85]);
-  box(stage, [1.0, 1.55, 2.0], sofaDark, [5.0, -.96, -.85]);
+  box(stage, [10.6, 2.25, .52], sofaFabric, [0, -.50, -2.72]);
+  box(stage, [.72, 1.55, 2.0], sofaDark, [-4.94, -.96, -.85]);
+  box(stage, [.72, 1.55, 2.0], sofaDark, [4.94, -.96, -.85]);
   for (const [x, color] of [[-3.5, "#e47a50"], [-1.2, "#d9ab4c"], [1.2, "#9dbb79"], [3.5, "#e47a50"]] as Array<[number,string]>) {
     const pillow = box(stage, [1.05, 1.0, .32], mat(color, .98), [x, -.25, -2.30], false);
     pillow.rotation.z = x < 0 ? -.08 : .08;
   }
-  // Wide coffee table, books and a few lived-in objects, leaving clear walkways around the furniture.
-  box(stage, [5.1, .22, 2.2], wood, [0, -1.05, 2.25], false);
-  for (const x of [-2.1, 2.1]) box(stage, [.16, .72, .16], charcoal, [x, -1.52, 2.25], false);
-  box(stage, [2.2, .10, 1.25], mat("#d5e2d5", .6), [-.55, -.88, 2.25], false);
-  box(stage, [1.0, .10, .65], mat("#e1a34c", .72), [1.45, -.88, 2.25], false);
+  // The coffee table and tabletop props are intentionally removed to keep a clear floor in front of the sofa.
   // Tall plants, a low sculptural sideboard and one large wall artwork.
   for (const [x,z] of [[-7.1,-2.0],[7.35,-5.4],[13.4,3.6]] as Array<[number,number]>) {
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(.55,.42,.78,14), mat("#c87a4e", .86));
