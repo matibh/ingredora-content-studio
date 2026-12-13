@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 232.467,
-  "endCardStart": 222.766,
+  "durationSeconds": 174.367,
+  "endCardStart": 164.688,
   "dialogue": [
     {
       "id": "01-mora-salida",
@@ -49,25 +49,14 @@
       "laugh": false
     },
     {
-      "id": "05-ernesto-caminar",
-      "speaker": "ernesto",
-      "text": "Y nosotros seguimos caminando. Espero que la fama tenga estacionamiento.",
-      "scene": "street",
-      "shot": "ernesto",
-      "look": "bruno",
-      "start": 26.284,
-      "end": 32.188,
-      "laugh": true
-    },
-    {
       "id": "06-martina-organiza",
       "speaker": "martina",
       "text": "Primero llegamos a la plaza. Después armamos todo y recién ahí grabamos.",
       "scene": "street",
       "shot": "martina",
       "look": "mora",
-      "start": 33.798,
-      "end": 40.11,
+      "start": 26.284,
+      "end": 32.596,
       "laugh": false
     },
     {
@@ -77,8 +66,8 @@
       "scene": "street",
       "shot": "mora",
       "look": "group",
-      "start": 40.23,
-      "end": 48.078,
+      "start": 32.716,
+      "end": 40.564,
       "laugh": false
     },
     {
@@ -88,8 +77,8 @@
       "scene": "street",
       "shot": "bruno",
       "look": "valentina",
-      "start": 48.238,
-      "end": 52.966,
+      "start": 40.724,
+      "end": 45.452,
       "laugh": false
     },
     {
@@ -99,19 +88,8 @@
       "scene": "street",
       "shot": "valentina",
       "look": "bruno",
-      "start": 53.086,
-      "end": 56.614,
-      "laugh": true
-    },
-    {
-      "id": "10-ernesto-estacionamiento",
-      "speaker": "ernesto",
-      "text": "Mientras no nos pida autógrafos.",
-      "scene": "street",
-      "shot": "ernesto",
-      "look": "tomas",
-      "start": 58.244,
-      "end": 61.292,
+      "start": 45.572,
+      "end": 49.1,
       "laugh": true
     },
     {
@@ -121,19 +99,8 @@
       "scene": "plaza",
       "shot": "plaza-wide",
       "look": "group",
-      "start": 62.922,
-      "end": 69.498,
-      "laugh": false
-    },
-    {
-      "id": "12-martina-mesa",
-      "speaker": "martina",
-      "text": "La cámara de frente, los papeles acá y dejamos libre la entrada.",
-      "scene": "plaza",
-      "shot": "martina",
-      "look": "mora",
-      "start": 69.638,
-      "end": 74.63,
+      "start": 50.73,
+      "end": 57.306,
       "laugh": false
     },
     {
@@ -143,8 +110,8 @@
       "scene": "plaza",
       "shot": "tomas",
       "look": "mora",
-      "start": 74.75,
-      "end": 79.694,
+      "start": 57.446,
+      "end": 62.39,
       "laugh": true
     },
     {
@@ -154,20 +121,9 @@
       "scene": "plaza",
       "shot": "bruno",
       "look": "group",
-      "start": 81.324,
-      "end": 85.74,
+      "start": 64.02,
+      "end": 68.436,
       "laugh": false
-    },
-    {
-      "id": "15-ernesto-ahuyenta",
-      "speaker": "ernesto",
-      "text": "Con esa voz, yo también seguiría de largo.",
-      "scene": "plaza",
-      "shot": "ernesto",
-      "look": "bruno",
-      "start": 86.29,
-      "end": 89.986,
-      "laugh": true
     },
     {
       "id": "16-valentina-invita",
@@ -176,8 +132,8 @@
       "scene": "plaza",
       "shot": "valentina",
       "look": "vecina",
-      "start": 91.616,
-      "end": 98.288,
+      "start": 68.986,
+      "end": 75.658,
       "laugh": false
     },
     {
@@ -187,8 +143,8 @@
       "scene": "plaza",
       "shot": "vecina",
       "look": "mora",
-      "start": 98.408,
-      "end": 100.568,
+      "start": 75.778,
+      "end": 77.938,
       "laugh": false
     },
     {
@@ -198,19 +154,8 @@
       "scene": "plaza",
       "shot": "mora",
       "look": "vecina",
-      "start": 100.688,
-      "end": 107.336,
-      "laugh": false
-    },
-    {
-      "id": "19-vecina-acepta",
-      "speaker": "vecina",
-      "text": "Ah, eso sí. Déjenme los anteojos bien puestos y empezamos.",
-      "scene": "plaza",
-      "shot": "vecina",
-      "look": "bruno",
-      "start": 107.476,
-      "end": 113.98,
+      "start": 78.058,
+      "end": 84.706,
       "laugh": false
     },
     {
@@ -220,19 +165,8 @@
       "scene": "plaza",
       "shot": "bruno",
       "look": "vecina",
-      "start": 114.1,
-      "end": 117.82,
-      "laugh": false
-    },
-    {
-      "id": "21-martina-consigna",
-      "speaker": "martina",
-      "text": "Leé bien la consigna antes de arrancar.",
-      "scene": "plaza",
-      "shot": "martina",
-      "look": "bruno",
-      "start": 117.94,
-      "end": 121.396,
+      "start": 84.846,
+      "end": 88.566,
       "laugh": false
     },
     {
@@ -242,8 +176,8 @@
       "scene": "plaza",
       "shot": "bruno",
       "look": "mora",
-      "start": 121.516,
-      "end": 124.204,
+      "start": 88.686,
+      "end": 91.374,
       "laugh": false
     },
     {
@@ -253,8 +187,8 @@
       "scene": "plaza",
       "shot": "vecina",
       "look": "mora",
-      "start": 124.654,
-      "end": 126.598,
+      "start": 91.824,
+      "end": 93.768,
       "laugh": false
     },
     {
@@ -264,19 +198,8 @@
       "scene": "plaza",
       "shot": "table",
       "look": "group",
-      "start": 126.718,
-      "end": 130.918,
-      "laugh": false
-    },
-    {
-      "id": "25-bruno-desempate",
-      "speaker": "bruno",
-      "text": "Esperá. ¿No hay desempate?",
-      "scene": "plaza",
-      "shot": "bruno",
-      "look": "mora",
-      "start": 131.218,
-      "end": 134.338,
+      "start": 93.888,
+      "end": 98.088,
       "laugh": false
     },
     {
@@ -286,8 +209,8 @@
       "scene": "plaza",
       "shot": "winner",
       "look": "vecina",
-      "start": 134.478,
-      "end": 137.094,
+      "start": 98.388,
+      "end": 101.004,
       "laugh": true
     },
     {
@@ -297,8 +220,8 @@
       "scene": "plaza",
       "shot": "vecina",
       "look": "bruno",
-      "start": 138.824,
-      "end": 143.84,
+      "start": 102.734,
+      "end": 107.75,
       "laugh": false
     },
     {
@@ -308,8 +231,8 @@
       "scene": "plaza",
       "shot": "bruno",
       "look": "valentina",
-      "start": 143.98,
-      "end": 146.86,
+      "start": 107.89,
+      "end": 110.77,
       "laugh": true
     },
     {
@@ -319,8 +242,8 @@
       "scene": "plaza",
       "shot": "valentina",
       "look": "bruno",
-      "start": 148.43,
-      "end": 151.286,
+      "start": 112.34,
+      "end": 115.196,
       "laugh": true
     },
     {
@@ -330,8 +253,8 @@
       "scene": "plaza",
       "shot": "ernesto",
       "look": "vecina",
-      "start": 152.916,
-      "end": 155.652,
+      "start": 116.826,
+      "end": 119.562,
       "laugh": false
     },
     {
@@ -341,20 +264,9 @@
       "scene": "plaza",
       "shot": "winner",
       "look": "vecina",
-      "start": 155.792,
-      "end": 160.736,
+      "start": 119.702,
+      "end": 124.646,
       "laugh": false
-    },
-    {
-      "id": "32-vecina-gracias",
-      "speaker": "vecina",
-      "text": "¡Gracias! Me voy con premio y con tarea para la próxima.",
-      "scene": "plaza",
-      "shot": "vecina",
-      "look": "mora",
-      "start": 160.876,
-      "end": 166.852,
-      "laugh": true
     },
     {
       "id": "35-tomas-se-junta-gente",
@@ -363,19 +275,8 @@
       "scene": "plaza",
       "shot": "crowd",
       "look": "group",
-      "start": 168.482,
-      "end": 171.026,
-      "laugh": false
-    },
-    {
-      "id": "36-valentina-publico",
-      "speaker": "valentina",
-      "text": "Bueno, ahora sí tenemos público.",
-      "scene": "plaza",
-      "shot": "valentina",
-      "look": "mora",
-      "start": 171.146,
-      "end": 174.458,
+      "start": 124.786,
+      "end": 127.33,
       "laugh": false
     },
     {
@@ -385,8 +286,8 @@
       "scene": "plaza",
       "shot": "bruno",
       "look": "valentina",
-      "start": 174.578,
-      "end": 177.674,
+      "start": 127.45,
+      "end": 130.546,
       "laugh": false
     },
     {
@@ -396,8 +297,8 @@
       "scene": "plaza",
       "shot": "ernesto",
       "look": "bruno",
-      "start": 177.794,
-      "end": 180.89,
+      "start": 130.666,
+      "end": 133.762,
       "laugh": true
     },
     {
@@ -407,8 +308,8 @@
       "scene": "plaza",
       "shot": "mora",
       "look": "group",
-      "start": 182.56,
-      "end": 188.992,
+      "start": 135.432,
+      "end": 141.864,
       "laugh": false
     },
     {
@@ -418,19 +319,8 @@
       "scene": "plaza",
       "shot": "martina",
       "look": "mora",
-      "start": 189.132,
-      "end": 192.612,
-      "laugh": false
-    },
-    {
-      "id": "41-mora-responde",
-      "speaker": "mora",
-      "text": "Dicen que quieren mostrarnos algo importante.",
-      "scene": "plaza",
-      "shot": "mora",
-      "look": "group",
-      "start": 192.732,
-      "end": 196.116,
+      "start": 142.004,
+      "end": 145.484,
       "laugh": false
     },
     {
@@ -440,8 +330,8 @@
       "scene": "plaza",
       "shot": "bruno",
       "look": "mora",
-      "start": 196.236,
-      "end": 198.108,
+      "start": 145.604,
+      "end": 147.476,
       "laugh": false
     },
     {
@@ -451,8 +341,8 @@
       "scene": "plaza",
       "shot": "valentina",
       "look": "bruno",
-      "start": 198.228,
-      "end": 200.508,
+      "start": 147.596,
+      "end": 149.876,
       "laugh": true
     },
     {
@@ -462,31 +352,9 @@
       "scene": "plaza",
       "shot": "ernesto",
       "look": "group",
-      "start": 202.138,
-      "end": 206.026,
+      "start": 151.506,
+      "end": 155.394,
       "laugh": true
-    },
-    {
-      "id": "45-vecina-hermana",
-      "speaker": "vecina",
-      "text": "¿Y la próxima vez puedo traer a mi hermana?",
-      "scene": "plaza",
-      "shot": "vecina",
-      "look": "mora",
-      "start": 207.676,
-      "end": 211.372,
-      "laugh": false
-    },
-    {
-      "id": "46-mora-cierre",
-      "speaker": "mora",
-      "text": "Claro. Esto recién empieza.",
-      "scene": "plaza",
-      "shot": "mora",
-      "look": "group",
-      "start": 211.492,
-      "end": 214.972,
-      "laugh": false
     },
     {
       "id": "47-bruno-protagonista",
@@ -495,8 +363,8 @@
       "scene": "plaza",
       "shot": "bruno",
       "look": "valentina",
-      "start": 215.122,
-      "end": 218.29,
+      "start": 157.044,
+      "end": 160.212,
       "laugh": false
     },
     {
@@ -506,8 +374,8 @@
       "scene": "plaza",
       "shot": "valentina",
       "look": "bruno",
-      "start": 218.41,
-      "end": 221.866,
+      "start": 160.332,
+      "end": 163.788,
       "laugh": true
     }
   ]
