@@ -160,3 +160,10 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - Bruno, Tomás y Ernesto usan un ancho de referencia de 0.96 para torso, pelvis y conjunto de piernas. Es una reducción leve y uniforme respecto de la versión anterior; no modificar hombros ni brazos.
 - Mora conserva su ancho de torso y falda; las piernas tienen una separación mínima entre sí, sin ensanchar la silueta general.
 - El sofá del loft tiene respaldo más bajo y apoyabrazos laterales más delgados. No debe volver a incorporarse la mesa ratona ni objetos sobre ella: el piso delante del sofá queda libre para evitar intersecciones con Valentina y Mora.
+
+
+### Plantilla corporal femenina — T2E5
+
+- Martina y Valentina deben reutilizar exactamente la geometría corporal base de Mora: torso de 0.88 × 1.30 × 0.56; bloque inferior/cadera de 0.88 × 0.38 × 0.60; piernas de 0.44 de ancho cada una, separadas con centros a ±0.24. Misma proporción y volumen en las tomas de pie y adaptación equivalente en las sentadas.
+- Solo cambian los materiales para conservar los colores y vestuario propios de Martina y Valentina. No cambiar las dimensiones para hacerlas más anchas.
+- Esta copia afecta torso, cintura/cadera y piernas. No modificar hombros, brazos, manos, cabezas, caras ni peinados. Mantener sus hombros descubiertos, sin mangas ni hombreras.
