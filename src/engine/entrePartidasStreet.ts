@@ -238,19 +238,20 @@ function makeFlowerBed(parent:THREE.Group,x:number,z:number) {
   }
 }
 function createPlazaCamera(plaza:THREE.Group) {
-  const rig=new THREE.Group();rig.name="tomas-tripod-camera";rig.position.set(5.25,-1.92,-1.45);plaza.add(rig);
+  const rig=new THREE.Group();rig.name="tomas-tripod-camera";rig.position.set(4.75,-1.92,-1.10);plaza.add(rig);
   const metal=mat("#30383d",.52,.35),body=mat("#20282c",.48,.32),rubber=mat("#111719",.7),glass=mat("#6fa8bc",.22,.4);
-  cyl(rig,.055,.075,1.55,metal,[0,1.18,0],10);
+  cyl(rig,.055,.075,1.95,metal,[0,1.48,0],10);
   for(const [x,z,rz,rx] of [[-.52,.38,-.27,.12],[.52,.38,.27,.12],[0,-.62,0,-.35]] as Array<[number,number,number,number]>){
-    const leg=cyl(rig,.035,.065,2.20,metal,[x*.54,.93,z*.50],9);leg.rotation.z=rz;leg.rotation.x=rx;
+    const leg=cyl(rig,.035,.065,2.55,metal,[x*.54,1.03,z*.50],9);leg.rotation.z=rz;leg.rotation.x=rx;
     cyl(rig,.055,.07,.12,rubber,[x,.02,z],8);
   }
-  box(rig,[.98,.60,.82],body,[0,2.52,0],false);
-  box(rig,[.40,.30,.05],glass,[0,2.63,.43],false);
-  const lens=cyl(rig,.30,.36,.58,metal,[0,2.52,-.60],18);lens.rotation.x=-Math.PI/2;
-  const lensGlass=cyl(rig,.25,.28,.08,glass,[0,2.52,-.93],18);lensGlass.rotation.x=-Math.PI/2;
-  cyl(rig,.39,.39,.08,rubber,[0,2.52,-.53],18).rotation.x=-Math.PI/2;
-  box(rig,[.12,.52,.12],metal,[.58,2.42,.08],false);
+  // Camera body and lens sit at eye height; the lens points over the game table.
+  box(rig,[.98,.60,.82],body,[0,2.95,0],false);
+  box(rig,[.40,.30,.05],glass,[0,3.06,.43],false);
+  cyl(rig,.30,.36,.58,metal,[0,2.95,-.60],18).rotation.x=-Math.PI/2;
+  cyl(rig,.25,.28,.08,glass,[0,2.95,-.93],18).rotation.x=-Math.PI/2;
+  cyl(rig,.39,.39,.08,rubber,[0,2.95,-.53],18).rotation.x=-Math.PI/2;
+  box(rig,[.12,.52,.12],metal,[.58,2.86,.08],false);
   return rig;
 }
 function makePlazaWorld(plaza:THREE.Group,logo:THREE.Texture) {
@@ -356,6 +357,10 @@ function animateActors(actors:Actor[],cue:StreetCue|undefined,time:number,walkin
     const amp=talking?.068:.018;
     actor.leftArm.rotation.z=-.045-Math.sin(time*1.55+phase)*amp;
     actor.rightArm.rotation.z=.045+Math.sin(time*1.55+phase+.6)*amp;
+    if(actor.name==="tomas"&&cue?.id==="13-tomas-camara"){
+      actor.leftArm.rotation.x=1.02;actor.rightArm.rotation.x=1.02;
+      actor.leftArm.rotation.z=-.20;actor.rightArm.rotation.z=.20;
+    }
     if(actor.leftLeg&&actor.rightLeg){
       actor.leftLeg.rotation.x=isWalking?Math.sin(time*7+phase)*.34:Math.sin(time*.8+phase)*.012;
       actor.rightLeg.rotation.x=isWalking?Math.sin(time*7+phase+Math.PI)*.34:Math.sin(time*.8+phase+Math.PI)*.012;
@@ -367,7 +372,7 @@ function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor,walk
   const positions:Record<string,[number,number]>=scene==="street"?{
     bruno:[-3.8,3.0],martina:[-2.1,3.15],tomas:[5.9,.45],valentina:[0.0,3.15],ernesto:[3.7,3.0],mora:[-5.5,3.05],
   }:{
-    bruno:[-1.15,-7.05],martina:[-4.55,-5.45],tomas:[6.25,.10],valentina:[-4.05,-8.5],ernesto:[4.1,-8.45],mora:[0,-9.65],
+    bruno:[-1.15,-7.05],martina:[-4.55,-5.45],tomas:[4.30,1.20],valentina:[-4.05,-8.5],ernesto:[4.1,-8.45],mora:[0,-9.65],
   };
   for(const actor of actors){
     const p=positions[actor.name]??[actor.x,actor.z],x=p[0]+(scene==="street"?walkOffset:0);
@@ -394,7 +399,7 @@ function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|unde
   }else if(shot==="plaza-group"||shot==="crowd"){
     camera.position.set(0,6.1,21);camera.lookAt(0,.15,-6.1);camera.fov=63;
   }else if(shot==="camera-setup"){
-    camera.position.set(-11,6.4,12.8);camera.lookAt(1.4,.35,-4.9);camera.fov=61;
+    camera.position.set(-6.0,6.1,12.0);camera.lookAt(3.8,.55,-4.9);camera.fov=59;
   }else if(shot==="table"){
     camera.position.set(0,5.2,12.0);camera.lookAt(0,.0,-6.2);camera.fov=60;
   }else{

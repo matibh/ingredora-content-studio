@@ -36,7 +36,7 @@ Apertura vertical de una avenida ancha, soleada y luminosa. El grupo camina por 
 **VALENTINA:** Todavía no empezamos y ya está festejando.  
 
 ### Escena 2 — Armando el puesto
-Corte a una plaza urbana amplia y soleada. En primer plano hay senderos, árboles de copas frondosas y ramas visibles, canteros con flores, faroles, bancos y una fuente. Al fondo del parque pasa otra calle; recién detrás de esa calle aparecen los edificios. El cartel de Ingredora está sostenido por dos postes. Bruno y la vecina se ubican juntos frente a la mesa; los demás forman un semicírculo cercano sin taparlos. Tomás está detrás de su cámara sobre trípode y los graba.
+Corte a una plaza urbana amplia y soleada. En primer plano hay senderos, árboles de copas frondosas y ramas visibles, canteros con flores, faroles, bancos y una fuente. Al fondo del parque pasa otra calle; recién detrás de esa calle aparecen los edificios. El cartel de Ingredora está sostenido por dos postes. Bruno y la vecina se ubican juntos frente a la mesa; los demás forman un semicírculo cercano sin taparlos. Tomás está directamente detrás de su cámara de video sobre trípode, a la altura de los ojos, con las manos en los controles y el lente apuntando a Bruno y la vecina, como el camarógrafo del estudio de Ingredora.
 
 **MORA:** Llegamos. La plaza está ideal. Pongamos la mesa cerca del camino.  
 **TOMÁS:** Estoy listo. Esta vez la cámara apunta a la gente, no al techo.  
