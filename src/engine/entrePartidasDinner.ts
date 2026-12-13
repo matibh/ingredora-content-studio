@@ -42,7 +42,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
   // Bruno's standing pose is a complete body; the seated silhouettes remain unchanged for the four diners.
   if(standing){
     if(name==="martina"&&(rooftopMartina||sleevelessTop)){
-      const torsoWidth=balancedProportions ? .98 : .96;
+      const torsoWidth=balancedProportions ? .88 : .96;
       box(root,[torsoWidth,1.12,.56],shirt,[0,2.05,-.04]);
       box(root,[.12,.31,.56],shirt,[-.24,2.62,-.04]);
       box(root,[.12,.31,.56],shirt,[.24,2.62,-.04]);
@@ -55,7 +55,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
         box(root,[legWidth*1.02,.18,.46],shoes,[side*legX,-.12,.14]);
       }
     }else if(name==="valentina"&&(busStopValentina||sleevelessTop)){
-      const torsoWidth=balancedProportions ? .98 : .96;
+      const torsoWidth=balancedProportions ? .88 : .96;
       // Valentina keeps her approved sleeveless outfit; lower-body width follows the same body-width rule.
       box(root,[torsoWidth,1.08,.54],shirt,[0,2.02,-.035]);
       box(root,[.12,.29,.54],shirt,[-.24,2.65,-.035]);
@@ -64,7 +64,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
       box(root,[torsoWidth,.36,.56],lowerGarment,[0,1.29,.025]);
       box(root,[torsoWidth,.065,.575],lowerGarment,[0,1.465,.025]);
     }else{
-      const torsoWidth=1.04;
+      const torsoWidth=balancedProportions ? .96 : 1.04;
       box(root,[torsoWidth,1.32,.58],shirt,[0,2.08,-.04]);
       box(root,[balancedProportions?torsoWidth:.98,.62,.60],pants,[0,1.17,.015]);
       if(!articulatedStanding){
@@ -80,7 +80,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     if(articulatedStanding){
       const makeStandingLeg=(side:number)=>{
         const leg=new THREE.Group();
-        const bodyWidth=(name==="martina"||name==="valentina")?.98:1.04;
+        const bodyWidth=(name==="martina"||name==="valentina") ? .88 : .96;
         leg.position.set(side*(balancedProportions?bodyWidth*.25:.25),.82,.025);
         root.add(leg);
         const legMaterial=name==="valentina"&&busStopValentina?skin:pants;
@@ -101,7 +101,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
   }else if(groundSeated){
     // Compact, unmistakably seated-on-the-ground silhouette for the camping circle.
     // The torso and head sit lower; the pelvis is deliberately wider and the legs rest near the floor.
-    const torsoWidth=name==="bruno"?1.04:1.00;
+    const torsoWidth=(name==="martina"||name==="valentina") ? .88 : .96;
     box(root,[torsoWidth,1.22,.60],shirt,[0,1.42,-.04]);
     if(name==="bruno")box(root,[.22,.14,.035],mat("#a95637"),[0,.98,.268],false);
     else if(name==="ernesto")box(root,[.05,.76,.035],mat("#d3c7a9"),[0,1.43,.285],false);
@@ -121,11 +121,11 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
     }
   }else{
     // Original seated silhouettes from Chapter 2.
-    if(name==="bruno"){box(root,[1.04,1.34,.58],shirt,[0,2.08,-.04]);box(root,[.22,.16,.035],mat("#a95637"),[0,1.42,.262],false);}
-    else if(name==="ernesto"){box(root,[1.08,1.28,.62],shirt,[0,2.05,-.04]);box(root,[.05,.80,.035],mat("#d3c7a9"),[0,2.10,.284],false);box(root,[.10,.38,.04],mat("#d3c7a9"),[0,1.80,.29],false);}
+    if(name==="bruno"){box(root,[.96,1.34,.58],shirt,[0,2.08,-.04]);box(root,[.22,.16,.035],mat("#a95637"),[0,1.42,.262],false);}
+    else if(name==="ernesto"){box(root,[.96,1.28,.62],shirt,[0,2.05,-.04]);box(root,[.05,.80,.035],mat("#d3c7a9"),[0,2.10,.284],false);box(root,[.10,.38,.04],mat("#d3c7a9"),[0,1.80,.29],false);}
     else{
       const femaleSleeveless=sleevelessTop&&(name==="martina"||name==="valentina");
-      box(root,[femaleSleeveless?.98:.98,1.28,.56],shirt,[0,2.05,-.04]);
+      box(root,[(name==="martina"||name==="valentina") ? .88 : .96,1.28,.56],shirt,[0,2.05,-.04]);
       if(femaleSleeveless){
         box(root,[.12,.26,.54],shirt,[-.245,2.62,-.04]);
         box(root,[.12,.26,.54],shirt,[.245,2.62,-.04]);
@@ -134,7 +134,7 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
       else if(name==="valentina")box(root,[.09,.64,.035],mat("#d6d7d0"),[0,2.10,.278],false);
       else{box(root,[.08,.92,.035],mat("#d9d3c4"),[0,2.08,.278],false);box(root,[.44,.10,.04],mat("#d9d3c4"),[0,2.48,.30],false);}
     }
-    const seatedBodyWidth=name==="ernesto"?1.08:name==="bruno"?1.04:.98;
+    const seatedBodyWidth=(name==="martina"||name==="valentina") ? .88 : .96;
     box(root,[balancedProportions?seatedBodyWidth:seatedBodyWidth*.98,.46,.60],pants,[0,1.32,.16]);
     const seatedLegWidth=seatedBodyWidth*(balancedProportions ? .5 : .47);
     for(const side of [-1,1]){
