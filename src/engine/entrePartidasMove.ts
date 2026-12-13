@@ -377,7 +377,7 @@ function buildLoftSet(): LoftSet {
   const names: DinnerSpeaker[] = ["bruno","martina","tomas","valentina","ernesto"];
   const spots: Array<[number,number]> = [[-4.2,2.8],[-2.1,2.8],[0,2.8],[2.1,2.8],[4.2,2.8]];
   names.forEach((name,index)=>{
-    const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,name==="martina"||name==="valentina",true);
+    const actor=createDiner(name,spots[index][0],spots[index][1],0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.82);
     const cap=creatorCap(logo);cap.position.set(0,.47,-.02);actor.head.add(cap);
     stage.add(actor.root);actors.push(actor);
@@ -388,7 +388,7 @@ function buildLoftSet(): LoftSet {
   const sofaActors: DinerRig[]=[];
   names.forEach((name,index)=>{
     const x=-4.0+index*2.0;
-    const actor=createDiner(name,x,-.92,0,false,false,false,false,false,false,name==="martina"||name==="valentina",true);
+    const actor=createDiner(name,x,-.92,0,false,false,false,false,false,false,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.76);actor.root.visible=false;stage.add(actor.root);sofaActors.push(actor);
   });
 
