@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "entre-partidas-street-1.0.0",
+  "id": "ingredora-entre-partidas-t2e07-sale-a-la-calle",
+  "title": "Entre Partidas — T2E7: Ingredora sale a la calle",
+  "chapterNumber": 7,
+  "chapterTitle": "Ingredora sale a la calle",
+  "outputFileName": "ingredora-entre-partidas-t2e07-sale-a-la-calle.mp4",
+  "createdAt": "2026-12-13T17:54:20Z",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "durationSeconds": 232.467,
+  "endCardStart": 222.766,
+  "seasonNumber": 2,
+  "dialogue": [
+    {
+      "id": "01-mora-salida",
+      "speaker": "mora",
+      "text": "Bueno, equipo. Hoy cambiamos el estudio por la calle.",
+      "scene": "street",
+      "shot": "mora",
+      "look": "group",
+      "start": 4.45,
+      "end": 9.394,
+      "laugh": false
+    },
+    {
+      "id": "02-bruno-fama",
+      "speaker": "bruno",
+      "text": "Me encanta. ¿La gente ya sabe que salimos?",
+      "scene": "street",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 9.534,
+      "end": 13.518,
+      "laugh": false
+    },
+    {
+      "id": "03-valentina-semaforo",
+      "speaker": "valentina",
+      "text": "Sí. Lo anunció el semáforo. Está en rojo hace rato.",
+      "scene": "street",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 13.638,
+      "end": 19.998,
+      "laugh": true
+    },
+    {
+      "id": "04-tomas-edificios",
+      "speaker": "tomas",
+      "text": "Miren esos edificios. Parece que la ciudad no termina nunca.",
+      "scene": "street",
+      "shot": "tomas",
+      "look": "mora",
+      "start": 21.628,
+      "end": 26.164,
+      "laugh": false
+    },
+    {
+      "id": "05-ernesto-caminar",
+      "speaker": "ernesto",
+      "text": "Y nosotros seguimos caminando. Espero que la fama tenga estacionamiento.",
+      "scene": "street",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 26.284,
+      "end": 32.188,
+      "laugh": true
+    },
+    {
+      "id": "06-martina-organiza",
+      "speaker": "martina",
+      "text": "Primero llegamos a la plaza. Después armamos todo y recién ahí grabamos.",
+      "scene": "street",
+      "shot": "martina",
+      "look": "mora",
+      "start": 33.798,
+      "end": 40.11,
+      "laugh": false
+    },
+    {
+      "id": "07-mora-desafio",
+      "speaker": "mora",
+      "text": "Vamos a invitar a la gente a descubrir los ingredientes de un producto. Mismo producto y mismas reglas para todos.",
+      "scene": "street",
+      "shot": "mora",
+      "look": "group",
+      "start": 40.23,
+      "end": 48.078,
+      "laugh": false
+    },
+    {
+      "id": "08-bruno-demostracion",
+      "speaker": "bruno",
+      "text": "Perfecto. Yo hago una demostración para que vean cómo se gana.",
+      "scene": "street",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 48.238,
+      "end": 52.966,
+      "laugh": false
+    },
+    {
+      "id": "09-valentina-festeja",
+      "speaker": "valentina",
+      "text": "Todavía no empezamos y ya está festejando.",
+      "scene": "street",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 53.086,
+      "end": 56.614,
+      "laugh": true
+    },
+    {
+      "id": "10-ernesto-estacionamiento",
+      "speaker": "ernesto",
+      "text": "Mientras no nos pida autógrafos.",
+      "scene": "street",
+      "shot": "ernesto",
+      "look": "tomas",
+      "start": 58.244,
+      "end": 61.292,
+      "laugh": true
+    },
+    {
+      "id": "11-mora-llegada",
+      "speaker": "mora",
+      "text": "Llegamos. La plaza está ideal. Pongamos la mesa cerca del camino.",
+      "scene": "plaza",
+      "shot": "plaza-wide",
+      "look": "group",
+      "start": 62.922,
+      "end": 69.498,
+      "laugh": false
+    },
+    {
+      "id": "12-martina-mesa",
+      "speaker": "martina",
+      "text": "La cámara de frente, los papeles acá y dejamos libre la entrada.",
+      "scene": "plaza",
+      "shot": "martina",
+      "look": "mora",
+      "start": 69.638,
+      "end": 74.63,
+      "laugh": false
+    },
+    {
+      "id": "13-tomas-camara",
+      "speaker": "tomas",
+      "text": "Estoy listo. Esta vez la cámara apunta a la gente, no al techo.",
+      "scene": "plaza",
+      "shot": "tomas",
+      "look": "mora",
+      "start": 74.75,
+      "end": 79.694,
+      "laugh": true
+    },
+    {
+      "id": "14-bruno-convoca",
+      "speaker": "bruno",
+      "text": "¡Buenas! ¿Quién se anima a descubrir los ingredientes?",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "group",
+      "start": 81.324,
+      "end": 85.74,
+      "laugh": false
+    },
+    {
+      "id": "15-ernesto-ahuyenta",
+      "speaker": "ernesto",
+      "text": "Con esa voz, yo también seguiría de largo.",
+      "scene": "plaza",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 86.29,
+      "end": 89.986,
+      "laugh": true
+    },
+    {
+      "id": "16-valentina-invita",
+      "speaker": "valentina",
+      "text": "Hola, ¿querés probar? Es un desafío cortito y jugamos todos con el mismo producto.",
+      "scene": "plaza",
+      "shot": "valentina",
+      "look": "vecina",
+      "start": 91.616,
+      "end": 98.288,
+      "laugh": false
+    },
+    {
+      "id": "17-vecina-pregunta",
+      "speaker": "vecina",
+      "text": "¿Y qué hay que hacer?",
+      "scene": "plaza",
+      "shot": "vecina",
+      "look": "mora",
+      "start": 98.408,
+      "end": 100.568,
+      "laugh": false
+    },
+    {
+      "id": "18-mora-explica",
+      "speaker": "mora",
+      "text": "Anotás los ingredientes que creés que tiene. Después damos vuelta el paquete y comparamos.",
+      "scene": "plaza",
+      "shot": "mora",
+      "look": "vecina",
+      "start": 100.688,
+      "end": 107.336,
+      "laugh": false
+    },
+    {
+      "id": "19-vecina-acepta",
+      "speaker": "vecina",
+      "text": "Ah, eso sí. Déjenme los anteojos bien puestos y empezamos.",
+      "scene": "plaza",
+      "shot": "vecina",
+      "look": "bruno",
+      "start": 107.476,
+      "end": 113.98,
+      "laugh": false
+    },
+    {
+      "id": "20-bruno-seguro",
+      "speaker": "bruno",
+      "text": "Yo voy con todo. Esto lo tengo ganado.",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "vecina",
+      "start": 114.1,
+      "end": 117.82,
+      "laugh": false
+    },
+    {
+      "id": "21-martina-consigna",
+      "speaker": "martina",
+      "text": "Leé bien la consigna antes de arrancar.",
+      "scene": "plaza",
+      "shot": "martina",
+      "look": "bruno",
+      "start": 117.94,
+      "end": 121.396,
+      "laugh": false
+    },
+    {
+      "id": "22-bruno-termina",
+      "speaker": "bruno",
+      "text": "¡Listo! Terminé.",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 121.516,
+      "end": 124.204,
+      "laugh": false
+    },
+    {
+      "id": "23-vecina-termina",
+      "speaker": "vecina",
+      "text": "Yo también.",
+      "scene": "plaza",
+      "shot": "vecina",
+      "look": "mora",
+      "start": 124.654,
+      "end": 126.598,
+      "laugh": false
+    },
+    {
+      "id": "24-mora-revisa",
+      "speaker": "mora",
+      "text": "Vamos a revisar la etiqueta... y ya tenemos resultado.",
+      "scene": "plaza",
+      "shot": "table",
+      "look": "group",
+      "start": 126.718,
+      "end": 130.918,
+      "laugh": false
+    },
+    {
+      "id": "25-bruno-desempate",
+      "speaker": "bruno",
+      "text": "Esperá. ¿No hay desempate?",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 131.218,
+      "end": 134.338,
+      "laugh": false
+    },
+    {
+      "id": "26-mora-ganadora",
+      "speaker": "mora",
+      "text": "La ganadora es... ¡ella!",
+      "scene": "plaza",
+      "shot": "winner",
+      "look": "vecina",
+      "start": 134.478,
+      "end": 137.094,
+      "laugh": true
+    },
+    {
+      "id": "27-vecina-lee",
+      "speaker": "vecina",
+      "text": "¿Viste, querido? Primero hay que leer.",
+      "scene": "plaza",
+      "shot": "vecina",
+      "look": "bruno",
+      "start": 138.824,
+      "end": 143.84,
+      "laugh": false
+    },
+    {
+      "id": "28-bruno-excusa",
+      "speaker": "bruno",
+      "text": "Yo estaba evaluando el nivel de dificultad.",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 143.98,
+      "end": 146.86,
+      "laugh": true
+    },
+    {
+      "id": "29-valentina-respuesta",
+      "speaker": "valentina",
+      "text": "Y la dificultad te evaluó a vos.",
+      "scene": "plaza",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 148.43,
+      "end": 151.286,
+      "laugh": true
+    },
+    {
+      "id": "30-ernesto-experiencia",
+      "speaker": "ernesto",
+      "text": "Una victoria de la experiencia.",
+      "scene": "plaza",
+      "shot": "ernesto",
+      "look": "vecina",
+      "start": 152.916,
+      "end": 155.652,
+      "laugh": false
+    },
+    {
+      "id": "31-mora-entrega-gorra",
+      "speaker": "mora",
+      "text": "Felicitaciones. Esta gorra de Ingredora es para vos.",
+      "scene": "plaza",
+      "shot": "winner",
+      "look": "vecina",
+      "start": 155.792,
+      "end": 160.736,
+      "laugh": false
+    },
+    {
+      "id": "32-vecina-gracias",
+      "speaker": "vecina",
+      "text": "¡Gracias! Me voy con premio y con tarea para la próxima.",
+      "scene": "plaza",
+      "shot": "vecina",
+      "look": "mora",
+      "start": 160.876,
+      "end": 166.852,
+      "laugh": true
+    },
+    {
+      "id": "35-tomas-se-junta-gente",
+      "speaker": "tomas",
+      "text": "Che, se está juntando más gente.",
+      "scene": "plaza",
+      "shot": "crowd",
+      "look": "group",
+      "start": 168.482,
+      "end": 171.026,
+      "laugh": false
+    },
+    {
+      "id": "36-valentina-publico",
+      "speaker": "valentina",
+      "text": "Bueno, ahora sí tenemos público.",
+      "scene": "plaza",
+      "shot": "valentina",
+      "look": "mora",
+      "start": 171.146,
+      "end": 174.458,
+      "laugh": false
+    },
+    {
+      "id": "37-bruno-convocatoria",
+      "speaker": "bruno",
+      "text": "Yo sabía que mi convocatoria iba a funcionar.",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 174.578,
+      "end": 177.674,
+      "laugh": false
+    },
+    {
+      "id": "38-ernesto-corrige",
+      "speaker": "ernesto",
+      "text": "La convocatoria la hizo Valentina.",
+      "scene": "plaza",
+      "shot": "ernesto",
+      "look": "bruno",
+      "start": 177.794,
+      "end": 180.89,
+      "laugh": true
+    },
+    {
+      "id": "39-mora-mensaje",
+      "speaker": "mora",
+      "text": "Me acaba de llegar un mensaje de la oficina. Quieren que vayamos mañana todos juntos.",
+      "scene": "plaza",
+      "shot": "mora",
+      "look": "group",
+      "start": 182.56,
+      "end": 188.992,
+      "laugh": false
+    },
+    {
+      "id": "40-martina-pregunta",
+      "speaker": "martina",
+      "text": "¿A la oficina? ¿Qué pasó?",
+      "scene": "plaza",
+      "shot": "martina",
+      "look": "mora",
+      "start": 189.132,
+      "end": 192.612,
+      "laugh": false
+    },
+    {
+      "id": "41-mora-responde",
+      "speaker": "mora",
+      "text": "Dicen que quieren mostrarnos algo importante.",
+      "scene": "plaza",
+      "shot": "mora",
+      "look": "group",
+      "start": 192.732,
+      "end": 196.116,
+      "laugh": false
+    },
+    {
+      "id": "42-bruno-grande",
+      "speaker": "bruno",
+      "text": "¿Algo grande?",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "mora",
+      "start": 196.236,
+      "end": 198.108,
+      "laugh": false
+    },
+    {
+      "id": "43-valentina-gorra",
+      "speaker": "valentina",
+      "text": "Que no sea otra gorra.",
+      "scene": "plaza",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 198.228,
+      "end": 200.508,
+      "laugh": true
+    },
+    {
+      "id": "44-ernesto-cafe",
+      "speaker": "ernesto",
+      "text": "Mientras haya café, que nos muestren lo que quieran.",
+      "scene": "plaza",
+      "shot": "ernesto",
+      "look": "group",
+      "start": 202.138,
+      "end": 206.026,
+      "laugh": true
+    },
+    {
+      "id": "45-vecina-hermana",
+      "speaker": "vecina",
+      "text": "¿Y la próxima vez puedo traer a mi hermana?",
+      "scene": "plaza",
+      "shot": "vecina",
+      "look": "mora",
+      "start": 207.676,
+      "end": 211.372,
+      "laugh": false
+    },
+    {
+      "id": "46-mora-cierre",
+      "speaker": "mora",
+      "text": "Claro. Esto recién empieza.",
+      "scene": "plaza",
+      "shot": "mora",
+      "look": "group",
+      "start": 211.492,
+      "end": 214.972,
+      "laugh": false
+    },
+    {
+      "id": "47-bruno-protagonista",
+      "speaker": "bruno",
+      "text": "Entonces mañana también soy protagonista.",
+      "scene": "plaza",
+      "shot": "bruno",
+      "look": "valentina",
+      "start": 215.122,
+      "end": 218.29,
+      "laugh": false
+    },
+    {
+      "id": "48-valentina-remate",
+      "speaker": "valentina",
+      "text": "Mañana vemos si primero leés el mensaje.",
+      "scene": "plaza",
+      "shot": "valentina",
+      "look": "bruno",
+      "start": 218.41,
+      "end": 221.866,
+      "laugh": true
+    }
+  ],
+  "voiceoverUrl": "studio/audio/entre-partidas/street-07/voice-track.mp3",
+  "wordTimingsUrl": "studio/audio/entre-partidas/street-07/word-timings.json",
+  "voiceStems": {
+    "bruno": "studio/audio/entre-partidas/street-07/stems/bruno.mp3",
+    "martina": "studio/audio/entre-partidas/street-07/stems/martina.mp3",
+    "tomas": "studio/audio/entre-partidas/street-07/stems/tomas.mp3",
+    "valentina": "studio/audio/entre-partidas/street-07/stems/valentina.mp3",
+    "ernesto": "studio/audio/entre-partidas/street-07/stems/ernesto.mp3",
+    "mora": "studio/audio/entre-partidas/street-07/stems/mora.mp3",
+    "vecina": "studio/audio/entre-partidas/street-07/stems/vecina.mp3"
+  },
+  "voiceCast": {
+    "bruno": {
+      "voice": "es-AR-TomasNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz",
+      "volume": "+7%"
+    },
+    "martina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "tomas": {
+      "voice": "es-UY-MateoNeural",
+      "rate": "+9%",
+      "pitch": "+7Hz",
+      "volume": "+5%"
+    },
+    "valentina": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "-5%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "ernesto": {
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-12%",
+      "pitch": "-6Hz",
+      "volume": "+6%"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz",
+      "volume": "+5%"
+    },
+    "vecina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-12%",
+      "pitch": "-8Hz",
+      "volume": "+5%"
+    }
+  },
+  "productionNotes": {
+    "set": "Bright daytime city avenue with tall varied buildings, visible traffic, sidewalks and a busy urban plaza with trees, benches, paths, a fountain and a gradually growing crowd",
+    "story": "Mora takes the six creators outside for a street challenge. Everyone receives the same generic product and rules; the activity is a one-off filmed street challenge, not a new Ingredora app mode. A local participant beats Bruno, then the office invites the group to visit the next day.",
+    "visual": "Saturated sunny colors, cinematic depth, distinct city and plaza stages, readable blocky cast, hard cuts between speakers and safe subtitle area",
+    "render": "Native MP4; vertical 9:16; 720x1280 at 30fps; no WebM intermediate",
+    "budget": "USD 0; free Edge TTS and open-source tooling"
+  }
+}
