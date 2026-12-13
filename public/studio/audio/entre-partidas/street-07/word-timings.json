@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 177.1,
-  "endCardStart": 167.4,
+  "durationSeconds": 168.7,
+  "endCardStart": 159.006,
   "dialogue": [
     {
       "id": "01-mora-salida",
@@ -354,28 +354,6 @@
       "look": "bruno",
       "start": 153.666,
       "end": 158.106,
-      "laugh": true
-    },
-    {
-      "id": "47-bruno-protagonista",
-      "speaker": "bruno",
-      "text": "Entonces mañana también soy protagonista.",
-      "scene": "plaza",
-      "shot": "bruno",
-      "look": "valentina",
-      "start": 159.756,
-      "end": 162.924,
-      "laugh": false
-    },
-    {
-      "id": "48-valentina-remate",
-      "speaker": "valentina",
-      "text": "Mañana vemos si primero leés el mensaje.",
-      "scene": "plaza",
-      "shot": "valentina",
-      "look": "bruno",
-      "start": 163.044,
-      "end": 166.5,
       "laugh": true
     }
   ]

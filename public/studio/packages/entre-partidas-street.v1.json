@@ -6,12 +6,12 @@
   "chapterNumber": 7,
   "chapterTitle": "Ingredora sale a la calle",
   "outputFileName": "ingredora-entre-partidas-t2e07-sale-a-la-calle.mp4",
-  "createdAt": "2026-12-13T18:38:28Z",
+  "createdAt": "2026-12-13T18:42:01Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 177.1,
-  "endCardStart": 167.4,
+  "durationSeconds": 168.7,
+  "endCardStart": 159.006,
   "seasonNumber": 2,
   "dialogue": [
     {
@@ -364,28 +364,6 @@
       "look": "bruno",
       "start": 153.666,
       "end": 158.106,
-      "laugh": true
-    },
-    {
-      "id": "47-bruno-protagonista",
-      "speaker": "bruno",
-      "text": "Entonces mañana también soy protagonista.",
-      "scene": "plaza",
-      "shot": "bruno",
-      "look": "valentina",
-      "start": 159.756,
-      "end": 162.924,
-      "laugh": false
-    },
-    {
-      "id": "48-valentina-remate",
-      "speaker": "valentina",
-      "text": "Mañana vemos si primero leés el mensaje.",
-      "scene": "plaza",
-      "shot": "valentina",
-      "look": "bruno",
-      "start": 163.044,
-      "end": 166.5,
       "laugh": true
     }
   ],
