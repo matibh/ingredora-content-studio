@@ -160,3 +160,15 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - Bruno, Tomás y Ernesto usan un ancho de referencia de 0.96 para torso, pelvis y conjunto de piernas. Es una reducción leve y uniforme respecto de la versión anterior; no modificar hombros ni brazos.
 - Mora conserva su ancho de torso y falda; las piernas tienen una separación mínima entre sí, sin ensanchar la silueta general.
 - El sofá del loft tiene respaldo más bajo y apoyabrazos laterales más delgados. No debe volver a incorporarse la mesa ratona ni objetos sobre ella: el piso delante del sofá queda libre para evitar intersecciones con Valentina y Mora.
+
+## 9. Capítulo 7 — «Ingredora sale a la calle»
+
+**Estado:** episodio producido en una rama de trabajo; pendiente de revisión humana final.
+
+- Mora lleva al equipo desde el loft a una avenida urbana soleada, con edificios de distintas alturas, autos y un colectivo en movimiento; después el grupo instala una dinámica especial en una plaza pública rodeada de edificios, árboles, bancos, senderos y una fuente.
+- La actividad con el público es un desafío puntual filmado para el episodio. No se representa como un nuevo modo de la app ni como una partida oficial de Ingredora. Todos usan el mismo producto y las mismas reglas; el paquete aparece genérico y no se inventan ingredientes, puntajes ni porcentajes en pantalla.
+- Una participante adulta supera a Bruno y recibe una gorra de Ingredora. El público crece mientras avanza la grabación.
+- Mora recibe una invitación de la oficina para que el equipo vaya al día siguiente. Es el puente narrativo al T2E08 y no adelanta todavía el anuncio del Creator Championship.
+- Se reutilizan los seis personajes, voces y diseños de temporada 2; la participante es un personaje episódico.
+- El guion y storyboard completos están en [EP-T2E07 — Ingredora sale a la calle](./episodes/14-sale-a-la-calle.md).
+
