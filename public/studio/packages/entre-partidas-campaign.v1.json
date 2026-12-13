@@ -6,12 +6,12 @@
   "chapterNumber": 6,
   "chapterTitle": "La campaña perfecta",
   "outputFileName": "ingredora-entre-partidas-t2e06-la-campana.mp4",
-  "createdAt": "2026-12-13T11:30:57Z",
+  "createdAt": "2026-12-13T12:23:43Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 157.633,
-  "endCardStart": 148.174,
+  "durationSeconds": 157.467,
+  "endCardStart": 148.006,
   "seasonNumber": 2,
   "dialogue": [
     {
@@ -145,23 +145,23 @@
       "laugh": false
     },
     {
-      "id": "14-martina-producto",
+      "id": "14-martina-gente",
       "speaker": "martina",
-      "text": "¡No le grites al producto!",
+      "text": "¡No le grites a la gente!",
       "shot": "martina",
       "look": "bruno",
       "start": 62.006,
-      "end": 64.526,
+      "end": 64.478,
       "laugh": false
     },
     {
-      "id": "15-ernesto-defensa",
+      "id": "15-ernesto-defensa-gente",
       "speaker": "ernesto",
-      "text": "Además, el paquete no puede defenderse.",
+      "text": "Además, la gente no puede defenderse.",
       "shot": "ernesto",
       "look": "martina",
-      "start": 64.646,
-      "end": 68.39,
+      "start": 64.598,
+      "end": 68.222,
       "laugh": true
     },
     {
@@ -170,8 +170,8 @@
       "text": "Segunda toma. Más natural, menos teatro.",
       "shot": "valentina",
       "look": "bruno",
-      "start": 70.09,
-      "end": 74.842,
+      "start": 69.922,
+      "end": 74.674,
       "laugh": false
     },
     {
@@ -180,8 +180,8 @@
       "text": "¿Creés que sabés qué estás comiendo? Demostralo en Ingredora.",
       "shot": "bruno",
       "look": "studio",
-      "start": 74.962,
-      "end": 79.546,
+      "start": 74.794,
+      "end": 79.378,
       "laugh": false
     },
     {
@@ -190,8 +190,8 @@
       "text": "¡Corte! Estaba filmando el techo.",
       "shot": "tomas",
       "look": "group",
-      "start": 79.666,
-      "end": 82.882,
+      "start": 79.498,
+      "end": 82.714,
       "laugh": false
     },
     {
@@ -200,8 +200,8 @@
       "text": "Tomás, la cámara apunta al techo.",
       "shot": "mora",
       "look": "tomas",
-      "start": 83.002,
-      "end": 86.194,
+      "start": 82.834,
+      "end": 86.026,
       "laugh": false
     },
     {
@@ -210,8 +210,8 @@
       "text": "Bueno, quedó un plano arquitectónico espectacular.",
       "shot": "tomas",
       "look": "mora",
-      "start": 86.294,
-      "end": 89.75,
+      "start": 86.126,
+      "end": 89.582,
       "laugh": true
     },
     {
@@ -220,8 +220,8 @@
       "text": "Última toma. Bruno presenta, Valentina muestra el producto y Martina cierra.",
       "shot": "studio",
       "look": "group",
-      "start": 91.45,
-      "end": 97.786,
+      "start": 91.282,
+      "end": 97.618,
       "laugh": false
     },
     {
@@ -230,8 +230,8 @@
       "text": "¿Creés que sabés qué estás comiendo? Demostralo en Ingredora.",
       "shot": "bruno",
       "look": "valentina",
-      "start": 97.906,
-      "end": 102.49,
+      "start": 97.738,
+      "end": 102.322,
       "laugh": false
     },
     {
@@ -240,8 +240,8 @@
       "text": "Agarrá el producto, descubrí sus ingredientes y comprobá cuántos conocías.",
       "shot": "valentina",
       "look": "studio",
-      "start": 102.61,
-      "end": 108.058,
+      "start": 102.442,
+      "end": 107.89,
       "laugh": false
     },
     {
@@ -250,8 +250,8 @@
       "text": "Jugá en Ingredora. Cada partida empieza con una pregunta.",
       "shot": "martina",
       "look": "group",
-      "start": 108.178,
-      "end": 113.578,
+      "start": 108.01,
+      "end": 113.41,
       "laugh": false
     },
     {
@@ -260,8 +260,8 @@
       "text": "¡Esa es! Quedó perfecta.",
       "shot": "mora",
       "look": "bruno",
-      "start": 113.698,
-      "end": 117.154,
+      "start": 113.53,
+      "end": 116.986,
       "laugh": true
     },
     {
@@ -270,8 +270,8 @@
       "text": "¿Cómo salí?",
       "shot": "bruno",
       "look": "tomas",
-      "start": 118.874,
-      "end": 120.746,
+      "start": 118.706,
+      "end": 120.578,
       "laugh": false
     },
     {
@@ -280,8 +280,8 @@
       "text": "Tengo el video. En realidad, Ernesto aparece más que vos.",
       "shot": "tomas",
       "look": "bruno",
-      "start": 120.846,
-      "end": 125.286,
+      "start": 120.678,
+      "end": 125.118,
       "laugh": false
     },
     {
@@ -290,8 +290,8 @@
       "text": "Es que yo pasé por delante de la cámara. Muy natural.",
       "shot": "ernesto",
       "look": "mora",
-      "start": 125.406,
-      "end": 130.446,
+      "start": 125.238,
+      "end": 130.278,
       "laugh": false
     },
     {
@@ -300,8 +300,8 @@
       "text": "¿Y ese es el que vamos a publicar?",
       "shot": "bruno",
       "look": "mora",
-      "start": 130.546,
-      "end": 133.162,
+      "start": 130.378,
+      "end": 132.994,
       "laugh": false
     },
     {
@@ -310,8 +310,8 @@
       "text": "No. Pero guárdenlo. Es nuestro primer detrás de escena.",
       "shot": "mora",
       "look": "group",
-      "start": 133.282,
-      "end": 138.922,
+      "start": 133.114,
+      "end": 138.754,
       "laugh": false
     },
     {
@@ -320,8 +320,8 @@
       "text": "La campaña salió bien. El equipo, más o menos.",
       "shot": "valentina",
       "look": "bruno",
-      "start": 139.042,
-      "end": 144.13,
+      "start": 138.874,
+      "end": 143.962,
       "laugh": false
     },
     {
@@ -330,8 +330,8 @@
       "text": "Bueno, ¿y ahora podemos comer?",
       "shot": "ernesto",
       "look": "group",
-      "start": 144.25,
-      "end": 147.274,
+      "start": 144.082,
+      "end": 147.106,
       "laugh": true
     }
   ],
@@ -384,7 +384,7 @@
     }
   },
   "productionNotes": {
-    "set": "The same oversized brutalist shared loft, staged as a campaign studio with a concrete roof, glass recording room, camera, softboxes, microphone and a product display",
+    "set": "The same oversized brutalist shared loft, staged as a campaign studio with a concrete roof, glass recording room, a side-positioned camera and practical ceiling lights; no product prop on the table",
     "story": "The five protagonists move in together. Ingredora supplies merchandise and studio decoration/equipment; the previous apartment remains preserved as a separate recurring location",
     "visual": "Saturated warm accents against raw concrete, wide uncluttered spatial composition, high ceilings and abundant negative space",
     "render": "Native MP4; vertical 9:16; 720x1280 at 30fps; no WebM intermediate",
