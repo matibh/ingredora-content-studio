@@ -278,7 +278,7 @@ function buildLoftSet(): LoftSet {
   box(stage, [.055, 2.38, .075], charcoal, [-10.0, 4.2, -10.035], false);
 
   // This episode stays visually focused on the recording studio. Keep the living-room
-  // foreground clear so the sofa and its colorful cushions cannot intrude into camera shots.
+  // foreground entirely clear: no sofa, rug, cushions or colorful furniture in booth shots.
   // The coffee table and tabletop props are intentionally removed to keep a clear floor in front of the sofa.
   // Tall plants, a low sculptural sideboard and one large wall artwork.
   for (const [x,z] of [[-7.1,-2.0],[7.35,-5.4],[13.4,3.6]] as Array<[number,number]>) {
