@@ -10,7 +10,7 @@
       "speaker": "mora",
       "text": "Bueno, llegamos. Esta es la oficina de Ingredora.",
       "zone": "exterior",
-      "shot": "exterior-wide",
+      "shot": "exterior-group",
       "look": "group",
       "start": 4.45,
       "end": 9.274,
