@@ -9,9 +9,9 @@
 
 ## Premisa
 
-Mora lleva al grupo a conocer las oficinas de Ingredora. Allí les presenta al creador de la plataforma, que los recibe personalmente y les cuenta que está preparando un proyecto nuevo: el **Creator Championship**. La presentación termina con la revelación del cartel oficial y una invitación para que el grupo forme parte de la primera edición.
+Mora lleva al grupo a conocer las oficinas de Ingredora. Allí les presenta al creador de la plataforma, que los recibe personalmente y les cuenta que está preparando un proyecto nuevo: el **Creator Championship**. La presentación termina con la revelación del cartel oficial y una invitación concreta: los cinco creadores competirán juntos como un equipo de Ingredora contra otros equipos de creadores.
 
-Este capítulo abre una nueva historia de temporada: el campeonato será el eje de los próximos episodios. No se explican todavía todas las reglas, participantes ni pruebas; el objetivo es presentar el proyecto y dejar al grupo —y a la audiencia— con ganas de conocer cómo será.
+Este capítulo abre una nueva historia de temporada: el campeonato será el eje de los próximos episodios. Los cinco aceptan participar, pero todavía no conocen el reglamento completo, los rivales ni las pruebas. El objetivo es presentar el proyecto, confirmar que competirán como equipo y dejar planteado el camino de preparación.
 
 ## Cameo del creador de Ingredora
 
@@ -31,7 +31,7 @@ Este capítulo abre una nueva historia de temporada: el campeonato será el eje 
 - Encender/revelar el cartel en el momento en que el cameo pronuncia el nombre del campeonato.
 - Mantener el texto despejado: sin frases pequeñas, logos falsos ni información ilegible alrededor.
 
-## Guion dialogado — primera versión
+## Guion dialogado — versión revisada
 
 ### Escena 1 — Llegamos a Ingredora
 
@@ -83,9 +83,21 @@ Al decirlo, la pantalla se enciende y aparece el gran cartel **CREATOR CHAMPIONS
 
 **TOMÁS:** ¿Y qué tipo de desafíos va a haber?
 
-**CAMEO:** Desafíos de Ingredora. La idea es que distintos equipos de creadores compitan y que la comunidad pueda seguir todo.
+**CAMEO:** Distintos equipos de creadores van a competir en desafíos de Ingredora. Y quiero que ustedes sean uno de esos equipos.
 
-**MARTINA:** ¿Ya están definidas las reglas?
+**MARTINA:** ¿Los cinco juntos?
+
+**CAMEO:** Los cinco. Van a representar a Ingredora como equipo.
+
+**BRUNO:** Perfecto. Entonces soy el capitán.
+
+**VALENTINA:** Todavía no empezamos y ya se nombró solo.
+
+**TOMÁS:** Podemos elegir al capitán con una prueba.
+
+**MARTINA:** Primero habría que conocer las reglas.
+
+**ERNESTO:** Y el horario. Tengo que organizarme.
 
 **CAMEO:** Estamos terminando de preparar el formato. Hoy quería que fueran los primeros en conocer el proyecto.
 
@@ -93,21 +105,29 @@ Al decirlo, la pantalla se enciende y aparece el gran cartel **CREATOR CHAMPIONS
 
 El cameo se coloca junto al cartel y mira al grupo.
 
-**CAMEO:** Y también quería invitarlos a formar parte de la primera edición.
+**CAMEO:** Entonces, ¿cuento con ustedes para competir en la primera edición?
 
-**BRUNO:** ¡Estamos adentro!
+**BRUNO:** ¡Obvio! Vamos a ganar.
 
-**MARTINA:** Todavía no escuchamos todas las condiciones.
+**MARTINA:** Primero queremos leer el reglamento completo.
 
-**VALENTINA:** Bruno ya está compitiendo y ni sabe contra quién.
+**VALENTINA:** Y elegir al capitán entre todos.
 
-**ERNESTO:** Por lo menos esta vez sabemos dónde queda el lugar.
+**BRUNO:** Bueno, tampoco hace falta complicarlo.
 
-Risa breve. El cameo les confirma que les enviará la información y los detalles del campeonato.
+**TOMÁS:** Yo puedo hacer una tabla con las fortalezas de cada uno.
+
+**ERNESTO:** ¿Y habrá catering?
+
+El grupo lo mira. Pausa breve.
+
+**CAMEO:** Les vamos a pasar toda la información. La próxima vez que nos veamos van a conocer a los otros equipos.
 
 **MORA:** Bueno, parece que se viene algo grande.
 
-**TOMÁS:** ¿Podemos volver a ver el cartel?
+**BRUNO:** Vayan preparando el trofeo.
+
+**VALENTINA:** ¡Ni siquiera sabemos si hay trofeo!
 
 Corte al cartel completo, luminoso y perfectamente legible: **CREATOR CHAMPIONSHIP**. El grupo queda reunido delante de la pantalla, entusiasmado. Risa grupal y outro original.
 
@@ -138,7 +158,7 @@ Corte al cartel completo, luminoso y perfectamente legible: **CREATOR CHAMPIONSH
 
 ## Continuidad hacia T2E9
 
-El Creator Championship queda presentado, pero no se muestran todavía el reglamento completo, los equipos rivales ni el calendario. El capítulo siguiente puede desarrollar la inscripción, la preparación del equipo o la primera prueba, sin contradecir lo anunciado aquí.
+El equipo de Ingredora queda confirmado: Bruno, Martina, Tomás, Valentina y Ernesto competirán juntos contra otros equipos de creadores. Todavía no se muestran el reglamento completo, los rivales ni las pruebas. T2E9 puede desarrollar la preparación del equipo y el primer encuentro con sus competidores.
 
 ## Control de calidad
 
