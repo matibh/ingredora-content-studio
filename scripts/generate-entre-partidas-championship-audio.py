@@ -145,7 +145,7 @@ async def main():
       "productionNotes":{
         "office":"New, sunlit Ingredora office exterior, reception and glass-walled presentation room; separate from the shared brutalist loft.",
         "cameo":"Special 3D low-poly male cameo with black hair beneath a green INGREDORA cap, blocky beard with painted sideburns, joined hips and legs, and blue button-up shirt; walks into the lobby before greeting the group.",
-        "championship":"Large two-line LED reveal: CREATOR / CHAMPIONSHIP. Ingredora organizes the competition; the five creators compete under their own Entre Partidas team identity.",
+        "championship":"Large, readable LED reveal: INGREDORA CREATORS / CHAMPIONSHIP. Competing teams are groups of Ingredora content creators; each team invents its own name. The five choose Entre Partidas themselves.",
         "format":"Vertical 9:16 native MP4, 720x1280, 30fps.",
         "budget":"USD 0; free Edge TTS and open-source tooling."
       }
