@@ -57,7 +57,7 @@ RAW=[
 ("40-martina-pregunta","martina","¿A la oficina? ¿Qué pasó?","plaza","martina","mora",.12,False),
 ("42-bruno-grande","bruno","¿Y si me ofrecen conducir el próximo desafío?","plaza","bruno","valentina",.12,False),
 ("43-valentina-gorra","valentina","Primero te tienen que ofrecer leer el guion.","plaza","valentina","bruno",.18,True),
-("44-ernesto-cafe","ernesto","Y que no sea en voz alta. Tenemos horario.","plaza","ernesto","bruno",.20,True),
+("44-ernesto-cafe","ernesto","¿Habrá catering?","plaza","ernesto","bruno",.20,True),
 ]
 
 def run(cmd):
