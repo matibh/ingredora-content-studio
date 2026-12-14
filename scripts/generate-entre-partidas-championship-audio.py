@@ -26,7 +26,7 @@ CAST={
 
 # id, speaker, line, zone, shot, eyeline, pause, laugh after
 RAW=[
-("01-mora-llegada","mora","Bueno, llegamos. Esta es la oficina de Ingredora.","exterior","exterior-wide","group",.16,False),
+("01-mora-llegada","mora","Bueno, llegamos. Esta es la oficina de Ingredora.","exterior","exterior-group","group",.16,False),
 ("02-bruno-desafios","bruno","¿Acá es donde se inventan los desafíos?","exterior","speaker","mora",.12,False),
 ("03-mora-entreotras","mora","Entre otras cosas.","exterior","speaker","bruno",.12,False),
 ("04-tomas-premios","tomas","¿Y dónde se guardan los premios?","exterior","speaker","mora",.14,False),
