@@ -420,7 +420,7 @@ export async function renderEntrePartidasSeason2FinaleToMP4(pkg:ChampionshipPack
     return new Blob([target.buffer],{type:"video/mp4"});
   }catch(error){
     if(started&&output.state!=="finalized"&&output.state!=="canceled")await output.cancel().catch(()=>undefined);
-    throw error instanceof Error?error:new Error("Falló el render de T2E8.");
+    throw error instanceof Error?error:new Error("Falló el render del final de temporada T2E9.");
   }finally{
     renderer.dispose();set.scene.traverse(object=>{
       if(!(object instanceof THREE.Mesh))return;object.geometry.dispose();
