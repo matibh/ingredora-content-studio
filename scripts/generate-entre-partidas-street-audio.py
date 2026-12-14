@@ -44,11 +44,11 @@ RAW=[
 ("22-bruno-termina","bruno","¡Listo! Terminé.","plaza" ,"table","paper",.45,False),
 ("23-vecina-termina","vecina","Yo también.","plaza" ,"table","paper",.12,False),
 ("24-mora-revisa","mora","Vamos a revisar la etiqueta... y ya tenemos resultado.","plaza","table","group",.30,False),
-("26-mora-ganadora","mora","La ganadora es... ¡ella!","plaza","table","vecina",.28,True),
-("27-vecina-lee","vecina","¿Viste, querido? Primero hay que leer.","plaza","table","bruno",.14,False),
-("28-bruno-excusa","bruno","Yo estaba evaluando el nivel de dificultad.","plaza","table","valentina",.12,True),
-("29-valentina-respuesta","valentina","Y la dificultad te evaluó a vos.","plaza","table","bruno",.18,True),
-("30-ernesto-experiencia","ernesto","Una victoria de la experiencia.","plaza","table","vecina",.14,False),
+("26-mora-ganadora","mora","La ganadora es... ¡ella!","plaza","mora","vecina",.28,True),
+("27-vecina-lee","vecina","¿Viste, querido? Primero hay que leer.","plaza","vecina","bruno",.14,False),
+("28-bruno-excusa","bruno","Yo estaba evaluando el nivel de dificultad.","plaza","bruno","valentina",.12,True),
+("29-valentina-respuesta","valentina","Y la dificultad te evaluó a vos.","plaza","valentina","bruno",.18,True),
+("30-ernesto-experiencia","ernesto","Una victoria de la experiencia.","plaza","ernesto","vecina",.14,False),
 ("31-mora-entrega-gorra","mora","Felicitaciones. Esta gorra de Ingredora es para vos.","plaza","table","vecina",.14,False),
 ("35-tomas-se-junta-gente","tomas","Che, se está juntando más gente.","plaza","crowd","group",.12,False),
 ("37-bruno-convocatoria","bruno","Yo sabía que mi convocatoria iba a funcionar.","plaza","bruno","valentina",.12,False),
@@ -120,9 +120,9 @@ async def main():
       "wordTimingsUrl":"studio/audio/entre-partidas/street-07/word-timings.json",
       "voiceStems":stem_urls,"voiceCast":CAST,
       "productionNotes":{
-        "set":"Clear sunny day; the creators walk along a foreground sidewalk, side-profile cars travel left-to-right across a horizontal road behind them, and a row of buildings sits beyond the traffic. The plaza has its own separating cross street between the park and the distant facades, detailed trees, planters, benches, lamps, fountain, a two-post Ingredora sign, visible tripod camera and a crowd that walks in from the sides.",
+        "set":"Clear sunny day. Three detailed cars travel left-to-right at identical speed and fixed spacing along one horizontal lane behind the sidewalk. The city is made from continuous adjoining blocks of different heights, with detailed shop entrances, balconies and cornices, plus a second distant skyline. The expanded park has a continuous sealed ground foundation, textured paving, many mature trees, flower beds, benches, lamps, a detailed tiered fountain and a two-post Ingredora sign. A separate cross street divides the park from the buildings. Tomás operates a tripod-mounted camera aimed at Bruno and the participant. The guest and spectators walk slowly along dedicated paths that avoid the table and each other.",
         "story":"Mora takes the six creators outside for a street challenge. Everyone receives the same generic product and rules; the activity is a one-off filmed street challenge, not a new Ingredora app mode. A local participant beats Bruno, then the office invites the group to visit the next day.",
-        "visual":"Bright direct sunshine, saturated color, side-on traffic, layered city street, detailed park foliage and pavement, two-person table challenge, visible filming tripod with Tomás operating it, direct speaker cuts and safe subtitle area",
+        "visual":"Bright direct sunshine and saturated colors; contiguous architectural façades, side-on traffic at a single constant speed, detailed sidewalk tiles, broad park with layered trees and a tiered fountain, two-person challenge table, visible camera operator, alternating wides and individual dialogue close-ups with short eased camera moves.",
         "render":"Native MP4; vertical 9:16; 720x1280 at 30fps; no WebM intermediate",
         "budget":"USD 0; free Edge TTS and open-source tooling"
       }

@@ -1,7 +1,7 @@
 # Entre Partidas — T2E07: Ingredora sale a la calle
 
 **Estado:** guion preparado para render.  
-**Locaciones:** avenida urbana soleada, vereda peatonal y plaza pública con una calle entre el parque y los edificios.  
+**Locaciones:** avenida urbana soleada con edificios contiguos y vereda detallada; plaza amplia con senderos texturados, árboles, fuente y una calle entre el parque y los edificios.  
 **Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto y Mora; una participante adulta de la plaza y extras de público.  
 **Duración objetivo:** 2:30–2:55.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.
@@ -13,18 +13,18 @@ Mora saca al equipo del loft para producir un desafío en la calle. Primero reco
 ## Reglas de continuidad y representación del juego
 
 - Se reutilizan los seis rigs y el vestuario canónico de la temporada 2. Mora conserva su vestido violeta; el merchandising de Ingredora es complementario y no convierte al elenco en un uniforme.
-- Los protagonistas llevan una gorra discreta de creadores cuando encaja en el plano. No se alteran caras, cuerpos, proporciones ni peinados.
+- Las gorras de Ingredora tienen copa estructurada, visera, costuras, botón superior y parche frontal bordado legible. No se alteran caras, cuerpos, proporciones ni peinados.
 - La mujer que participa es un personaje de una sola aparición; no se incorpora al elenco recurrente ni recibe nombre propio.
 - El desafío de la plaza es una dinámica especial filmada para el episodio: todos miran el mismo producto y escriben lo que creen que son sus ingredientes; luego se revisa el paquete. **No es un modo nuevo de la aplicación ni una partida oficial de Ingredora.**
 - El paquete se representa genérico, sin marca ni lista de ingredientes legible. No se muestran ingredientes, puntuaciones, porcentajes o resultados inventados. La gracia está en la reacción y en que Bruno pierde.
-- Los extras aparecen de forma gradual, con diversidad de alturas, edades, ropa y peinados. No repetir un mismo modelo en primer plano.
+- Los extras aparecen caminando lentamente por rutas laterales separadas, con diversidad de alturas, edades, ropa y peinados. No repetir un mismo modelo en primer plano ni dejar que crucen la mesa o se atraviesen.
 - Día despejado y soleado, cielo azul, luz cálida y colores saturados. En la avenida, el elenco camina por la vereda en primer plano; detrás pasa el tránsito de costado por una calzada pintada en franjas horizontales, y detrás de los autos se alinean los edificios.
 - Los cortes entre personajes son directos; sin zoom-out o plano general intermedio para cambiar de quien habla. Los subtítulos mantienen margen inferior y no tapan rostros.
 
 ## Storyboard / guion
 
 ### Escena 1 — La ciudad no termina
-Apertura vertical de una avenida ancha, soleada y luminosa. El grupo camina por la vereda; detrás de ellos, los autos y el colectivo pasan de perfil, de lado a lado, por una calzada cuyas líneas de carril están pintadas horizontalmente. Más atrás de la calle se ve una fila de edificios de distintas alturas y fachadas saturadas.
+Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 -» y debajo «INGREDORA SALE A LA CALLE». El grupo camina por una vereda de baldosas, rampas táctiles, cordones y mobiliario urbano. Detrás pasan tres autos detallados, de perfil, a igual velocidad y con separación constante. La calzada y sus líneas están pintadas horizontalmente. Más atrás se extienden edificios contiguos de alturas y estilos distintos, con puertas, vidrieras, balcones y cornisas; otra línea de fachadas al fondo mantiene la continuidad de la ciudad.
 
 **MORA:** Bueno, equipo. Hoy cambiamos el estudio por la calle.  
 **BRUNO:** Me encanta. ¿La gente ya sabe que salimos?  
@@ -64,7 +64,7 @@ Bruno y la vecina están uno al lado del otro en la mesa, mirando las hojas mien
 **MORA:** Felicitaciones. Esta gorra de Ingredora es para vos.  
 
 ### Escena 5 — La plaza se llena
-Mientras conversan, personas que vienen caminando por los senderos y desde las entradas laterales de la plaza se acercan al puesto. Se las ve recorrer el espacio y entrar al grupo gradualmente; nadie aparece de golpe. El encuadre abre para mostrar más público, conservando los rostros del elenco despejados.
+Mientras conversan, personas que vienen caminando lentamente por los senderos laterales se acercan al puesto y se distribuyen por los bordes del espacio libre. No cruzan el recorrido de la mesa, no atraviesan a nadie y no aparecen de golpe. La cámara alterna un plano general con primeros planos de quienes hablan.
 
 **TOMÁS:** Che, se está juntando más gente.  
 **BRUNO:** Yo sabía que mi convocatoria iba a funcionar.  
