@@ -119,7 +119,7 @@ function createCreator(x:number,z:number):ExtraRig{
 }
 function createRival(x:number,z:number):ExtraRig{
   const root=new THREE.Group();root.position.set(x,-1.92,z);
-  const skin=mat("#c99070"),hair=mat("#28252a",.94),navy=mat("#243545",.72),navyShade=mat("#172633",.82);
+  const skin=mat("#c99070"),hair=mat("#28252a",.94),navy=mat("#243545",.72);
   const cyan=mat("#31bec9",.6),pants=mat("#293641"),shoe=mat("#19232c");
   box(root,[.98,1.34,.60],navy,[0,2.08,-.04]);box(root,[1.0,.56,.62],pants,[0,1.25,.015]);box(root,[.99,.11,.64],cyan,[0,1.43,.005]);
   const legs:THREE.Group[]=[];
@@ -271,7 +271,7 @@ function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:
   const [rx,rz]=positions[zone].rival;rival.x=rx;rival.z=rz;
   rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=Math.PI;
   rival.root.visible=zone!=="exterior";
-  rivalTeam.position.set(zone==="lobby"?7.0:6.7,-1.92,zone==="lobby"?-6.4:-7.0);
+  rivalTeam.position.set(zone==="lobby"?7.0:6.7,-2.43,zone==="lobby"?-6.4:-7.0);
   rivalTeam.visible=zone!=="exterior";
 }
 function animateActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,cue:ChampionshipCue|undefined,time:number){
