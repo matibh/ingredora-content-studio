@@ -33,7 +33,7 @@ RAW=[
 ("05-valentina-ganar","valentina","Todavía no sabemos si vamos a ganar algo.","exterior","speaker","tomas",.12,True),
 ("06-tomas-pregunta","tomas","Por eso pregunto.","exterior","speaker","valentina",.25,True),
 
-("07-mora-presenta","mora","Les quiero presentar al creador de Ingredora.","lobby","lobby-wide","group",.15,False),
+("07-mora-presenta","mora","Les quiero presentar al creador de Ingredora.","lobby","lobby-wide","group",2.8,False),
 ("08-creator-saludo","creator","¡Al fin los conozco en persona! Vi el video de la plaza.","lobby","speaker","mora",.12,False),
 ("09-bruno-parte","bruno","¿Viste mi parte?","lobby","speaker","creator",.12,False),
 ("10-creator-vecina","creator","Vi todo. También cuando te ganó la vecina.","lobby","speaker","bruno",.18,True),
@@ -47,7 +47,7 @@ RAW=[
 ("17-tomas-desafios","tomas","¿Y qué tipo de desafíos va a haber?","boardroom","speaker","creator",.12,False),
 ("18-creator-equipos","creator","Distintos equipos de creadores van a competir en desafíos de Ingredora. Y quiero que ustedes sean uno de esos equipos.","boardroom","speaker","group",.14,False),
 ("19-martina-juntos","martina","¿Los cinco juntos?","boardroom","speaker","creator",.12,False),
-("20-creator-los-cinco","creator","Los cinco. Van a representar a Ingredora como equipo.","boardroom","speaker","group",.12,False),
+("20-creator-los-cinco","creator","Los cinco. Van a competir como el equipo de Entre Partidas, con su propio nombre.","boardroom","speaker","group",.12,False),
 ("21-bruno-capitan","bruno","Perfecto. Entonces soy el capitán.","boardroom","speaker","valentina",.12,False),
 ("22-valentina-nombrado","valentina","Todavía no empezamos y ya se nombró solo.","boardroom","speaker","bruno",.18,True),
 ("23-tomas-prueba","tomas","Podemos elegir al capitán con una prueba.","boardroom","speaker","group",.12,False),
@@ -145,8 +145,8 @@ async def main():
       "voiceStems":stem_urls,"voiceCast":CAST,
       "productionNotes":{
         "office":"New, sunlit Ingredora office exterior, reception and glass-walled presentation room; separate from the shared brutalist loft.",
-        "cameo":"Special 3D blocky adult male cameo with black hair, dark beard and a casual button-up shirt.",
-        "championship":"Large two-line LED reveal: CREATOR / CHAMPIONSHIP. The five creators compete together as one Ingredora team.",
+        "cameo":"Special 3D low-poly male cameo with black hair beneath a green INGREDORA cap, blocky beard with painted sideburns, joined hips and legs, and blue button-up shirt; walks into the lobby before greeting the group.",
+        "championship":"Large two-line LED reveal: CREATOR / CHAMPIONSHIP. Ingredora organizes the competition; the five creators compete under their own Entre Partidas team identity.",
         "format":"Vertical 9:16 native MP4, 720x1280, 30fps.",
         "budget":"USD 0; free Edge TTS and open-source tooling."
       }
