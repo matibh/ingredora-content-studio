@@ -1,7 +1,7 @@
 # Entre Partidas — T2E07: Ingredora sale a la calle
 
 **Estado:** guion preparado para render.  
-**Locaciones:** avenida urbana soleada con edificios contiguos y vereda detallada; plaza amplia con senderos texturados, árboles, fuente y una calle entre el parque y los edificios.  
+**Locaciones:** avenida soleada con una calzada que corre en profundidad, veredas simples a ambos lados y edificios contiguos con ventanas y puerta principal; plaza amplia con senderos, árboles, fuente y una calzada ancha separada del parque.  
 **Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto y Mora; una participante adulta de la plaza y extras de público.  
 **Duración objetivo:** 2:30–2:55.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.
@@ -13,18 +13,18 @@ Mora saca al equipo del loft para producir un desafío en la calle. Primero reco
 ## Reglas de continuidad y representación del juego
 
 - Se reutilizan los seis rigs y el vestuario canónico de la temporada 2. Mora conserva su vestido violeta; el merchandising de Ingredora es complementario y no convierte al elenco en un uniforme.
-- Las gorras de Ingredora tienen copa estructurada, visera, costuras, botón superior y parche frontal bordado legible. No se alteran caras, cuerpos, proporciones ni peinados.
+- Las gorras de Ingredora son simples: copa verde, visera y un parche frontal legible. No se agregan costuras decorativas ni adornos innecesarios.
 - La mujer que participa es un personaje de una sola aparición; no se incorpora al elenco recurrente ni recibe nombre propio.
 - El desafío de la plaza es una dinámica especial filmada para el episodio: todos miran el mismo producto y escriben lo que creen que son sus ingredientes; luego se revisa el paquete. **No es un modo nuevo de la aplicación ni una partida oficial de Ingredora.**
 - El paquete se representa genérico, sin marca ni lista de ingredientes legible. No se muestran ingredientes, puntuaciones, porcentajes o resultados inventados. La gracia está en la reacción y en que Bruno pierde.
 - Los extras aparecen caminando lentamente por rutas laterales separadas, con diversidad de alturas, edades, ropa y peinados. No repetir un mismo modelo en primer plano ni dejar que crucen la mesa o se atraviesen.
-- Día despejado y soleado, cielo azul, luz cálida y colores saturados. En la avenida, el elenco camina por la vereda en primer plano; detrás pasa el tránsito de costado por una calzada pintada en franjas horizontales, y detrás de los autos se alinean los edificios.
+- Día despejado y soleado, cielo azul, luz cálida y colores saturados. En la avenida, la calzada corre desde el primer plano hacia el fondo; los autos circulan hacia la cámara y alejándose de ella, el elenco camina de frente por las veredas laterales y los edificios ocupan ambos costados.
 - Los cortes entre personajes son directos; sin zoom-out o plano general intermedio para cambiar de quien habla. Los subtítulos mantienen margen inferior y no tapan rostros.
 
 ## Storyboard / guion
 
 ### Escena 1 — La ciudad no termina
-Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 -» y debajo «INGREDORA SALE A LA CALLE». El primer diálogo muestra un plano general: el grupo camina por una vereda de baldosas, rampas táctiles, cordones y mobiliario urbano. Detrás pasan tres autos detallados, de perfil, a igual velocidad y con separación constante. La calzada y sus líneas están pintadas horizontalmente. Más atrás se extienden edificios contiguos de alturas y estilos distintos, con puertas, vidrieras, balcones y cornisas; otra línea de fachadas al fondo mantiene la continuidad de la ciudad.
+Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 - INGREDORA» y debajo «SALE A LA CALLE». La calle se ve en perspectiva desde el primer plano hacia el fondo: la calzada ocupa el centro y corre verticalmente en el encuadre; los autos circulan en ambos sentidos por sus carriles. El equipo camina de frente a cámara por una de las veredas laterales. A ambos costados se levantan edificios contiguos, sencillos, de diferentes alturas, con ventanas regulares y una puerta principal. Las veredas son lisas, sin rejas, barandas ni rejillas decorativas.
 
 **MORA:** Bueno, equipo. Hoy cambiamos el estudio por la calle.  
 **BRUNO:** Me encanta. ¿La gente ya sabe que salimos?  
@@ -36,7 +36,7 @@ Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 -» y debajo «IN
 **VALENTINA:** Todavía no empezamos y ya está festejando.  
 
 ### Escena 2 — Armando el puesto
-Corte a una plaza urbana amplia y soleada. En primer plano hay senderos, árboles de copas frondosas y ramas visibles, canteros con flores, faroles, bancos y una fuente. Al fondo del parque pasa otra calle; recién detrás de esa calle aparecen los edificios. El cartel de Ingredora está sostenido por dos postes. Bruno y la vecina se ubican juntos frente a la mesa; los demás forman un semicírculo cercano sin taparlos. Tomás está directamente detrás de su cámara de video sobre trípode, a la altura de los ojos, con las manos en los controles y el lente apuntando a Bruno y la vecina, como el camarógrafo del estudio de Ingredora. El cartel de Ingredora queda más atrás, detrás de la fuente, para no invadir los primeros planos.
+Corte a una plaza urbana amplia y soleada, con la cámara un poco más cerca del equipo. Se conservan los árboles, bancos y la fuente. La calle del fondo es ancha y queda claramente separada del césped y la vereda; los autos circulan por el centro de esa calzada. El cartel de Ingredora está delante de la fuente, más cerca del equipo. Bruno y la vecina se ubican juntos frente a la mesa; los demás forman un semicírculo cercano sin taparlos. Tomás está detrás de una cámara sencilla, bien apoyada sobre un trípode de tres patas conectadas.
 
 **MORA:** Llegamos. La plaza está ideal. Pongamos la mesa cerca del camino.  
 **TOMÁS:** Estoy listo. Esta vez la cámara apunta a la gente, no al techo.  
@@ -64,7 +64,7 @@ Bruno y la vecina están uno al lado del otro en la mesa, mirando las hojas mien
 **MORA:** Felicitaciones. Esta gorra de Ingredora es para vos.  
 
 ### Escena 5 — La plaza se llena
-Mientras conversan, personas que vienen caminando lentamente por los senderos laterales se acercan al puesto y se distribuyen por los bordes del espacio libre. No cruzan el recorrido de la mesa, no atraviesan a nadie y no aparecen de golpe. La cámara alterna un plano general con primeros planos de quienes hablan.
+Mientras conversan, muchas personas llegan caminando lentamente desde los dos costados de la plaza, por rutas laterales separadas. Se quedan cerca del equipo, mirándolo y haciendo una animación suave de espera. No cruzan la fuente, la mesa ni el recorrido de otras personas. La cámara alterna un plano general con primeros planos de quienes hablan.
 
 **TOMÁS:** Che, se está juntando más gente.  
 **BRUNO:** Yo sabía que mi convocatoria iba a funcionar.  
@@ -82,12 +82,14 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 ## Actualización visual — diciembre de 2026
 
 - Título de apertura y cierre en dos líneas: «CAPÍTULO 7 - INGREDORA» / «SALE A LA CALLE».
-- Avenida con dos autos de perfil, misma velocidad y dirección y separación amplia; vereda con juntas, baldosas, franja táctil y desagües.
-- Manzanas contiguas de edificios de distintos anchos y alturas, con balcones, cornisas, ventanas profundas, vidrieras, entradas enmarcadas, marquesinas y cimientos apoyados en la vereda. Se suman hileras al fondo para prolongar la ciudad.
-- Plaza más ancha, base continua debajo de las superficies, más árboles con ramas y copas detalladas, bancos con listones y más vegetación.
-- Tomás filma desde el trípode apuntado directamente a la mesa, con monitor trasero.
-- La participante y el público avanzan más lentamente, con llegadas escalonadas y rutas separadas alrededor de la mesa.
-- Cambios de plano más suaves, alternando primeros planos con planos de grupo y del público.
+- Avenida con la calzada orientada en profundidad, autos simples en sentidos opuestos y personajes caminando de frente por la vereda.
+- Edificios contiguos y menos recargados: ventanas regulares y una puerta principal, sin balcones, marquesinas ni adornos.
+- Veredas lisas, sin rejas bajas ni objetos que parezcan barandas; superficies separadas sin parpadeo en la unión con el asfalto.
+- Autos de la plaza centrados dentro de una calle de fondo más ancha, nunca sobre la vereda.
+- Cámara y trípode simplificados, con las tres patas unidas al soporte y el lente orientado hacia la mesa.
+- Cartel de Ingredora colocado delante de la fuente y más cerca del equipo; eliminados los postes bajos del fondo.
+- Plaza encuadrada algo más cerca; público numeroso que llega caminando desde ambos laterales, se detiene cerca del equipo y queda mirando en animación idle.
+- Reencuadres entre personajes lentos y suaves, manteniendo a Valentina en cuadro durante la pausa después del comentario del semáforo.
 
 Esta revisión es visual y de animación: no cambia el guion, las reglas del juego ni el elenco.
 
