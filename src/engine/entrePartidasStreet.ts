@@ -96,7 +96,7 @@ function capPatchTexture() {
 }
 function simpleCap(parent: THREE.Object3D, logo?: THREE.Texture) {
   const cap=new THREE.Group();cap.name="creator-cap";
-  const green=mat("#245b3f",.54),patch=capPatchTexture();
+  const green=mat("#245b3f",.54),patch=capPatchTexture();if(logo)patch.anisotropy=Math.max(8,logo.anisotropy);
   const dome=new THREE.Mesh(new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI/2),green);
   dome.scale.set(.40,.31,.34);dome.position.set(0,.16,-.025);dome.castShadow=true;cap.add(dome);
   const visorShape=new THREE.Shape();
@@ -405,7 +405,7 @@ function makeFountain(parent:THREE.Group,x:number,z:number) {
 function createPlazaCamera(plaza:THREE.Group) {
   const rig=new THREE.Group();rig.name="tomas-tripod-camera";rig.position.set(4.75,-1.92,-1.10);plaza.add(rig);
   const metal=mat("#30383d",.56,.22),body=mat("#20282c",.52,.18),rubber=mat("#111719",.74),glass=mat("#78aebe",.24,.26);
-  const centerColumn=cyl(rig,.055,.075,1.08,metal,[0,1.42,0],10);
+  cyl(rig,.055,.075,1.08,metal,[0,1.42,0],10);
   for(const [x,z] of [[-.68,.48],[.68,.48],[0,-.78]] as Array<[number,number]>){
     const top=new THREE.Vector3(0,1.95,0),foot=new THREE.Vector3(x,.08,z);
     const delta=top.clone().sub(foot),middle=top.clone().add(foot).multiplyScalar(.5);
