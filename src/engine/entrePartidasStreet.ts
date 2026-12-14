@@ -564,14 +564,13 @@ function makePlazaWorld(plaza:THREE.Group,logo:THREE.Texture) {
   }
   makeFountain(plaza,0,-31);
   for(const x of [-3.7,3.7]){
-    cyl(plaza,.10,.13,5.4,metal,[x,.42,-43.3],12);cyl(plaza,.18,.20,.16,edge,[x,-1.98,-43.3],12);
+    box(plaza,[.18,5.78,.22],mat("#74563d",.9),[x,.82,-43.30],false);
+    box(plaza,[.34,.18,.38],mat("#96704c",.84),[x,-2.04,-43.30],false);
+    box(plaza,[.24,.16,.28],mat("#96704c",.84),[x,3.78,-43.30],false);
   }
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(6.8,1.85),new THREE.MeshBasicMaterial({map:logo,side:THREE.DoubleSide,toneMapped:false}));
   sign.position.set(0,2.63,-43.24);plaza.add(sign);
-  for(const side of [-1,1]){
-    box(plaza,[.16,5.5,.18],mat("#74563d",.9),[side*3.7,.42,-43.30],false);
-    box(plaza,[.28,.18,.28],mat("#96704c",.84),[side*3.7,3.18,-43.30],false);
-  }
+
   const tableZ=-4.6;
   box(plaza,[5.8,.22,1.5],wood,[0,-.58,tableZ],false);
   for(const x of [-2.55,2.55])for(const z of [-.56,.56])box(plaza,[.16,1.5,.16],metal,[x,-1.28,tableZ+z],false);
