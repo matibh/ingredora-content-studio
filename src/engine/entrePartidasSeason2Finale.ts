@@ -396,17 +396,17 @@ function createFinaleSet():FinaleSet{
     const sweet=new THREE.Mesh(new THREE.TorusGeometry(.16,.075,5,9),i%2?pastry:breadLight);
     sweet.rotation.x=Math.PI/2;sweet.position.set(-.74+(i%4)*.48,1.73,1.65+Math.floor(i/4)*.58);buffet.add(sweet);
   }
-  tray(0,3.95,2.15);
+  tray(0,2.85,2.15);
   const bowl=new THREE.Mesh(new THREE.SphereGeometry(.62,8,6,0,Math.PI*2,0,Math.PI*.52),steel);
-  bowl.rotation.x=Math.PI;bowl.position.set(0,1.66,3.95);buffet.add(bowl);
+  bowl.rotation.x=Math.PI;bowl.position.set(0,1.66,2.85);buffet.add(bowl);
   const fruitMats=[fruitRed,fruitGreen,fruitYellow,fruitRed,fruitGreen,fruitYellow,fruitRed,fruitGreen];
   fruitMats.forEach((fruit,index)=>{
     const item=new THREE.Mesh(new THREE.SphereGeometry(.17,7,6),fruit);
-    const angle=index*Math.PI/4;item.position.set(Math.cos(angle)*.40,1.92,3.95+Math.sin(angle)*.40);buffet.add(item);
+    const angle=index*Math.PI/4;item.position.set(Math.cos(angle)*.40,1.92,2.85+Math.sin(angle)*.40);buffet.add(item);
   });
-  tray(0,4.75,1.9);
+  tray(0,4.25,1.9);
   for(let i=0;i<5;i++){
-    const cake=box(buffet,[.34,.22,.34],i%2?breadLight:cheese,[-.68+(i%3)*.65,1.68,4.45+Math.floor(i/3)*.48],false);
+    const cake=box(buffet,[.34,.22,.34],i%2?breadLight:cheese,[-.68+(i%3)*.65,1.68,4.05+Math.floor(i/3)*.48],false);
     box(buffet,[.30,.035,.30],mat("#fff1d7",.7),[cake.position.x,1.80,cake.position.z],false);
   }
   const bottle=(x:number,z:number,color:THREE.Material)=>{
@@ -418,7 +418,7 @@ function createFinaleSet():FinaleSet{
   bottle(-.72,-1.95,drinkBlue);bottle(.70,-1.65,drinkRed);
   for(let i=0;i<5;i++){
     const cup=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.25,8),ivory);
-    cup.position.set(-.78+i*.37,-.68,0);buffet.add(cup);
+    cup.position.set(-.78+i*.37,1.63,-.62);buffet.add(cup);
   }
   for(let stack=0;stack<3;stack++)for(let layer=0;layer<3;layer++){
     const plate=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.035,12),ivory);
