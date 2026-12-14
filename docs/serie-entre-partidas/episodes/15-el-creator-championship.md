@@ -1,42 +1,45 @@
-# Entre Partidas — T2E8: El Creator Championship
+# Entre Partidas — T2E8: Ingredora Creators Championship
 
-**Estado:** primer guion y storyboard para revisión.  
-**Continuidad:** día siguiente a T2E7 «Ingredora sale a la calle». La invitación que Mora recibió al final del capítulo anterior lleva al equipo a las oficinas de Ingredora.  
+**Estado:** guion y storyboard revisados para producción.  
+**Continuidad:** día siguiente a T2E7 «Ingredora sale a la calle». Mora lleva al grupo a las oficinas de Ingredora.  
 **Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto, Mora y un cameo breve del creador de Ingredora.  
-**Locaciones:** exterior de las oficinas, recepción/espacio de trabajo y sala de presentaciones.  
-**Duración objetivo:** 2:30–3:00.  
+**Locaciones:** fachada de la sede de Ingredora, recepción de doble altura y sala de presentaciones.  
+**Duración objetivo:** 2:45–3:00.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.
 
 ## Premisa
 
-Mora lleva al grupo a conocer las oficinas de Ingredora. Allí les presenta al creador de la plataforma, que los recibe personalmente y les cuenta que está preparando un proyecto nuevo: el **Creator Championship**. La presentación termina con la revelación del cartel oficial y una invitación concreta: los cinco competirán juntos como el equipo de creadores **Entre Partidas**, con identidad propia. Ingredora organiza el campeonato y propone los desafíos; los equipos participantes representan a sus propios canales o grupos, no a la empresa.
+Mora lleva al grupo a conocer las oficinas de Ingredora y les presenta al creador de la plataforma. Él les cuenta que está preparando el **Ingredora Creators Championship**, una competencia entre equipos de creadores de contenido de Ingredora.
 
-Este capítulo abre una nueva historia de temporada: el campeonato será el eje de los próximos episodios. Los cinco aceptan participar, pero todavía no conocen el reglamento completo, los rivales ni las pruebas. El objetivo es presentar el proyecto, confirmar que competirán con el nombre de Entre Partidas y dejar planteado el camino de preparación.
+Cada equipo participa con un nombre propio. El creador invita a los cinco a formar un equipo, pero no les impone un nombre: les pide que lo inventen. Después de descartar una propuesta exagerada de Bruno, los cinco acuerdan llamarse **Entre Partidas**. El nombre nace de ellos y queda elegido delante del creador.
+
+El campeonato será el eje de los próximos episodios. En esta primera visita todavía no se revelan todas las reglas, las pruebas ni los equipos rivales.
 
 ## Cameo del creador de Ingredora
 
 - Aparición breve y especial; no se incorpora automáticamente al elenco fijo.
 - Personaje masculino adulto de estilo 3D blocky/low-poly, integrado visualmente con los seis personajes existentes.
-- Pelo negro visible bajo una gorra verde de Ingredora. La gorra lleva una insignia frontal marfil y dorada con la palabra **INGREDORA** grande, centrada y legible.
-- Barba oscura de estilo blocky como la versión original del modelo: bigote y barba baja en bloques definidos, con patillas y color de barba pintado en ambos bordes de la cara y los laterales debajo de las orejas. No usar una forma ovalada lisa ni una barba tipo candado.
-- Mantener una silueta adulta natural y una expresión amable y segura. No exagerar rasgos ni convertirlo en caricatura.
-- Su función en la historia es recibir al grupo, contarles el proyecto y revelar el Creator Championship.
-- No inventar semejanza facial específica más allá de los rasgos indicados. El cameo debe leerse como una representación estilizada del creador, no como un personaje nuevo permanente.
+- Pelo negro visible debajo de una gorra verde de Ingredora. La gorra lleva una insignia frontal marfil y dorada con la palabra **INGREDORA** grande, centrada y legible.
+- Barba oscura de estilo blocky, recuperando las piezas geométricas originales: bigote y barba baja, con patillas y color de barba en ambos bordes de la cara y debajo de las orejas. No usar una forma ovalada lisa ni una barba tipo candado.
+- Camisa azul de vestir casual, silueta adulta natural y expresión amable y segura.
+- Después de que Mora lo presenta, entra caminando desde un lateral del lobby, se acerca al grupo y los saluda.
+- No inventar semejanza facial específica más allá de estos rasgos. El cameo debe leerse como una representación estilizada del creador, no como un personaje nuevo permanente.
 
-## Cartel del Creator Championship
+## Identidad del campeonato
 
-- Elemento visual protagonista de la sala de presentaciones: una pantalla LED grande o cartel luminoso detrás del cameo.
-- Texto exacto, en mayúsculas y muy legible: **CREATOR CHAMPIONSHIP**.
-- Composición recomendada en dos líneas: «CREATOR» arriba y «CHAMPIONSHIP» abajo; INGREDORA puede aparecer como marca secundaria, sin competir con el título.
-- Paleta verde oscuro, marfil y dorado cálido, coherente con Ingredora.
-- Encender/revelar el cartel en el momento en que el cameo pronuncia el nombre del campeonato.
-- Mantener el texto despejado: sin frases pequeñas, logos falsos ni información ilegible alrededor.
+- Nombre oficial y texto exacto del cartel: **INGREDORA CREATORS CHAMPIONSHIP**.
+- La competencia es entre equipos de creadores de contenido de Ingredora.
+- Cada equipo inventa y elige su propio nombre. El creador no bautiza al equipo de los protagonistas.
+- El creador propone que los cinco participen juntos y les pide que decidan cómo se llamarán.
+- Martina propone «Entre Partidas»; Bruno y Valentina están de acuerdo. El equipo queda inscripto como **Entre Partidas**.
+- El cartel de la sala de presentaciones muestra «INGREDORA CREATORS» en la primera línea y «CHAMPIONSHIP» en la segunda.
+- Paleta verde oscuro, marfil y dorado cálido, coherente con Ingredora. La pantalla se ilumina cuando el creador pronuncia el nombre oficial.
 
-## Guion dialogado — versión revisada
+## Guion dialogado
 
-### Escena 1 — Llegamos a Ingredora
+### Escena 1 — La sede de Ingredora
 
-Día soleado. Plano exterior de un edificio de oficinas contemporáneo, con el nombre INGREDORA claramente visible en la entrada. Mora llega con los cinco creadores. Corte al ingreso.
+Día soleado. Plano vertical amplio de la sede de Ingredora: un edificio corporativo de seis niveles, con grandes paños de vidrio, bandas de hormigón claro y una entrada central monumental. La puerta principal tiene un arco alto y dos hojas verdes, enmarcadas por columnas simples y escalones amplios. El nombre INGREDORA se lee en la parte superior de la fachada. Mora llega con los cinco.
 
 **MORA:** Bueno, llegamos. Esta es la oficina de Ingredora.
 
@@ -52,61 +55,65 @@ Día soleado. Plano exterior de un edificio de oficinas contemporáneo, con el n
 
 ### Escena 2 — El creador
 
-La recepción se abre hacia un espacio luminoso y simple: grandes planos de vidrio, mostrador geométrico, dos puestos de trabajo y plantas low-poly. Mora los conduce hacia una sala; después de presentarlo, el creador entra caminando desde un lateral del lobby, se acerca al grupo y los saluda.
+La recepción es amplia y luminosa, con techo cerrado visible, una galería superior, mostrador geométrico, dos puestos de trabajo y plantas low-poly. No se ve el cielo desde el interior. Mora se detiene y lo presenta; durante una pausa breve, el creador entra caminando desde un lateral del lobby, cruza el espacio y se acerca al grupo.
 
 **MORA:** Les quiero presentar al creador de Ingredora.
 
-**CAMEO:** ¡Al fin los conozco en persona! Vi el video de la plaza.
+**CREADOR:** ¡Al fin los conozco en persona! Vi el video de la plaza.
 
 **BRUNO:** ¿Viste mi parte?
 
-**CAMEO:** Vi todo. También cuando te ganó la vecina.
+**CREADOR:** Vi todo. También cuando te ganó la vecina.
 
 **VALENTINA:** Esa parte quedó buenísima.
 
-Reacción breve del grupo. El cameo los invita a pasar a la sala de presentaciones.
+Reacción breve del grupo. El creador los invita a pasar a la sala de presentaciones.
 
-### Escena 3 — La presentación
+### Escena 3 — Ingredora Creators Championship
 
-El grupo entra en una sala amplia. Detrás del cameo hay una pantalla apagada. El encuadre deja espacio para ver a los cinco creadores, a Mora y al cameo sin que nadie tape el fondo.
+La sala es amplia, moderna y cerrada, con techo terminado, luminarias geométricas y una pared verde detrás del creador. La pantalla principal está apagada. El encuadre deja espacio para ver al grupo sin tapar la pantalla.
 
-**CAMEO:** Los invité porque estamos preparando un proyecto nuevo. Queremos reunir a creadores y a la comunidad en una competencia alrededor de Ingredora.
+**CREADOR:** Los invité porque estamos preparando el Ingredora Creators Championship, una competencia entre equipos de creadores de contenido de Ingredora.
 
 **MARTINA:** ¿Un campeonato?
 
-**CAMEO:** Exactamente.
+**CREADOR:** Sí. Van a participar distintos equipos de creadores de Ingredora, cada uno con su propio nombre.
 
-Al decirlo, la pantalla se enciende y aparece el gran cartel **CREATOR CHAMPIONSHIP**.
+La pantalla se enciende y aparece el título completo: **INGREDORA CREATORS CHAMPIONSHIP**.
 
-**CAMEO:** Creator Championship.
+**CREADOR:** Ingredora Creators Championship.
 
 **BRUNO:** Ese nombre me gusta.
 
-**TOMÁS:** ¿Y qué tipo de desafíos va a haber?
+**TOMÁS:** ¿Y cómo se arman los equipos?
 
-**CAMEO:** Distintos equipos de creadores van a competir en desafíos de Ingredora. Y quiero que ustedes sean uno de esos equipos.
+**CREADOR:** Los equipos los forman los propios creadores. Me gustaría que ustedes cinco participaran juntos.
 
 **MARTINA:** ¿Los cinco juntos?
 
-**CAMEO:** Los cinco. Van a competir como el equipo de Entre Partidas, con su propio nombre.
+**CREADOR:** Sí. Pero tienen que inventar el nombre de su equipo. ¿Cómo se van a llamar?
 
-**BRUNO:** Perfecto. Entonces soy el capitán.
+**BRUNO:** ¡Los Invencibles!
 
-**VALENTINA:** Todavía no empezamos y ya se nombró solo.
+**VALENTINA:** No, por favor.
 
-**TOMÁS:** Podemos elegir al capitán con una prueba.
+**TOMÁS:** Tiene que ser algo que nos represente a los cinco.
 
-**MARTINA:** Primero habría que conocer las reglas.
+**MARTINA:** ¿Y si usamos el nombre del grupo? Entre Partidas.
 
-**ERNESTO:** Y el horario. Tengo que organizarme.
+**BRUNO:** Entre Partidas... me gusta.
 
-**CAMEO:** Estamos terminando de preparar el formato. Hoy quería que fueran los primeros en conocer el proyecto.
+**VALENTINA:** Ese sí. Listo, ya tenemos nombre.
+
+**ERNESTO:** ¿Y eso incluye catering?
+
+Pausa breve. El grupo lo mira.
+
+**CREADOR:** Perfecto. Entonces quedan anotados como Entre Partidas.
 
 ### Escena 4 — La invitación
 
-El cameo se coloca junto al cartel y mira al grupo.
-
-**CAMEO:** Entonces, ¿cuento con ustedes para competir en la primera edición?
+El creador queda junto a la pantalla, con los cinco reunidos delante del cartel.
 
 **BRUNO:** ¡Obvio! Vamos a ganar.
 
@@ -118,11 +125,7 @@ El cameo se coloca junto al cartel y mira al grupo.
 
 **TOMÁS:** Yo puedo hacer una tabla con las fortalezas de cada uno.
 
-**ERNESTO:** ¿Y habrá catering?
-
-El grupo lo mira. Pausa breve.
-
-**CAMEO:** Les vamos a pasar toda la información. La próxima vez que nos veamos van a conocer a los otros equipos.
+**CREADOR:** Les vamos a pasar toda la información. La próxima vez que nos veamos van a conocer a los otros equipos.
 
 **MORA:** Bueno, parece que se viene algo grande.
 
@@ -130,48 +133,53 @@ El grupo lo mira. Pausa breve.
 
 **VALENTINA:** ¡Ni siquiera sabemos si hay trofeo!
 
-Corte al cartel completo, luminoso y perfectamente legible: **CREATOR CHAMPIONSHIP**. El grupo queda reunido delante de la pantalla, entusiasmado. Risa grupal y outro original.
+Corte al cartel completo, luminoso y perfectamente legible: **INGREDORA CREATORS CHAMPIONSHIP**. El equipo queda reunido delante de la pantalla. Risa grupal y outro original.
 
 ## Storyboard y dirección visual
 
 | Bloque | Plano / cámara | Acción y objetivo |
 |---|---|---|
-| Exterior | Plano general vertical del edificio de oficinas | Presentar una locación nueva; el cartel INGREDORA se lee en la entrada. |
-| Recepción | Plano amplio a la altura de los ojos | Mostrar un espacio de trabajo activo y luminoso, sin recargarlo de cartelería. |
-| Cameo | Plano medio y luego primer plano | El creador saluda al grupo; pelo negro, barba y camisa deben verse claramente. |
-| Sala de presentaciones | Plano general equilibrado | Los seis personajes y el cameo quedan visibles; pantalla apagada al comienzo. |
-| Revelación | Plano del cameo con el cartel detrás | La pantalla enciende exactamente al mencionar Creator Championship. |
-| Reacciones | Cortes directos a quien habla | No insertar planos vacíos, zooms ni movimientos de cámara entre parlamentos. |
-| Cierre | Plano general del grupo y pantalla | El cartel «CREATOR CHAMPIONSHIP» permanece legible como último gran elemento visual. |
+| Fachada | Plano general vertical ascendente | Mostrar claramente varios pisos, el letrero INGREDORA y la entrada monumental. |
+| Entrada | Plano frontal a la altura de la puerta | Destacar el gran arco, las puertas verdes dobles y la escalinata sencilla. |
+| Recepción | Plano amplio a la altura de los ojos | Mostrar doble altura, galería superior y techo cerrado; nunca debe aparecer cielo dentro del edificio. |
+| Entrada del creador | Plano general de lobby | Después de presentarlo, entra caminando desde un lateral y se acerca al grupo. |
+| Sala de presentación | Plano general equilibrado | El grupo, el creador y la pantalla apagada quedan visibles. |
+| Revelación | Plano del creador junto al cartel | Se enciende el texto oficial «INGREDORA CREATORS CHAMPIONSHIP». |
+| Elección del nombre | Cortes directos a quien habla | El grupo propone, discute y elige «Entre Partidas» por iniciativa propia. |
+| Cierre | Plano general del equipo y la pantalla | Mostrar juntos el nombre del equipo y el título del campeonato. |
 
 ## Dirección de arte y continuidad
 
 - Reutilizar exactamente los rigs, rostros, proporciones, voces y vestuarios canónicos de Bruno, Martina, Tomás, Valentina, Ernesto y Mora.
-- La oficina es una locación nueva; no modificar el loft brutalista ni el departamento aprobado de T2E01.
-- Estilo 3D blocky/low-poly cinematográfico de temporada 2, con colores saturados, iluminación diurna cálida y materiales limpios.
-- La oficina debe sentirse como un lugar real de trabajo creativo: recepción, escritorios, monitores, salas vidriadas y una sala de reuniones/presentaciones.
-- Mantener la marca Ingredora en puntos puntuales. El cartel de Creator Championship debe ser el elemento dominante de la sala de presentación.
-- El cameo conserva el aspecto solicitado: hombre adulto, pelo negro bajo una gorra verde de Ingredora con insignia frontal legible, barba blocky con patillas y laterales pintados debajo de las orejas, y camisa azul. No se convierte en protagonista recurrente.
-- La barba vuelve al estilo geométrico original del modelo, sin la pieza ovalada; se completa visualmente en los bordes laterales de la mandíbula.
-- El creador tiene torso, pelvis y muslos superpuestos para formar una silueta continua; no deben verse huecos ni piernas separadas del torso.
+- La sede de Ingredora es una locación nueva; no modificar el loft brutalista ni el departamento aprobado de T2E01.
+- Fachada corporativa de seis niveles, con masas arquitectónicas grandes, vidrio, hormigón claro, bandas horizontales y un remate superior con marca. Debe sentirse importante y reconocible, sin ornamentación excesiva.
+- Entrada central monumental tipo palacio: arco alto de piedra clara, dos columnas sencillas, puertas dobles verdes, detalles dorados discretos y escalones anchos. Evitar gárgolas, almenas, torres medievales o decoración recargada.
+- Oficina low-poly: formas geométricas limpias, volúmenes grandes y pocos objetos bien elegidos. Mantener una paleta saturada, cálida y luminosa.
+- Recepción y sala de presentación deben tener techo sólido y visible. No puede verse el cielo a través del techo ni quedar el interior como un espacio abierto.
+- El cameo lleva gorra verde de Ingredora con insignia frontal INGREDORA legible, pelo negro visible, barba blocky con patillas y laterales debajo de las orejas, y camisa azul.
+- Torso, pelvis y muslos del creador deben formar una silueta continua; no deben verse huecos ni piernas separadas del cuerpo.
 - El creador entra caminando desde un lateral del lobby durante la pausa después de la presentación de Mora.
-- Evitar que el cameo, los personajes o la utilería tapen el texto del cartel.
-- Los cortes de cámara pasan directamente al personaje que habla. Sin zoom out, travelling o planos de transición entre diálogos.
+- El nombre «Entre Partidas» lo proponen y eligen los cinco protagonistas. El creador solo les pide que inventen un nombre y después confirma la inscripción.
+- La competencia es entre equipos de creadores de contenido de Ingredora. No presentar a los protagonistas como empleados ni como representantes de la empresa.
+- Los cortes de cámara pasan directamente al personaje que habla. Sin zoom out, travelling o planos vacíos entre diálogos.
 - Subtítulos de hasta dos líneas, dentro de zona segura y sin tapar caras ni cartel.
-- Audio con voces separadas por personaje; añadir una voz nueva para el cameo y conservar la mezcla de música, risas y outro original.
+- Audio con voces separadas por personaje; conservar la música de apertura, risas y outro original.
 
 ## Continuidad hacia T2E9
 
-El equipo de Entre Partidas queda confirmado: Bruno, Martina, Tomás, Valentina y Ernesto competirán juntos, con nombre e identidad propios, contra otros equipos de creadores. Ingredora es la organizadora del campeonato, no el equipo al que representan. Todavía no se muestran el reglamento completo, los rivales ni las pruebas. T2E9 puede desarrollar la preparación del equipo y el primer encuentro con sus competidores.
+Bruno, Martina, Tomás, Valentina y Ernesto quedan inscriptos como **Entre Partidas**, un equipo formado por ellos mismos dentro del Ingredora Creators Championship. La competencia reúne a distintos equipos de creadores de contenido de Ingredora, cada uno con nombre propio. Todavía no se muestran el reglamento completo, los rivales ni las pruebas. T2E9 puede desarrollar la preparación del equipo y el primer encuentro con sus competidores.
 
 ## Control de calidad
 
-- [ ] El cameo tiene pelo negro, barba oscura y camisa; se reconoce como aparición especial.
-- [ ] La oficina es distinta del loft y del departamento anterior.
-- [ ] El cartel dice exactamente «CREATOR CHAMPIONSHIP» y se lee bien en vertical.
-- [ ] La pantalla se enciende en el momento del anuncio.
-- [ ] Los seis personajes principales conservan sus modelos y vestuarios.
+- [ ] El cartel dice exactamente «INGREDORA CREATORS CHAMPIONSHIP».
+- [ ] La sede muestra seis niveles y la entrada monumental se lee como la puerta principal.
+- [ ] La recepción y la sala tienen techo cerrado; no aparece cielo desde el interior.
+- [ ] La oficina interior se mantiene low-poly, limpia y con pocos detalles.
+- [ ] El creador tiene gorra verde con INGREDORA frontal legible, pelo negro y barba con laterales/patillas.
+- [ ] El creador entra caminando al lobby.
+- [ ] Torso, pelvis y piernas del creador están unidos visualmente.
+- [ ] El creador pide que inventen un nombre; los protagonistas eligen «Entre Partidas».
+- [ ] La competencia queda presentada como un torneo entre equipos de creadores de contenido de Ingredora.
 - [ ] Los cortes entre hablantes son directos, sin encuadres vacíos.
-- [ ] La sala y el cartel se ven en el cierre.
 - [ ] MP4 720×1280, 30 FPS, H.264/AAC; duración inferior a 3 minutos.
 - [ ] Presupuesto de producción USD 0.
