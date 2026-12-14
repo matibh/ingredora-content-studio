@@ -79,6 +79,18 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 **VALENTINA:** Primero te tienen que ofrecer leer el guion.  
 **ERNESTO:** Y que no sea en voz alta. Tenemos horario.
 
+## Actualización visual — diciembre de 2026
+
+- Título de apertura y cierre en dos líneas: «CAPÍTULO 7 - INGREDORA» / «SALE A LA CALLE».
+- Avenida con dos autos de perfil, misma velocidad y dirección y separación amplia; vereda con juntas, baldosas, franja táctil y desagües.
+- Manzanas contiguas de edificios de distintos anchos y alturas, con balcones, cornisas, ventanas profundas, vidrieras, entradas enmarcadas, marquesinas y cimientos apoyados en la vereda. Se suman hileras al fondo para prolongar la ciudad.
+- Plaza más ancha, base continua debajo de las superficies, más árboles con ramas y copas detalladas, bancos con listones y más vegetación.
+- Tomás filma desde el trípode apuntado directamente a la mesa, con monitor trasero.
+- La participante y el público avanzan más lentamente, con llegadas escalonadas y rutas separadas alrededor de la mesa.
+- Cambios de plano más suaves, alternando primeros planos con planos de grupo y del público.
+
+Esta revisión es visual y de animación: no cambia el guion, las reglas del juego ni el elenco.
+
 ## Cierre y continuidad
 
 El capítulo termina con el público acercándose caminando y el equipo celebrando su primera actividad pública. Bruno imagina que lo van a contratar como conductor, pero Valentina le recuerda que todavía tiene que aprender a leer el guion; Ernesto remata que no puede ser en voz alta porque tienen horario. La invitación a la oficina prepara T2E08 sin revelar todavía el anuncio del Creator Championship.
