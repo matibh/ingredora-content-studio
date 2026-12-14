@@ -464,6 +464,32 @@ function makeFountain(parent:THREE.Group,x:number,z:number) {
   }
   cyl(parent,.055,.075,.78,water,[x,.45,z],10);
   const plume=new THREE.Mesh(new THREE.SphereGeometry(.20,12,10),water);plume.scale.set(.6,1.6,.6);plume.position.set(x,.83,z);parent.add(plume);
+  // Broad circular apron with individually laid stone pavers.
+  for(let i=0;i<32;i++){
+    const a=i*Math.PI*2/32,px=x+Math.cos(a)*4.92,pz=z+Math.sin(a)*4.92;
+    const tile=box(parent,[1.18,.075,.88],mat(i%3===0?"#d8d2c4":i%3===1?"#bdb8ab":"#c9c2b2",.92),[px,-2.055,pz],false);
+    tile.rotation.y=-a;
+    const inlay=box(parent,[.58,.025,.045],mat("#928b7d",.95),[px,-2.012,pz],false);inlay.rotation.y=-a;
+  }
+  // Carved stone panels around the outer bowl and a second decorative lip.
+  const carved=mat("#d9d2c3",.82),recess=mat("#737d7d",.9);
+  const lowerRing=new THREE.Mesh(new THREE.TorusGeometry(3.40,.075,8,64),carved);
+  lowerRing.rotation.x=Math.PI/2;lowerRing.position.set(x,-1.96,z);parent.add(lowerRing);
+  for(let i=0;i<24;i++){
+    const a=i*Math.PI*2/24,px=x+Math.cos(a)*3.34,pz=z+Math.sin(a)*3.34;
+    const panel=box(parent,[.48,.30,.07],carved,[px,-1.82,pz],false);panel.rotation.y=-a;
+    const inset=box(parent,[.20,.12,.025],recess,[px,-1.81,pz+Math.cos(a)*.045],false);inset.rotation.y=-a;
+  }
+  // Gentle concentric ripples make the surface read as water rather than a flat disc.
+  for(const [radius,tube] of [[1.05,.025],[1.78,.018],[2.42,.022]] as Array<[number,number]>){
+    const ripple=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,6,64),water);
+    ripple.rotation.x=Math.PI/2;ripple.position.set(x,-1.405,z);parent.add(ripple);
+  }
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6,px=x+Math.cos(a)*2.48,pz=z+Math.sin(a)*2.48;
+    const drop=new THREE.Mesh(new THREE.SphereGeometry(.075,8,7),water);
+    drop.position.set(px,-1.20+(i%3)*.08,pz);drop.scale.set(.65,1.45,.65);parent.add(drop);
+  }
 }
 function createPlazaCamera(plaza:THREE.Group) {
   const rig=new THREE.Group();rig.name="tomas-tripod-camera";rig.position.set(4.75,-1.92,-1.10);plaza.add(rig);
