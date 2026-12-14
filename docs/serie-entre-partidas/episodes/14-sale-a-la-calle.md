@@ -18,13 +18,13 @@ Mora saca al equipo del loft para producir un desafío en la calle. Primero reco
 - El desafío de la plaza es una dinámica especial filmada para el episodio: todos miran el mismo producto y escriben lo que creen que son sus ingredientes; luego se revisa el paquete. **No es un modo nuevo de la aplicación ni una partida oficial de Ingredora.**
 - El paquete se representa genérico, sin marca ni lista de ingredientes legible. No se muestran ingredientes, puntuaciones, porcentajes o resultados inventados. La gracia está en la reacción y en que Bruno pierde.
 - Los extras aparecen caminando lentamente por rutas laterales separadas, con diversidad de alturas, edades, ropa y peinados. No repetir un mismo modelo en primer plano ni dejar que crucen la mesa o se atraviesen.
-- Día despejado y soleado, cielo azul, luz cálida y colores saturados. En la avenida, el primer plano muestra al elenco desde un ángulo de 45 grados, a la altura de la vereda y levemente desde abajo; detrás se ven la calzada, los autos, la vereda opuesta y los edificios. La comiquería está en la vereda de enfrente. El equipo hace animación de caminar en el lugar mientras el fondo de la calle se desplaza suavemente.
-- Los cambios de interlocutor son cortes directos, sin travelling, zoom ni movimiento de cámara entre un personaje y otro. Los primeros planos se orientan a cada persona desde la misma vereda, sin mostrar la fachada opuesta. Los subtítulos mantienen margen inferior y no tapan rostros.
+- Día despejado y soleado, cielo azul, luz cálida y colores saturados. La toma inicial es lateral, desde la calzada y levemente desde abajo; los seis personajes ya caminan desde el primer fotograma, incluso durante la placa de apertura. La hilera de edificios queda claramente visible y continua detrás del elenco, sin fachadas comerciales destacadas ni cortes en el fondo.
+- Los cambios de interlocutor son cortes directos al personaje que habla, sin travelling, zoom ni planos vacíos entre personajes. Durante las pausas se conserva el último encuadre hablado. El paso desde la última intervención de la avenida a la plaza es directo, sin una toma intermedia de edificios. Los subtítulos mantienen margen inferior y no tapan rostros.
 
 ## Storyboard / guion
 
 ### Escena 1 — La ciudad no termina
-Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 - INGREDORA» y debajo «SALE A LA CALLE». La calle se ve en perspectiva desde el primer plano hacia el fondo: la calzada ocupa el centro y corre verticalmente en el encuadre; los autos circulan en ambos sentidos por sus carriles. El equipo camina de frente a cámara por una de las veredas laterales. A ambos costados se levantan edificios contiguos, sencillos, de diferentes alturas, con ventanas regulares y una puerta principal; algunos tienen ladrillo visto y otros revoque rústico. En la vereda de enfrente hay un comercio de revistas y cómics. Las veredas son lisas, sin rejas, barandas ni rejillas decorativas.
+Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 - INGREDORA» y debajo «SALE A LA CALLE». La calle se ve en perspectiva desde el primer plano hacia el fondo: la calzada ocupa el centro y corre verticalmente en el encuadre; los autos circulan en ambos sentidos por sus carriles. El equipo avanza caminando por una de las veredas laterales, visto de costado y desde abajo. Detrás se extiende una hilera continua de edificios sencillos de distintas alturas, con ventanas regulares y puertas principales; algunos tienen ladrillo visto y otros revoque rústico. Las veredas son lisas, sin rejas, barandas ni rejillas decorativas.
 
 **MORA:** Bueno, equipo. Hoy cambiamos el estudio por la calle.  
 **BRUNO:** Me encanta. ¿La gente ya sabe que salimos?  
@@ -82,9 +82,10 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 ## Actualización visual — diciembre de 2026
 
 - Título de apertura y cierre en dos líneas: «CAPÍTULO 7 - INGREDORA» / «SALE A LA CALLE».
-- Primera toma de avenida desde la misma vereda, en diagonal de aproximadamente 45 grados y levemente desde abajo; la calzada, autos y vereda contraria quedan de fondo.
-- Cámara fija durante cada intervención y corte directo al personaje siguiente, sin viajar ni desplazarse entre interlocutores.
-- El elenco anima el paso en el lugar y el fondo de la avenida se desplaza suavemente para simular avance.
+- Primera toma lateral desde la calzada, a baja altura; el elenco camina desde el segundo cero y los edificios permanecen continuos detrás.
+- Planos individuales desde el mismo lado, ligeramente contrapicados y con los rostros orientados hacia la derecha de pantalla.
+- Cortes secos directamente entre interlocutores; durante los silencios se retiene el último personaje y no aparece un encuadre vacío. De Valentina se pasa directamente al plano general de la plaza.
+- Árboles de la plaza simplificados a formas low-poly grandes, con troncos y copas geométricas de pocos polígonos.
 - Edificios sencillos con mezcla de ladrillo visto, revoque rústico y fachadas lisas.
 - Edificios contiguos y menos recargados: ventanas regulares y una puerta principal, sin balcones, marquesinas ni adornos.
 - Veredas lisas, sin rejas bajas ni objetos que parezcan barandas; superficies separadas sin parpadeo en la unión con el asfalto.

@@ -115,8 +115,9 @@ function createMora(x:number,z:number):Actor {
   const root=new THREE.Group();root.position.set(x,-1.92,z);
   const skin=mat("#925d47"),hair=mat("#211915",.98),dress=mat("#783f98",.72),shade=mat("#5d2e78",.78),shoe=mat("#29252e");
   box(root,[.88,1.30,.56],dress,[0,2.05,-.035]);box(root,[.88,.38,.60],shade,[0,1.34,.02]);
+  const legs:THREE.Group[]=[];
   for(const side of [-1,1]){
-    const leg=new THREE.Group();leg.position.set(side*.24,.82,.025);root.add(leg);
+    const leg=new THREE.Group();leg.position.set(side*.24,.82,.025);root.add(leg);legs.push(leg);
     box(leg,[.44,.72,.39],skin,[0,0,0]);box(leg,[.44,.58,.34],skin,[0,-.41,.025]);box(leg,[.44,.18,.48],shoe,[0,-.91,.14]);
   }
   const head=new THREE.Group();head.position.set(0,3.02,.02);root.add(head);
@@ -127,7 +128,7 @@ function createMora(x:number,z:number):Actor {
   for(const side of [-1,1]){box(head,[.14,.09,.022],ivory,[side*.17,.04,.356],false);box(head,[.052,.068,.016],pupil,[side*.17,.035,.372],false);box(head,[.15,.026,.016],hair,[side*.17,.15,.35],false);}
   const mouth=box(head,[.25,.085,.035],mat("#a92742"),[0,-.25,.365],false);
   const makeArm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.54,2.52,.02);root.add(p);box(p,[.22,.48,.22],skin,[side*.02,-.20,.03]);box(p,[.19,.46,.20],skin,[side*.03,-.64,.075]);box(p,[.19,.16,.19],skin,[side*.03,-.91,.10]);return p;};
-  return {name:"mora",root,head,mouth,leftArm:makeArm(-1),rightArm:makeArm(1),x,z};
+  return {name:"mora",root,head,mouth,leftArm:makeArm(-1),rightArm:makeArm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
 function createVecina(x:number,z:number):Actor {
   const root=new THREE.Group();root.position.set(x,-1.92,z);
@@ -312,7 +313,7 @@ function makeStreetWorld(street:THREE.Group) {
   for(const z of [-6,40])for(let i=0;i<7;i++)box(movingBackground,[2.65,.018,.34],line,[-7.95+i*2.65,-2.083,z],false);
   const win=mat("#94b9c1",.34,.06);
   const palette=["#bcb5a8","#9ba8a8","#c7bca8","#a9aaa2","#b6a99b","#9caeb0","#c6b8a3","#a2aaa4","#b8aa9e","#a6afb0"];
-  const widths=[17,16,18,17,16,18,17,16,18,17,16,18];
+  const widths=[17,16,18,17,16,18,17,16,18,17,16,18,17,16,18,17];
   const heightsLeft=[22,28,20,31,24,27,19,30,23,26,21,29];
   const heightsRight=[26,21,30,24,29,20,27,23,32,22,28,20];
   makeStreetSideRow(street,-1,widths,heightsLeft,palette,win);
@@ -330,40 +331,21 @@ function makeStreetWorld(street:THREE.Group) {
   return {cars,motion:movingBackground};
 }
 function makeTree(parent:THREE.Group,x:number,z:number,scale=1,variant=0) {
-  const trunk=mat(variant%3===0?"#76503a":variant%3===1?"#81563c":"#6f4c37",.98),branch=mat("#81583d",.96);
-  const leafA=mat("#286b3e",.98),leafB=mat("#3b8248",.96),leafC=mat("#57994f",.94),leafD=mat("#79a957",.94);
-  cyl(parent,.24*scale,.39*scale,3.9*scale,trunk,[x,-.37*scale,z],18);
-  for(let k=0;k<7;k++){
-    const a=k*Math.PI*2/7,root=new THREE.Mesh(new THREE.ConeGeometry(.22*scale,.78*scale,10),trunk);
-    root.position.set(x+Math.cos(a)*.29*scale,-1.68,z+Math.sin(a)*.29*scale);
-    root.rotation.z=Math.cos(a)*.54;root.rotation.x=Math.sin(a)*.54;root.castShadow=true;parent.add(root);
-  }
-  const limbs:Array<[number,number,number,number]>=[[-.50,.75,-.48,0],[.52,.82,.54,.04],[-.22,1.38,-.20,.10],[.28,1.55,.32,-.08],[-.92,1.70,-.72,.03],[.94,1.82,.72,-.02]];
-  limbs.forEach(([dx,dy,rz,dz])=>{
-    const arm=cyl(parent,.09*scale,.16*scale,1.85*scale,branch,[x+dx*scale,dy*scale,z+dz*scale],12);arm.rotation.z=rz;
-    const twig=cyl(parent,.045*scale,.085*scale,1.12*scale,branch,[x+(dx+Math.sign(rz)*.42)*scale,(dy+.55)*scale,z+dz*scale],9);twig.rotation.z=rz*1.35;
-  });
-  const clusters:Array<[number,number,number,number,number,number,THREE.Material]>=[
-    [0,2.05,0,1.02,1.0,.95,leafA],[-.88,1.92,.05,.78,1.08,.91,leafB],[.88,1.94,-.06,.82,1.04,.95,leafC],
-    [-.46,2.78,-.04,.78,1.13,.90,leafC],[.50,2.78,.05,.84,1.06,.95,leafB],[0,3.40,-.05,.80,.92,.92,leafA],
-    [-1.20,2.40,-.12,.57,1.08,.94,leafD],[1.20,2.39,.12,.62,1.00,.93,leafB],
-    [-.34,1.62,.35,.62,.90,.88,leafD],[.42,1.64,-.28,.65,.98,.94,leafC],
-    [-.72,3.18,.18,.53,1.02,.96,leafB],[.78,3.20,-.15,.58,.99,.94,leafD],
-    [-1.02,2.85,.32,.47,1.06,.88,leafC],[1.03,2.82,-.32,.49,1.00,.90,leafA],
-    [-.12,2.30,.70,.56,1.00,.86,leafD],[.18,2.42,-.68,.58,.96,.90,leafB],
+  const trunk=mat(variant%2===0?"#76503a":"#81563c",.98);
+  const leafA=mat(variant%3===0?"#286b3e":"#347744",.98);
+  const leafB=mat(variant%3===1?"#3b8248":"#47884b",.96);
+  const leafC=mat(variant%3===2?"#57994f":"#6a9b50",.94);
+  // Árbol low-poly: tronco simple y tres copas cónicas de pocos lados.
+  cyl(parent,.19*scale,.26*scale,3.25*scale,trunk,[x,-.475*scale,z],6);
+  const tiers:Array<[number,number,number,THREE.Material]>=[
+    [1.34,2.20,1.55,leafA],
+    [1.02,1.86,2.55,leafB],
+    [.70,1.48,3.42,leafC],
   ];
-  const crownGeometry=new THREE.IcosahedronGeometry(1,1);
-  for(const [dx,dy,dz,rx,ry,rz,m] of clusters){
-    const crown=new THREE.Mesh(crownGeometry,m);crown.scale.set(rx*scale,rx*ry*scale,rx*rz*scale);
-    crown.position.set(x+dx*scale,dy*scale,z+dz*scale);crown.rotation.set(dx*.09,dy*.07,dz*.08);
-    crown.castShadow=true;crown.receiveShadow=true;parent.add(crown);
-  }
-  for(let i=0;i<24;i++){
-    const a=i*2.399963,ring=1.20+((i*7)%5)*.13;
-    const leaf=new THREE.Mesh(new THREE.IcosahedronGeometry(.24*scale,0),i%4===0?leafD:i%3===0?leafC:i%2===0?leafB:leafA);
-    leaf.position.set(x+Math.cos(a)*ring*scale,2.55*scale+Math.sin(i*1.71)*.88*scale,z+Math.sin(a)*ring*scale);
-    leaf.scale.set(1.15,.78,1.0);leaf.rotation.set(a*.2,a*.4,a*.15);parent.add(leaf);
-  }
+  tiers.forEach(([radius,height,y,material])=>{
+    const crown=new THREE.Mesh(new THREE.ConeGeometry(radius*scale,height*scale,7,1),material);
+    crown.position.set(x,y*scale,z);crown.castShadow=true;crown.receiveShadow=true;parent.add(crown);
+  });
 }
 function makeLampPost(parent:THREE.Group,x:number,z:number) {
   const metal=mat("#33464b",.58,.32),warm=mat("#fff0bb",.36,.12);
@@ -538,7 +520,7 @@ function buildStreetSet() {
   const actors:Actor[]=[],names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
   const startPositions:Array<[number,number]>=[[-14.3,-6.2],[-15.8,-8.2],[-17.2,-10.2],[-12.5,-12.2],[-13.8,-14.2]];
   names.forEach((name,i)=>{const actor=dinerActor(name,startPositions[i][0],startPositions[i][1],logo);root.add(actor.root);actors.push(actor);});
-  const mora=createMora(-15.2,-16.2);mora.root.scale.setScalar(.74);root.add(mora.root);actors.push(mora);
+  const mora=createMora(-13.0,-17.2);mora.root.scale.setScalar(.74);root.add(mora.root);actors.push(mora);
   const guest=createVecina(17,-7.05);guest.root.scale.setScalar(.78);root.add(guest.root);guest.root.visible=false;
   // Público en dos grupos laterales; ninguna ruta cruza la fuente ni la mesa.
   const crowdPositions:Array<[number,number]>=[
@@ -580,14 +562,14 @@ function animateActors(actors:Actor[],cue:StreetCue|undefined,time:number,walkin
 }
 function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor) {
   const positions:Record<string,[number,number]>=scene==="street"?{
-    bruno:[-14.3,-6.2],martina:[-15.8,-8.2],tomas:[-17.2,-10.2],valentina:[-12.5,-12.2],ernesto:[-13.8,-14.2],mora:[-15.2,-16.2],
+    bruno:[-14.3,-6.2],martina:[-15.8,-8.2],tomas:[-17.2,-10.2],valentina:[-12.5,-12.2],ernesto:[-13.8,-14.2],mora:[-13.0,-17.2],
   }:{
     bruno:[-1.15,-7.05],martina:[-4.55,-5.45],tomas:[4.75,1.2],valentina:[-4.05,-8.5],ernesto:[4.1,-8.45],mora:[0,-9.65],
   };
   for(const actor of actors){
     const p=positions[actor.name]??[actor.x,actor.z];
     actor.root.position.set(p[0],-1.92,p[1]);actor.x=p[0];actor.z=p[1];
-    actor.root.rotation.y=scene==="plaza"?(actor.name==="tomas"?Math.PI:0):-Math.PI/4;
+    actor.root.rotation.y=scene==="plaza"?(actor.name==="tomas"?Math.PI:0):Math.PI*3/4;
   }
   guest.root.position.set(17,-1.92,-7.05);guest.x=17;guest.z=-7.05;guest.root.rotation.y=0;
 }
@@ -596,9 +578,10 @@ function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|unde
   if(scene==="street"&&(shot==="city-wide"||shot==="street-wide"||shot==="walk")){
     // Plano inicial desde la vereda del elenco, en diagonal a lo largo de la avenida.
     // La calzada, los autos y la vereda de enfrente quedan detrás sin mostrar una pared de frente.
-    camera.position.set(-21.5,.92,-2.4);
-    camera.lookAt(-14.3,1.22,-10.4);
-    camera.fov=61;
+    // Plano lateral desde la calzada, bajo y con la hilera de edificios detrás del elenco.
+    camera.position.set(.6,-.55,-11.25);
+    camera.lookAt(-15.0,1.12,-11.25);
+    camera.fov=74;
   }else if(scene==="plaza"&&(shot==="plaza-wide"||shot==="wide")){
     camera.position.set(0,10.2,29);camera.lookAt(0,-.05,-16.5);camera.fov=66;
   }else if(scene==="plaza"&&(shot==="plaza-group"||shot==="crowd")){
@@ -610,9 +593,10 @@ function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|unde
   }else if(scene==="street"){
     // Corte directo a un primer plano estable desde la misma vereda, casi paralelo a la avenida.
     // El sujeto queda centrado; se evita mirar hacia la fachada opuesta o hacia la antigua comiquería.
-    camera.position.set(target.x-2.5,.88,target.z+6.6);
-    camera.lookAt(target.x,1.46,target.z);
-    camera.fov=35;
+    // Primer plano desde el lado de la calzada, bajo y con espacio para ver el rostro.
+    camera.position.set(target.x+6.4,-.55,target.z+2.0);
+    camera.lookAt(target.x,1.12,target.z);
+    camera.fov=34;
   }else{
     camera.position.set(target.x+1.05,2.55,target.z+7.3);
     camera.lookAt(target.x,1.28,target.z);camera.fov=39;
@@ -696,7 +680,7 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       const held=cue?undefined:pkg.dialogue.reduce<StreetCue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.scene??"street";
       set.street.visible=zone==="street";set.plaza.visible=zone==="plaza";
-      const streetProgress=zone==="street"?Math.max(0,Math.min(1,(time-4.45)/44.0)):0;
+      const streetProgress=zone==="street"?Math.max(0,Math.min(1,time/44.0)):0;
       const walkDistance=streetProgress*4.2;
       set.streetMotion.position.set(0,0,zone==="street"?-walkDistance:0);
       setZonePositions(set.actors,zone,set.guest);
@@ -730,10 +714,10 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
         }
       });
       animateCars(set.cars,220);animateCars(set.plazaCars,224);
-      const walking=zone==="street"&&time>=4.45&&time<49.5;
+      const walking=zone==="street"&&time<49.5;
       animateActors([...set.actors,set.guest],cue,time,actor=>actor.name==="vecina"?(zone==="plaza"&&guestProgress>0&&guestProgress<1):walking);
       animateActors(set.extras,undefined,time,actor=>walkingExtras.includes(actor));
-      const subject=cue?.speaker==="vecina"?set.guest:actorByName(set.actors,cue?.speaker);
+      const subject=active?.speaker==="vecina"?set.guest:actorByName(set.actors,active?.speaker);
       frameCamera(desired,active?.shot??(zone==="plaza"?"plaza-group":"street-wide"),subject,set.guest,zone);
       camera.position.copy(desired.position);
       camera.quaternion.copy(desired.quaternion);
