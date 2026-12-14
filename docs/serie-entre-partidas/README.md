@@ -69,5 +69,6 @@ El opening exterior nocturno y el departamento del EP-T2E01 quedaron aprobados c
 - [Set y opening preservados](../entre-partidas/temporada-2-set-y-opening-preservados.md): referencia breve de aprobación visual.
 
 - [T2E8 — Ingredora Creators Championship](./episodes/15-el-creator-championship.md): guion y storyboard de la visita a la sede de Ingredora, la elección del nombre Entre Partidas y la revelación del campeonato.
+- [T2E9 — La gran rivalidad](./episodes/16-la-gran-rivalidad.md): final de temporada 2; presenta a Modo Pro, establece a Damián como rival de Bruno y deja confirmado el primer enfrentamiento de la temporada 3.
 
 Leer estos documentos antes de producir el siguiente episodio. No tocar `main` sin autorización explícita.
