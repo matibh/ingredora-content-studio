@@ -36,13 +36,6 @@ const box = (parent: THREE.Object3D, size: [number,number,number], material: THR
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
   mesh.position.set(...pos); mesh.castShadow = cast; mesh.receiveShadow = true; parent.add(mesh); return mesh;
 };
-const rod = (parent: THREE.Object3D, a: THREE.Vector3, b: THREE.Vector3, radius: number, material: THREE.Material) => {
-  const delta = b.clone().sub(a);
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,delta.length(),10),material);
-  mesh.position.copy(a.clone().add(b).multiplyScalar(.5));
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
-  mesh.castShadow = true; parent.add(mesh); return mesh;
-};
 const plane = (parent: THREE.Object3D,w:number,h:number,material:THREE.Material,pos:[number,number,number]) => {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w,h),material); mesh.position.set(...pos); parent.add(mesh); return mesh;
 };
@@ -148,7 +141,6 @@ function createOfficeSet():OfficeSet{
     const pot=new THREE.Mesh(new THREE.CylinderGeometry(.45,.38,.65,12),wood);pot.position.set(x,-1.55,-2.8);lobby.add(pot);
     for(let j=0;j<5;j++){const leaf=box(lobby,[.16,1.55,.16],mat(j%2?"#418451":"#6b9d5d"),[x+Math.sin(j)*.35,-.75,-2.8+Math.cos(j)*.28],false);leaf.rotation.z=(j-2)*.18;}
   }
-  const lobbyLogo=plane(lobby,6.2,1.6,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,6.7,-13.55]);
 
   // Presentation room: clean glass walls, a long display wall and the oversized championship reveal screen.
   const roomFloor=new THREE.Mesh(new THREE.PlaneGeometry(30,27),mat("#d2d4ca",.64));roomFloor.rotation.x=-Math.PI/2;roomFloor.position.set(0,-2.10,-2.0);boardroom.add(roomFloor);
