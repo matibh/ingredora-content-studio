@@ -345,7 +345,7 @@ function drawBranding(ctx:CanvasRenderingContext2D,pkg:ChampionshipPackage,time:
     ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.415);
     ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(51*scale)+"px Arial Black,Arial";
     ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.515);
-    ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(25*scale)+"px Arial";
+    ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(15*scale)+"px Arial";
     ctx.fillText("CAPÍTULO 8 · INGREDORA CREATORS CHAMPIONSHIP",pkg.width/2,pkg.height*.59);
     ctx.restore();
   }
@@ -358,7 +358,7 @@ function drawBranding(ctx:CanvasRenderingContext2D,pkg:ChampionshipPackage,time:
     ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.29);
     ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(56*scale)+"px Arial Black,Arial";
     ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.42);
-    ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(24*scale)+"px Arial";
+    ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(15*scale)+"px Arial";
     ctx.fillText("CAPÍTULO 8 · INGREDORA CREATORS CHAMPIONSHIP",pkg.width/2,pkg.height*.535);
     ctx.font="900 "+Math.round(34*scale)+"px Arial";ctx.fillText("CONTINUARÁ…",pkg.width/2,pkg.height*.665);ctx.restore();
   }
