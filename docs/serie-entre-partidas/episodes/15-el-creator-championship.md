@@ -9,15 +9,16 @@
 
 ## Premisa
 
-Mora lleva al grupo a conocer las oficinas de Ingredora. Allí les presenta al creador de la plataforma, que los recibe personalmente y les cuenta que está preparando un proyecto nuevo: el **Creator Championship**. La presentación termina con la revelación del cartel oficial y una invitación concreta: los cinco creadores competirán juntos como un equipo de Ingredora contra otros equipos de creadores.
+Mora lleva al grupo a conocer las oficinas de Ingredora. Allí les presenta al creador de la plataforma, que los recibe personalmente y les cuenta que está preparando un proyecto nuevo: el **Creator Championship**. La presentación termina con la revelación del cartel oficial y una invitación concreta: los cinco competirán juntos como el equipo de creadores **Entre Partidas**, con identidad propia. Ingredora organiza el campeonato y propone los desafíos; los equipos participantes representan a sus propios canales o grupos, no a la empresa.
 
-Este capítulo abre una nueva historia de temporada: el campeonato será el eje de los próximos episodios. Los cinco aceptan participar, pero todavía no conocen el reglamento completo, los rivales ni las pruebas. El objetivo es presentar el proyecto, confirmar que competirán como equipo y dejar planteado el camino de preparación.
+Este capítulo abre una nueva historia de temporada: el campeonato será el eje de los próximos episodios. Los cinco aceptan participar, pero todavía no conocen el reglamento completo, los rivales ni las pruebas. El objetivo es presentar el proyecto, confirmar que competirán con el nombre de Entre Partidas y dejar planteado el camino de preparación.
 
 ## Cameo del creador de Ingredora
 
 - Aparición breve y especial; no se incorpora automáticamente al elenco fijo.
 - Personaje masculino adulto de estilo 3D blocky/low-poly, integrado visualmente con los seis personajes existentes.
-- Pelo negro y barba oscura bien visibles, con una camisa de vestir casual. Sin gorra.
+- Pelo negro visible bajo una gorra verde de Ingredora. La gorra lleva una insignia frontal marfil y dorada con la palabra **INGREDORA** grande, centrada y legible.
+- Barba oscura de estilo blocky como la versión original del modelo: bigote y barba baja en bloques definidos, con patillas y color de barba pintado en ambos bordes de la cara y los laterales debajo de las orejas. No usar una forma ovalada lisa ni una barba tipo candado.
 - Mantener una silueta adulta natural y una expresión amable y segura. No exagerar rasgos ni convertirlo en caricatura.
 - Su función en la historia es recibir al grupo, contarles el proyecto y revelar el Creator Championship.
 - No inventar semejanza facial específica más allá de los rasgos indicados. El cameo debe leerse como una representación estilizada del creador, no como un personaje nuevo permanente.
@@ -51,7 +52,7 @@ Día soleado. Plano exterior de un edificio de oficinas contemporáneo, con el n
 
 ### Escena 2 — El creador
 
-La recepción se abre hacia un espacio de trabajo luminoso, con escritorios, computadoras, salas vidriadas y algunos detalles verdes de la marca. Mora los conduce hacia una sala donde los espera el cameo.
+La recepción se abre hacia un espacio luminoso y simple: grandes planos de vidrio, mostrador geométrico, dos puestos de trabajo y plantas low-poly. Mora los conduce hacia una sala; después de presentarlo, el creador entra caminando desde un lateral del lobby, se acerca al grupo y los saluda.
 
 **MORA:** Les quiero presentar al creador de Ingredora.
 
@@ -87,7 +88,7 @@ Al decirlo, la pantalla se enciende y aparece el gran cartel **CREATOR CHAMPIONS
 
 **MARTINA:** ¿Los cinco juntos?
 
-**CAMEO:** Los cinco. Van a representar a Ingredora como equipo.
+**CAMEO:** Los cinco. Van a competir como el equipo de Entre Partidas, con su propio nombre.
 
 **BRUNO:** Perfecto. Entonces soy el capitán.
 
@@ -150,7 +151,10 @@ Corte al cartel completo, luminoso y perfectamente legible: **CREATOR CHAMPIONSH
 - Estilo 3D blocky/low-poly cinematográfico de temporada 2, con colores saturados, iluminación diurna cálida y materiales limpios.
 - La oficina debe sentirse como un lugar real de trabajo creativo: recepción, escritorios, monitores, salas vidriadas y una sala de reuniones/presentaciones.
 - Mantener la marca Ingredora en puntos puntuales. El cartel de Creator Championship debe ser el elemento dominante de la sala de presentación.
-- El cameo conserva el aspecto solicitado: hombre adulto, pelo negro, barba oscura y camisa. No lleva gorra ni se convierte en protagonista recurrente.
+- El cameo conserva el aspecto solicitado: hombre adulto, pelo negro bajo una gorra verde de Ingredora con insignia frontal legible, barba blocky con patillas y laterales pintados debajo de las orejas, y camisa azul. No se convierte en protagonista recurrente.
+- La barba vuelve al estilo geométrico original del modelo, sin la pieza ovalada; se completa visualmente en los bordes laterales de la mandíbula.
+- El creador tiene torso, pelvis y muslos superpuestos para formar una silueta continua; no deben verse huecos ni piernas separadas del torso.
+- El creador entra caminando desde un lateral del lobby durante la pausa después de la presentación de Mora.
 - Evitar que el cameo, los personajes o la utilería tapen el texto del cartel.
 - Los cortes de cámara pasan directamente al personaje que habla. Sin zoom out, travelling o planos de transición entre diálogos.
 - Subtítulos de hasta dos líneas, dentro de zona segura y sin tapar caras ni cartel.
@@ -158,7 +162,7 @@ Corte al cartel completo, luminoso y perfectamente legible: **CREATOR CHAMPIONSH
 
 ## Continuidad hacia T2E9
 
-El equipo de Ingredora queda confirmado: Bruno, Martina, Tomás, Valentina y Ernesto competirán juntos contra otros equipos de creadores. Todavía no se muestran el reglamento completo, los rivales ni las pruebas. T2E9 puede desarrollar la preparación del equipo y el primer encuentro con sus competidores.
+El equipo de Entre Partidas queda confirmado: Bruno, Martina, Tomás, Valentina y Ernesto competirán juntos, con nombre e identidad propios, contra otros equipos de creadores. Ingredora es la organizadora del campeonato, no el equipo al que representan. Todavía no se muestran el reglamento completo, los rivales ni las pruebas. T2E9 puede desarrollar la preparación del equipo y el primer encuentro con sus competidores.
 
 ## Control de calidad
 
