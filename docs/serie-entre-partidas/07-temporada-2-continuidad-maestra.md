@@ -178,10 +178,12 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 
 - La historia continúa al día siguiente de T2E7: Mora lleva al grupo a las oficinas de Ingredora.
 - El episodio introduce una locación corporativa nueva con recepción, espacio de trabajo y sala de presentaciones. No modificar ni reutilizar como oficina el loft brutalista compartido.
-- El creador de Ingredora aparece en un cameo breve: hombre adulto con pelo negro, barba oscura y camisa, en el mismo estilo 3D blocky/low-poly de la serie. No pasa a formar parte del elenco fijo.
+- El creador de Ingredora aparece en un cameo breve: hombre adulto con pelo negro bajo una gorra verde con insignia frontal INGREDORA legible, barba blocky con patillas y laterales pintados debajo de las orejas, y camisa azul. Entra caminando al lobby; no pasa a formar parte del elenco fijo.
 - La sala de presentaciones revela un cartel/pantalla grande con el texto exacto «CREATOR CHAMPIONSHIP», legible en vertical y con la identidad verde, marfil y dorada de Ingredora.
 - El campeonato se presenta como una competencia que reunirá creadores y comunidad alrededor de Ingredora. No inventar aún reglas, calendario, participantes rivales ni premios; esos detalles se desarrollarán en episodios posteriores.
-- Los cinco creadores competirán juntos como un equipo representante de Ingredora, contra otros equipos de creadores. No serán presentadores ni anfitriones del campeonato.
+- Bruno, Martina, Tomás, Valentina y Ernesto competirán juntos como **el equipo de Entre Partidas**, con su propio nombre e identidad de creadores. Ingredora organiza el campeonato y los desafíos; no son empleados ni representantes de la empresa.
+- La oficina usa arquitectura geométrica low-poly, pocos objetos grandes y colores limpios; se evita la acumulación de pequeños detalles.
+- El creador tiene una gorra verde de Ingredora con la insignia frontal legible, barba blocky con patillas y laterales, y proporciones continuas entre torso, pelvis y piernas. Su entrada al lobby es caminando.
 - El reglamento completo, los rivales, la estructura de las pruebas y los premios quedan abiertos para desarrollarse en capítulos posteriores.
 - Guion y storyboard: [T2E8 — El Creator Championship](./episodes/15-el-creator-championship.md).
 - Rama de trabajo: `feature/entre-partidas-t2e08-creator-championship`. No fusionar a `main` sin autorización expresa.
