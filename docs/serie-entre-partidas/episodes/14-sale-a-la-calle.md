@@ -82,7 +82,7 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 ## Actualización visual — diciembre de 2026
 
 - Título de apertura y cierre en dos líneas: «CAPÍTULO 7 - INGREDORA» / «SALE A LA CALLE».
-- Primera toma lateral desde la calzada, a baja altura; el elenco camina desde el segundo cero y los edificios permanecen continuos detrás.
+- Primera toma lateral desde la calzada, a baja altura; el elenco camina desde el segundo cero y los edificios permanecen continuos detrás. La calle, los autos y las fachadas del fondo se desplazan hacia la izquierda de pantalla para dar sensación de avance.
 - Planos individuales desde el mismo lado, ligeramente contrapicados y con los rostros orientados hacia la derecha de pantalla.
 - Cortes secos directamente entre interlocutores; durante los silencios se retiene el último personaje y no aparece un encuadre vacío. De Valentina se pasa directamente al plano general de la plaza.
 - Árboles de la plaza simplificados a formas low-poly grandes, con troncos y copas geométricas de pocos polígonos.

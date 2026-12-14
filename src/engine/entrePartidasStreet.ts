@@ -316,7 +316,7 @@ function makeStreetWorld(street:THREE.Group) {
   const widths=[17,16,18,17,16,18,17,16,18,17,16,18,17,16,18,17];
   const heightsLeft=[22,28,20,31,24,27,19,30,23,26,21,29];
   const heightsRight=[26,21,30,24,29,20,27,23,32,22,28,20];
-  makeStreetSideRow(street,-1,widths,heightsLeft,palette,win);
+  makeStreetSideRow(movingBackground,-1,widths,heightsLeft,palette,win);
   makeStreetSideRow(movingBackground,1,widths,heightsRight,palette,win);
   // Semáforo sobre la esquina de la vereda próxima.
   box(street,[.13,2.8,.13],signalDark,[-10.75,-.72,-2.4],false);
@@ -682,7 +682,7 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       set.street.visible=zone==="street";set.plaza.visible=zone==="plaza";
       const streetProgress=zone==="street"?Math.max(0,Math.min(1,time/44.0)):0;
       const walkDistance=streetProgress*4.2;
-      set.streetMotion.position.set(0,0,zone==="street"?-walkDistance:0);
+      set.streetMotion.position.set(0,0,zone==="street"?walkDistance:0);
       setZonePositions(set.actors,zone,set.guest);
       const guestArrivalStart=guestEnter-10.0,guestDuration=9.5;
       const guestProgress=Math.max(0,Math.min(1,(time-guestArrivalStart)/guestDuration)),guestEase=guestProgress*guestProgress*(3-2*guestProgress);
