@@ -334,7 +334,7 @@ function makeCar(parent:THREE.Group,color:string,x:number,z:number,offset:number
 function makeStreetWorld(street:THREE.Group) {
   const asphalt=makeSurfaceMaterial("road",18,2.0),sidewalk=makeSurfaceMaterial("sidewalk",22,2.5),farWalk=makeSurfaceMaterial("sidewalk",20,1.2);
   const curb=mat("#8d8980",.9),line=mat("#f5edcf",.82),tactile=mat("#d5ad50",.86),metal=mat("#37464a",.62,.25);
-  box(street,[224,.72,190],mat("#958f82",.98),[0,-2.55,-10],false);
+  box(street,[224,.72,280],mat("#958f82",.98),[0,-2.55,-10],false);
   surfacePlane(street,190,20,0,3.0,-2.105,sidewalk);
   surfacePlane(street,190,16,0,-9.0,-2.105,asphalt);
   surfacePlane(street,190,8,0,-19.0,-2.105,farWalk);
@@ -514,7 +514,7 @@ function createPlazaCamera(plaza:THREE.Group) {
 }
 function makePlazaWorld(plaza:THREE.Group,logo:THREE.Texture) {
   const grass=makeSurfaceMaterial("grass",18,12),path=makeSurfaceMaterial("path",18,9),edge=mat("#b9ad92",.92),wood=mat("#93694b",.8),metal=mat("#37494a",.68,.2),road=makeSurfaceMaterial("road",22,2);
-  box(plaza,[264,.72,236],mat("#918b7e",.98),[0,-2.55,-25],false);
+  box(plaza,[264,.72,340],mat("#918b7e",.98),[0,-2.55,-45],false);
   surfacePlane(plaza,222,108,0,-8,-2.105,grass);
   surfacePlane(plaza,18,102,0,-8,-2.095,path);surfacePlane(plaza,210,13,0,-11,-2.095,path);
   surfacePlane(plaza,14,96,-42,-8,-2.095,path);surfacePlane(plaza,14,96,42,-8,-2.095,path);
