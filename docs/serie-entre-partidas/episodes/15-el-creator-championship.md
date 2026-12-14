@@ -41,7 +41,7 @@ El campeonato será el eje de los próximos episodios. En esta primera visita to
 
 Día soleado. Plano vertical amplio de la sede de Ingredora: un edificio corporativo de seis niveles, con grandes paños de vidrio, bandas de hormigón claro y una entrada central monumental. La puerta principal tiene un arco alto y dos hojas verdes, enmarcadas por columnas simples y escalones amplios. El nombre INGREDORA se lee en la parte superior de la fachada. Mora llega con los cinco.
 
-**MORA:** Bueno, llegamos. Esta es la oficina de Ingredora.
+**MORA:** Bueno, llegamos. Esta es la oficina de Ingredora. (La cámara ya está encuadrando a los seis juntos, de cuerpo entero, con la fachada detrás.)
 
 **BRUNO:** ¿Acá es donde se inventan los desafíos?
 
@@ -139,8 +139,8 @@ Corte al cartel completo, luminoso y perfectamente legible: **INGREDORA CREATORS
 
 | Bloque | Plano / cámara | Acción y objetivo |
 |---|---|---|
-| Fachada | Plano general vertical ascendente | Mostrar claramente varios pisos, el letrero INGREDORA y la entrada monumental. |
-| Entrada | Plano frontal a la altura de la puerta | Destacar el gran arco, las puertas verdes dobles y la escalinata sencilla. |
+| Llegada | Plano general vertical del grupo completo | Desde la primera sílaba de «Bueno, llegamos», encuadrar juntos a los seis protagonistas, de cuerpo entero, con la sede de Ingredora visible detrás. No abrir con la cámara sola en la fachada. |
+| Fachada | Fondo del plano de llegada | Dejar visibles los pisos superiores, el letrero INGREDORA y la entrada monumental detrás del grupo. |
 | Recepción | Plano amplio a la altura de los ojos | Mostrar doble altura, galería superior y techo cerrado; nunca debe aparecer cielo dentro del edificio. |
 | Entrada del creador | Plano general de lobby | Después de presentarlo, entra caminando desde un lateral y se acerca al grupo. |
 | Sala de presentación | Plano general equilibrado | El grupo, el creador y la pantalla apagada quedan visibles. |
@@ -152,6 +152,7 @@ Corte al cartel completo, luminoso y perfectamente legible: **INGREDORA CREATORS
 
 - Reutilizar exactamente los rigs, rostros, proporciones, voces y vestuarios canónicos de Bruno, Martina, Tomás, Valentina, Ernesto y Mora.
 - La sede de Ingredora es una locación nueva; no modificar el loft brutalista ni el departamento aprobado de T2E01.
+- La primera frase de Mora («Bueno, llegamos…») comienza con un plano general que ya incluye a los seis protagonistas juntos y de cuerpo entero. La fachada aparece detrás como contexto, no como plano aislado previo.
 - Fachada corporativa de seis niveles, con masas arquitectónicas grandes, vidrio, hormigón claro, bandas horizontales y un remate superior con marca. Debe sentirse importante y reconocible, sin ornamentación excesiva.
 - Entrada central monumental tipo palacio: arco alto de piedra clara, dos columnas sencillas, puertas dobles verdes, detalles dorados discretos y escalones anchos. Evitar gárgolas, almenas, torres medievales o decoración recargada.
 - Oficina low-poly: formas geométricas limpias, volúmenes grandes y pocos objetos bien elegidos. Mantener una paleta saturada, cálida y luminosa.
