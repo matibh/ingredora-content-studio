@@ -172,18 +172,20 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - Se reutilizan los seis personajes, voces y diseños de temporada 2; la participante es un personaje episódico.
 - El guion y storyboard completos están en [EP-T2E07 — Ingredora sale a la calle](./episodes/14-sale-a-la-calle.md).
 
-## 10. Capítulo 8 — «El Creator Championship»
+## 10. Capítulo 8 — «Ingredora Creators Championship»
 
-**Estado:** primer guion y storyboard creados en rama dedicada; pendiente de revisión narrativa y producción.
+**Estado:** guion y storyboard revisados; diseño de oficina y continuidad narrativa establecidos en rama dedicada.
 
-- La historia continúa al día siguiente de T2E7: Mora lleva al grupo a las oficinas de Ingredora.
-- El episodio introduce una locación corporativa nueva con recepción, espacio de trabajo y sala de presentaciones. No modificar ni reutilizar como oficina el loft brutalista compartido.
+- La historia continúa al día siguiente de T2E7: Mora lleva al grupo a conocer la sede de Ingredora.
+- El episodio presenta una sede corporativa de seis niveles, con fachada de vidrio y hormigón, remate superior con marca y una entrada central monumental de arco alto, columnas sencillas, puertas dobles verdes y escalones anchos.
+- La arquitectura de la sede es geométrica low-poly, con grandes volúmenes y pocos detalles. No convertirla en un castillo medieval recargado.
+- La recepción y la sala de presentaciones tienen techos sólidos y cerrados; nunca debe verse el cielo desde el interior. La recepción incorpora una galería superior sencilla.
 - El creador de Ingredora aparece en un cameo breve: hombre adulto con pelo negro bajo una gorra verde con insignia frontal INGREDORA legible, barba blocky con patillas y laterales pintados debajo de las orejas, y camisa azul. Entra caminando al lobby; no pasa a formar parte del elenco fijo.
-- La sala de presentaciones revela un cartel/pantalla grande con el texto exacto «CREATOR CHAMPIONSHIP», legible en vertical y con la identidad verde, marfil y dorada de Ingredora.
-- El campeonato se presenta como una competencia que reunirá creadores y comunidad alrededor de Ingredora. No inventar aún reglas, calendario, participantes rivales ni premios; esos detalles se desarrollarán en episodios posteriores.
-- Bruno, Martina, Tomás, Valentina y Ernesto competirán juntos como **el equipo de Entre Partidas**, con su propio nombre e identidad de creadores. Ingredora organiza el campeonato y los desafíos; no son empleados ni representantes de la empresa.
-- La oficina usa arquitectura geométrica low-poly, pocos objetos grandes y colores limpios; se evita la acumulación de pequeños detalles.
-- El creador tiene una gorra verde de Ingredora con la insignia frontal legible, barba blocky con patillas y laterales, y proporciones continuas entre torso, pelvis y piernas. Su entrada al lobby es caminando.
+- El nombre oficial del torneo es **Ingredora Creators Championship**. El cartel principal debe mostrar exactamente «INGREDORA CREATORS CHAMPIONSHIP», en dos líneas, con identidad verde, marfil y dorada.
+- La competencia reúne equipos de creadores de contenido de Ingredora. Cada equipo participa con un nombre propio que elige por sí mismo.
+- El creador invita a los cinco a formar un equipo, pero les pide que inventen el nombre. Martina propone «Entre Partidas» y los cinco lo acuerdan; el creador solo confirma la inscripción. No debe asignarles el nombre.
+- Bruno, Martina, Tomás, Valentina y Ernesto quedan inscriptos como **Entre Partidas**, equipo creado por ellos mismos dentro de la competencia. No son empleados ni representantes de Ingredora.
+- El modelo del creador debe mantener torso, pelvis y muslos unidos visualmente; no dejar huecos entre torso y piernas.
 - El reglamento completo, los rivales, la estructura de las pruebas y los premios quedan abiertos para desarrollarse en capítulos posteriores.
-- Guion y storyboard: [T2E8 — El Creator Championship](./episodes/15-el-creator-championship.md).
+- Guion y storyboard: [T2E8 — Ingredora Creators Championship](./episodes/15-el-creator-championship.md).
 - Rama de trabajo: `feature/entre-partidas-t2e08-creator-championship`. No fusionar a `main` sin autorización expresa.
