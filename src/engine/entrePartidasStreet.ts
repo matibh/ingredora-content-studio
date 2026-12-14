@@ -596,7 +596,7 @@ function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|unde
   if(scene==="street"&&(shot==="city-wide"||shot==="street-wide"||shot==="walk")){
     // Plano inicial desde la vereda del elenco, en diagonal a lo largo de la avenida.
     // La calzada, los autos y la vereda de enfrente quedan detrás sin mostrar una pared de frente.
-    camera.position.set(-20.5,.92,5.2);
+    camera.position.set(-21.5,.92,-2.4);
     camera.lookAt(-14.3,1.22,-10.4);
     camera.fov=61;
   }else if(scene==="plaza"&&(shot==="plaza-wide"||shot==="wide")){
