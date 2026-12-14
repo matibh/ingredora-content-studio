@@ -3,7 +3,7 @@
 **Estado:** final de temporada 2; guion y storyboard para producción.  
 **Continuidad:** continuación inmediata del T2E8 «Ingredora Creators Championship».  
 **Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto, Mora; cameo breve del creador de Ingredora; Damián, capitán de Modo Pro, y cuatro integrantes de su equipo.  
-**Locaciones:** exterior del Creator Arena, hall de equipos y escenario principal del campeonato.  
+**Locaciones:** fachada exterior de las oficinas de Ingredora (solo plano de apertura idéntico a T2E8) y un único auditorio monumental interior (toda la acción dialogada).  
 **Duración objetivo:** 2:30–2:55.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.
 
@@ -38,9 +38,15 @@ La rivalidad es fuerte, pero deportiva. Damián y Bruno se reconocen como advers
 
 ## Guion dialogado
 
-### Escena 1 — Llegada al Creator Arena
+### Apertura — Fachada de las oficinas de Ingredora
 
-Día luminoso. Plano general de los seis protagonistas delante del acceso al Creator Arena. La fachada, el cartel del Ingredora Creators Championship y la entrada deben ser visibles detrás del grupo.
+Antes del diálogo, repetir el mismo plano exterior de apertura de T2E8: la fachada monumental de seis pisos de las oficinas de Ingredora, con la entrada palaciega y el logotipo en la parte superior. Debe ser el mismo edificio, la misma composición y el mismo encuadre; no crear un Creator Arena diferente. La placa de apertura aparece sobre ese plano durante los primeros segundos.
+
+### Escena 1 — Llegada al gran auditorio
+
+Corte directo al interior. La primera frase de Mora, «Bueno, llegamos», ocurre ya dentro de un auditorio gigantesco, cerrado y de arquitectura low-poly cinematográfica. Es un anfiteatro de gran altura, con techo sólido visible, gradas escalonadas a ambos lados, pasillos amplios, columnas, iluminación de escenario y una pantalla LED monumental al fondo. Los seis protagonistas están juntos en el nivel principal; Modo Pro espera en el sector opuesto.
+
+Desde este momento hasta el final no hay hall, recepción, pasillos ni otra locación: todas las conversaciones, provocaciones, preparación del equipo, sorteo y cierre transcurren dentro de este mismo auditorio.
 
 **MORA:** Bueno, llegamos. Acá se reúnen los equipos del campeonato.
 
@@ -52,7 +58,7 @@ Día luminoso. Plano general de los seis protagonistas delante del acceso al Cre
 
 **MORA:** Vamos. Ya llegaron los demás.
 
-### Escena 2 — Modo Pro
+### Escena 2 — Modo Pro, en el mismo auditorio
 
 El hall tiene dos zonas claramente diferenciadas. Entre Partidas está junto a su panel verde. Del otro lado espera Modo Pro, en formación, con vestuario coordinado azul marino y cian. Damián se adelanta para hablar con ellos.
 
@@ -88,7 +94,7 @@ Pausa. Bruno se queda sin respuesta por un instante.
 
 **ERNESTO:** Entonces no tienen todo organizado.
 
-### Escena 3 — Una estrategia propia
+### Escena 3 — Una estrategia propia, sin salir del auditorio
 
 Damián y su equipo se retiran hacia el sector de espera. Mora nota que Bruno sigue molesto.
 
@@ -114,7 +120,7 @@ Tomás propone una palabra clave para ayudarse cuando alguien se equivoque.
 
 Risa breve. El grupo se distiende.
 
-### Escena 4 — El sorteo
+### Escena 4 — El sorteo en la pantalla principal
 
 El grupo entra al escenario principal. Se ve el gran LED apagado y a los equipos a ambos lados del escenario. El creador de Ingredora toma el micrófono para cerrar la presentación de equipos.
 
@@ -136,7 +142,7 @@ La pantalla se ilumina. Aparece el enfrentamiento oficial:
 
 **VALENTINA:** Y nosotros esperamos que sepan jugar.
 
-### Escena 5 — El cierre
+### Escena 5 — El cierre dentro del auditorio
 
 Los dos capitanes quedan frente a frente. No se empujan ni se amenazan: sostienen la mirada, se saludan con un apretón de manos y se separan con una sonrisa competitiva.
 
@@ -168,22 +174,23 @@ Música de cierre original y outro de la serie.
 
 | Bloque | Plano | Acción |
 |---|---|---|
-| Llegada | Plano general vertical del grupo | Los seis protagonistas ya están juntos; el Creator Arena queda visible de fondo. |
-| Hall | Plano general simétrico | Panel verde de Entre Partidas a la izquierda y panel azul/cian de Modo Pro a la derecha. |
+| Apertura | Plano general exterior idéntico a T2E8 | La misma fachada de seis pisos de las oficinas de Ingredora; solo funciona como establishing shot antes del diálogo. |
+| Llegada al auditorio | Plano general monumental | Al comenzar «Bueno, llegamos», corte directo al anfiteatro interior; los seis protagonistas están juntos y la pantalla gigante domina el fondo. |
+| Encuentro | Plano general simétrico del auditorio | Gradas escalonadas, techo cerrado, panel verde de Entre Partidas y panel azul/cian de Modo Pro en sectores opuestos. |
 | Presentación de Damián | Plano medio y contraplano | Damián se adelanta desde el grupo rival y provoca a Bruno con calma. |
 | Reacciones | Cortes directos | Respuestas breves de Bruno, Valentina, Martina, Tomás y Ernesto. |
 | Estrategia | Plano de equipo | Entre Partidas habla entre sí; el humor de «vecina» relaja la tensión. |
-| Escenario | Plano general de ambos equipos | El creador anuncia que el campeonato real comienza en la temporada 3. |
+| Pantalla principal | Plano general desde el nivel central | El creador anuncia que el campeonato real comienza en la temporada 3, sin cambiar de locación. |
 | Sorteo | Plano del LED | Se revela «ENTRE PARTIDAS VS MODO PRO». |
 | Cara a cara | Plano/contraplano de capitanes | Apretón de manos competitivo, sin violencia ni gestos exagerados. |
 | Cierre | Plano general | Ambos equipos quedan enfrentados; luego aparece la placa de fin de temporada. |
 
 ## Dirección de arte y continuidad
 
-- Crear el **Creator Arena** como una nueva locación 3D low-poly, luminosa, amplia y de colores saturados. Debe sentirse como sede de un campeonato de creadores, no como otra oficina ni como el loft.
-- El exterior debe mostrar un acceso reconocible y un cartel grande de **INGREDORA CREATORS CHAMPIONSHIP**.
-- El hall debe tener dos paneles de equipo claros: Entre Partidas en verde; Modo Pro en azul marino/cian. Mantener zonas de circulación amplias y no recargar con objetos pequeños.
-- El escenario principal tiene techo cerrado, grandes luminarias, filas de público estilizado y un LED central. El texto del enfrentamiento debe leerse completo en vertical.
+- Reutilizar exactamente la fachada exterior de seis pisos de las oficinas de Ingredora presentada en T2E8. Es únicamente el plano de apertura; no construir una sede exterior alternativa.
+- Después de ese único plano exterior, cortar al gran auditorio interior y no volver a salir.
+- El auditorio debe ser una sola locación monumental, tipo anfiteatro, con techo sólido y visible, gradas escalonadas a ambos lados, columnas, pasillos amplios, luminarias y una pantalla LED gigantesca al fondo. No debe verse el cielo desde el interior.
+- Los dos equipos permanecen dentro del mismo auditorio durante todo el capítulo. Entre Partidas tiene panel verde; Modo Pro, panel azul marino/cian. La pantalla debe mostrar claramente **ENTRE PARTIDAS VS MODO PRO** en el sorteo.
 - Entre Partidas conserva sus cinco modelos, colores y vestuarios canónicos. Mora sigue siendo parte del grupo y el creador aparece como cameo/organizador.
 - Modo Pro se compone de cinco integrantes. Damián es el capitán visible y hablante; los otros cuatro aparecen juntos detrás de él, con indumentaria coordinada.
 - Damián es un rival competitivo y seguro, no un villano. Su humor sale de la confianza excesiva y de los comentarios punzantes, no de insultos.
@@ -203,7 +210,9 @@ Música de cierre original y outro de la serie.
 
 ## Control de calidad
 
-- [ ] Se reconoce claramente el Creator Arena y el Ingredora Creators Championship.
+- [ ] El primer plano exterior reproduce la misma fachada de oficinas y encuadre de T2E8.
+- [ ] Al comenzar «Bueno, llegamos», se ve el auditorio gigantesco tipo anfiteatro, con pantalla monumental al fondo.
+- [ ] Toda la acción dialogada ocurre dentro de ese único auditorio, con techo cerrado y sin cielo visible.
 - [ ] Modo Pro tiene cinco integrantes, vestuario coordinado y una identidad visual estable.
 - [ ] Damián es reconocible como capitán rival.
 - [ ] La provocación sobre la derrota en la plaza es clara, sin convertir a Damián en villano.

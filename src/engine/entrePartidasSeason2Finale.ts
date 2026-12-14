@@ -5,7 +5,7 @@ import {
 import { createDiner, type DinnerSpeaker, type DinerRig } from "./entrePartidasDinner";
 
 export type ChampionshipSpeaker = DinnerSpeaker | "mora" | "creator" | "rival";
-export type ChampionshipZone = "exterior" | "lobby" | "boardroom";
+export type ChampionshipZone = "exterior" | "auditorium";
 export type ChampionshipCue = {
   id: string; speaker: ChampionshipSpeaker; text: string; start: number; end: number;
   zone: ChampionshipZone; shot: string; look?: ChampionshipSpeaker | "group"; laugh?: boolean;
@@ -25,7 +25,7 @@ type ExtraRig = {
 };
 type CastRig = DinerRig | ExtraRig;
 type FinaleSet = {
-  scene: THREE.Scene; exterior: THREE.Group; lobby: THREE.Group; boardroom: THREE.Group;
+  scene: THREE.Scene; exterior: THREE.Group; auditorium: THREE.Group;
   actors: CastRig[]; creator: ExtraRig; rival: ExtraRig; rivalTeam: THREE.Group;
   screen: THREE.Mesh; revealLight: THREE.PointLight;
 };
@@ -155,94 +155,139 @@ function createModoProTeam():THREE.Group{
   return team;
 }
 function createFinaleSet():FinaleSet{
-  const scene=new THREE.Scene();scene.background=new THREE.Color("#9ccfe7");scene.fog=new THREE.Fog("#c4e3ec",95,190);
-  const exterior=new THREE.Group(),lobby=new THREE.Group(),boardroom=new THREE.Group();scene.add(exterior,lobby,boardroom);
-  const daylight=new THREE.DirectionalLight(0xffe5bf,3.2);daylight.position.set(-14,22,18);scene.add(daylight);
-  const fill=new THREE.DirectionalLight(0xc8eaff,1.8);fill.position.set(16,12,-18);scene.add(fill);
-  scene.add(new THREE.HemisphereLight(0xeaf8ff,0x6a7b70,2.25));
-  const concrete=mat("#d7dbd3",.95),white=mat("#f4f0e5",.88),dark=mat("#1d2b35",.82),wood=mat("#a97850",.9),skin=mat("#b97f62");
+  const scene=new THREE.Scene();scene.background=new THREE.Color("#a5d5ed");scene.fog=new THREE.Fog("#d7edf4",92,190);
+  const exterior=new THREE.Group(),auditorium=new THREE.Group();scene.add(exterior,auditorium);
+  const daylight=new THREE.DirectionalLight(0xffe5bf,3.1);daylight.position.set(-14,24,18);scene.add(daylight);
+  const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
+  scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
+  const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82),wood=mat("#a97850",.9),skin=mat("#b97f62");
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82),cyan=mat("#31bec9",.60);
-  const glass=new THREE.MeshStandardMaterial({color:"#9fd4e3",roughness:.28,metalness:.02,transparent:true,opacity:.70,flatShading:true});
+  const glass=new THREE.MeshStandardMaterial({color:"#a8d8e8",roughness:.28,metalness:.02,transparent:true,opacity:.72,flatShading:true});
   const logo=makeLogoTexture();
 
-  // Exterior of the Creator Arena: clear tournament identity, broad geometry and saturated accents.
-  const extFloor=new THREE.Mesh(new THREE.PlaneGeometry(52,48),mat("#c0c9c1",.98));extFloor.rotation.x=-Math.PI/2;extFloor.position.set(0,-2.12,0);exterior.add(extFloor);
-  box(exterior,[27,12.8,2.3],concrete,[0,4.25,-14],false);
-  box(exterior,[27.4,.6,2.8],dark,[0,10.75,-13.9],false);
-  box(exterior,[27.6,.45,3.0],white,[0,10.25,-13.9],false);
-  for(const x of [-12,-8,-4,0,4,8,12]){
-    box(exterior,[.12,9.2,.16],white,[x,4.25,-12.78],false);
-    const pane=new THREE.Mesh(new THREE.BoxGeometry(3.45,7.6,.08),glass);pane.position.set(x+1.9,4.4,-12.83);exterior.add(pane);
+  // EXTERIOR — a six-level Ingredora headquarters with strong, simple architectural masses.
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,56),mat("#c0c9c1",.98));
+  ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,1);ground.receiveShadow=true;exterior.add(ground);
+  box(exterior,[19.4,27.6,3.2],concrete,[0,12.0,-13.5],false);
+  box(exterior,[20.8,.8,4.1],dark,[0,-1.72,-13.25],false);
+  box(exterior,[20.6,.62,4.0],white,[0,26.15,-13.35],false);
+  box(exterior,[19.8,.42,3.5],gold,[0,26.72,-13.45],false);
+  // Broad corner piers and horizontal floor bands make each storey easy to read.
+  for(const x of [-9.3,9.3]){
+    box(exterior,[.42,26.0,.62],white,[x,11.9,-11.76],false);
+    box(exterior,[.62,26.4,.72],concrete,[x*1.035,11.8,-12.35],false);
   }
-  box(exterior,[15.2,2.25,.42],green,[0,8.35,-12.55],false);
-  const arenaTitle=textTexture(["INGREDORA CREATORS","CHAMPIONSHIP"],{width:1500,height:620,fontSize:110,accent:"#dfc37e"});
-  plane(exterior,14.6,2.0,new THREE.MeshBasicMaterial({map:arenaTitle,toneMapped:false}),[0,8.35,-12.31]);
-  box(exterior,[7.6,6.0,.35],dark,[0,1.0,-11.95],false);
-  box(exterior,[3.65,5.5,.18],green,[-1.86,.9,-11.70],false);box(exterior,[3.65,5.5,.18],green,[1.86,.9,-11.70],false);
-  box(exterior,[.08,4.8,.1],gold,[0,.9,-11.55],false);
-  for(const x of [-4.8,4.8]){
-    const column=new THREE.Mesh(new THREE.CylinderGeometry(.44,.5,5.9,8),white);column.position.set(x,1.0,-12.0);exterior.add(column);
-    const base=new THREE.Mesh(new THREE.CylinderGeometry(.66,.70,.4,8),gold);base.position.set(x,-1.77,-12);exterior.add(base);
-  }
-  box(exterior,[13,.24,3.2],white,[0,-1.88,-9.4],false);box(exterior,[11,.22,2.4],concrete,[0,-1.66,-10.05],false);
-  for(const x of [-10,10]){
-    const planter=new THREE.Mesh(new THREE.CylinderGeometry(.78,.70,.7,7),green);planter.position.set(x,-1.58,-7.6);exterior.add(planter);
-    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),mat("#438a54",.98));shrub.position.set(x,-.72,-7.6);exterior.add(shrub);
-  }
-
-  // Foyer: indoor ceiling, team wall panels, check-in desk and generous circulation space.
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(36,36),mat("#d6d9d1",.95));floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.10,-2);lobby.add(floor);
-  box(lobby,[34,.58,36],white,[0,8.25,-1],false);
-  box(lobby,[34,10,.48],concrete,[0,3,-15],false);
-  box(lobby,[.45,10,30],concrete,[-17,3,-1],false);box(lobby,[.45,10,30],concrete,[17,3,-1],false);
-  for(const x of [-12,-6,0,6,12]){
-    box(lobby,[.17,8,.22],gold,[x,2.7,-14.68],false);
-    box(lobby,[.10,.10,24],white,[x,7.85,-2],false);
-  }
-  for(const x of [-7.5,7.5]){
-    box(lobby,[8.2,4.6,.28],x<0?green:navy,[x,2.0,-13.9],false);
-  }
-  const entreLabel=textTexture(["ENTRE","PARTIDAS"],{width:600,height:340,fontSize:105,accent:"#e0c982"});
-  const modoLabel=textTexture(["MODO","PRO"],{width:600,height:340,fontSize:105,accent:"#45d0dc"});
-  plane(lobby,7.2,4.0,new THREE.MeshBasicMaterial({map:entreLabel,toneMapped:false}),[-7.5,2.0,-13.72]);
-  plane(lobby,7.2,4.0,new THREE.MeshBasicMaterial({map:modoLabel,toneMapped:false}),[7.5,2.0,-13.72]);
-  box(lobby,[6.7,1.1,1.25],green,[0,-.25,-7.3],false);box(lobby,[6.85,.12,1.35],gold,[0,.35,-7.3],false);
-  plane(lobby,3.4,.62,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,-.22,-6.64]);
-  // Waiting benches and planters kept chunky and uncluttered.
-  for(const x of [-13.2,13.2]){
-    box(lobby,[3.0,.30,1.1],wood,[x,-1.35,-4.5],false);
-    box(lobby,[.38,.58,.42],green,[x,-.90,-4.5],false);
-  }
-
-  // Main arena: a closed-roof stage with a giant matchup screen.
-  const arenaFloor=new THREE.Mesh(new THREE.PlaneGeometry(34,32),mat("#26343c",.88));arenaFloor.rotation.x=-Math.PI/2;arenaFloor.position.set(0,-2.10,-2);boardroom.add(arenaFloor);
-  box(boardroom,[34,.65,32],dark,[0,8.25,-1],false);
-  box(boardroom,[34,10,.5],concrete,[0,3,-15],false);
-  box(boardroom,[.45,10,30],navy,[-17,3,-1],false);box(boardroom,[.45,10,30],navy,[17,3,-1],false);
-  for(const x of [-12,-6,0,6,12]){
-    const light=box(boardroom,[2.0,.12,.9],mat("#fff0cc",.42),[x,7.82,-4.4],false);
-    (light.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#ffe5ae");
-    (light.material as THREE.MeshStandardMaterial).emissiveIntensity=.28;
-  }
-  box(boardroom,[30,.48,8.2],green,[0,-1.55,-10.4],false);
-  box(boardroom,[21,.32,5.8],gold,[0,-1.13,-10.3],false);
-  box(boardroom,[22,7.8,.45],navy,[0,3.35,-13.5],false);
-  box(boardroom,[18.4,6.1,.16],dark,[0,3.45,-13.20],false);
-  const matchTexture=textTexture(["PRIMER ENFRENTAMIENTO","ENTRE PARTIDAS VS MODO PRO"],{width:1800,height:760,fontSize:106,accent:"#dfc37e"});
-  const screen=plane(boardroom,17.9,5.95,new THREE.MeshBasicMaterial({map:matchTexture,toneMapped:false}),[0,3.45,-13.08]);screen.visible=false;
-  for(const side of [-1,1]){
-    box(boardroom,[.34,7.9,.5],side<0?green:cyan,[side*11.0,3.35,-13.12],false);
-    const spot=new THREE.PointLight(side<0?0x74ffad:0x56d9ff,0,16,2);spot.position.set(side*7.0,3.1,-8.8);boardroom.add(spot);
-  }
-  const revealLight=new THREE.PointLight(0x75ffb0,0,30,1.65);revealLight.position.set(0,3.8,-8.4);boardroom.add(revealLight);
-  // Simple seating silhouettes at the back sides, enough to read as a live tournament venue.
-  for(const side of [-1,1]){
-    for(let row=0;row<2;row++)for(let seat=0;seat<5;seat++){
-      const x=side*(8.2+seat*.82),z=-2.0-row*1.15;
-      box(boardroom,[.58,.68,.56],navy,[x,-1.45,z],false);
-      box(boardroom,[.46,.42,.43],skin,[x,-.90,z],false);
+  for(let floor=0;floor<5;floor++){
+    const y=7.0+floor*3.75;
+    box(exterior,[19.65,.22,3.45],white,[0,y+1.58,-13.05],false);
+    for(const x of [-6.45,-2.15,2.15,6.45]){
+      box(exterior,[3.25,2.35,.10],dark,[x,y,-11.77],false);
+      box(exterior,[3.02,2.12,.07],glass,[x,y,-11.69],false);
+      box(exterior,[.075,2.14,.08],white,[x,y,-11.62],false);
     }
   }
+  // Crown sign over the top floor.
+  box(exterior,[10.2,1.55,.42],green,[0,24.68,-11.00],false);
+  plane(exterior,9.25,1.05,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,24.68,-10.76]);
+
+  // Monumental palace-like entrance: a clean arched stone portal and paired green doors.
+  const portal=new THREE.Shape();
+  portal.moveTo(-3.25,-1.9);portal.lineTo(-3.25,4.45);
+  portal.quadraticCurveTo(-3.25,6.65,0,7.05);portal.quadraticCurveTo(3.25,6.65,3.25,4.45);
+  portal.lineTo(3.25,-1.9);portal.closePath();
+  const portalHole=new THREE.Path();
+  portalHole.moveTo(-2.58,-1.9);portalHole.lineTo(2.58,-1.9);portalHole.lineTo(2.58,4.35);
+  portalHole.quadraticCurveTo(2.58,6.0,0,6.42);portalHole.quadraticCurveTo(-2.58,6.0,-2.58,4.35);portalHole.closePath();
+  portal.holes.push(portalHole);
+  const portalMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(portal,{depth:.58,bevelEnabled:false,steps:1}),white);
+  portalMesh.position.set(0,0,-10.95);portalMesh.castShadow=true;exterior.add(portalMesh);
+  box(exterior,[5.12,6.10,.16],dark,[0,1.12,-10.68],false);
+  for(const side of [-1,1]){
+    box(exterior,[2.50,5.75,.20],green,[side*1.24,1.00,-10.48],false);
+    box(exterior,[.10,4.9,.06],gold,[side*1.24,1.00,-10.34],false);
+    box(exterior,[.08,.56,.10],gold,[side*.18,1.0,-10.30],false);
+    const column=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,6.2,8),white);
+    column.position.set(side*3.65,1.15,-10.48);exterior.add(column);
+    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.55,.58,.42,8),concrete);
+    plinth.position.set(side*3.65,-1.75,-10.48);exterior.add(plinth);
+    box(exterior,[1.05,.38,1.05],gold,[side*3.65,4.45,-10.48],false);
+  }
+  box(exterior,[8.7,.48,1.2],white,[0,5.1,-10.48],false);
+  const entranceCrest=new THREE.Shape();entranceCrest.moveTo(-4.3,0);entranceCrest.lineTo(0,2.35);entranceCrest.lineTo(4.3,0);entranceCrest.closePath();
+  const crestMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(entranceCrest,{depth:.42,bevelEnabled:false}),green);
+  crestMesh.position.set(0,5.15,-10.45);exterior.add(crestMesh);
+  plane(exterior,4.3,.82,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,6.28,-9.98]);
+  // Broad shallow steps lead up to the doors.
+  box(exterior,[13.8,.22,3.1],white,[0,-1.88,-7.95],false);
+  box(exterior,[11.8,.22,2.1],concrete,[0,-1.66,-8.72],false);
+  box(exterior,[9.8,.20,1.35],white,[0,-1.45,-9.36],false);
+  // Two simple low-poly planters frame the approach without competing with the building.
+  const shrubMat=new THREE.MeshStandardMaterial({color:"#3d8550",roughness:.98,flatShading:true});
+  for(const x of [-8.0,8.0]){
+    const planter=new THREE.Mesh(new THREE.CylinderGeometry(.82,.72,.72,7),wood);planter.position.set(x,-1.57,-7.0);exterior.add(planter);
+    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMat);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-7.0);exterior.add(shrub);
+  }
+
+  // GRAND AUDITORIUM — one enclosed championship amphitheatre for every scene after the opening.
+  const auditoriumFloor=new THREE.Mesh(new THREE.PlaneGeometry(46,52),mat("#303d43",.94));
+  auditoriumFloor.rotation.x=-Math.PI/2;auditoriumFloor.position.set(0,-2.10,-2);auditorium.add(auditoriumFloor);
+  // A solid roof, rear wall and side walls keep the entire venue visibly indoors.
+  box(auditorium,[44,.82,52],mat("#1a3030",.88),[0,15.15,-2],false);
+  box(auditorium,[44,18,.72],concrete,[0,6.55,-22.0],false);
+  box(auditorium,[.72,18,52],dark,[-22,6.55,-2],false);
+  box(auditorium,[.72,18,52],dark,[22,6.55,-2],false);
+  box(auditorium,[44,.42,.82],gold,[0,14.55,-2],false);
+  // Recessed ceiling panels and long luminous ribs emphasize the scale of the hall.
+  for(const x of [-15,-10,-5,0,5,10,15]){
+    const rib=box(auditorium,[.16,.10,38],mat("#dfc77f",.5),[x,14.55,-2],false);
+    (rib.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#d9b96b");
+    (rib.material as THREE.MeshStandardMaterial).emissiveIntensity=.22;
+  }
+  for(const z of [8,0,-8,-16]){
+    const lamp=box(auditorium,[30,.16,1.0],mat("#fff0cc",.38),[0,14.45,z],false);
+    (lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#ffe3a2");
+    (lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.34;
+  }
+  // Broad stage and the championship screen form the visual focus at the far end.
+  box(auditorium,[35,.54,8.4],green,[0,-1.58,-15.4],false);
+  box(auditorium,[31,.20,7.6],gold,[0,-1.19,-15.4],false);
+  box(auditorium,[35,11.0,.82],navy,[0,7.25,-21.05],false);
+  box(auditorium,[31,9.0,.24],dark,[0,7.25,-20.53],false);
+  const matchTexture=textTexture(["PRIMER ENFRENTAMIENTO","ENTRE PARTIDAS VS MODO PRO"],{width:1800,height:900,fontSize:106,accent:"#dfc37e"});
+  const screen=plane(auditorium,28.6,7.8,new THREE.MeshBasicMaterial({map:matchTexture,toneMapped:false}),[0,7.25,-20.36]);
+  screen.visible=false;
+  // Team banners flank the screen and make both identities readable in the wide shots.
+  const entreLabel=textTexture(["ENTRE","PARTIDAS"],{width:700,height:520,fontSize:112,accent:"#dfc37e"});
+  const modoLabel=textTexture(["MODO","PRO"],{width:700,height:520,fontSize:112,accent:"#52dce2"});
+  for(const side of [-1,1]){
+    box(auditorium,[.42,5.3,5.8],side<0?green:navy,[side*19.7,5.6,-10.2],false);
+    const label=plane(auditorium,4.8,4.2,new THREE.MeshBasicMaterial({map:side<0?entreLabel:modoLabel,toneMapped:false}),[side*19.43,5.65,-10.2]);
+    label.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+    box(auditorium,[.55,6.3,.65],gold,[side*19.55,5.6,-13.1],false);
+  }
+  // Tiered seating on both sides rises toward the back, leaving a clear central aisle.
+  for(const side of [-1,1]){
+    for(let row=0;row<5;row++){
+      const tierY=-1.74+row*.76,z=6.1-row*3.72,x=side*14.6;
+      box(auditorium,[8.4,.56,3.35],mat("#263d43",.9),[x,tierY,z],false);
+      for(let seat=0;seat<4;seat++){
+        const seatX=side*(11.25+seat*1.86);
+        box(auditorium,[1.28,.34,1.0],side<0?green:navy,[seatX,tierY+.42,z-.05],false);
+        box(auditorium,[1.28,1.06,.22],side<0?green:navy,[seatX,tierY+.99,z+.47],false);
+        box(auditorium,[.11,.58,.34],gold,[seatX-.67,tierY+.82,z+.43],false);
+      }
+    }
+  }
+  // A broad center aisle leads to the stage; the room stays uncluttered and cinematic.
+  box(auditorium,[6.8,.04,24],mat("#17613f",.86),[0,-2.06,-3.2],false);
+  for(const side of [-1,1]){
+    for(const z of [8,1,-6,-13]){
+      const column=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,14.6,8),white);
+      column.position.set(side*20.6,5.15,z);auditorium.add(column);
+      box(auditorium,[.62,.42,.72],gold,[side*20.6,12.45,z],false);
+    }
+  }
+  const revealLight=new THREE.PointLight(0x75ffb0,0,34,1.65);revealLight.position.set(0,7.4,-13.0);auditorium.add(revealLight);
 
   const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];const actors:CastRig[]=[];
   names.forEach(name=>{const actor=createDiner(name,0,0,0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");actor.root.scale.setScalar(.72);scene.add(actor.root);actors.push(actor);});
@@ -250,8 +295,8 @@ function createFinaleSet():FinaleSet{
   const creator=createCreator(0,0);creator.root.scale.setScalar(.72);scene.add(creator.root);
   const rival=createRival(0,0);rival.root.scale.setScalar(.72);scene.add(rival.root);
   const rivalTeam=createModoProTeam();scene.add(rivalTeam);
-  exterior.visible=true;lobby.visible=false;boardroom.visible=false;
-  return {scene,exterior,lobby,boardroom,actors,creator,rival,rivalTeam,screen,revealLight};
+  exterior.visible=true;auditorium.visible=false;
+  return {scene,exterior,auditorium,actors,creator,rival,rivalTeam,screen,revealLight};
 }
 function findActor(actors:CastRig[],name:ChampionshipSpeaker|undefined):CastRig|undefined{
   return name?actors.find(actor=>actor.name===name):undefined;
@@ -259,20 +304,18 @@ function findActor(actors:CastRig[],name:ChampionshipSpeaker|undefined):CastRig|
 function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:THREE.Group,zone:ChampionshipZone){
   const positions:Record<ChampionshipZone,Record<string,[number,number]>>={
     exterior:{bruno:[-3.8,1.1],martina:[-2.3,1.1],tomas:[-.8,1.1],valentina:[.7,1.1],ernesto:[2.2,1.1],mora:[3.7,1.1],creator:[4.9,1.1],rival:[7.6,1.1]},
-    lobby:{bruno:[-4.6,-1.0],martina:[-3.0,-1.0],tomas:[-1.4,-1.0],valentina:[.2,-1.0],ernesto:[1.8,-1.0],mora:[-5.8,-2.4],creator:[-1.2,-3.5],rival:[4.6,-2.6]},
-    boardroom:{mora:[-6.6,-3.2],bruno:[-5.1,-3.2],martina:[-3.5,-3.2],tomas:[-1.9,-3.2],valentina:[-.3,-3.2],ernesto:[1.3,-3.2],creator:[-1.8,-5.3],rival:[5.0,-3.1]},
+    auditorium:{mora:[-8.0,-1.0],bruno:[-6.2,-1.0],martina:[-4.4,-1.0],tomas:[-2.6,-1.0],valentina:[-.8,-1.0],ernesto:[1.0,-1.0],creator:[3.0,-4.3],rival:[8.0,-1.0]},
   };
   for(const actor of actors){
     const [x,z]=positions[zone][actor.name];actor.x=x;actor.z=z;
     actor.root.position.set(x,-1.92,z);actor.root.rotation.y=0;
   }
   const [cx,cz]=positions[zone].creator;creator.x=cx;creator.z=cz;
-  creator.root.position.set(cx,-1.92,cz);creator.root.rotation.y=0;creator.root.visible=zone!=="exterior";
+  creator.root.position.set(cx,-1.92,cz);creator.root.rotation.y=0;creator.root.visible=zone==="auditorium";
   const [rx,rz]=positions[zone].rival;rival.x=rx;rival.z=rz;
-  rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=0;
-  rival.root.visible=zone!=="exterior";
-  rivalTeam.position.set(zone==="lobby"?7.0:6.7,-2.43,zone==="lobby"?-6.4:-7.0);
-  rivalTeam.visible=zone!=="exterior";
+  rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=0;rival.root.visible=zone==="auditorium";
+  rivalTeam.position.set(10.6,-2.43,-7.0);
+  rivalTeam.visible=zone==="auditorium";
 }
 function animateActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,cue:ChampionshipCue|undefined,time:number){
   const all=[...actors,creator,rival];
@@ -296,31 +339,15 @@ function animateActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,cue:Cham
     actor.root.position.y=-1.92+Math.abs(Math.sin(time*.75+phase))*.006;
   });
 }
-function animateCreatorEntrance(creator:ExtraRig,pkg:ChampionshipPackage,time:number,zone:ChampionshipZone){
-  if(zone!=="lobby")return;
-  const introduction=pkg.dialogue.find(item=>item.id==="07-mora-presenta"),greeting=pkg.dialogue.find(item=>item.id==="08-creator-saludo");
-  if(!introduction||!greeting)return;
-  const walkStart=introduction.end+.18,walkEnd=greeting.start;
-  if(time<walkStart){creator.root.visible=false;return;}
-  creator.root.visible=true;
-  const progress=THREE.MathUtils.clamp((time-walkStart)/Math.max(.1,walkEnd-walkStart),0,1),eased=progress*progress*(3-2*progress);
-  const walking=progress<1,phase=(time-walkStart)*Math.PI*4.6;
-  creator.root.position.set(THREE.MathUtils.lerp(8.25,4.7,eased),-1.92+(walking?Math.abs(Math.sin(phase))*.035:0),-3.2);
-  creator.root.rotation.y=walking?THREE.MathUtils.lerp(-Math.PI/2,0,THREE.MathUtils.clamp((progress-.7)/.3,0,1)):0;
-  if(walking){const stride=Math.sin(phase)*.48;creator.leftLeg.rotation.x=stride;creator.rightLeg.rotation.x=-stride;creator.leftArm.rotation.x=-.08-stride*.34;creator.rightArm.rotation.x=-.08+stride*.34;creator.leftArm.rotation.z=-.05;creator.rightArm.rotation.z=.05;}
-}
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
   if(shot==="exterior-wide"){
     camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;
   }else if(shot==="exterior-group"){
-    // Begin Mora's arrival line on all six together, with the Ingredora headquarters behind them.
     camera.position.set(0,3.9,15.5);camera.lookAt(0,1.05,-1.45);camera.fov=52;
-  }else if(shot==="lobby-wide"||shot==="foyer-wide"){
-    camera.position.set(0,4.0,16.5);camera.lookAt(0,1.0,-3.7);camera.fov=61;
-  }else if(shot==="boardroom-wide"||shot==="group"){
-    camera.position.set(0,5.0,18.5);camera.lookAt(0,1.2,-3.9);camera.fov=62;
-  }else if(shot==="championship-screen"||shot==="match-screen"){
-    camera.position.set(0,5.1,19.2);camera.lookAt(0,3.4,-9.0);camera.fov=48;
+  }else if(shot==="auditorium-wide"||shot==="group"){
+    camera.position.set(0,9.5,29);camera.lookAt(0,4.8,-8.0);camera.fov=60;
+  }else if(shot==="match-screen"||shot==="championship-screen"){
+    camera.position.set(0,8.5,5.5);camera.lookAt(0,7.2,-20.1);camera.fov=58;
   }else{
     const x=actor?.x??0,z=actor?.z??-3.1;
     camera.position.set(x+.75,1.25,z+7.2);camera.lookAt(x,1.15,z);camera.fov=39;
@@ -397,12 +424,11 @@ export async function renderEntrePartidasSeason2FinaleToMP4(pkg:ChampionshipPack
       const time=frame/pkg.fps,cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);
       const held=cue?undefined:pkg.dialogue.reduce<ChampionshipCue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.zone??"exterior",shot=active?.shot??"exterior-wide";
-      set.exterior.visible=zone==="exterior";set.lobby.visible=zone==="lobby";set.boardroom.visible=zone==="boardroom";
+      set.exterior.visible=zone==="exterior";set.auditorium.visible=zone==="auditorium";
       placeActors(set.actors,set.creator,set.rival,set.rivalTeam,zone);
-      set.screen.visible=zone==="boardroom"&&time>=pkg.revealAt;
+      set.screen.visible=zone==="auditorium"&&time>=pkg.revealAt;
       set.revealLight.intensity=time>=pkg.revealAt?18:0;
       animateActors(set.actors,set.creator,set.rival,active,time);
-      animateCreatorEntrance(set.creator,pkg,time,zone);
       const subject=cue?findActor([...set.actors,set.creator,set.rival],cue.speaker):undefined;
       frameCamera(desired,subject,shot);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
