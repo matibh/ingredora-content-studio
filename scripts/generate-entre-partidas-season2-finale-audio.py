@@ -27,6 +27,81 @@ CAST={
 
 # id, speaker, line, zone, shot, eyeline, pause, laugh after
 RAW=[
+("01-mora-llegada","mora","Bueno, llegamos. Acá se reúnen los equipos del campeonato.","exterior","exterior-group","group",.16,False),
+("02-bruno-vecinas","bruno","Esta vez no hay vecinas que me ganen.","exterior","speaker","mora",.12,False),
+("03-valentina-dos","valentina","No te confíes. Capaz hay dos.","exterior","speaker","bruno",.16,True),
+("04-ernesto-catering","ernesto","Yo vine por el catering.","exterior","speaker","mora",.18,True),
+("05-mora-entrar","mora","Vamos. Ya llegaron los demás.","exterior","speaker","group",.14,False),
+
+("06-rival-reconoce","rival","¿Ustedes son Entre Partidas?","lobby","foyer-wide","group",.12,False),
+("07-bruno-si","bruno","Sí. ¿Y vos?","lobby","speaker","rival",.12,False),
+("08-rival-damian","rival","Damián. Capitán de Modo Pro.","lobby","speaker","bruno",.16,False),
+("09-rival-plaza","rival","Los reconocí por el video de la plaza.","lobby","speaker","group",.12,False),
+("10-bruno-visitas","bruno","¡Ese video tuvo un montón de visitas!","lobby","speaker","rival",.12,False),
+("11-rival-perdio","rival","Sí. Sobre todo cuando perdiste.","lobby","speaker","bruno",.18,True),
+("12-valentina-apoyo","valentina","Y aun así lo viste entero. Gracias por el apoyo.","lobby","speaker","rival",.14,True),
+("13-rival-estudio","rival","En Modo Pro estudiamos a los competidores.","lobby","speaker","group",.12,False),
+("14-martina-todavia","martina","Todavía no empezó nada.","lobby","speaker","rival",.12,False),
+("15-rival-ya","rival","Para nosotros ya empezó.","lobby","speaker","martina",.18,False),
+("16-tomas-calendario","tomas","¿También tienen un calendario de provocaciones?","lobby","speaker","rival",.12,True),
+("17-rival-organizado","rival","Tenemos todo organizado.","lobby","speaker","group",.12,False),
+("18-ernesto-almuerzo","ernesto","¿También el almuerzo?","lobby","speaker","rival",.12,False),
+("19-rival-no","rival","No.","lobby","speaker","ernesto",.16,False),
+("20-ernesto-no-todo","ernesto","Entonces no tienen todo organizado.","lobby","speaker","rival",.22,True),
+
+("21-mora-no-enganchen","mora","No se enganchen. Cada equipo tiene su forma.","lobby","speaker","group",.14,False),
+("22-bruno-ganarles","bruno","La nuestra va a ser ganarles.","lobby","speaker","mora",.12,False),
+("23-martina-estrategia","martina","Sería bueno tener una estrategia.","lobby","speaker","bruno",.12,False),
+("24-bruno-plan","bruno","Tenemos una: no dejar que nos ganen.","lobby","speaker","martina",.16,False),
+("25-valentina-plaza","valentina","¿La misma que en la plaza?","lobby","speaker","bruno",.16,True),
+("26-tomas-palabra","tomas","Necesitamos una palabra clave para ayudarnos.","lobby","speaker","group",.12,False),
+("27-martina-cual","martina","¿Cuál?","lobby","speaker","tomas",.12,False),
+("28-tomas-vecina","tomas","¡Vecina!","lobby","speaker","group",.16,True),
+("29-bruno-no","bruno","¡No! Esa no.","lobby","speaker","tomas",.18,True),
+
+("30-creator-bienvenida","creator","Bienvenidos. El campeonato empieza la próxima temporada.","boardroom","boardroom-wide","group",.14,False),
+("31-creator-ronda","creator","Y la primera ronda enfrenta a...","boardroom","speaker","group",.30,False),
+("32-creator-cruce","creator","¡Entre Partidas contra Modo Pro!","boardroom","match-screen","group",.28,False),
+("33-rival-queriamos","rival","Justo el equipo que queríamos.","boardroom","speaker","creator",.12,False),
+("34-bruno-casualidad","bruno","Qué casualidad. Nosotros también.","boardroom","speaker","rival",.14,False),
+("35-rival-practicado","rival","Espero que hayan practicado.","boardroom","speaker","bruno",.12,False),
+("36-valentina-jugar","valentina","Y nosotros esperamos que sepan jugar.","boardroom","speaker","rival",.18,True),
+("37-mora-somos-diferentes","mora","No tienen que ser iguales. Cada uno aporta algo.","boardroom","speaker","group",.14,False),
+("38-martina-ayuda","martina","Si uno se equivoca, los demás lo ayudan.","boardroom","speaker","group",.12,False),
+("39-valentina-retamos","valentina","Aunque a Bruno primero lo retamos.","boardroom","speaker","bruno",.16,True),
+("40-bruno-juntos","bruno","Pero vamos a estar los cinco. Eso importa.","boardroom","speaker","group",.18,False),
+("41-rival-cancha","rival","Nos vemos en la cancha.","boardroom","speaker","bruno",.12,False),
+("42-bruno-ahi","bruno","Nos vemos ahí.","boardroom","speaker","rival",.18,False),
+("43-ernesto-cena","ernesto","¿Y después hay cena?","boardroom","speaker","mora",.24,True),
+]#!/usr/bin/env python3
+"""Generate the free dialogue, stems and timing package for the T2S2 finale T2E9."""
+from __future__ import annotations
+import asyncio, hashlib, json, math, subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+import edge_tts
+from pydub import AudioSegment
+
+AUDIO_DIR=Path("public/studio/audio/entre-partidas/season2-finale-09")
+PACKAGE_PATH=Path("public/studio/packages/entre-partidas-season2-finale.v1.json")
+FPS=30
+START_MS=4200
+INTRO_SECONDS=3.25
+LAUGH_SECONDS=1.25
+
+CAST={
+    "bruno":{"voice":"es-AR-TomasNeural","rate":"+7%","pitch":"+4Hz","volume":"+7%"},
+    "martina":{"voice":"es-AR-ElenaNeural","rate":"-3%","pitch":"-2Hz","volume":"+5%"},
+    "tomas":{"voice":"es-UY-MateoNeural","rate":"+9%","pitch":"+7Hz","volume":"+5%"},
+    "valentina":{"voice":"es-UY-ValentinaNeural","rate":"-5%","pitch":"-1Hz","volume":"+5%"},
+    "ernesto":{"voice":"es-CL-LorenzoNeural","rate":"-12%","pitch":"-6Hz","volume":"+6%"},
+    "mora":{"voice":"es-CL-CatalinaNeural","rate":"-2%","pitch":"+0Hz","volume":"+5%"},
+    "creator":{"voice":"es-MX-JorgeNeural","rate":"-4%","pitch":"-1Hz","volume":"+5%"},
+    "rival":{"voice":"es-MX-JorgeNeural","rate":"-7%","pitch":"-2Hz","volume":"+5%"},
+}
+
+# id, speaker, line, zone, shot, eyeline, pause, laugh after
+RAW=[
 ("01-mora-llegada","mora","Bueno, llegamos. Acá se van a reunir los equipos del Ingredora Creators Championship.","exterior","exterior-group","group",.16,False),
 ("02-bruno-no-vecina","bruno","Esta vez no hay vecinas que me ganen.","exterior","speaker","mora",.12,False),
 ("03-valentina-dos","valentina","No te confíes. Capaz hay dos.","exterior","speaker","bruno",.16,True),
