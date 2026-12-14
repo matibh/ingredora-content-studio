@@ -160,7 +160,7 @@ function createFinaleSet():FinaleSet{
   const daylight=new THREE.DirectionalLight(0xffe5bf,3.2);daylight.position.set(-14,22,18);scene.add(daylight);
   const fill=new THREE.DirectionalLight(0xc8eaff,1.8);fill.position.set(16,12,-18);scene.add(fill);
   scene.add(new THREE.HemisphereLight(0xeaf8ff,0x6a7b70,2.25));
-  const concrete=mat("#d7dbd3",.95),white=mat("#f4f0e5",.88),dark=mat("#1d2b35",.82);
+  const concrete=mat("#d7dbd3",.95),white=mat("#f4f0e5",.88),dark=mat("#1d2b35",.82),wood=mat("#a97850",.9),skin=mat("#b97f62");
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82),cyan=mat("#31bec9",.60);
   const glass=new THREE.MeshStandardMaterial({color:"#9fd4e3",roughness:.28,metalness:.02,transparent:true,opacity:.70,flatShading:true});
   const logo=makeLogoTexture();
