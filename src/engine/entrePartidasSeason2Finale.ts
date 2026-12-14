@@ -269,7 +269,7 @@ function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:
   const [cx,cz]=positions[zone].creator;creator.x=cx;creator.z=cz;
   creator.root.position.set(cx,-1.92,cz);creator.root.rotation.y=0;creator.root.visible=zone!=="exterior";
   const [rx,rz]=positions[zone].rival;rival.x=rx;rival.z=rz;
-  rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=Math.PI;
+  rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=0;
   rival.root.visible=zone!=="exterior";
   rivalTeam.position.set(zone==="lobby"?7.0:6.7,-2.43,zone==="lobby"?-6.4:-7.0);
   rivalTeam.visible=zone!=="exterior";
