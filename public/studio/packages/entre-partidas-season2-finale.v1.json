@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "entre-partidas-season2-finale-1.0.0",
+  "id": "ingredora-entre-partidas-t2e09-season2-finale",
+  "title": "Entre Partidas — T2E9: La gran rivalidad",
+  "chapterNumber": 9,
+  "chapterTitle": "La gran rivalidad",
+  "outputFileName": "ingredora-entre-partidas-t2e09-season2-finale.mp4",
+  "createdAt": "2026-12-14T20:52:46Z",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "durationSeconds": 171.167,
+  "endCardStart": 161.416,
+  "revealAt": 119.032,
+  "seasonNumber": 2,
+  "dialogue": [
+    {
+      "id": "01-mora-llegada",
+      "speaker": "mora",
+      "text": "Bueno, llegamos. Acá se reúnen los equipos del campeonato.",
+      "zone": "exterior",
+      "shot": "exterior-group",
+      "look": "group",
+      "start": 4.2,
+      "end": 9.576,
+      "laugh": false
+    },
+    {
+      "id": "02-bruno-vecinas",
+      "speaker": "bruno",
+      "text": "Esta vez no hay vecinas que me ganen.",
+      "zone": "exterior",
+      "shot": "speaker",
+      "look": "mora",
+      "start": 9.736,
+      "end": 12.592,
+      "laugh": false
+    },
+    {
+      "id": "03-valentina-dos",
+      "speaker": "valentina",
+      "text": "No te confíes. Capaz hay dos.",
+      "zone": "exterior",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 12.712,
+      "end": 16.744,
+      "laugh": true
+    },
+    {
+      "id": "04-ernesto-catering",
+      "speaker": "ernesto",
+      "text": "Yo vine por el catering.",
+      "zone": "exterior",
+      "shot": "speaker",
+      "look": "mora",
+      "start": 18.344,
+      "end": 20.744,
+      "laugh": true
+    },
+    {
+      "id": "05-mora-entrar",
+      "speaker": "mora",
+      "text": "Vamos. Ya llegaron los demás.",
+      "zone": "exterior",
+      "shot": "speaker",
+      "look": "group",
+      "start": 22.364,
+      "end": 26.06,
+      "laugh": false
+    },
+    {
+      "id": "06-rival-reconoce",
+      "speaker": "rival",
+      "text": "¿Ustedes son Entre Partidas?",
+      "zone": "lobby",
+      "shot": "foyer-wide",
+      "look": "group",
+      "start": 26.2,
+      "end": 28.984,
+      "laugh": false
+    },
+    {
+      "id": "07-bruno-si",
+      "speaker": "bruno",
+      "text": "Sí. ¿Y vos?",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 29.104,
+      "end": 31.696,
+      "laugh": false
+    },
+    {
+      "id": "08-rival-damian",
+      "speaker": "rival",
+      "text": "Damián. Capitán de Modo Pro.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 31.816,
+      "end": 35.8,
+      "laugh": false
+    },
+    {
+      "id": "09-rival-plaza",
+      "speaker": "rival",
+      "text": "Los reconocí por el video de la plaza.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "group",
+      "start": 35.96,
+      "end": 39.272,
+      "laugh": false
+    },
+    {
+      "id": "10-bruno-visitas",
+      "speaker": "bruno",
+      "text": "¡Ese video tuvo un montón de visitas!",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 39.392,
+      "end": 42.296,
+      "laugh": false
+    },
+    {
+      "id": "11-rival-perdio",
+      "speaker": "rival",
+      "text": "Sí. Sobre todo cuando perdiste.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 42.416,
+      "end": 46.64,
+      "laugh": true
+    },
+    {
+      "id": "12-valentina-apoyo",
+      "speaker": "valentina",
+      "text": "Y aun así lo viste entero. Gracias por el apoyo.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 48.26,
+      "end": 52.988,
+      "laugh": true
+    },
+    {
+      "id": "13-rival-estudio",
+      "speaker": "rival",
+      "text": "En Modo Pro estudiamos a los competidores.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "group",
+      "start": 54.568,
+      "end": 58.24,
+      "laugh": false
+    },
+    {
+      "id": "14-martina-todavia",
+      "speaker": "martina",
+      "text": "Todavía no empezó nada.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 58.36,
+      "end": 60.856,
+      "laugh": false
+    },
+    {
+      "id": "15-rival-ya",
+      "speaker": "rival",
+      "text": "Para nosotros ya empezó.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 60.976,
+      "end": 63.592,
+      "laugh": false
+    },
+    {
+      "id": "16-tomas-calendario",
+      "speaker": "tomas",
+      "text": "¿También tienen un calendario de provocaciones?",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 63.772,
+      "end": 66.676,
+      "laugh": true
+    },
+    {
+      "id": "17-rival-organizado",
+      "speaker": "rival",
+      "text": "Tenemos todo organizado.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "group",
+      "start": 68.236,
+      "end": 70.828,
+      "laugh": false
+    },
+    {
+      "id": "18-ernesto-almuerzo",
+      "speaker": "ernesto",
+      "text": "¿También el almuerzo?",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 70.948,
+      "end": 73.228,
+      "laugh": false
+    },
+    {
+      "id": "19-rival-no",
+      "speaker": "rival",
+      "text": "No.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 73.348,
+      "end": 75.22,
+      "laugh": false
+    },
+    {
+      "id": "20-ernesto-no-todo",
+      "speaker": "ernesto",
+      "text": "Entonces no tienen todo organizado.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 75.38,
+      "end": 78.62,
+      "laugh": true
+    },
+    {
+      "id": "21-mora-no-enganchen",
+      "speaker": "mora",
+      "text": "No se enganchen. Cada equipo tiene su forma.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "group",
+      "start": 80.28,
+      "end": 84.648,
+      "laugh": false
+    },
+    {
+      "id": "22-bruno-ganarles",
+      "speaker": "bruno",
+      "text": "La nuestra va a ser ganarles.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "mora",
+      "start": 84.788,
+      "end": 87.188,
+      "laugh": false
+    },
+    {
+      "id": "23-martina-estrategia",
+      "speaker": "martina",
+      "text": "Sería bueno tener una estrategia.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 87.308,
+      "end": 90.38,
+      "laugh": false
+    },
+    {
+      "id": "24-bruno-plan",
+      "speaker": "bruno",
+      "text": "Tenemos una: no dejar que nos ganen.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 90.5,
+      "end": 93.404,
+      "laugh": false
+    },
+    {
+      "id": "25-valentina-plaza",
+      "speaker": "valentina",
+      "text": "¿La misma que en la plaza?",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 93.564,
+      "end": 96.012,
+      "laugh": true
+    },
+    {
+      "id": "26-tomas-palabra",
+      "speaker": "tomas",
+      "text": "Necesitamos una palabra clave para ayudarnos.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "group",
+      "start": 97.612,
+      "end": 100.66,
+      "laugh": false
+    },
+    {
+      "id": "27-martina-cual",
+      "speaker": "martina",
+      "text": "¿Cuál?",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 100.78,
+      "end": 102.652,
+      "laugh": false
+    },
+    {
+      "id": "28-tomas-vecina",
+      "speaker": "tomas",
+      "text": "¡Vecina!",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "group",
+      "start": 102.772,
+      "end": 104.644,
+      "laugh": true
+    },
+    {
+      "id": "29-bruno-no",
+      "speaker": "bruno",
+      "text": "¡No! Esa no.",
+      "zone": "lobby",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 106.244,
+      "end": 108.716,
+      "laugh": true
+    },
+    {
+      "id": "30-creator-bienvenida",
+      "speaker": "creator",
+      "text": "Bienvenidos. El campeonato empieza la próxima temporada.",
+      "zone": "boardroom",
+      "shot": "boardroom-wide",
+      "look": "group",
+      "start": 110.336,
+      "end": 115.712,
+      "laugh": false
+    },
+    {
+      "id": "31-creator-ronda",
+      "speaker": "creator",
+      "text": "Y la primera ronda enfrenta a...",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "group",
+      "start": 115.852,
+      "end": 118.732,
+      "laugh": false
+    },
+    {
+      "id": "32-creator-cruce",
+      "speaker": "creator",
+      "text": "¡Entre Partidas contra Modo Pro!",
+      "zone": "boardroom",
+      "shot": "match-screen",
+      "look": "group",
+      "start": 119.032,
+      "end": 121.96,
+      "laugh": false
+    },
+    {
+      "id": "33-rival-queriamos",
+      "speaker": "rival",
+      "text": "Justo el equipo que queríamos.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "creator",
+      "start": 122.24,
+      "end": 125.096,
+      "laugh": false
+    },
+    {
+      "id": "34-bruno-casualidad",
+      "speaker": "bruno",
+      "text": "Qué casualidad. Nosotros también.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 125.216,
+      "end": 128.48,
+      "laugh": false
+    },
+    {
+      "id": "35-rival-practicado",
+      "speaker": "rival",
+      "text": "Espero que hayan practicado.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 128.62,
+      "end": 131.428,
+      "laugh": false
+    },
+    {
+      "id": "36-valentina-jugar",
+      "speaker": "valentina",
+      "text": "Y nosotros esperamos que sepan jugar.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 131.548,
+      "end": 134.716,
+      "laugh": true
+    },
+    {
+      "id": "37-mora-diferentes",
+      "speaker": "mora",
+      "text": "No tienen que ser iguales. Cada uno aporta algo.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "group",
+      "start": 136.336,
+      "end": 141.064,
+      "laugh": false
+    },
+    {
+      "id": "38-martina-ayuda",
+      "speaker": "martina",
+      "text": "Si uno se equivoca, los demás lo ayudan.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "group",
+      "start": 141.204,
+      "end": 144.996,
+      "laugh": false
+    },
+    {
+      "id": "39-valentina-retamos",
+      "speaker": "valentina",
+      "text": "Aunque a Bruno primero lo retamos.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 145.116,
+      "end": 148.02,
+      "laugh": true
+    },
+    {
+      "id": "40-bruno-juntos",
+      "speaker": "bruno",
+      "text": "Pero vamos a estar los cinco. Eso importa.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "group",
+      "start": 149.62,
+      "end": 153.436,
+      "laugh": false
+    },
+    {
+      "id": "41-rival-cancha",
+      "speaker": "rival",
+      "text": "Nos vemos en la cancha.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 153.616,
+      "end": 156.184,
+      "laugh": false
+    },
+    {
+      "id": "42-bruno-ahi",
+      "speaker": "bruno",
+      "text": "Nos vemos ahí.",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "rival",
+      "start": 156.304,
+      "end": 158.176,
+      "laugh": false
+    },
+    {
+      "id": "43-ernesto-cena",
+      "speaker": "ernesto",
+      "text": "¿Y después hay cena?",
+      "zone": "boardroom",
+      "shot": "speaker",
+      "look": "mora",
+      "start": 158.356,
+      "end": 160.516,
+      "laugh": true
+    }
+  ],
+  "voiceoverUrl": "studio/audio/entre-partidas/season2-finale-09/voice-track.mp3",
+  "wordTimingsUrl": "studio/audio/entre-partidas/season2-finale-09/word-timings.json",
+  "voiceStems": {
+    "bruno": "studio/audio/entre-partidas/season2-finale-09/stems/bruno.mp3",
+    "martina": "studio/audio/entre-partidas/season2-finale-09/stems/martina.mp3",
+    "tomas": "studio/audio/entre-partidas/season2-finale-09/stems/tomas.mp3",
+    "valentina": "studio/audio/entre-partidas/season2-finale-09/stems/valentina.mp3",
+    "ernesto": "studio/audio/entre-partidas/season2-finale-09/stems/ernesto.mp3",
+    "mora": "studio/audio/entre-partidas/season2-finale-09/stems/mora.mp3",
+    "creator": "studio/audio/entre-partidas/season2-finale-09/stems/creator.mp3",
+    "rival": "studio/audio/entre-partidas/season2-finale-09/stems/rival.mp3"
+  },
+  "voiceCast": {
+    "bruno": {
+      "voice": "es-AR-TomasNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz",
+      "volume": "+7%"
+    },
+    "martina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "tomas": {
+      "voice": "es-UY-MateoNeural",
+      "rate": "+9%",
+      "pitch": "+7Hz",
+      "volume": "+5%"
+    },
+    "valentina": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "-5%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "ernesto": {
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-12%",
+      "pitch": "-6Hz",
+      "volume": "+6%"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz",
+      "volume": "+5%"
+    },
+    "creator": {
+      "voice": "es-MX-JorgeNeural",
+      "rate": "-4%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "rival": {
+      "voice": "es-ES-AlvaroNeural",
+      "rate": "-7%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    }
+  },
+  "productionNotes": {
+    "venue": "Low-poly Creator Arena exterior, team foyer and indoor main stage with closed ceiling and a large LED screen.",
+    "rivals": "Modo Pro is a five-person content creator team in coordinated navy and cyan outfits. Damián, their confident captain, is the only speaking rival in this episode.",
+    "seasonFinale": "The official first-round draw reveals ENTRE PARTIDAS VS MODO PRO. The rivalry remains unresolved until Season 3. End card closes Season 2 and announces Season 3: El Campeonato.",
+    "format": "Vertical 9:16 native MP4, 720x1280, 30fps.",
+    "budget": "USD 0; free Edge TTS and open-source tooling."
+  }
+}
