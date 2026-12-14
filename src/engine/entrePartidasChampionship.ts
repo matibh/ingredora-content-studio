@@ -309,6 +309,9 @@ function animateCreatorEntrance(creator:ExtraRig,pkg:ChampionshipPackage,time:nu
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
   if(shot==="exterior-wide"){
     camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;
+  }else if(shot==="exterior-group"){
+    // Begin Mora's arrival line on all six together, with the Ingredora headquarters behind them.
+    camera.position.set(0,3.9,15.5);camera.lookAt(0,1.05,-1.45);camera.fov=52;
   }else if(shot==="lobby-wide"){
     camera.position.set(0,4.0,16.5);camera.lookAt(0,1.0,-3.7);camera.fov=61;
   }else if(shot==="boardroom-wide"||shot==="group"){
@@ -339,14 +342,15 @@ function drawBranding(ctx:CanvasRenderingContext2D,pkg:ChampionshipPackage,time:
   const scale=pkg.width/720;
   if(time>=.18&&time<3.5){
     const alpha=Math.max(0,Math.min(1,(time-.18)/.25,(3.5-time)/.3));ctx.save();ctx.globalAlpha=alpha;
-    const x=pkg.width*.065,y=pkg.height*.36,w=pkg.width*.87,h=pkg.height*.27;
+    // Keep the opening title in a slim top banner so it never hides the cast in the arrival shot.
+    const x=pkg.width*.07,y=pkg.height*.035,w=pkg.width*.86,h=pkg.height*.205;
     ctx.fillStyle="rgba(5,23,21,.84)";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#dfc37e";ctx.lineWidth=2*scale;ctx.strokeRect(x,y,w,h);
-    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dfc37e";ctx.font="900 "+Math.round(22*scale)+"px Arial";
-    ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.415);
-    ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(51*scale)+"px Arial Black,Arial";
-    ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.515);
-    ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(15*scale)+"px Arial";
-    ctx.fillText("CAPÍTULO 8 · INGREDORA CREATORS CHAMPIONSHIP",pkg.width/2,pkg.height*.59);
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dfc37e";ctx.font="900 "+Math.round(18*scale)+"px Arial";
+    ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.078);
+    ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(39*scale)+"px Arial Black,Arial";
+    ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.145);
+    ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(14*scale)+"px Arial";
+    ctx.fillText("CAPÍTULO 8 · INGREDORA CREATORS CHAMPIONSHIP",pkg.width/2,pkg.height*.207);
     ctx.restore();
   }
   if(time>=pkg.endCardStart){
