@@ -68,6 +68,6 @@ El opening exterior nocturno y el departamento del EP-T2E01 quedaron aprobados c
 - [07 — Temporada 2: continuidad maestra](./07-temporada-2-continuidad-maestra.md): historia, set aprobado, casting/sonido, referencias del render y reglas de reutilización.
 - [Set y opening preservados](../entre-partidas/temporada-2-set-y-opening-preservados.md): referencia breve de aprobación visual.
 
-- [T2E8 — El Creator Championship](./episodes/15-el-creator-championship.md): primer guion y storyboard de la visita a las oficinas de Ingredora, con cameo especial del creador y revelación del cartel Creator Championship.
+- [T2E8 — Ingredora Creators Championship](./episodes/15-el-creator-championship.md): guion y storyboard de la visita a la sede de Ingredora, la elección del nombre Entre Partidas y la revelación del campeonato.
 
 Leer estos documentos antes de producir el siguiente episodio. No tocar `main` sin autorización explícita.
