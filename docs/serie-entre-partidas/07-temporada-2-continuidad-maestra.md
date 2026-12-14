@@ -190,3 +190,21 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - El reglamento completo, los rivales, la estructura de las pruebas y los premios quedan abiertos para desarrollarse en capítulos posteriores.
 - Guion y storyboard: [T2E8 — Ingredora Creators Championship](./episodes/15-el-creator-championship.md).
 - Rama de trabajo: `feature/entre-partidas-t2e08-creator-championship`. No fusionar a `main` sin autorización expresa.
+
+## 11. Capítulo 9 — «La gran rivalidad» (final de temporada 2)
+
+**Estado:** guion y storyboard preparados; render T2E9 en rama dedicada.
+
+- T2E9 cierra la temporada 2 y continúa la historia del Ingredora Creators Championship presentado en T2E8.
+- La nueva locación es el Creator Arena: exterior de sede de campeonato, hall con paneles de equipos y escenario principal interior, techo cerrado y pantalla LED grande.
+- La rivalidad principal de la temporada 3 queda establecida entre **Entre Partidas** y **Modo Pro**.
+- Modo Pro es un equipo de cinco creadores con indumentaria coordinada azul marino, grafito y cian. Su capitán recurrente es **Damián**: seguro, metódico, competitivo y provocador, pero no un villano ni un tramposo.
+- La provocación que origina el conflicto es la derrota de Bruno contra la vecina en el desafío de la plaza de T2E7. Modo Pro la recuerda y la usa para subestimar a Entre Partidas.
+- Entre Partidas no debe copiar la disciplina ni el uniforme de Modo Pro. Su fortaleza está en que sus cinco integrantes tienen personalidades distintas y se cubren cuando uno se equivoca.
+- El gag de la vecina vuelve como supuesta «palabra clave» que Tomás propone para ayudarse, para desesperación de Bruno.
+- El sorteo oficial confirma **Entre Partidas vs Modo Pro** como primer enfrentamiento de la primera ronda de T3.
+- T2E9 no muestra la primera prueba ni decide quién es mejor. El campeonato real empieza en T3E1.
+- El cierre debe tener un momento genuino de unión del equipo y la placa: **FIN DE TEMPORADA 2 / TEMPORADA 3 · EL CAMPEONATO / CONTINUARÁ…**.
+- Guion y storyboard: [T2E9 — La gran rivalidad](./episodes/16-la-gran-rivalidad.md).
+- Rama de trabajo: `feature/entre-partidas-t2e09-season2-finale`. No fusionar a `main` sin autorización expresa.
+
