@@ -189,7 +189,8 @@ Música de cierre original y outro de la serie.
 
 - Reutilizar exactamente la fachada exterior de seis pisos de las oficinas de Ingredora presentada en T2E8. Es únicamente el plano de apertura; no construir una sede exterior alternativa.
 - Después de ese único plano exterior, cortar al gran auditorio interior y no volver a salir.
-- El auditorio debe ser una sola locación monumental, tipo anfiteatro, con techo sólido y visible, gradas escalonadas a ambos lados, columnas, pasillos amplios, luminarias y una pantalla LED gigantesca al fondo. No debe verse el cielo desde el interior.
+- El auditorio debe ser una sola locación monumental, con techo sólido y visible, piso completamente despejado y sin sillas, butacas ni gradas, columnas, luminarias y una pantalla LED gigantesca al fondo. No debe verse el cielo desde el interior.
+- A un costado debe haber una mesa grande y larga de catering, abundante y completa: sándwiches, empanadas, mini pizzas, medialunas, facturas, frutas, postres, snacks, agua, jugos y gaseosas; con platos, vasos y servilletas.
 - Los dos equipos permanecen dentro del mismo auditorio durante todo el capítulo. Entre Partidas tiene panel verde; Modo Pro, panel azul marino/cian. La pantalla debe mostrar claramente **ENTRE PARTIDAS VS MODO PRO** en el sorteo.
 - Entre Partidas conserva sus cinco modelos, colores y vestuarios canónicos. Mora sigue siendo parte del grupo y el creador aparece como cameo/organizador.
 - Modo Pro se compone de cinco integrantes. Damián es el capitán visible y hablante; los otros cuatro aparecen junto a él, no como copias: dos mujeres y dos hombres, tonos de piel y rasgos distintos, cortes de pelo diferenciados y cabello violeta, celeste, rosa y cobrizo. Mantienen la paleta azul marino/cian del equipo pero con prendas y accesorios propios.
