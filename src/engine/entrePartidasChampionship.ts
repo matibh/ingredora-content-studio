@@ -150,8 +150,8 @@ function createOfficeSet():OfficeSet{
     }
   }
   // Crown sign over the top floor.
-  box(exterior,[10.2,2.05,.42],green,[0,25.35,-11.55],false);
-  plane(exterior,9.25,1.22,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,25.35,-11.30]);
+  box(exterior,[10.2,1.55,.42],green,[0,24.68,-11.00],false);
+  plane(exterior,9.25,1.05,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,24.68,-10.76]);
 
   // Monumental palace-like entrance: a clean arched stone portal and paired green doors.
   const portal=new THREE.Shape();
