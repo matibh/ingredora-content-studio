@@ -313,7 +313,7 @@ export async function renderEntrePartidasChampionshipToMP4(pkg:ChampionshipPacka
       animateActors(set.actors,set.creator,active,time);
       const subject=cue?findActor([...set.actors,set.creator],cue.speaker):undefined;
       frameCamera(desired,subject,shot);
-      const shotId=zone+":"+shot;
+      const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
       // Hard cuts directly to the speaker; no empty frames or camera interpolation.
       if(shotId!==previousShot||frame===0){
         camera.position.copy(desired.position);camera.quaternion.copy(desired.quaternion);camera.fov=desired.fov;previousShot=shotId;
