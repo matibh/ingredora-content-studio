@@ -682,6 +682,7 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       set.street.visible=zone==="street";set.plaza.visible=zone==="plaza";
       const streetProgress=zone==="street"?Math.max(0,Math.min(1,time/44.0)):0;
       const walkDistance=streetProgress*4.2;
+      // Con esta cámara lateral, avanzar en Z positivo desplaza el fondo hacia la izquierda de pantalla.
       set.streetMotion.position.set(0,0,zone==="street"?walkDistance:0);
       setZonePositions(set.actors,zone,set.guest);
       const guestArrivalStart=guestEnter-10.0,guestDuration=9.5;
