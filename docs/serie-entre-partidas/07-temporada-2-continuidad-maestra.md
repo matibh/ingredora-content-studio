@@ -181,6 +181,7 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - El creador de Ingredora aparece en un cameo breve: hombre adulto con pelo negro, barba oscura y camisa, en el mismo estilo 3D blocky/low-poly de la serie. No pasa a formar parte del elenco fijo.
 - La sala de presentaciones revela un cartel/pantalla grande con el texto exacto «CREATOR CHAMPIONSHIP», legible en vertical y con la identidad verde, marfil y dorada de Ingredora.
 - El campeonato se presenta como una competencia que reunirá creadores y comunidad alrededor de Ingredora. No inventar aún reglas, calendario, participantes rivales ni premios; esos detalles se desarrollarán en episodios posteriores.
-- El cameo invita al grupo a formar parte de la primera edición. El formato concreto de participación queda pendiente de desarrollo.
+- Los cinco creadores competirán juntos como un equipo representante de Ingredora, contra otros equipos de creadores. No serán presentadores ni anfitriones del campeonato.
+- El reglamento completo, los rivales, la estructura de las pruebas y los premios quedan abiertos para desarrollarse en capítulos posteriores.
 - Guion y storyboard: [T2E8 — El Creator Championship](./episodes/15-el-creator-championship.md).
 - Rama de trabajo: `feature/entre-partidas-t2e08-creator-championship`. No fusionar a `main` sin autorización expresa.
