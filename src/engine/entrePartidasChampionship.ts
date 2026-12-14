@@ -78,14 +78,50 @@ function createCreator(x:number,z:number):ExtraRig{
   box(root,[.14,.44,.05],mat("#e2ded0"),[-.13,2.36,.305],false);box(root,[.14,.44,.05],mat("#e2ded0"),[.13,2.36,.305],false);
   for(const side of [-1,1]){const leg=new THREE.Group();leg.position.set(side*.25,.82,.025);root.add(leg);box(leg,[.48,.72,.39],pants,[0,0,0]);box(leg,[.46,.58,.34],pants,[0,-.41,.025]);box(leg,[.49,.18,.48],shoe,[0,-.91,.14]);}
   const head=new THREE.Group();head.position.set(0,3.02,.02);root.add(head);box(head,[.82,.86,.72],skin,[0,0,0]);
-  // Short black hair, visible above the forehead and along both temples.
-  box(head,[.88,.28,.77],hair,[0,.34,-.02]);box(head,[.18,.18,.24],hair,[-.31,.20,.24]);box(head,[.18,.18,.24],hair,[.31,.20,.24]);
-  // Full, neatly shaped dark beard and moustache; the eyes and mouth stay readable.
-  box(head,[.72,.35,.23],beard,[0,-.33,.29]);box(head,[.24,.21,.25],beard,[-.24,-.18,.30]);box(head,[.24,.21,.25],beard,[.24,-.18,.30]);
-  box(head,[.24,.10,.10],beard,[0,-.19,.395]);box(head,[.30,.10,.10],beard,[0,-.38,.405]);
+
+  // Hair cap stays behind the face; the separate fringe sits clearly in front of the forehead.
+  box(head,[.88,.29,.68],hair,[0,.37,-.055]);
+  const fringe=new THREE.Shape();
+  fringe.moveTo(-.37,.35);fringe.lineTo(.37,.35);fringe.lineTo(.36,.17);
+  fringe.lineTo(.27,.13);fringe.lineTo(.18,.21);fringe.lineTo(.075,.15);
+  fringe.lineTo(-.035,.22);fringe.lineTo(-.145,.14);fringe.lineTo(-.25,.20);
+  fringe.lineTo(-.36,.15);fringe.closePath();
+  const fringeMesh=new THREE.Mesh(new THREE.ShapeGeometry(fringe),hair);
+  fringeMesh.position.z=.405;head.add(fringeMesh);
+  for(const side of [-1,1]){
+    box(head,[.12,.31,.12],hair,[side*.355,.015,.365]);
+  }
+
+  // One continuous beard silhouette covers both cheeks, jaw and chin (not a narrow goatee).
+  const beardShape=new THREE.Shape();
+  beardShape.moveTo(-.34,.105);
+  beardShape.bezierCurveTo(-.355,-.045,-.305,-.235,-.225,-.345);
+  beardShape.bezierCurveTo(-.145,-.455,-.065,-.485,0,-.49);
+  beardShape.bezierCurveTo(.065,-.485,.145,-.455,.225,-.345);
+  beardShape.bezierCurveTo(.305,-.235,.355,-.045,.34,.105);
+  beardShape.bezierCurveTo(.27,.035,.205,.005,.13,-.015);
+  beardShape.bezierCurveTo(.055,-.065,-.055,-.065,-.13,-.015);
+  beardShape.bezierCurveTo(-.205,.005,-.27,.035,-.34,.105);
+  beardShape.closePath();
+  const beardMesh=new THREE.Mesh(
+    new THREE.ExtrudeGeometry(beardShape,{depth:.045,bevelEnabled:false,steps:1}),
+    beard
+  );
+  beardMesh.position.z=.382;head.add(beardMesh);
+
+  // A connected, two-lobed moustache sits above the mouth and blends into the full beard.
+  for(const side of [-1,1]){
+    const lobe=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),beard);
+    lobe.scale.set(.105,.052,.027);lobe.position.set(side*.082,-.125,.448);
+    lobe.rotation.z=side*.16;head.add(lobe);
+  }
   const ivory=mat("#fff5e8"),pupil=mat("#211a18");
-  for(const side of [-1,1]){box(head,[.14,.095,.02],ivory,[side*.18,.06,.367],false);box(head,[.052,.07,.016],pupil,[side*.18,.055,.382],false);box(head,[.15,.025,.02],hair,[side*.18,.17,.36],false);}
-  const mouth=box(head,[.17,.035,.025],mat("#713d36"),[0,-.25,.415],false);
+  for(const side of [-1,1]){
+    box(head,[.14,.095,.025],ivory,[side*.18,.06,.405],false);
+    box(head,[.052,.07,.02],pupil,[side*.18,.055,.426],false);
+    box(head,[.15,.025,.03],hair,[side*.18,.17,.408],false);
+  }
+  const mouth=box(head,[.17,.035,.025],mat("#713d36"),[0,-.255,.455],false);
   const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);box(p,[.34,.60,.36],shirt,[side*.02,-.06,.02]);box(p,[.22,.46,.24],skin,[side*.025,-.52,.04]);box(p,[.20,.16,.20],skin,[side*.025,-.78,.08]);return p;};
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});
   return {name:"creator",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),
