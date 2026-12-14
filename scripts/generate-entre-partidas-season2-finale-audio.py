@@ -148,7 +148,7 @@ async def main():
     for speaker,stem in stems.items():
         path=stem_dir/(speaker+".mp3")
         stem.export(path,format="mp3",bitrate="160k")
-        stem_urls[speaker]="studio/audio/entre-partidas/championship-08/stems/"+speaker+".mp3"
+        stem_urls[speaker]="studio/audio/entre-partidas/season2-finale-09/stems/"+speaker+".mp3"
     package={
       "schemaVersion":1,"engineVersion":"entre-partidas-season2-finale-1.0.0",
       "id":"ingredora-entre-partidas-t2e09-season2-finale",
@@ -159,8 +159,8 @@ async def main():
       "fps":FPS,"width":720,"height":1280,"durationSeconds":round(total/1000,3),
       "endCardStart":round(end_card/1000,3),"revealAt":reveal_at,"seasonNumber":2,
       "dialogue":cues,
-      "voiceoverUrl":"studio/audio/entre-partidas/championship-08/voice-track.mp3",
-      "wordTimingsUrl":"studio/audio/entre-partidas/championship-08/word-timings.json",
+      "voiceoverUrl":"studio/audio/entre-partidas/season2-finale-09/voice-track.mp3",
+      "wordTimingsUrl":"studio/audio/entre-partidas/season2-finale-09/word-timings.json",
       "voiceStems":stem_urls,"voiceCast":CAST,
       "productionNotes":{
         "venue":"Creator Arena, a bright, low-poly tournament venue with separate lobby and indoor stage.",
@@ -176,7 +176,7 @@ async def main():
         json.dumps({"schemaVersion":1,"fps":FPS,"durationSeconds":package["durationSeconds"],
                     "endCardStart":package["endCardStart"],"revealAt":reveal_at,"dialogue":cues},ensure_ascii=False,indent=2)+"\n",
         encoding="utf-8")
-    print("T2E8_AUDIO_OK cues="+str(len(cues)))
+    print("T2E9_AUDIO_OK cues="+str(len(cues)))
     print("VOICE_TRACK_SECONDS="+str(round(duration_ms(voice_track)/1000,2)))
     print("PACKAGE_DURATION_SECONDS="+str(package["durationSeconds"]))
 
