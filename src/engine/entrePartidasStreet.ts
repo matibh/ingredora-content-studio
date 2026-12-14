@@ -218,16 +218,7 @@ function streetFacadeMaterial(color:string,variant:number):THREE.Material {
   texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=8;
   return new THREE.MeshStandardMaterial({map:texture,color:"#ffffff",roughness:.97,metalness:0});
 }
-function comicShopSignTexture() {
-  const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=180;
-  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("No se pudo crear el cartel de la comiquería.");
-  ctx.fillStyle="#183d35";ctx.fillRect(0,0,1024,180);
-  ctx.strokeStyle="#e5d19a";ctx.lineWidth=9;ctx.strokeRect(12,12,1000,156);
-  ctx.fillStyle="#fff8e8";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.font="900 78px Arial";ctx.fillText("REVISTAS  •  CÓMICS",512,92);
-  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;return texture;
-}
-function building(parent:THREE.Group,x:number,z:number,w:number,h:number,d:number,color:string,windows:THREE.Material,style=0,streetStyle=false,comicShop=false) {
+function building(parent:THREE.Group,x:number,z:number,w:number,h:number,d:number,color:string,windows:THREE.Material,style=0,streetStyle=false) {
   const baseY=-2.19,front=z+d/2,wall=streetStyle?streetFacadeMaterial(color,style):mat(color,.94),
     frame=mat("#e1ded4",.84),darkFrame=mat("#4c5c62",.84);
   const facade=box(parent,[w,h,d],wall,[x,baseY+h/2,z],false);
@@ -249,19 +240,6 @@ function building(parent:THREE.Group,x:number,z:number,w:number,h:number,d:numbe
   box(parent,[doorW,doorH,.06],mat(style%2===0?"#536b68":"#69584b",.72),[x,doorY,front+.17],false);
   box(parent,[doorW-.22,.86,.035],windows,[x,doorY+.48,front+.205],false);
   cyl(parent,.035,.035,.055,frame,[x+doorW*.30,doorY-.16,front+.225],8);
-  if(comicShop){
-    const shopGlass=mat("#82aeb8",.24,.06),shopFrame=mat("#35484a",.65);
-    const displayW=(w-doorW-1.9)/2;
-    for(const side of [-1,1]){
-      const sx=x+side*(doorW/2+.48+displayW/2);
-      box(parent,[displayW+.14,1.36,.11],shopFrame,[sx,baseY+1.05,front+.08],false);
-      box(parent,[displayW,1.22,.045],shopGlass,[sx,baseY+1.05,front+.15],false);
-    }
-    box(parent,[w*.72,.70,.20],mat("#183d35",.78),[x,baseY+2.78,front+.10],false);
-    const sign=new THREE.Mesh(new THREE.PlaneGeometry(w*.69,.56),
-      new THREE.MeshBasicMaterial({map:comicShopSignTexture(),side:THREE.DoubleSide,toneMapped:false}));
-    sign.position.set(x,baseY+2.78,front+.215);parent.add(sign);
-  }
   return facade;
 }
 function makeCityRow(parent:THREE.Group,z:number,depth:number,widths:number[],heights:number[],colors:string[],windows:THREE.Material,offset=0) {
@@ -276,8 +254,7 @@ function makeStreetSideRow(parent:THREE.Group,side:-1|1,widths:number[],heights:
   let cursor=-total/2;
   widths.forEach((width,index)=>{
     const block=new THREE.Group();
-    // La comiquería queda en la vereda de enfrente, visible detrás de la calzada.
-    building(block,0,0,width,heights[index%heights.length],16,colors[index%colors.length],windows,index,true,side===1&&index===5);
+    building(block,0,0,width,heights[index%heights.length],16,colors[index%colors.length],windows,index,true);
     block.position.set(side*29.5,0,cursor+width/2);
     block.rotation.y=side<0?Math.PI/2:-Math.PI/2;
     parent.add(block);
@@ -559,7 +536,7 @@ function buildStreetSet() {
   const key=new THREE.PointLight(0xffd28e,12,64,1.7);key.position.set(-6,14,10);root.add(key);
   const logo=logoTexture(),streetWorld=makeStreetWorld(street),plazaCars=makePlazaWorld(plaza,logo);
   const actors:Actor[]=[],names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
-  const startPositions:Array<[number,number]>=[[-14.3,-6.2],[-15.8,-8.2],[-13.6,-10.2],[-15.6,-12.2],[-13.8,-14.2]];
+  const startPositions:Array<[number,number]>=[[-14.3,-6.2],[-15.8,-8.2],[-17.2,-10.2],[-12.5,-12.2],[-13.8,-14.2]];
   names.forEach((name,i)=>{const actor=dinerActor(name,startPositions[i][0],startPositions[i][1],logo);root.add(actor.root);actors.push(actor);});
   const mora=createMora(-15.2,-16.2);mora.root.scale.setScalar(.74);root.add(mora.root);actors.push(mora);
   const guest=createVecina(17,-7.05);guest.root.scale.setScalar(.78);root.add(guest.root);guest.root.visible=false;
@@ -603,7 +580,7 @@ function animateActors(actors:Actor[],cue:StreetCue|undefined,time:number,walkin
 }
 function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor) {
   const positions:Record<string,[number,number]>=scene==="street"?{
-    bruno:[-14.3,-6.2],martina:[-15.8,-8.2],tomas:[-13.6,-10.2],valentina:[-15.6,-12.2],ernesto:[-13.8,-14.2],mora:[-15.2,-16.2],
+    bruno:[-14.3,-6.2],martina:[-15.8,-8.2],tomas:[-17.2,-10.2],valentina:[-12.5,-12.2],ernesto:[-13.8,-14.2],mora:[-15.2,-16.2],
   }:{
     bruno:[-1.15,-7.05],martina:[-4.55,-5.45],tomas:[4.75,1.2],valentina:[-4.05,-8.5],ernesto:[4.1,-8.45],mora:[0,-9.65],
   };
@@ -617,8 +594,11 @@ function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor) {
 function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|undefined,guest:Actor,scene:"street"|"plaza") {
   const target=actor??guest;
   if(scene==="street"&&(shot==="city-wide"||shot==="street-wide"||shot==="walk")){
-    // Primer plano general desde la misma vereda: 45 grados, calle y vereda opuesta detrás.
-    camera.position.set(-23.5,.78,.2);camera.lookAt(-14.5,1.20,-10.0);camera.fov=56;
+    // Plano inicial desde la vereda del elenco, en diagonal a lo largo de la avenida.
+    // La calzada, los autos y la vereda de enfrente quedan detrás sin mostrar una pared de frente.
+    camera.position.set(-20.5,.92,5.2);
+    camera.lookAt(-14.3,1.22,-10.4);
+    camera.fov=61;
   }else if(scene==="plaza"&&(shot==="plaza-wide"||shot==="wide")){
     camera.position.set(0,10.2,29);camera.lookAt(0,-.05,-16.5);camera.fov=66;
   }else if(scene==="plaza"&&(shot==="plaza-group"||shot==="crowd")){
@@ -628,9 +608,11 @@ function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|unde
   }else if(scene==="plaza"&&shot==="table"){
     camera.position.set(0,4.7,10.2);camera.lookAt(0,.05,-6.1);camera.fov=54;
   }else if(scene==="street"){
-    // Primeros planos desde una altura ligeramente inferior al rostro, manteniendo la calle de fondo.
-    camera.position.set(target.x-5.8,.88,target.z+6.8);
-    camera.lookAt(target.x,1.46,target.z);camera.fov=42;
+    // Corte directo a un primer plano estable desde la misma vereda, casi paralelo a la avenida.
+    // El sujeto queda centrado; se evita mirar hacia la fachada opuesta o hacia la antigua comiquería.
+    camera.position.set(target.x-2.5,.88,target.z+6.6);
+    camera.lookAt(target.x,1.46,target.z);
+    camera.fov=35;
   }else{
     camera.position.set(target.x+1.05,2.55,target.z+7.3);
     camera.lookAt(target.x,1.28,target.z);camera.fov=39;
