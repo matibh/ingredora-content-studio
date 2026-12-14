@@ -44,7 +44,7 @@ Antes del diálogo, repetir el mismo plano exterior de apertura de T2E8: la fach
 
 ### Escena 1 — Llegada al gran auditorio
 
-Corte directo al interior. La primera frase de Mora, «Bueno, llegamos», ocurre ya dentro de un auditorio gigantesco, cerrado y de arquitectura low-poly cinematográfica. Es un anfiteatro de gran altura, con techo sólido visible, gradas escalonadas a ambos lados, pasillos amplios, columnas, iluminación de escenario y una pantalla LED monumental al fondo. Los seis protagonistas están juntos en el nivel principal; Modo Pro espera en el sector opuesto.
+Corte directo al interior. La primera frase de Mora, «Bueno, llegamos», ocurre ya dentro de un auditorio gigantesco, cerrado y de arquitectura low-poly cinematográfica. Es un anfiteatro de gran altura, con techo sólido visible, un piso amplio y completamente libre de asientos, columnas, iluminación de escenario y una pantalla LED monumental al fondo. A un costado hay una mesa larga de catering, cargada de sándwiches, empanadas, mini pizzas, medialunas, frutas, postres, snacks, bebidas, vasos y platos. Los seis protagonistas están juntos en el nivel principal; Modo Pro espera en el sector opuesto.
 
 Desde este momento hasta el final no hay hall, recepción, pasillos ni otra locación: todas las conversaciones, provocaciones, preparación del equipo, sorteo y cierre transcurren dentro de este mismo auditorio.
 
@@ -60,7 +60,7 @@ Desde este momento hasta el final no hay hall, recepción, pasillos ni otra loca
 
 ### Escena 2 — Modo Pro, en el mismo auditorio
 
-El hall tiene dos zonas claramente diferenciadas. Entre Partidas está junto a su panel verde. Del otro lado espera Modo Pro, en formación, con vestuario coordinado azul marino y cian. Damián se adelanta para hablar con ellos.
+El auditorio tiene dos zonas claramente diferenciadas. Entre Partidas está junto a su panel verde. Del otro lado espera Modo Pro, en formación, con vestuario coordinado azul marino y cian. Damián se adelanta para hablar con ellos.
 
 **DAMIÁN:** ¿Ustedes son Entre Partidas?
 
@@ -122,7 +122,7 @@ Risa breve. El grupo se distiende.
 
 ### Escena 4 — El sorteo en la pantalla principal
 
-El grupo entra al escenario principal. Se ve el gran LED apagado y a los equipos a ambos lados del escenario. El creador de Ingredora toma el micrófono para cerrar la presentación de equipos.
+El grupo se acerca al frente del mismo auditorio. Se ve el gran LED apagado y a los equipos a ambos lados del escenario. El creador de Ingredora toma el micrófono para cerrar la presentación de equipos.
 
 **CREADOR:** Bienvenidos. El campeonato empieza la próxima temporada.
 
@@ -176,7 +176,7 @@ Música de cierre original y outro de la serie.
 |---|---|---|
 | Apertura | Plano general exterior idéntico a T2E8 | La misma fachada de seis pisos de las oficinas de Ingredora; solo funciona como establishing shot antes del diálogo. |
 | Llegada al auditorio | Plano general monumental | Al comenzar «Bueno, llegamos», corte directo al anfiteatro interior; los seis protagonistas están juntos y la pantalla gigante domina el fondo. |
-| Encuentro | Plano general simétrico del auditorio | Gradas escalonadas, techo cerrado, panel verde de Entre Partidas y panel azul/cian de Modo Pro en sectores opuestos. |
+| Encuentro | Plano general simétrico del auditorio | Piso amplio sin asientos, techo cerrado, pantalla gigante al fondo y catering sobre una mesa larga a un costado; panel verde de Entre Partidas y panel azul/cian de Modo Pro en sectores opuestos. |
 | Presentación de Damián | Plano medio y contraplano | Damián se adelanta desde el grupo rival y provoca a Bruno con calma. |
 | Reacciones | Cortes directos | Respuestas breves de Bruno, Valentina, Martina, Tomás y Ernesto. |
 | Estrategia | Plano de equipo | Entre Partidas habla entre sí; el humor de «vecina» relaja la tensión. |
@@ -192,7 +192,7 @@ Música de cierre original y outro de la serie.
 - El auditorio debe ser una sola locación monumental, tipo anfiteatro, con techo sólido y visible, gradas escalonadas a ambos lados, columnas, pasillos amplios, luminarias y una pantalla LED gigantesca al fondo. No debe verse el cielo desde el interior.
 - Los dos equipos permanecen dentro del mismo auditorio durante todo el capítulo. Entre Partidas tiene panel verde; Modo Pro, panel azul marino/cian. La pantalla debe mostrar claramente **ENTRE PARTIDAS VS MODO PRO** en el sorteo.
 - Entre Partidas conserva sus cinco modelos, colores y vestuarios canónicos. Mora sigue siendo parte del grupo y el creador aparece como cameo/organizador.
-- Modo Pro se compone de cinco integrantes. Damián es el capitán visible y hablante; los otros cuatro aparecen juntos detrás de él, con indumentaria coordinada.
+- Modo Pro se compone de cinco integrantes. Damián es el capitán visible y hablante; los otros cuatro aparecen junto a él, no como copias: dos mujeres y dos hombres, tonos de piel y rasgos distintos, cortes de pelo diferenciados y cabello violeta, celeste, rosa y cobrizo. Mantienen la paleta azul marino/cian del equipo pero con prendas y accesorios propios.
 - Damián es un rival competitivo y seguro, no un villano. Su humor sale de la confianza excesiva y de los comentarios punzantes, no de insultos.
 - La rivalidad debe sentirse intensa desde el primer encuentro y seguir abierta para los próximos episodios. No resolverla ni revelar todavía quién es mejor.
 - Cortes directos a quien habla, sin zoom out ni planos vacíos. Mantener subtítulos de hasta dos líneas en zona segura.
@@ -213,6 +213,10 @@ Música de cierre original y outro de la serie.
 - [ ] El primer plano exterior reproduce la misma fachada de oficinas y encuadre de T2E8.
 - [ ] Al comenzar «Bueno, llegamos», se ve el auditorio gigantesco tipo anfiteatro, con pantalla monumental al fondo.
 - [ ] Toda la acción dialogada ocurre dentro de ese único auditorio, con techo cerrado y sin cielo visible.
+- [ ] El auditorio no tiene sillas, butacas ni gradas.
+- [ ] Hay una mesa grande de catering bien surtida a un costado.
+- [ ] Los cuatro compañeros de Damián tienen diseños individuales (dos mujeres y dos hombres, peinados de colores y poses diferentes).
+- [ ] Damián no tiene ningún símbolo turquesa sobre la cabeza.
 - [ ] Modo Pro tiene cinco integrantes, vestuario coordinado y una identidad visual estable.
 - [ ] Damián es reconocible como capitán rival.
 - [ ] La provocación sobre la derrota en la plaza es clara, sin convertir a Damián en villano.

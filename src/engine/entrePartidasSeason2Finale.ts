@@ -132,25 +132,108 @@ function createRival(x:number,z:number):ExtraRig{
   for(const side of [-1,1]){box(head,[.14,.095,.025],ivory,[side*.18,.06,.374],false);box(head,[.052,.07,.02],pupil,[side*.18,.055,.395],false);
     box(head,[.15,.025,.03],hair,[side*.18,.17,.386],false);}
   const mouth=box(head,[.20,.035,.025],mat("#713d36"),[0,-.255,.455],false);
-  box(head,[.15,.43,.06],cyan,[0,1.86,.285],false);
   const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);
     box(p,[.34,.60,.36],navy,[side*.02,-.06,.02]);box(p,[.22,.46,.24],skin,[side*.025,-.52,.04]);box(p,[.20,.16,.20],skin,[side*.025,-.78,.08]);return p;};
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});
   return {name:"rival",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
 function createModoProTeam():THREE.Group{
-  const team=new THREE.Group(),skin=mat("#b97f62"),hair=mat("#262a30"),navy=mat("#243545"),cyan=mat("#31bec9"),pants=mat("#293641"),shoe=mat("#19232c");
-  const offsets=[-2.55,-.88,.88,2.55];
-  offsets.forEach((x,index)=>{
-    const person=new THREE.Group();person.position.set(x,0,index%2===0?-.2:.25);person.scale.setScalar(.80);team.add(person);
-    box(person,[.78,1.12,.48],navy,[0,1.92,0]);box(person,[.80,.20,.50],cyan,[0,1.42,.02]);
-    box(person,[.82,.18,.50],navy,[0,2.36,0]);
-    box(person,[.56,.62,.55],skin,[0,2.82,.015]);box(person,[.60,.18,.58],hair,[0,3.16,-.02]);
-    box(person,[.12,.24,.14],hair,[-.23,3.03,.19]);box(person,[.12,.24,.14],hair,[.23,3.03,.19]);
-    box(person,[.06,.06,.025],mat("#fff5e8"),[-.12,2.88,.299],false);box(person,[.06,.06,.025],mat("#fff5e8"),[.12,2.88,.299],false);
-    box(person,[.38,.72,.34],pants,[-.19,.94,0]);box(person,[.38,.72,.34],pants,[.19,.94,0]);
-    box(person,[.42,.17,.42],shoe,[-.19,.50,.04]);box(person,[.42,.17,.42],shoe,[.19,.50,.04]);
-    box(person,[.22,.65,.26],navy,[-.55,2.10,0]);box(person,[.22,.65,.26],navy,[.55,2.10,0]);
+  const team=new THREE.Group();
+  const pants=mat("#293641",.84),shoe=mat("#17232c",.78),ivory=mat("#fff5e8");
+  const designs=[
+    {skin:"#925b49",hair:"#b24ad0",shirt:"#243545",accent:"#31bec9",style:"bob"},
+    {skin:"#e1b18e",hair:"#29b8d0",shirt:"#2b4055",accent:"#50d5db",style:"spikes"},
+    {skin:"#b87857",hair:"#d94c91",shirt:"#26394b",accent:"#31bec9",style:"ponytail"},
+    {skin:"#c9916c",hair:"#d87937",shirt:"#30465a",accent:"#4dd0d4",style:"curls"},
+  ];
+  const offsets=[-2.7,-.92,.92,2.7];
+  designs.forEach((design,index)=>{
+    const person=new THREE.Group();
+    person.position.set(offsets[index],0,index%2===0?-.22:.22);
+    person.scale.setScalar(.86);
+    person.rotation.y=[-.06,.08,-.09,.05][index];
+    team.add(person);
+    const skin=mat(design.skin,.92),hair=mat(design.hair,.9),shirt=mat(design.shirt,.76),accent=mat(design.accent,.62);
+    // Individually tailored jacket, shirt, waist and trousers.
+    box(person,[.88,1.27,.54],shirt,[0,2.02,-.035]);
+    box(person,[.92,.18,.56],accent,[0,1.48,.015]);
+    box(person,[.62,.42,.055],mat("#344b5e",.76),[0,2.20,.275],false);
+    box(person,[.10,.74,.035],accent,[0,2.0,.31],false);
+    box(person,[.94,.34,.58],pants,[0,1.23,.015]);
+    const legs:[THREE.Group,THREE.Group]=[new THREE.Group(),new THREE.Group()];
+    for(let sideIndex=0;sideIndex<2;sideIndex++){
+      const side=sideIndex===0?-1:1,leg=legs[sideIndex];
+      leg.position.set(side*.24,.88,.02);person.add(leg);
+      box(leg,[.39,.86,.39],pants,[0,-.06,0]);
+      box(leg,[.38,.62,.37],pants,[0,-.56,.035]);
+      box(leg,[.43,.18,.48],shoe,[0,-.92,.12]);
+      box(leg,[.43,.045,.49],accent,[0,-.82,.12],false);
+    }
+    // Distinct upper-body silhouettes and expressive arms.
+    const leftArm=new THREE.Group(),rightArm=new THREE.Group();
+    leftArm.position.set(-.52,2.48,.015);rightArm.position.set(.52,2.48,.015);
+    person.add(leftArm,rightArm);
+    for(const [arm,side] of [[leftArm,-1],[rightArm,1]] as const){
+      box(arm,[.30,.58,.34],shirt,[side*.015,-.10,0]);
+      box(arm,[.23,.43,.25],skin,[side*.02,-.50,.045]);
+      box(arm,[.22,.16,.22],skin,[side*.025,-.78,.08]);
+      box(arm,[.12,.13,.12],accent,[side*.025,-.81,.18],false);
+    }
+    // Faces have visible eyes, brows, ears, nose and mouth, not blank NPC heads.
+    const head=new THREE.Group();head.position.set(0,3.03,.015);person.add(head);
+    box(head,[.72,.80,.66],skin,[0,0,0]);
+    for(const side of [-1,1]){
+      box(head,[.13,.18,.12],skin,[side*.39,-.02,.015],false);
+      box(head,[.145,.09,.025],ivory,[side*.17,.075,.342],false);
+      box(head,[.058,.072,.018],mat("#242126"),[side*.17,.07,.362],false);
+      box(head,[.16,.035,.035],hair,[side*.17,.185,.342],false);
+    }
+    box(head,[.11,.15,.12],skin,[0,-.07,.355],false);
+    box(head,[.20,.045,.025],mat("#743d3e"),[0,-.255,.346],false);
+    // Four different colorful hair silhouettes.
+    if(design.style==="bob"){
+      box(head,[.82,.48,.72],hair,[0,.32,-.045]);
+      box(head,[.82,.43,.18],hair,[0,.015,.335],false);
+      box(head,[.19,.64,.27],hair,[-.34,-.16,.23],false);
+      box(head,[.19,.64,.27],hair,[.34,-.16,.23],false);
+      box(head,[.42,.18,.12],hair,[-.07,.37,.34],false);
+    }else if(design.style==="spikes"){
+      box(head,[.78,.25,.70],hair,[0,.40,-.04]);
+      for(const [x,y,z,tilt] of [[-.28,.54,.12,-.35],[-.10,.64,.10,-.10],[.10,.63,.08,.15],[.29,.52,.05,.38]]){
+        const spike=new THREE.Mesh(new THREE.ConeGeometry(.16,.42,5),hair);
+        spike.position.set(x,y,z);spike.rotation.z=tilt;head.add(spike);
+      }
+      box(head,[.16,.24,.18],hair,[.33,.17,.19],false);
+    }else if(design.style==="ponytail"){
+      box(head,[.80,.35,.68],hair,[0,.37,-.035]);
+      box(head,[.77,.18,.16],hair,[0,.23,.34],false);
+      box(head,[.19,.46,.22],hair,[-.34,-.12,.15],false);
+      box(head,[.19,.46,.22],hair,[.34,-.12,.15],false);
+      const pony=new THREE.Mesh(new THREE.CylinderGeometry(.15,.23,.92,7),hair);
+      pony.position.set(.30,.03,-.42);pony.rotation.z=-.42;head.add(pony);
+      box(head,[.22,.12,.18],mat("#f4cb55"),[.34,.15,-.10],false);
+    }else{
+      box(head,[.80,.28,.68],hair,[0,.39,-.03]);
+      for(const [x,y,z] of [[-.30,.48,.10],[-.10,.57,.13],[.11,.54,.08],[.29,.45,.10],[-.24,.34,.22],[.15,.35,.24]]){
+        const curl=new THREE.Mesh(new THREE.IcosahedronGeometry(.17,0),hair);
+        curl.position.set(x,y,z);head.add(curl);
+      }
+      box(head,[.15,.26,.19],hair,[-.35,.12,.12],false);
+    }
+    // Different poses and details: folded arms, phone, and confident hand-on-hip.
+    if(index===0){
+      box(person,[.34,.16,.05],accent,[.30,2.12,.31],false);
+      leftArm.rotation.z=.65;rightArm.rotation.z=-.65;leftArm.rotation.x=-.45;rightArm.rotation.x=-.45;
+    }else if(index===1){
+      box(person,[.22,.34,.10],accent,[-.28,2.32,.31],false);
+      rightArm.rotation.z=-.38;rightArm.rotation.x=-.25;
+    }else if(index===2){
+      const phone=mat("#18242d",.55);box(rightArm,[.19,.32,.07],phone,[.025,-.38,.13],false);
+      rightArm.rotation.z=-.32;rightArm.rotation.x=-.30;leftArm.rotation.z=.24;
+    }else{
+      box(person,[.42,.14,.05],accent,[-.08,2.18,.31],false);
+      leftArm.rotation.z=.38;rightArm.rotation.z=-.38;leftArm.rotation.x=-.35;rightArm.rotation.x=-.35;
+    }
   });
   return team;
 }
@@ -160,7 +243,7 @@ function createFinaleSet():FinaleSet{
   const daylight=new THREE.DirectionalLight(0xffe5bf,3.1);daylight.position.set(-14,24,18);scene.add(daylight);
   const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
   scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
-  const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82),wood=mat("#a97850",.9);
+  const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82);
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
   const glass=new THREE.MeshStandardMaterial({color:"#a8d8e8",roughness:.28,metalness:.02,transparent:true,opacity:.72,flatShading:true});
   const logo=makeLogoTexture();
@@ -265,28 +348,89 @@ function createFinaleSet():FinaleSet{
     label.rotation.y=side<0?Math.PI/2:-Math.PI/2;
     box(auditorium,[.55,6.3,.65],gold,[side*19.55,5.6,-13.1],false);
   }
-  // Tiered seating on both sides rises toward the back, leaving a clear central aisle.
-  for(const side of [-1,1]){
-    for(let row=0;row<5;row++){
-      const tierY=-1.74+row*.76,z=6.1-row*3.72,x=side*14.6;
-      box(auditorium,[8.4,.56,3.35],mat("#263d43",.9),[x,tierY,z],false);
-      for(let seat=0;seat<4;seat++){
-        const seatX=side*(11.25+seat*1.86);
-        box(auditorium,[1.28,.34,1.0],side<0?green:navy,[seatX,tierY+.42,z-.05],false);
-        box(auditorium,[1.28,1.06,.22],side<0?green:navy,[seatX,tierY+.99,z+.47],false);
-        box(auditorium,[.11,.58,.34],gold,[seatX-.67,tierY+.82,z+.43],false);
-      }
+  // FULL CATERING TABLE — abundant food, drinks, plates and cups on one side of the open floor.
+  const buffet=new THREE.Group();buffet.position.set(-12.4,-2.10,-5.3);auditorium.add(buffet);
+  const tableWood=mat("#6c4938",.88),tableGreen=mat("#17613f",.8),steel=mat("#cbd3d0",.44,.18);
+  const bread=mat("#d9ad70",.96),breadLight=mat("#f0cf93",.95),ham=mat("#b85b54",.92);
+  const lettuce=mat("#67a65b",.94),cheese=mat("#edc65e",.9),pastry=mat("#bd713b",.92);
+  const fruitRed=mat("#d34e49",.74),fruitGreen=mat("#71b75d",.78),fruitYellow=mat("#edc34a",.8);
+  const drinkRed=mat("#be4647",.48),drinkOrange=mat("#e28b35",.48),drinkBlue=mat("#438eaf",.48);
+  box(buffet,[2.8,.24,10.2],tableWood,[0,1.22,0],false);
+  box(buffet,[2.84,.08,10.24],tableGreen,[0,1.34,0],false);
+  box(buffet,[2.82,.88,.12],tableWood,[0,.78,5.0],false);
+  box(buffet,[2.82,.88,.12],tableWood,[0,.78,-5.0],false);
+  for(const x of [-1.18,1.18])for(const z of [-4.35,4.35]){
+    box(buffet,[.16,1.12,.16],tableWood,[x,.56,z],false);
+    box(buffet,[.22,.12,.22],steel,[x,.06,z],false);
+  }
+  box(buffet,[.12,.09,9.75],mat("#d7b76e",.55),[0,1.37,0],false);
+  const tray=(x:number,z:number,w=1.45)=>{
+    box(buffet,[w,.08,1.12],steel,[x,1.46,z],false);
+    box(buffet,[w-.10,.035,1.02],mat("#f6f1e5",.55),[x,1.515,z],false);
+  };
+  tray(0,-4.05,2.25);
+  for(let i=0;i<6;i++){
+    const x=-.78+(i%3)*.78,z=-4.38+Math.floor(i/3)*.62;
+    box(buffet,[.54,.14,.40],bread,[x,1.64,z],false);
+    box(buffet,[.50,.045,.35],ham,[x,1.72,z],false);
+    box(buffet,[.53,.035,.38],lettuce,[x,1.76,z],false);
+    box(buffet,[.54,.14,.40],breadLight,[x,1.84,z],false);
+  }
+  tray(0,-2.05,2.1);
+  for(let i=0;i<8;i++){
+    const item=new THREE.Mesh(new THREE.DodecahedronGeometry(.24,0),pastry);
+    item.position.set(-.78+(i%4)*.52,1.72,-2.48+Math.floor(i/4)*.66);
+    item.scale.set(1,.56,.72);item.rotation.y=(i%3)*.5;buffet.add(item);
+  }
+  tray(0,-.05,2.1);
+  for(let i=0;i<5;i++){
+    const pizza=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.07,8),breadLight);
+    pizza.position.set(-.66+(i%3)*.66,1.69,-.34+Math.floor(i/3)*.55);buffet.add(pizza);
+    for(let topping=0;topping<3;topping++){
+      const dot=new THREE.Mesh(new THREE.SphereGeometry(.055,6,5),topping===1?lettuce:fruitRed);
+      dot.position.set(pizza.position.x+(topping-1)*.12,1.74,pizza.position.z+(topping%2)*.12);buffet.add(dot);
     }
   }
-  // A broad center aisle leads to the stage; the room stays uncluttered and cinematic.
-  box(auditorium,[6.8,.04,24],mat("#17613f",.86),[0,-2.06,-3.2],false);
-  for(const side of [-1,1]){
-    for(const z of [8,1,-6,-13]){
-      const column=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,14.6,8),white);
-      column.position.set(side*20.6,5.15,z);auditorium.add(column);
-      box(auditorium,[.62,.42,.72],gold,[side*20.6,12.45,z],false);
-    }
+  tray(0,1.95,2.1);
+  for(let i=0;i<7;i++){
+    const sweet=new THREE.Mesh(new THREE.TorusGeometry(.16,.075,5,9),i%2?pastry:breadLight);
+    sweet.rotation.x=Math.PI/2;sweet.position.set(-.74+(i%4)*.48,1.73,1.65+Math.floor(i/4)*.58);buffet.add(sweet);
   }
+  tray(0,3.95,2.15);
+  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.62,8,6,0,Math.PI*2,0,Math.PI*.52),steel);
+  bowl.rotation.x=Math.PI;bowl.position.set(0,1.66,3.95);buffet.add(bowl);
+  const fruitMats=[fruitRed,fruitGreen,fruitYellow,fruitRed,fruitGreen,fruitYellow,fruitRed,fruitGreen];
+  fruitMats.forEach((fruit,index)=>{
+    const item=new THREE.Mesh(new THREE.SphereGeometry(.17,7,6),fruit);
+    const angle=index*Math.PI/4;item.position.set(Math.cos(angle)*.40,1.92,3.95+Math.sin(angle)*.40);buffet.add(item);
+  });
+  tray(0,4.75,1.9);
+  for(let i=0;i<5;i++){
+    const cake=box(buffet,[.34,.22,.34],i%2?breadLight:cheese,[-.68+(i%3)*.65,1.68,4.45+Math.floor(i/3)*.48],false);
+    box(buffet,[.30,.035,.30],mat("#fff1d7",.7),[cake.position.x,1.80,cake.position.z],false);
+  }
+  const bottle=(x:number,z:number,color:THREE.Material)=>{
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(.16,.20,.72,8),color);body.position.set(x,1.91,z);buffet.add(body);
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.18,8),color);neck.position.set(x,2.36,z);buffet.add(neck);
+    box(buffet,[.15,.10,.15],mat("#d7b76e",.55),[x,2.50,z],false);
+  };
+  bottle(-.72,-4.25,drinkRed);bottle(.70,-3.75,drinkOrange);
+  bottle(-.72,-1.95,drinkBlue);bottle(.70,-1.65,drinkRed);
+  for(let i=0;i<5;i++){
+    const cup=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.25,8),ivory);
+    cup.position.set(-.78+i*.37,-.68,0);buffet.add(cup);
+  }
+  for(let stack=0;stack<3;stack++)for(let layer=0;layer<3;layer++){
+    const plate=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.035,12),ivory);
+    plate.position.set(-.70+stack*.70,1.63+layer*.045,4.0);buffet.add(plate);
+  }
+  for(const z of [-.60,-.26,.08,.42,.76]){
+    const napkin=box(buffet,[.28,.055,.32],ivory,[.80,1.62,z],false);
+    napkin.rotation.y=.12;
+  }
+  const cateringLabel=textTexture(["CATERING"],{width:700,height:220,fontSize:126,accent:"#dfc37e"});
+  const cateringSign=plane(buffet,1.45,.42,new THREE.MeshBasicMaterial({map:cateringLabel,toneMapped:false}),[1.415,.82,0]);
+  cateringSign.rotation.y=Math.PI/2;
   const revealLight=new THREE.PointLight(0x75ffb0,0,34,1.65);revealLight.position.set(0,7.4,-13.0);auditorium.add(revealLight);
 
   const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];const actors:CastRig[]=[];
