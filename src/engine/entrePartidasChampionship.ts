@@ -182,6 +182,7 @@ function createOfficeSet():OfficeSet{
   const mora=createMora(0,0);mora.root.scale.setScalar(.72);scene.add(mora.root);actors.push(mora);
   const creator=createCreator(0,0);creator.root.scale.setScalar(.72);scene.add(creator.root);
   const revealLight=boardGlow;
+  scene.add(creator.root);
   exterior.visible=true;lobby.visible=false;boardroom.visible=false;
   return {scene,exterior,lobby,boardroom,actors,creator,screen,revealLight};
 }
@@ -225,7 +226,7 @@ function animateActors(actors:CastRig[],creator:ExtraRig,cue:ChampionshipCue|und
   });
 }
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string,zone:ChampionshipZone){
-  if(shot==="exterior-wide"||zone==="exterior"){
+  if(shot==="exterior-wide"){
     camera.position.set(0,4.4,19);camera.lookAt(0,2.0,-7.3);camera.fov=48;
   }else if(shot==="lobby-wide"){
     camera.position.set(0,4.0,16.5);camera.lookAt(0,1.0,-3.7);camera.fov=61;
