@@ -125,7 +125,7 @@ function createOfficeSet():OfficeSet{
     const pot=new THREE.Mesh(new THREE.CylinderGeometry(.78,.64,.8,10),wood);pot.position.set(x,-1.42,-5.5);exterior.add(pot);
     for(let i=0;i<7;i++){const leaf=box(exterior,[.22,2.25,.20],mat(i%2?"#3f8550":"#61975a"),[x+Math.sin(i)*.55,-.02+Math.cos(i)*.1,-5.5+Math.cos(i)*.45],false);leaf.rotation.z=(i-3)*.12;}
   }
-  const extFloor= new THREE.Mesh(new THREE.PlaneGeometry(40,36),mat("#bbc5bd",.94));extFloor.rotation.x=-Math.PI/2;extFloor.position.set(0,-2.12,2);extFloor.receiveShadow=true;exterior.add(extFloor);
+  const extFloor= new THREE.Mesh(new THREE.PlaneGeometry(40,36),mat("#bbc5bd",.94));extFloor.rotation.x=-Math.PI/2;extFloor.position.set(0,-2.12,2);extFloor.receiveShadow=true;exterior.add(extFloor);extFloor.userData.officeGround=true;
   const exteriorLabel=plane(exterior,4.8,1.1,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,7.15,-8.45]);exteriorLabel.scale.set(.84,.72,1);
 
   // Office reception: double-height glass lobby, reception desk, desks and waiting area.
@@ -136,7 +136,7 @@ function createOfficeSet():OfficeSet{
   for(const x of [-13,-8,-3,3,8,13])box(lobby,[.09,8,.14],dark,[x,3.4,-13.68],false);
   const receptionDesk= new THREE.Group();receptionDesk.position.set(0,-.25,-7.0);lobby.add(receptionDesk);
   box(receptionDesk,[8.0,1.15,1.65],green,[0,0,0]);box(receptionDesk,[8.2,.10,1.72],gold,[0,.62,0],false);
-  const logoFace=plane(receptionDesk,3.2,.68,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,.04,.84]);
+  plane(receptionDesk,3.2,.68,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,.04,.84]);
   for(const x of [-11,11]){
     box(lobby,[4.5,.20,2.4],wood,[x,-.82,-8.0],false);
     box(lobby,[4.3,1.3,.16],dark,[x,-.05,-9.05],false);
@@ -157,7 +157,7 @@ function createOfficeSet():OfficeSet{
   for(const x of [-12,-8,-4,0,4,8,12])box(boardroom,[.09,8.5,.14],dark,[x,2.4,-12.68],false);
   box(boardroom,[30,.45,27],white,[0,8.5,-1],false);
   const featureWall=mat("#18372d",.78);box(boardroom,[21,7.4,.45],featureWall,[0,2.85,-12.35],false);
-  const screenFrame=box(boardroom,[15.2,5.0,.26],dark,[0,4.15,-12.05],false);
+  box(boardroom,[15.2,5.0,.26],dark,[0,4.15,-12.05],false);
   const offScreen=mat("#07120f",.28,.12);box(boardroom,[14.72,4.55,.05],offScreen,[0,4.15,-11.88],false);
   const championshipMap=textTexture(["CREATOR","CHAMPIONSHIP"],{width:1400,height:680,fontSize:132,accent:"#dfc37e"});
   const screen=plane(boardroom,14.35,4.20,new THREE.MeshBasicMaterial({map:championshipMap,toneMapped:false}),[0,4.15,-11.80]);
@@ -225,7 +225,7 @@ function animateActors(actors:CastRig[],creator:ExtraRig,cue:ChampionshipCue|und
     actor.root.position.y=-1.92+Math.abs(Math.sin(time*.75+phase))*.006;
   });
 }
-function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string,zone:ChampionshipZone){
+function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
   if(shot==="exterior-wide"){
     camera.position.set(0,4.4,19);camera.lookAt(0,2.0,-7.3);camera.fov=48;
   }else if(shot==="lobby-wide"){
@@ -312,7 +312,7 @@ export async function renderEntrePartidasChampionshipToMP4(pkg:ChampionshipPacka
       set.revealLight.intensity=time>=pkg.revealAt?18:0;
       animateActors(set.actors,set.creator,active,time);
       const subject=cue?findActor([...set.actors,set.creator],cue.speaker):undefined;
-      frameCamera(desired,subject,shot,zone);
+      frameCamera(desired,subject,shot);
       const shotId=zone+":"+shot;
       // Hard cuts directly to the speaker; no empty frames or camera interpolation.
       if(shotId!==previousShot||frame===0){
