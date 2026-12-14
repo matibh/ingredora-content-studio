@@ -26,7 +26,7 @@ CAST={
 
 # id, speaker, line, scene, camera shot, eyeline, pause, laugh after
 RAW=[
-("01-mora-salida","mora","Bueno, equipo. Hoy cambiamos el estudio por la calle.","street","mora","group",.14,False),
+("01-mora-salida","mora","Bueno, equipo. Hoy cambiamos el estudio por la calle.","street","street-wide","group",.14,False),
 ("02-bruno-fama","bruno","Me encanta. ¿La gente ya sabe que salimos?","street","bruno","mora",.12,False),
 ("03-valentina-semaforo","valentina","Sí. Lo anunció el semáforo. Está en rojo hace rato.","street","valentina","bruno",.18,True),
 ("04-tomas-edificios","tomas","Miren esos edificios. Parece que la ciudad no termina nunca.","street","tomas","mora",.12,False),

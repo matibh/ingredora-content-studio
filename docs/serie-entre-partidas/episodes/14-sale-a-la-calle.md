@@ -24,7 +24,7 @@ Mora saca al equipo del loft para producir un desafío en la calle. Primero reco
 ## Storyboard / guion
 
 ### Escena 1 — La ciudad no termina
-Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 -» y debajo «INGREDORA SALE A LA CALLE». El grupo camina por una vereda de baldosas, rampas táctiles, cordones y mobiliario urbano. Detrás pasan tres autos detallados, de perfil, a igual velocidad y con separación constante. La calzada y sus líneas están pintadas horizontalmente. Más atrás se extienden edificios contiguos de alturas y estilos distintos, con puertas, vidrieras, balcones y cornisas; otra línea de fachadas al fondo mantiene la continuidad de la ciudad.
+Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 -» y debajo «INGREDORA SALE A LA CALLE». El primer diálogo muestra un plano general: el grupo camina por una vereda de baldosas, rampas táctiles, cordones y mobiliario urbano. Detrás pasan tres autos detallados, de perfil, a igual velocidad y con separación constante. La calzada y sus líneas están pintadas horizontalmente. Más atrás se extienden edificios contiguos de alturas y estilos distintos, con puertas, vidrieras, balcones y cornisas; otra línea de fachadas al fondo mantiene la continuidad de la ciudad.
 
 **MORA:** Bueno, equipo. Hoy cambiamos el estudio por la calle.  
 **BRUNO:** Me encanta. ¿La gente ya sabe que salimos?  
@@ -36,7 +36,7 @@ Apertura vertical con el rótulo en dos líneas: «CAPÍTULO 7 -» y debajo «IN
 **VALENTINA:** Todavía no empezamos y ya está festejando.  
 
 ### Escena 2 — Armando el puesto
-Corte a una plaza urbana amplia y soleada. En primer plano hay senderos, árboles de copas frondosas y ramas visibles, canteros con flores, faroles, bancos y una fuente. Al fondo del parque pasa otra calle; recién detrás de esa calle aparecen los edificios. El cartel de Ingredora está sostenido por dos postes. Bruno y la vecina se ubican juntos frente a la mesa; los demás forman un semicírculo cercano sin taparlos. Tomás está directamente detrás de su cámara de video sobre trípode, a la altura de los ojos, con las manos en los controles y el lente apuntando a Bruno y la vecina, como el camarógrafo del estudio de Ingredora.
+Corte a una plaza urbana amplia y soleada. En primer plano hay senderos, árboles de copas frondosas y ramas visibles, canteros con flores, faroles, bancos y una fuente. Al fondo del parque pasa otra calle; recién detrás de esa calle aparecen los edificios. El cartel de Ingredora está sostenido por dos postes. Bruno y la vecina se ubican juntos frente a la mesa; los demás forman un semicírculo cercano sin taparlos. Tomás está directamente detrás de su cámara de video sobre trípode, a la altura de los ojos, con las manos en los controles y el lente apuntando a Bruno y la vecina, como el camarógrafo del estudio de Ingredora. El cartel de Ingredora queda más atrás, detrás de la fuente, para no invadir los primeros planos.
 
 **MORA:** Llegamos. La plaza está ideal. Pongamos la mesa cerca del camino.  
 **TOMÁS:** Estoy listo. Esta vez la cámara apunta a la gente, no al techo.  

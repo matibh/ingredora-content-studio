@@ -453,7 +453,7 @@ function makePlazaWorld(plaza:THREE.Group,logo:THREE.Texture) {
   const treeSpecs:Array<[number,number,number]>=[
     [-66,8,1.20],[-54,-16,1.25],[-43,20,1.02],[-34,-31,.92],[-23,24,1.08],
     [23,24,1.08],[34,-31,.92],[43,20,1.02],[54,-16,1.25],[66,8,1.20],
-    [-58,-35,1.1],[-45,-40,.95],[45,-40,.95],[58,-35,1.1],[-14,-26,.90],[14,-26,.90],[-72,-22,.95],[72,-22,.95]
+    [-58,-35,1.1],[-45,-40,.95],[45,-40,.95],[58,-35,1.1],[-14,-26,.90],[14,-26,.90],[-72,-22,.95],[72,-22,.95],[-18,10,1.0],[18,10,1.0],[-20,-17,1.0],[20,-17,1.0]
   ];
   treeSpecs.forEach(([x,z,sc],i)=>makeTree(plaza,x,z,sc,i));
   for(const [x,z] of [[-48,-5],[48,-5],[-28,15],[28,15],[-27,-35],[27,-35],[-62,-32],[62,-32]] as Array<[number,number]>){
@@ -473,10 +473,10 @@ function makePlazaWorld(plaza:THREE.Group,logo:THREE.Texture) {
   }
   makeFountain(plaza,0,-31);
   for(const x of [-3.7,3.7]){
-    cyl(plaza,.10,.13,5.4,metal,[x,.42,-18.3],12);cyl(plaza,.18,.20,.16,edge,[x,-1.98,-18.3],12);
+    cyl(plaza,.10,.13,5.4,metal,[x,.42,-43.3],12);cyl(plaza,.18,.20,.16,edge,[x,-1.98,-43.3],12);
   }
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(7.6,2.05),new THREE.MeshBasicMaterial({map:logo,side:THREE.DoubleSide,toneMapped:false}));
-  sign.position.set(0,2.63,-18.24);plaza.add(sign);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(6.8,1.85),new THREE.MeshBasicMaterial({map:logo,side:THREE.DoubleSide,toneMapped:false}));
+  sign.position.set(0,2.63,-43.24);plaza.add(sign);
   const tableZ=-4.6;
   box(plaza,[5.8,.22,1.5],wood,[0,-.58,tableZ],false);
   for(const x of [-2.55,2.55])for(const z of [-.56,.56])box(plaza,[.16,1.5,.16],metal,[x,-1.28,tableZ+z],false);
@@ -669,7 +669,7 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       set.guest.root.visible=zone==="plaza"&&guestProgress>0;
       if(zone==="plaza"){
         set.guest.root.position.set(THREE.MathUtils.lerp(16,1.15,guestEase),-1.92,-7.05);
-        set.guest.x=set.guest.root.position.x;set.guest.z=-7.05;set.guest.root.rotation.y=-Math.PI/2;
+        set.guest.x=set.guest.root.position.x;set.guest.z=-7.05;set.guest.root.rotation.y=-.22;
       }
       const awardCap=set.guest.head.children.find(child=>child instanceof THREE.Group&&child.name==="award-cap");
       if(awardCap)awardCap.visible=time>=awardStart;
