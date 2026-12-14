@@ -6,12 +6,12 @@
   "chapterNumber": 7,
   "chapterTitle": "Ingredora sale a la calle",
   "outputFileName": "ingredora-entre-partidas-t2e07-sale-a-la-calle.mp4",
-  "createdAt": "2026-12-14T16:45:21Z",
+  "createdAt": "2026-12-14T17:19:42Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 168.7,
-  "endCardStart": 159.006,
+  "durationSeconds": 166.2,
+  "endCardStart": 156.51,
   "seasonNumber": 2,
   "dialogue": [
     {
@@ -358,12 +358,12 @@
     {
       "id": "44-ernesto-cafe",
       "speaker": "ernesto",
-      "text": "Y que no sea en voz alta. Tenemos horario.",
+      "text": "¿Habrá catering?",
       "scene": "plaza",
       "shot": "ernesto",
       "look": "bruno",
       "start": 153.666,
-      "end": 158.106,
+      "end": 155.61,
       "laugh": true
     }
   ],

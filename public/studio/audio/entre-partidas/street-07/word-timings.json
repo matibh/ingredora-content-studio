@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 168.7,
-  "endCardStart": 159.006,
+  "durationSeconds": 166.2,
+  "endCardStart": 156.51,
   "dialogue": [
     {
       "id": "01-mora-salida",
@@ -348,12 +348,12 @@
     {
       "id": "44-ernesto-cafe",
       "speaker": "ernesto",
-      "text": "Y que no sea en voz alta. Tenemos horario.",
+      "text": "¿Habrá catering?",
       "scene": "plaza",
       "shot": "ernesto",
       "look": "bruno",
       "start": 153.666,
-      "end": 158.106,
+      "end": 155.61,
       "laugh": true
     }
   ]
