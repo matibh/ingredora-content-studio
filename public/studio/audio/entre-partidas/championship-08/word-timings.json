@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 164.7,
-  "endCardStart": 154.97,
-  "revealAt": 60.578,
+  "durationSeconds": 168.933,
+  "endCardStart": 159.18,
+  "revealAt": 63.228,
   "dialogue": [
     {
       "id": "01-mora-llegada",
@@ -89,8 +89,8 @@
       "zone": "lobby",
       "shot": "speaker",
       "look": "mora",
-      "start": 29.078,
-      "end": 34.142,
+      "start": 31.728,
+      "end": 36.792,
       "laugh": false
     },
     {
@@ -100,8 +100,8 @@
       "zone": "lobby",
       "shot": "speaker",
       "look": "creator",
-      "start": 34.262,
-      "end": 36.134,
+      "start": 36.912,
+      "end": 38.784,
       "laugh": false
     },
     {
@@ -111,8 +111,8 @@
       "zone": "lobby",
       "shot": "speaker",
       "look": "bruno",
-      "start": 36.254,
-      "end": 40.67,
+      "start": 38.904,
+      "end": 43.32,
       "laugh": true
     },
     {
@@ -122,8 +122,8 @@
       "zone": "lobby",
       "shot": "speaker",
       "look": "bruno",
-      "start": 42.29,
-      "end": 44.954,
+      "start": 44.94,
+      "end": 47.604,
       "laugh": true
     },
     {
@@ -133,8 +133,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 46.634,
-      "end": 56.114,
+      "start": 49.284,
+      "end": 58.764,
       "laugh": false
     },
     {
@@ -144,8 +144,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 56.274,
-      "end": 58.266,
+      "start": 58.924,
+      "end": 60.916,
       "laugh": false
     },
     {
@@ -155,8 +155,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "martina",
-      "start": 58.386,
-      "end": 60.378,
+      "start": 61.036,
+      "end": 63.028,
       "laugh": false
     },
     {
@@ -166,8 +166,8 @@
       "zone": "boardroom",
       "shot": "championship-screen",
       "look": "group",
-      "start": 60.578,
-      "end": 62.954,
+      "start": 63.228,
+      "end": 65.604,
       "laugh": false
     },
     {
@@ -177,8 +177,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 63.234,
-      "end": 65.154,
+      "start": 65.884,
+      "end": 67.804,
       "laugh": false
     },
     {
@@ -188,8 +188,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 65.274,
-      "end": 67.65,
+      "start": 67.924,
+      "end": 70.3,
       "laugh": false
     },
     {
@@ -199,8 +199,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 67.77,
-      "end": 76.314,
+      "start": 70.42,
+      "end": 78.964,
       "laugh": false
     },
     {
@@ -210,19 +210,19 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 76.454,
-      "end": 78.734,
+      "start": 79.104,
+      "end": 81.384,
       "laugh": false
     },
     {
       "id": "20-creator-los-cinco",
       "speaker": "creator",
-      "text": "Los cinco. Van a representar a Ingredora como equipo.",
+      "text": "Los cinco. Van a competir como el equipo de Entre Partidas, con su propio nombre.",
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 78.854,
-      "end": 83.822,
+      "start": 81.504,
+      "end": 88.032,
       "laugh": false
     },
     {
@@ -232,8 +232,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "valentina",
-      "start": 83.942,
-      "end": 87.614,
+      "start": 88.152,
+      "end": 91.824,
       "laugh": false
     },
     {
@@ -243,8 +243,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "bruno",
-      "start": 87.734,
-      "end": 91.214,
+      "start": 91.944,
+      "end": 95.424,
       "laugh": true
     },
     {
@@ -254,8 +254,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 92.834,
-      "end": 95.618,
+      "start": 97.044,
+      "end": 99.828,
       "laugh": false
     },
     {
@@ -265,8 +265,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "tomas",
-      "start": 95.738,
-      "end": 99.026,
+      "start": 99.948,
+      "end": 103.236,
       "laugh": false
     },
     {
@@ -276,8 +276,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 99.146,
-      "end": 103.154,
+      "start": 103.356,
+      "end": 107.364,
       "laugh": false
     },
     {
@@ -287,8 +287,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 103.274,
-      "end": 110.618,
+      "start": 107.484,
+      "end": 114.828,
       "laugh": false
     },
     {
@@ -298,8 +298,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 110.838,
-      "end": 115.782,
+      "start": 115.048,
+      "end": 119.992,
       "laugh": false
     },
     {
@@ -309,8 +309,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 115.902,
-      "end": 118.758,
+      "start": 120.112,
+      "end": 122.968,
       "laugh": false
     },
     {
@@ -320,8 +320,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "bruno",
-      "start": 118.878,
-      "end": 122.358,
+      "start": 123.088,
+      "end": 126.568,
       "laugh": false
     },
     {
@@ -331,8 +331,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "bruno",
-      "start": 122.478,
-      "end": 125.406,
+      "start": 126.688,
+      "end": 129.616,
       "laugh": false
     },
     {
@@ -342,8 +342,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "valentina",
-      "start": 125.526,
-      "end": 128.67,
+      "start": 129.736,
+      "end": 132.88,
       "laugh": true
     },
     {
@@ -353,8 +353,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 130.23,
-      "end": 133.518,
+      "start": 134.44,
+      "end": 137.728,
       "laugh": false
     },
     {
@@ -364,8 +364,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 133.638,
-      "end": 135.702,
+      "start": 137.848,
+      "end": 139.912,
       "laugh": true
     },
     {
@@ -375,8 +375,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "group",
-      "start": 137.422,
-      "end": 145.054,
+      "start": 141.632,
+      "end": 149.264,
       "laugh": false
     },
     {
@@ -386,8 +386,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "creator",
-      "start": 145.194,
-      "end": 148.602,
+      "start": 149.404,
+      "end": 152.812,
       "laugh": false
     },
     {
@@ -397,8 +397,8 @@
       "zone": "boardroom",
       "shot": "speaker",
       "look": "valentina",
-      "start": 148.742,
-      "end": 150.998,
+      "start": 152.952,
+      "end": 155.208,
       "laugh": false
     },
     {
@@ -408,8 +408,8 @@
       "zone": "boardroom",
       "shot": "championship-screen",
       "look": "bruno",
-      "start": 151.118,
-      "end": 154.07,
+      "start": 155.328,
+      "end": 158.28,
       "laugh": true
     }
   ]
