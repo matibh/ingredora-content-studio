@@ -251,10 +251,10 @@ function createFinaleSet():FinaleSet{
   // Broad stage and the championship screen form the visual focus at the far end.
   box(auditorium,[35,.54,8.4],green,[0,-1.58,-15.4],false);
   box(auditorium,[31,.20,7.6],gold,[0,-1.19,-15.4],false);
-  box(auditorium,[35,11.0,.82],navy,[0,7.25,-21.05],false);
-  box(auditorium,[31,9.0,.24],dark,[0,7.25,-20.53],false);
+  box(auditorium,[22.0,10.4,.82],navy,[0,7.25,-21.05],false);
+  box(auditorium,[19.9,9.0,.24],dark,[0,7.25,-20.53],false);
   const matchTexture=textTexture(["PRIMER ENFRENTAMIENTO","ENTRE PARTIDAS VS MODO PRO"],{width:1800,height:900,fontSize:106,accent:"#dfc37e"});
-  const screen=plane(auditorium,28.6,7.8,new THREE.MeshBasicMaterial({map:matchTexture,toneMapped:false}),[0,7.25,-20.36]);
+  const screen=plane(auditorium,17.6,8.0,new THREE.MeshBasicMaterial({map:matchTexture,toneMapped:false}),[0,7.25,-20.36]);
   screen.visible=false;
   // Team banners flank the screen and make both identities readable in the wide shots.
   const entreLabel=textTexture(["ENTRE","PARTIDAS"],{width:700,height:520,fontSize:112,accent:"#dfc37e"});
@@ -345,9 +345,9 @@ function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undef
   }else if(shot==="exterior-group"){
     camera.position.set(0,3.9,15.5);camera.lookAt(0,1.05,-1.45);camera.fov=52;
   }else if(shot==="auditorium-wide"||shot==="group"){
-    camera.position.set(0,9.5,29);camera.lookAt(0,4.8,-8.0);camera.fov=60;
+    camera.position.set(0,9.5,31);camera.lookAt(0,4.8,-8.0);camera.fov=64;
   }else if(shot==="match-screen"||shot==="championship-screen"){
-    camera.position.set(0,8.5,5.5);camera.lookAt(0,7.2,-20.1);camera.fov=58;
+    camera.position.set(0,8.5,5.5);camera.lookAt(0,7.2,-20.1);camera.fov=64;
   }else{
     const x=actor?.x??0,z=actor?.z??-3.1;
     camera.position.set(x+.75,1.25,z+7.2);camera.lookAt(x,1.15,z);camera.fov=39;
