@@ -96,18 +96,19 @@ function capPatchTexture() {
 }
 function simpleCap(parent: THREE.Object3D, logo?: THREE.Texture) {
   const cap=new THREE.Group();cap.name="creator-cap";
-  const green=mat("#245b3f",.54),patch=capPatchTexture();if(logo)patch.anisotropy=Math.max(8,logo.anisotropy);
-  const dome=new THREE.Mesh(new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI/2),green);
-  dome.scale.set(.40,.31,.34);dome.position.set(0,.16,-.025);dome.castShadow=true;cap.add(dome);
-  const visorShape=new THREE.Shape();
-  visorShape.moveTo(-.34,.10);visorShape.quadraticCurveTo(-.42,-.10,0,-.17);
-  visorShape.quadraticCurveTo(.42,-.10,.34,.10);visorShape.lineTo(-.34,.10);
-  const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(visorShape,{depth:.045,bevelEnabled:true,bevelThickness:.018,bevelSize:.018,bevelSegments:2,curveSegments:8}),green);
-  visor.rotation.x=-Math.PI/2;visor.position.set(0,.055,.18);cap.add(visor);
-  const badge=new THREE.Mesh(new THREE.PlaneGeometry(.38,.16),new THREE.MeshBasicMaterial({map:patch,side:THREE.DoubleSide,toneMapped:false}));
-  badge.position.set(0,.205,.286);cap.add(badge);
-  const button=new THREE.Mesh(new THREE.SphereGeometry(.035,10,7),green);
-  button.scale.y=.45;button.position.set(0,.468,-.025);cap.add(button);
+  const green=mat("#245b3f",.58),band=mat("#1d4933",.62),patch=capPatchTexture();
+  if(logo)patch.anisotropy=Math.max(8,logo.anisotropy);
+  // Gorra low-poly geométrica: copa rectangular, tapa plana y visera corta.
+  box(cap,[.70,.30,.54],green,[0,.18,-.035],true);
+  box(cap,[.62,.055,.50],green,[0,.355,-.035],true);
+  box(cap,[.72,.065,.34],green,[0,.045,.265],true);
+  box(cap,[.70,.075,.54],band,[0,.055,-.035],false);
+  const badge=new THREE.Mesh(
+    new THREE.PlaneGeometry(.38,.145),
+    new THREE.MeshBasicMaterial({map:patch,side:THREE.DoubleSide,toneMapped:false})
+  );
+  badge.position.set(0,.19,.239);cap.add(badge);
+  box(cap,[.055,.035,.055],green,[0,.405,-.035],false);
   cap.position.set(0,.49,-.02);parent.add(cap);return cap;
 }
 function createMora(x:number,z:number):Actor {
@@ -178,8 +179,57 @@ function dinerActor(name:DinnerSpeaker,x:number,z:number,logo:THREE.Texture):Act
   rig.root.scale.setScalar(.74);simpleCap(rig.head,logo);
   return {name,root:rig.root,head:rig.head,mouth:rig.mouth,leftArm:rig.leftArm,rightArm:rig.rightArm,leftLeg:rig.leftLeg,rightLeg:rig.rightLeg,x,z};
 }
-function building(parent:THREE.Group,x:number,z:number,w:number,h:number,d:number,color:string,windows:THREE.Material,style=0) {
-  const baseY=-2.19,front=z+d/2,wall=mat(color,.94),frame=mat("#e1ded4",.84),darkFrame=mat("#4c5c62",.84);
+function streetFacadeMaterial(color:string,variant:number):THREE.Material {
+  const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;
+  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("No se pudo crear la fachada.");
+  ctx.fillStyle=color;ctx.fillRect(0,0,512,512);
+  if(variant%4===0){
+    // Ladrillo visto sencillo, con juntas finas y variación muy leve entre piezas.
+    const bw=78,bh=34;
+    for(let row=0;row<16;row++){
+      const offset=row%2===0?0:-bw/2;
+      for(let col=-1;col<8;col++){
+        const x=col*bw+offset,y=row*bh;
+        const tone=(row+col)%3===0?"rgba(255,225,194,.07)":(row+col)%3===1?"rgba(50,25,18,.06)":"rgba(255,255,255,.025)";
+        ctx.fillStyle=tone;ctx.fillRect(x+3,y+3,bw-6,bh-6);
+      }
+    }
+    ctx.strokeStyle="rgba(235,218,194,.62)";ctx.lineWidth=3;
+    for(let y=0;y<=512;y+=bh){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(512,y);ctx.stroke();}
+    for(let row=0;row<16;row++){
+      const offset=row%2===0?0:-bw/2;
+      for(let x=offset;x<=512;x+=bw){ctx.beginPath();ctx.moveTo(x,row*bh);ctx.lineTo(x,(row+1)*bh);ctx.stroke();}
+    }
+  }else if(variant%4===1){
+    // Revoque rústico, apenas irregular; sin molduras ni decoración añadida.
+    for(let i=0;i<1250;i++){
+      const x=(i*73)%512,y=(i*137)%512;
+      ctx.fillStyle=i%2?"rgba(255,255,255,.045)":"rgba(55,43,31,.035)";
+      ctx.fillRect(x,y,2+(i%3),1+(i%2));
+    }
+  }else if(variant%4===2){
+    // Revoque arenado discreto.
+    for(let i=0;i<850;i++){
+      const x=(i*97)%512,y=(i*59)%512;
+      ctx.fillStyle="rgba(255,255,255,.035)";ctx.fillRect(x,y,2,2);
+    }
+  }
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+  texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=8;
+  return new THREE.MeshStandardMaterial({map:texture,color:"#ffffff",roughness:.97,metalness:0});
+}
+function comicShopSignTexture() {
+  const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=180;
+  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("No se pudo crear el cartel de la comiquería.");
+  ctx.fillStyle="#183d35";ctx.fillRect(0,0,1024,180);
+  ctx.strokeStyle="#e5d19a";ctx.lineWidth=9;ctx.strokeRect(12,12,1000,156);
+  ctx.fillStyle="#fff8e8";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font="900 78px Arial";ctx.fillText("REVISTAS  •  CÓMICS",512,92);
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;return texture;
+}
+function building(parent:THREE.Group,x:number,z:number,w:number,h:number,d:number,color:string,windows:THREE.Material,style=0,streetStyle=false,comicShop=false) {
+  const baseY=-2.19,front=z+d/2,wall=streetStyle?streetFacadeMaterial(color,style):mat(color,.94),
+    frame=mat("#e1ded4",.84),darkFrame=mat("#4c5c62",.84);
   const facade=box(parent,[w,h,d],wall,[x,baseY+h/2,z],false);
   const floors=Math.max(2,Math.floor((h-3.5)/3.35));
   const cols=w>=13?3:2,usable=w-2.0,step=usable/cols,winW=Math.min(1.65,step*.58),winH=1.30;
@@ -199,6 +249,19 @@ function building(parent:THREE.Group,x:number,z:number,w:number,h:number,d:numbe
   box(parent,[doorW,doorH,.06],mat(style%2===0?"#536b68":"#69584b",.72),[x,doorY,front+.17],false);
   box(parent,[doorW-.22,.86,.035],windows,[x,doorY+.48,front+.205],false);
   cyl(parent,.035,.035,.055,frame,[x+doorW*.30,doorY-.16,front+.225],8);
+  if(comicShop){
+    const shopGlass=mat("#82aeb8",.24,.06),shopFrame=mat("#35484a",.65);
+    const displayW=(w-doorW-1.9)/2;
+    for(const side of [-1,1]){
+      const sx=x+side*(doorW/2+.48+displayW/2);
+      box(parent,[displayW+.14,1.36,.11],shopFrame,[sx,baseY+1.05,front+.08],false);
+      box(parent,[displayW,1.22,.045],shopGlass,[sx,baseY+1.05,front+.15],false);
+    }
+    box(parent,[w*.72,.70,.20],mat("#183d35",.78),[x,baseY+2.78,front+.10],false);
+    const sign=new THREE.Mesh(new THREE.PlaneGeometry(w*.69,.56),
+      new THREE.MeshBasicMaterial({map:comicShopSignTexture(),side:THREE.DoubleSide,toneMapped:false}));
+    sign.position.set(x,baseY+2.78,front+.215);parent.add(sign);
+  }
   return facade;
 }
 function makeCityRow(parent:THREE.Group,z:number,depth:number,widths:number[],heights:number[],colors:string[],windows:THREE.Material,offset=0) {
@@ -213,14 +276,14 @@ function makeStreetSideRow(parent:THREE.Group,side:-1|1,widths:number[],heights:
   let cursor=-total/2;
   widths.forEach((width,index)=>{
     const block=new THREE.Group();
-    building(block,0,0,width,heights[index%heights.length],16,colors[index%colors.length],windows,index);
+    // La comiquería queda en la vereda de enfrente, visible detrás de la calzada.
+    building(block,0,0,width,heights[index%heights.length],16,colors[index%colors.length],windows,index,true,side===1&&index===5);
     block.position.set(side*29.5,0,cursor+width/2);
     block.rotation.y=side<0?Math.PI/2:-Math.PI/2;
     parent.add(block);
     cursor+=width;
   });
 }
-
 function makeCar(parent:THREE.Group,color:string,x:number,z:number,offset:number,speed:number,direction:number,axis:"x"|"z"="x"):MovingCar {
   const root=new THREE.Group();parent.add(root);root.position.set(x,-1.55,z);
   const bodyMat=mat(color,.42,.06),dark=mat("#22282b",.76),rubber=mat("#171b1d",.82),hub=mat("#8d9898",.55,.28);
@@ -256,32 +319,28 @@ function makeCar(parent:THREE.Group,color:string,x:number,z:number,offset:number
 function makeStreetWorld(street:THREE.Group) {
   const asphalt=makeSurfaceMaterial("road",1,1),sidewalk=makeSurfaceMaterial("sidewalk",1,1);
   const curb=mat("#969187",.94),line=mat("#f5edcf",.78),signalDark=mat("#283337",.82);
+  const movingBackground=new THREE.Group();movingBackground.name="street-opposite-side-moving-background";street.add(movingBackground);
   box(street,[92,.72,270],mat("#958f82",.98),[0,-2.55,-10],false);
-  // Calzada longitudinal y continua, con las dos veredas paralelas a sus lados.
-  surfacePlane(street,22,240,0,-10,-2.105,asphalt);
-  surfacePlane(street,10.2,240,-16.45,-10,-2.095,sidewalk);
-  surfacePlane(street,10.2,240,16.45,-10,-2.095,sidewalk);
-  for(const side of [-1,1]){
-    box(street,[.24,.18,240],curb,[side*11.12,-2.02,-10],false);
-    for(let z=-124;z<=104;z+=16){
-      box(street,[9.8,.009,.035],mat("#a39d92",.96),[side*16.45,-2.083,z],false);
-    }
-  }
-  // Línea central discontinua y cruces discretos, todos alineados con el eje de la calle.
-  for(let z=-122;z<=104;z+=10)box(street,[.16,.018,4.4],line,[0,-2.083,z],false);
-  for(const x of [-10.35,10.35])box(street,[.065,.014,240],line,[x,-2.087,-10],false);
-  for(const z of [-6,40]){
-    for(let i=0;i<7;i++)box(street,[2.65,.018,.34],line,[-7.95+i*2.65,-2.083,z],false);
-  }
-  // Edificios contiguos: fachadas sencillas, ventanas regulares y una puerta principal.
+  // Vereda de cámara estable: se mantiene bajo los pies del elenco.
+  surfacePlane(street,12.8,240,-17.45,-10,-2.095,sidewalk);
+  box(street,[.24,.18,240],curb,[-11.12,-2.02,-10],false);
+  for(let z=-124;z<=104;z+=16)box(street,[12.3,.009,.035],mat("#a39d92",.96),[-17.45,-2.083,z],false);
+  // Calzada, vereda contraria, coches y comercios del fondo viajan lentamente en sentido opuesto.
+  surfacePlane(movingBackground,22,240,0,-10,-2.105,asphalt);
+  surfacePlane(movingBackground,10.2,240,16.45,-10,-2.095,sidewalk);
+  box(movingBackground,[.24,.18,240],[curb][0],[11.12,-2.02,-10],false);
+  for(let z=-124;z<=104;z+=16)box(movingBackground,[9.8,.009,.035],mat("#a39d92",.96),[16.45,-2.083,z],false);
+  for(let z=-122;z<=104;z+=10)box(movingBackground,[.16,.018,4.4],line,[0,-2.083,z],false);
+  for(const x of [-10.35,10.35])box(movingBackground,[.065,.014,240],line,[x,-2.087,-10],false);
+  for(const z of [-6,40])for(let i=0;i<7;i++)box(movingBackground,[2.65,.018,.34],line,[-7.95+i*2.65,-2.083,z],false);
   const win=mat("#94b9c1",.34,.06);
   const palette=["#bcb5a8","#9ba8a8","#c7bca8","#a9aaa2","#b6a99b","#9caeb0","#c6b8a3","#a2aaa4","#b8aa9e","#a6afb0"];
   const widths=[17,16,18,17,16,18,17,16,18,17,16,18];
   const heightsLeft=[22,28,20,31,24,27,19,30,23,26,21,29];
   const heightsRight=[26,21,30,24,29,20,27,23,32,22,28,20];
   makeStreetSideRow(street,-1,widths,heightsLeft,palette,win);
-  makeStreetSideRow(street,1,widths,heightsRight,palette,win);
-  // Un semáforo simple junto a la calzada para sostener el chiste de Valentina.
+  makeStreetSideRow(movingBackground,1,widths,heightsRight,palette,win);
+  // Semáforo sobre la esquina de la vereda próxima.
   box(street,[.13,2.8,.13],signalDark,[-10.75,-.72,-2.4],false);
   box(street,[.62,1.34,.34],signalDark,[-10.75,.98,-2.4],false);
   for(const [y,color] of [[1.37,"#d94a3d"],[.99,"#e5bd57"],[.61,"#527f55"]] as Array<[number,string]>){
@@ -289,9 +348,9 @@ function makeStreetWorld(street:THREE.Group) {
     lamp.position.set(-10.75,y,-2.19);street.add(lamp);
   }
   const cars:MovingCar[]=[];
-  cars.push(makeCar(street,"#c54f3f",-4.7,0,0,2.45,1,"z"));
-  cars.push(makeCar(street,"#e5bd57",4.7,0,110,2.45,-1,"z"));
-  return cars;
+  cars.push(makeCar(movingBackground,"#c54f3f",-4.7,0,0,2.45,1,"z"));
+  cars.push(makeCar(movingBackground,"#e5bd57",4.7,0,110,2.45,-1,"z"));
+  return {cars,motion:movingBackground};
 }
 function makeTree(parent:THREE.Group,x:number,z:number,scale=1,variant=0) {
   const trunk=mat(variant%3===0?"#76503a":variant%3===1?"#81563c":"#6f4c37",.98),branch=mat("#81583d",.96);
@@ -498,11 +557,11 @@ function buildStreetSet() {
   const fill=new THREE.DirectionalLight(0xd5f0ff,1.55);fill.position.set(22,19,-28);root.add(fill);
   const ambient=new THREE.HemisphereLight(0xf0fbff,0x6f8052,2.35);root.add(ambient);
   const key=new THREE.PointLight(0xffd28e,12,64,1.7);key.position.set(-6,14,10);root.add(key);
-  const logo=logoTexture(),cars=makeStreetWorld(street),plazaCars=makePlazaWorld(plaza,logo);
+  const logo=logoTexture(),streetWorld=makeStreetWorld(street),plazaCars=makePlazaWorld(plaza,logo);
   const actors:Actor[]=[],names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
-  const startPositions:Array<[number,number]>=[[-14.3,-7.2],[-17.2,-4.2],[-13.2,-1.2],[-17.0,-10.2],[-13.1,-13.4]];
+  const startPositions:Array<[number,number]>=[[-14.3,-6.2],[-15.8,-8.2],[-13.6,-10.2],[-15.6,-12.2],[-13.8,-14.2]];
   names.forEach((name,i)=>{const actor=dinerActor(name,startPositions[i][0],startPositions[i][1],logo);root.add(actor.root);actors.push(actor);});
-  const mora=createMora(-15.2,-16.5);mora.root.scale.setScalar(.74);simpleCap(mora.head,logo);root.add(mora.root);actors.push(mora);
+  const mora=createMora(-15.2,-16.2);mora.root.scale.setScalar(.74);root.add(mora.root);actors.push(mora);
   const guest=createVecina(17,-7.05);guest.root.scale.setScalar(.78);root.add(guest.root);guest.root.visible=false;
   // Público en dos grupos laterales; ninguna ruta cruza la fuente ni la mesa.
   const crowdPositions:Array<[number,number]>=[
@@ -513,7 +572,7 @@ function buildStreetSet() {
   ];
   const extras:Actor[]=[];
   crowdPositions.forEach(([x,z],i)=>{const extra=createExtra(i,x,z);extra.root.scale.setScalar(.66);extra.root.visible=false;root.add(extra.root);extras.push(extra);});
-  return {scene,root,street,plaza,actors,guest,extras,cars,plazaCars,logo};
+  return {scene,root,street,streetMotion:streetWorld.motion,plaza,actors,guest,extras,cars:streetWorld.cars,plazaCars,logo};
 }
 function actorByName(actors:Actor[],name:string|undefined):Actor|undefined {
   if(!name)return undefined;
@@ -542,26 +601,24 @@ function animateActors(actors:Actor[],cue:StreetCue|undefined,time:number,walkin
     actor.root.position.y=-1.92+(isWalking?Math.abs(Math.sin(time*4.8+phase))*.026:0);
   });
 }
-function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor,walkOffset=0) {
+function setZonePositions(actors:Actor[],scene:"street"|"plaza",guest:Actor) {
   const positions:Record<string,[number,number]>=scene==="street"?{
-    bruno:[-14.3,-7.2],martina:[-17.2,-4.2],tomas:[-13.2,-1.2],valentina:[-17.0,-10.2],ernesto:[-13.1,-13.4],mora:[-15.2,-16.5],
+    bruno:[-14.3,-6.2],martina:[-15.8,-8.2],tomas:[-13.6,-10.2],valentina:[-15.6,-12.2],ernesto:[-13.8,-14.2],mora:[-15.2,-16.2],
   }:{
     bruno:[-1.15,-7.05],martina:[-4.55,-5.45],tomas:[4.75,1.2],valentina:[-4.05,-8.5],ernesto:[4.1,-8.45],mora:[0,-9.65],
   };
   for(const actor of actors){
     const p=positions[actor.name]??[actor.x,actor.z];
-    const x=p[0],z=p[1]+(scene==="street"?walkOffset:0);
-    actor.root.position.set(x,-1.92,z);actor.x=x;actor.z=z;
-    actor.root.rotation.y=scene==="plaza"&&actor.name==="tomas"?Math.PI:0;
+    actor.root.position.set(p[0],-1.92,p[1]);actor.x=p[0];actor.z=p[1];
+    actor.root.rotation.y=scene==="plaza"?(actor.name==="tomas"?Math.PI:0):-Math.PI/4;
   }
   guest.root.position.set(17,-1.92,-7.05);guest.x=17;guest.z=-7.05;guest.root.rotation.y=0;
 }
 function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|undefined,guest:Actor,scene:"street"|"plaza") {
   const target=actor??guest;
-  if(scene==="street"&&shot==="city-wide"){
-    camera.position.set(-11.5,10.3,43);camera.lookAt(-8.8,1.0,-20);camera.fov=68;
-  }else if(scene==="street"&&(shot==="street-wide"||shot==="walk")){
-    camera.position.set(-12.4,7.4,34);camera.lookAt(-9.6,.4,-9);camera.fov=68;
+  if(scene==="street"&&(shot==="city-wide"||shot==="street-wide"||shot==="walk")){
+    // Primer plano general desde la misma vereda: 45 grados, calle y vereda opuesta detrás.
+    camera.position.set(-23.5,.78,.2);camera.lookAt(-14.5,1.20,-10.0);camera.fov=56;
   }else if(scene==="plaza"&&(shot==="plaza-wide"||shot==="wide")){
     camera.position.set(0,10.2,29);camera.lookAt(0,-.05,-16.5);camera.fov=66;
   }else if(scene==="plaza"&&(shot==="plaza-group"||shot==="crowd")){
@@ -570,10 +627,13 @@ function frameCamera(camera:THREE.PerspectiveCamera,shot:string,actor:Actor|unde
     camera.position.set(-3.8,5.5,11.8);camera.lookAt(3.8,1.25,-4.8);camera.fov=56;
   }else if(scene==="plaza"&&shot==="table"){
     camera.position.set(0,4.7,10.2);camera.lookAt(0,.05,-6.1);camera.fov=54;
+  }else if(scene==="street"){
+    // Primeros planos desde una altura ligeramente inferior al rostro, manteniendo la calle de fondo.
+    camera.position.set(target.x-5.8,.88,target.z+6.8);
+    camera.lookAt(target.x,1.46,target.z);camera.fov=42;
   }else{
     camera.position.set(target.x+1.05,2.55,target.z+7.3);
-    camera.lookAt(target.x,1.28,target.z);
-    camera.fov=39;
+    camera.lookAt(target.x,1.28,target.z);camera.fov=39;
   }
   camera.updateProjectionMatrix();
 }
@@ -645,9 +705,7 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
   const totalFrames=Math.round(pkg.durationSeconds*pkg.fps),guestEnter=pkg.dialogue.find(c=>c.speaker==="vecina")?.start??60;
   const crowdStart=pkg.dialogue.find(c=>c.id==="35-tomas-se-junta-gente")?.start??120;
   const awardStart=pkg.dialogue.find(c=>c.id==="31-mora-entrega-gorra")?.start??130;
-  let started=false,previousShot="",transitionStart=0;
-  const fromPosition=new THREE.Vector3(),fromQuaternion=new THREE.Quaternion();
-  let fromFov=50;
+  let started=false;
   try{
     await output.start();started=true;
     for(let frame=0;frame<totalFrames;frame++){
@@ -657,8 +715,9 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       const active=cue??held,zone=active?.scene??"street",sceneName=zone==="plaza"?"plaza":"street";
       set.street.visible=zone==="street";set.plaza.visible=zone==="plaza";
       const streetProgress=zone==="street"?Math.max(0,Math.min(1,(time-4.45)/44.0)):0;
-      const walkOffset=streetProgress*3.2;
-      setZonePositions(set.actors,zone,set.guest,walkOffset);
+      const walkDistance=streetProgress*4.2;
+      set.streetMotion.position.set(0,0,zone==="street"?-walkDistance:0);
+      setZonePositions(set.actors,zone,set.guest);
       const guestArrivalStart=guestEnter-10.0,guestDuration=9.5;
       const guestProgress=Math.max(0,Math.min(1,(time-guestArrivalStart)/guestDuration)),guestEase=guestProgress*guestProgress*(3-2*guestProgress);
       set.guest.root.visible=zone==="plaza"&&guestProgress>0;
@@ -694,16 +753,9 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       animateActors(set.extras,undefined,time,actor=>walkingExtras.includes(actor));
       const subject=cue?.speaker==="vecina"?set.guest:actorByName(set.actors,cue?.speaker);
       frameCamera(desired,active?.shot??(zone==="plaza"?"plaza-group":"street-wide"),subject,set.guest,zone);
-      const shotId=sceneName+"-"+(active?.shot??"wide");
-      if(shotId!==previousShot||frame===0){
-        if(frame===0){camera.position.copy(desired.position);camera.quaternion.copy(desired.quaternion);camera.fov=desired.fov;}
-        fromPosition.copy(camera.position);fromQuaternion.copy(camera.quaternion);fromFov=camera.fov;
-        transitionStart=frame===0?time-1.1:time;previousShot=shotId;
-      }
-      const transition=Math.max(0,Math.min(1,(time-transitionStart)/1.1)),ease=transition*transition*(3-2*transition);
-      camera.position.lerpVectors(fromPosition,desired.position,ease);
-      camera.quaternion.slerpQuaternions(fromQuaternion,desired.quaternion,ease);
-      camera.fov=THREE.MathUtils.lerp(fromFov,desired.fov,ease);
+      camera.position.copy(desired.position);
+      camera.quaternion.copy(desired.quaternion);
+      camera.fov=desired.fov;
       camera.updateProjectionMatrix();renderer.render(set.scene,camera);
       ctx.filter="saturate(1.42) brightness(1.045) contrast(1.055)";
       ctx.drawImage(renderer.domElement,0,0,pkg.width,pkg.height);ctx.filter="none";
