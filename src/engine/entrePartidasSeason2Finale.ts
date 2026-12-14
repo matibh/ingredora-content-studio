@@ -231,7 +231,7 @@ function createFinaleSet():FinaleSet{
   const matchTexture=textTexture(["PRIMER ENFRENTAMIENTO","ENTRE PARTIDAS VS MODO PRO"],{width:1800,height:760,fontSize:106,accent:"#dfc37e"});
   const screen=plane(boardroom,17.9,5.95,new THREE.MeshBasicMaterial({map:matchTexture,toneMapped:false}),[0,3.45,-13.08]);screen.visible=false;
   for(const side of [-1,1]){
-    const accent=box(boardroom,[.34,7.9,.5],side<0?green:cyan,[side*11.0,3.35,-13.12],false);
+    box(boardroom,[.34,7.9,.5],side<0?green:cyan,[side*11.0,3.35,-13.12],false);
     const spot=new THREE.PointLight(side<0?0x74ffad:0x56d9ff,0,16,2);spot.position.set(side*7.0,3.1,-8.8);boardroom.add(spot);
   }
   const revealLight=new THREE.PointLight(0x75ffb0,0,30,1.65);revealLight.position.set(0,3.8,-8.4);boardroom.add(revealLight);
