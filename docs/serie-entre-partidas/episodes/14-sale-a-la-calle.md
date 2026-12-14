@@ -77,7 +77,7 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 **MARTINA:** ¿A la oficina? ¿Qué pasó?  
 **BRUNO:** ¿Y si me ofrecen conducir el próximo desafío?  
 **VALENTINA:** Primero te tienen que ofrecer leer el guion.  
-**ERNESTO:** Y que no sea en voz alta. Tenemos horario.
+**ERNESTO:** ¿Habrá catering?
 
 ## Actualización visual — diciembre de 2026
 
@@ -100,4 +100,4 @@ Esta revisión es visual y de animación: no cambia el guion, las reglas del jue
 
 ## Cierre y continuidad
 
-El capítulo termina con el público acercándose caminando y el equipo celebrando su primera actividad pública. Bruno imagina que lo van a contratar como conductor, pero Valentina le recuerda que todavía tiene que aprender a leer el guion; Ernesto remata que no puede ser en voz alta porque tienen horario. La invitación a la oficina prepara T2E08 sin revelar todavía el anuncio del Creator Championship.
+El capítulo termina con el público acercándose caminando y el equipo celebrando su primera actividad pública. Bruno imagina que lo van a contratar como conductor, pero Valentina le recuerda que todavía tiene que aprender a leer el guion; Ernesto cierra preguntando si habrá catering. La invitación a la oficina prepara T2E08 sin revelar todavía el anuncio del Creator Championship.
