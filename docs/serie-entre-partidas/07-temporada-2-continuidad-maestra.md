@@ -172,3 +172,15 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - Se reutilizan los seis personajes, voces y diseños de temporada 2; la participante es un personaje episódico.
 - El guion y storyboard completos están en [EP-T2E07 — Ingredora sale a la calle](./episodes/14-sale-a-la-calle.md).
 
+## 10. Capítulo 8 — «El Creator Championship»
+
+**Estado:** primer guion y storyboard creados en rama dedicada; pendiente de revisión narrativa y producción.
+
+- La historia continúa al día siguiente de T2E7: Mora lleva al grupo a las oficinas de Ingredora.
+- El episodio introduce una locación corporativa nueva con recepción, espacio de trabajo y sala de presentaciones. No modificar ni reutilizar como oficina el loft brutalista compartido.
+- El creador de Ingredora aparece en un cameo breve: hombre adulto con pelo negro, barba oscura y camisa, en el mismo estilo 3D blocky/low-poly de la serie. No pasa a formar parte del elenco fijo.
+- La sala de presentaciones revela un cartel/pantalla grande con el texto exacto «CREATOR CHAMPIONSHIP», legible en vertical y con la identidad verde, marfil y dorada de Ingredora.
+- El campeonato se presenta como una competencia que reunirá creadores y comunidad alrededor de Ingredora. No inventar aún reglas, calendario, participantes rivales ni premios; esos detalles se desarrollarán en episodios posteriores.
+- El cameo invita al grupo a formar parte de la primera edición. El formato concreto de participación queda pendiente de desarrollo.
+- Guion y storyboard: [T2E8 — El Creator Championship](./episodes/15-el-creator-championship.md).
+- Rama de trabajo: `feature/entre-partidas-t2e08-creator-championship`. No fusionar a `main` sin autorización expresa.
