@@ -179,6 +179,7 @@ Mora trabaja en Ingredora. Durante la noche se le ocurre una idea relacionada co
 - La historia continúa al día siguiente de T2E7: Mora lleva al grupo a conocer la sede de Ingredora.
 - El episodio presenta una sede corporativa de seis niveles, con fachada de vidrio y hormigón, remate superior con marca y una entrada central monumental de arco alto, columnas sencillas, puertas dobles verdes y escalones anchos.
 - La arquitectura de la sede es geométrica low-poly, con grandes volúmenes y pocos detalles. No convertirla en un castillo medieval recargado.
+- La primera línea de Mora («Bueno, llegamos…») comienza directamente con un plano general de los seis protagonistas juntos, de cuerpo entero, y la fachada detrás. No usar primero un plano aislado del edificio mientras ella habla.
 - La recepción y la sala de presentaciones tienen techos sólidos y cerrados; nunca debe verse el cielo desde el interior. La recepción incorpora una galería superior sencilla.
 - El creador de Ingredora aparece en un cameo breve: hombre adulto con pelo negro bajo una gorra verde con insignia frontal INGREDORA legible, barba blocky con patillas y laterales pintados debajo de las orejas, y camisa azul. Entra caminando al lobby; no pasa a formar parte del elenco fijo.
 - El nombre oficial del torneo es **Ingredora Creators Championship**. El cartel principal debe mostrar exactamente «INGREDORA CREATORS CHAMPIONSHIP», en dos líneas, con identidad verde, marfil y dorada.
