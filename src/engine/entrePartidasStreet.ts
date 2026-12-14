@@ -509,7 +509,8 @@ function createPlazaCamera(plaza:THREE.Group) {
   const monitor=box(rig,[.52,.34,.075],mat("#111a1d",.42,.18),[.46,3.12,.52],false);
   monitor.rotation.y=.12;
   box(rig,[.42,.23,.025],mat("#6f9f9d",.26,.12),[.46,3.12,.565],false);
-  rig.lookAt(0,-.46,-6.9);
+  // The modelled lens faces local -Z; rotate that axis toward the table, not away from it.
+  rig.rotation.y=Math.atan2(4.75,5.80);
   return rig;
 }
 function makePlazaWorld(plaza:THREE.Group,logo:THREE.Texture) {
