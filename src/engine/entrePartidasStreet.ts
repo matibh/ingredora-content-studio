@@ -712,7 +712,7 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
       if(signal?.aborted)throw new Error("Render cancelado.");
       const time=frame/pkg.fps,cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);
       const held=cue?undefined:pkg.dialogue.reduce<StreetCue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
-      const active=cue??held,zone=active?.scene??"street",sceneName=zone==="plaza"?"plaza":"street";
+      const active=cue??held,zone=active?.scene??"street";
       set.street.visible=zone==="street";set.plaza.visible=zone==="plaza";
       const streetProgress=zone==="street"?Math.max(0,Math.min(1,(time-4.45)/44.0)):0;
       const walkDistance=streetProgress*4.2;
