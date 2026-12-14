@@ -19,7 +19,7 @@ Mora saca al equipo del loft para producir un desafío en la calle. Primero reco
 - El paquete se representa genérico, sin marca ni lista de ingredientes legible. No se muestran ingredientes, puntuaciones, porcentajes o resultados inventados. La gracia está en la reacción y en que Bruno pierde.
 - Los extras aparecen caminando lentamente por rutas laterales separadas, con diversidad de alturas, edades, ropa y peinados. No repetir un mismo modelo en primer plano ni dejar que crucen la mesa o se atraviesen.
 - Día despejado y soleado, cielo azul, luz cálida y colores saturados. En la avenida, el primer plano muestra al elenco desde un ángulo de 45 grados, a la altura de la vereda y levemente desde abajo; detrás se ven la calzada, los autos, la vereda opuesta y los edificios. La comiquería está en la vereda de enfrente. El equipo hace animación de caminar en el lugar mientras el fondo de la calle se desplaza suavemente.
-- Los cambios de interlocutor son cortes directos, sin travelling, zoom ni movimiento de cámara entre un personaje y otro. Los subtítulos mantienen margen inferior y no tapan rostros.
+- Los cambios de interlocutor son cortes directos, sin travelling, zoom ni movimiento de cámara entre un personaje y otro. Los primeros planos se orientan a cada persona desde la misma vereda, sin mostrar la fachada opuesta. Los subtítulos mantienen margen inferior y no tapan rostros.
 
 ## Storyboard / guion
 
@@ -85,7 +85,7 @@ Mora recibe un mensaje del trabajo. La oficina quiere que todos vayan al día si
 - Primera toma de avenida desde la misma vereda, en diagonal de aproximadamente 45 grados y levemente desde abajo; la calzada, autos y vereda contraria quedan de fondo.
 - Cámara fija durante cada intervención y corte directo al personaje siguiente, sin viajar ni desplazarse entre interlocutores.
 - El elenco anima el paso en el lugar y el fondo de la avenida se desplaza suavemente para simular avance.
-- Edificios sencillos con mezcla de ladrillo visto, revoque rústico y fachadas lisas; comercio de revistas y cómics en la vereda de enfrente.
+- Edificios sencillos con mezcla de ladrillo visto, revoque rústico y fachadas lisas.
 - Edificios contiguos y menos recargados: ventanas regulares y una puerta principal, sin balcones, marquesinas ni adornos.
 - Veredas lisas, sin rejas bajas ni objetos que parezcan barandas; superficies separadas sin parpadeo en la unión con el asfalto.
 - Autos de la plaza centrados dentro de una calle de fondo más ancha, nunca sobre la vereda.
