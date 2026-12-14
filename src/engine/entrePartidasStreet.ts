@@ -105,7 +105,7 @@ function simpleCap(parent: THREE.Object3D, logo?: THREE.Texture) {
   visorShape.quadraticCurveTo(0,-.22,.32,-.13);visorShape.quadraticCurveTo(.47,0,.39,.12);visorShape.lineTo(-.39,.12);
   const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(visorShape,{depth:.055,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:3,curveSegments:10}),green);
   visor.rotation.x=-Math.PI/2;visor.position.set(0,.055,.20);cap.add(visor);
-  const patch=capPatchTexture();
+  const patch=capPatchTexture();if(logo)patch.anisotropy=Math.max(8,logo.anisotropy);
   const badge=new THREE.Mesh(new THREE.PlaneGeometry(.53,.22),new THREE.MeshBasicMaterial({map:patch,side:THREE.DoubleSide,toneMapped:false}));
   badge.position.set(0,.235,.283);cap.add(badge);
   const button=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),dark);button.scale.y=.45;button.position.set(0,.486,-.035);cap.add(button);
@@ -378,6 +378,17 @@ function makeLampPost(parent:THREE.Group,x:number,z:number) {
   const glass=box(parent,[.34,.20,.30],warm,[x+.43,2.45,z],false);glass.material=warm;
   cyl(parent,.20,.23,.14,metal,[x,-2.0,z],12);
 }
+function makeFlowerBed(parent:THREE.Group,x:number,z:number) {
+  const rim=mat("#8b6041",.86),soil=mat("#624c36",.98),green=mat("#4e8751",.92);
+  box(parent,[4.6,.32,1.72],rim,[x,-1.90,z],false);
+  box(parent,[4.22,.13,1.38],soil,[x,-1.68,z],false);
+  for(let i=0;i<11;i++){
+    const px=x-1.82+(i%6)*.72,pz=z+(i%2?-.34:.34);
+    cyl(parent,.035,.045,.48,green,[px,-1.40,pz],7);
+    const bloom=new THREE.Mesh(new THREE.SphereGeometry(.19,9,8),mat(["#e6a0a0","#f2d26f","#c2a2df","#fff0d0"][i%4],.82));
+    bloom.position.set(px,-1.15,pz);parent.add(bloom);
+  }
+}
 function makeFountain(parent:THREE.Group,x:number,z:number) {
   const stone=mat("#a5a49a",.88),rim=mat("#d0c9b9",.78),darkStone=mat("#7e8988",.86);
   const water=new THREE.MeshPhysicalMaterial({color:"#68b7ca",roughness:.14,metalness:.12,transparent:true,opacity:.86,clearcoat:1,clearcoatRoughness:.08});
@@ -639,7 +650,9 @@ export async function renderEntrePartidasStreetToMP4(pkg:StreetPackage,onProgres
   const totalFrames=Math.round(pkg.durationSeconds*pkg.fps),guestEnter=pkg.dialogue.find(c=>c.speaker==="vecina")?.start??60;
   const crowdStart=pkg.dialogue.find(c=>c.id==="35-tomas-se-junta-gente")?.start??120;
   const awardStart=pkg.dialogue.find(c=>c.id==="31-mora-entrega-gorra")?.start??130;
-  let started=false,previousShot="";
+  let started=false,previousShot="",transitionStart=0;
+  const fromPosition=new THREE.Vector3(),fromQuaternion=new THREE.Quaternion();
+  let fromFov=50;
   try{
     await output.start();started=true;
     for(let frame=0;frame<totalFrames;frame++){
