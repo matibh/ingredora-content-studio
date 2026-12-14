@@ -12,7 +12,7 @@ export type ChampionshipCue = {
 };
 export type ChampionshipPackage = {
   schemaVersion: 1; engineVersion: "entre-partidas-championship-1.0.0";
-  id: string; title: string; chapterNumber: 8; chapterTitle: "El Creator Championship";
+  id: string; title: string; chapterNumber: 8; chapterTitle: "Ingredora Creators Championship";
   outputFileName: string; createdAt: string; fps: number; width: number; height: number;
   durationSeconds: number; endCardStart: number; revealAt: number; dialogue: ChampionshipCue[];
 };
@@ -117,36 +117,102 @@ function createCreator(x:number,z:number):ExtraRig{
   return {name:"creator",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
 function createOfficeSet():OfficeSet{
-  const scene=new THREE.Scene();scene.background=new THREE.Color("#a5d5ed");scene.fog=new THREE.Fog("#d7edf4",72,160);
+  const scene=new THREE.Scene();scene.background=new THREE.Color("#a5d5ed");scene.fog=new THREE.Fog("#d7edf4",92,190);
   const exterior=new THREE.Group(),lobby=new THREE.Group(),boardroom=new THREE.Group();scene.add(exterior,lobby,boardroom);
-  const daylight=new THREE.DirectionalLight(0xffe5bf,3.0);daylight.position.set(-12,20,16);scene.add(daylight);
-  const fill=new THREE.DirectionalLight(0xc8eaff,1.8);fill.position.set(15,10,-18);scene.add(fill);
-  scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.1));
+  const daylight=new THREE.DirectionalLight(0xffe5bf,3.1);daylight.position.set(-14,24,18);scene.add(daylight);
+  const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
+  scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
+
   const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82);
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),wood=mat("#a97850",.9);
   const glass=new THREE.MeshStandardMaterial({color:"#a8d8e8",roughness:.28,metalness:.02,transparent:true,opacity:.72,flatShading:true});
-  // Exterior: broad architecture, large glass and one clear Ingredora sign.
-  const sky=new THREE.Mesh(new THREE.PlaneGeometry(160,90),new THREE.MeshBasicMaterial({color:"#82ccef",side:THREE.DoubleSide}));sky.position.set(0,22,-38);exterior.add(sky);
-  box(exterior,[23,11.4,1.1],concrete,[0,3.55,-10.15],false);box(exterior,[23.6,.55,1.45],white,[0,9.45,-10.0],false);
-  box(exterior,[23.2,.65,1.4],dark,[0,-1.78,-10.0],false);box(exterior,[18.2,6.75,.18],dark,[0,3.18,-9.55],false);
-  const facadeGlass=new THREE.Mesh(new THREE.BoxGeometry(17.85,6.4,.10),glass);facadeGlass.position.set(0,3.18,-9.42);exterior.add(facadeGlass);
-  for(const x of [-5.85,5.85])box(exterior,[.16,6.35,.16],dark,[x,3.18,-9.30],false);
-  box(exterior,[3.8,5.85,.18],green,[0,1.22,-9.25],false);
-  for(const x of [-.9,.9]){box(exterior,[1.62,5.45,.06],glass,[x,1.27,-9.13],false);box(exterior,[.055,5.45,.08],gold,[x,1.27,-9.08],false);}
-  const logo=makeLogoTexture();plane(exterior,7.2,1.55,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,7.65,-9.36]);
-  box(exterior,[13,.22,3.8],white,[0,-2.0,-5.7],false);box(exterior,[10,.18,1.4],mat("#b9c7bd",.95),[0,-1.83,-3.65],false);
-  const shrubMaterial=new THREE.MeshStandardMaterial({color:"#3d8550",roughness:.98,flatShading:true});
-  for(const x of [-8.7,8.7]){
-    const planter=new THREE.Mesh(new THREE.CylinderGeometry(.82,.72,.72,7),wood);planter.position.set(x,-1.57,-5.55);exterior.add(planter);
-    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMaterial);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-5.55);exterior.add(shrub);
+  const logo=makeLogoTexture();
+
+  // EXTERIOR — a six-level Ingredora headquarters with strong, simple architectural masses.
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,56),mat("#c0c9c1",.98));
+  ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,1);ground.receiveShadow=true;exterior.add(ground);
+  box(exterior,[19.4,27.6,3.2],concrete,[0,12.0,-13.5],false);
+  box(exterior,[20.8,.8,4.1],dark,[0,-1.72,-13.25],false);
+  box(exterior,[20.6,.62,4.0],white,[0,26.15,-13.35],false);
+  box(exterior,[19.8,.42,3.5],gold,[0,26.72,-13.45],false);
+  // Broad corner piers and horizontal floor bands make each storey easy to read.
+  for(const x of [-9.3,9.3]){
+    box(exterior,[.42,26.0,.62],white,[x,11.9,-11.76],false);
+    box(exterior,[.62,26.4,.72],concrete,[x*1.035,11.8,-12.35],false);
   }
-  const extFloor=new THREE.Mesh(new THREE.PlaneGeometry(42,40),mat("#c0c9c1",.98));extFloor.rotation.x=-Math.PI/2;extFloor.position.set(0,-2.12,2);extFloor.receiveShadow=true;exterior.add(extFloor);
-  // Reception: bright and uncluttered, with only a few large low-poly furniture forms.
-  const lobbyFloor=new THREE.Mesh(new THREE.PlaneGeometry(34,36),mat("#d7d9d1",.95));lobbyFloor.rotation.x=-Math.PI/2;lobbyFloor.position.set(0,-2.10,-2);lobby.add(lobbyFloor);
-  box(lobby,[32,11,.55],white,[0,3.45,-15],false);box(lobby,[.5,10,30],concrete,[-16,3,-1],false);box(lobby,[.5,10,30],concrete,[16,3,-1],false);
-  box(lobby,[32,.4,30],white,[0,8.8,-1],false);
+  for(let floor=0;floor<5;floor++){
+    const y=7.0+floor*3.75;
+    box(exterior,[19.65,.22,3.45],white,[0,y+1.58,-13.05],false);
+    for(const x of [-6.45,-2.15,2.15,6.45]){
+      box(exterior,[3.25,2.35,.10],dark,[x,y,-11.77],false);
+      box(exterior,[3.02,2.12,.07],glass,[x,y,-11.69],false);
+      box(exterior,[.075,2.14,.08],white,[x,y,-11.62],false);
+    }
+  }
+  // Crown sign over the top floor.
+  box(exterior,[10.2,2.05,.42],green,[0,25.35,-11.55],false);
+  plane(exterior,9.25,1.22,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,25.35,-11.30]);
+
+  // Monumental palace-like entrance: a clean arched stone portal and paired green doors.
+  const portal=new THREE.Shape();
+  portal.moveTo(-3.25,-1.9);portal.lineTo(-3.25,4.45);
+  portal.quadraticCurveTo(-3.25,6.65,0,7.05);portal.quadraticCurveTo(3.25,6.65,3.25,4.45);
+  portal.lineTo(3.25,-1.9);portal.closePath();
+  const portalHole=new THREE.Path();
+  portalHole.moveTo(-2.58,-1.9);portalHole.lineTo(2.58,-1.9);portalHole.lineTo(2.58,4.35);
+  portalHole.quadraticCurveTo(2.58,6.0,0,6.42);portalHole.quadraticCurveTo(-2.58,6.0,-2.58,4.35);portalHole.closePath();
+  portal.holes.push(portalHole);
+  const portalMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(portal,{depth:.58,bevelEnabled:false,steps:1}),white);
+  portalMesh.position.set(0,0,-10.95);portalMesh.castShadow=true;exterior.add(portalMesh);
+  box(exterior,[5.12,6.10,.16],dark,[0,1.12,-10.68],false);
+  for(const side of [-1,1]){
+    box(exterior,[2.50,5.75,.20],green,[side*1.24,1.00,-10.48],false);
+    box(exterior,[.10,4.9,.06],gold,[side*1.24,1.00,-10.34],false);
+    box(exterior,[.08,.56,.10],gold,[side*.18,1.0,-10.30],false);
+    const column=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,6.2,8),white);
+    column.position.set(side*3.65,1.15,-10.48);exterior.add(column);
+    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.55,.58,.42,8),concrete);
+    plinth.position.set(side*3.65,-1.75,-10.48);exterior.add(plinth);
+    box(exterior,[1.05,.38,1.05],gold,[side*3.65,4.45,-10.48],false);
+  }
+  box(exterior,[8.7,.48,1.2],white,[0,5.1,-10.48],false);
+  const entranceCrest=new THREE.Shape();entranceCrest.moveTo(-4.3,0);entranceCrest.lineTo(0,2.35);entranceCrest.lineTo(4.3,0);entranceCrest.closePath();
+  const crestMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(entranceCrest,{depth:.42,bevelEnabled:false}),green);
+  crestMesh.position.set(0,5.15,-10.45);exterior.add(crestMesh);
+  plane(exterior,4.3,.82,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,6.28,-9.98]);
+  // Broad shallow steps lead up to the doors.
+  box(exterior,[13.8,.22,3.1],white,[0,-1.88,-7.95],false);
+  box(exterior,[11.8,.22,2.1],concrete,[0,-1.66,-8.72],false);
+  box(exterior,[9.8,.20,1.35],white,[0,-1.45,-9.36],false);
+  // Two simple low-poly planters frame the approach without competing with the building.
+  const shrubMat=new THREE.MeshStandardMaterial({color:"#3d8550",roughness:.98,flatShading:true});
+  for(const x of [-8.0,8.0]){
+    const planter=new THREE.Mesh(new THREE.CylinderGeometry(.82,.72,.72,7),wood);planter.position.set(x,-1.57,-7.0);exterior.add(planter);
+    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMat);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-7.0);exterior.add(shrub);
+  }
+
+  // RECEPTION — a double-height lobby with a real, closed ceiling and a visible upper gallery.
+  const lobbyFloor=new THREE.Mesh(new THREE.PlaneGeometry(34,36),mat("#d7d9d1",.95));
+  lobbyFloor.rotation.x=-Math.PI/2;lobbyFloor.position.set(0,-2.10,-2);lobby.add(lobbyFloor);
+  box(lobby,[32,11,.55],white,[0,3.45,-15],false);
+  box(lobby,[.5,10,30],concrete,[-16,3,-1],false);box(lobby,[.5,10,30],concrete,[16,3,-1],false);
   const backWindow=new THREE.Mesh(new THREE.BoxGeometry(24,7,.08),glass);backWindow.position.set(0,3.15,-14.68);lobby.add(backWindow);
   for(const x of [-8,0,8])box(lobby,[.10,7,.12],dark,[x,3.15,-14.58],false);
+  // Solid ceiling slab: no opening to the exterior sky.
+  box(lobby,[33,.55,36],white,[0,8.38,-1],false);
+  for(const x of [-11,0,11])box(lobby,[.18,.42,32],concrete,[x,8.02,-1],false);
+  for(const x of [-7,0,7]){
+    const lamp=box(lobby,[1.35,.10,1.1],mat("#fff0cc",.4),[x,7.84,-4.6],false);
+    (lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#ffe5ae");
+    (lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.28;
+  }
+  // Upper gallery / mezzanine, kept simple and open to the reception below.
+  for(const side of [-1,1]){
+    box(lobby,[7.3,.32,15],wood,[side*11.7,3.55,-5.0],false);
+    box(lobby,[7.3,.12,.18],gold,[side*11.7,4.16,2.45],false);
+    box(lobby,[7.25,.78,.07],glass,[side*11.7,3.95,2.48],false);
+    for(const z of [-9.5,-5.0,-.5])box(lobby,[.18,4.7,.18],concrete,[side*14.75,.35,z],false);
+  }
   const reception=new THREE.Group();reception.position.set(0,-.25,-7.1);lobby.add(reception);
   box(reception,[7.2,1.22,1.35],green,[0,0,0]);box(reception,[7.35,.10,1.42],gold,[0,.65,0],false);
   plane(reception,2.85,.54,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,.03,.69]);
@@ -159,18 +225,28 @@ function createOfficeSet():OfficeSet{
     const pot=new THREE.Mesh(new THREE.CylinderGeometry(.48,.42,.62,7),wood);pot.position.set(x,-1.58,-3.8);lobby.add(pot);
     const plant=new THREE.Mesh(new THREE.IcosahedronGeometry(.82,0),lobbyPlantMat);plant.position.set(x,-.88,-3.8);lobby.add(plant);
   }
-  // Presentation room: a calm green feature wall and one oversized championship display.
+
+  // PRESENTATION ROOM — enclosed by walls and a finished ceiling, with one dominant championship display.
   const roomFloor=new THREE.Mesh(new THREE.PlaneGeometry(30,28),mat("#d9dad1",.92));roomFloor.rotation.x=-Math.PI/2;roomFloor.position.set(0,-2.10,-2.0);boardroom.add(roomFloor);
-  box(boardroom,[30,10,.5],white,[0,3,-13],false);box(boardroom,[.35,9,27],concrete,[-14.8,2.5,-1],false);box(boardroom,[.35,9,27],concrete,[14.8,2.5,-1],false);
+  box(boardroom,[30,10,.5],white,[0,3,-13],false);
+  box(boardroom,[.35,9,27],concrete,[-14.8,2.5,-1],false);box(boardroom,[.35,9,27],concrete,[14.8,2.5,-1],false);
+  box(boardroom,[30,.58,28],white,[0,8.30,-1],false);
+  for(const x of [-10,0,10])box(boardroom,[.18,.42,27],concrete,[x,7.92,-1],false);
+  for(const x of [-7,0,7]){
+    const light=box(boardroom,[1.8,.10,.9],mat("#fff0cc",.42),[x,7.82,-4.4],false);
+    (light.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#ffe5ae");
+    (light.material as THREE.MeshStandardMaterial).emissiveIntensity=.25;
+  }
   const featureWall=mat("#1b543d",.92);box(boardroom,[21,7.2,.45],featureWall,[0,2.9,-12.45],false);
-  box(boardroom,[15.2,5.0,.22],dark,[0,4.15,-12.14],false);box(boardroom,[14.75,4.55,.05],mat("#071b13",.38),[0,4.15,-11.98],false);
-  const championshipMap=textTexture(["CREATOR","CHAMPIONSHIP"],{width:1400,height:680,fontSize:132,accent:"#dfc37e"});
+  box(boardroom,[15.2,5.0,.22],dark,[0,4.15,-12.14],false);
+  box(boardroom,[14.75,4.55,.05],mat("#071b13",.38),[0,4.15,-11.98],false);
+  const championshipMap=textTexture(["INGREDORA CREATORS","CHAMPIONSHIP"],{width:1600,height:720,fontSize:108,accent:"#dfc37e"});
   const screen=plane(boardroom,14.35,4.20,new THREE.MeshBasicMaterial({map:championshipMap,toneMapped:false}),[0,4.15,-11.89]);screen.visible=false;
   for(const x of [-10.85,10.85])box(boardroom,[.32,7.1,.48],gold,[x,2.9,-11.88],false);
-  const ceilingLight=box(boardroom,[9,.12,.8],mat("#f8edcf",.45),[0,7.4,-4.6],false);
-  (ceilingLight.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#f3dfaf");(ceilingLight.material as THREE.MeshStandardMaterial).emissiveIntensity=.22;
   const boardGlow=new THREE.PointLight(0x75ffb0,0,24,1.8);boardGlow.position.set(0,4.4,-8.5);boardroom.add(boardGlow);
-  box(boardroom,[5.6,.24,2.1],wood,[-9.4,-.72,-5.7],false);for(const x of [-11.5,-7.3])box(boardroom,[.16,1.3,.16],dark,[x,-1.35,-5.7],false);
+  box(boardroom,[5.6,.24,2.1],wood,[-9.4,-.72,-5.7],false);
+  for(const x of [-11.5,-7.3])box(boardroom,[.16,1.3,.16],dark,[x,-1.35,-5.7],false);
+
   const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];const actors:CastRig[]=[];
   names.forEach(name=>{const actor=createDiner(name,0,0,0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");actor.root.scale.setScalar(.72);scene.add(actor.root);actors.push(actor);});
   const mora=createMora(0,0);mora.root.scale.setScalar(.72);scene.add(mora.root);actors.push(mora);
@@ -232,7 +308,7 @@ function animateCreatorEntrance(creator:ExtraRig,pkg:ChampionshipPackage,time:nu
 }
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
   if(shot==="exterior-wide"){
-    camera.position.set(0,4.4,19);camera.lookAt(0,2.0,-7.3);camera.fov=48;
+    camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;
   }else if(shot==="lobby-wide"){
     camera.position.set(0,4.0,16.5);camera.lookAt(0,1.0,-3.7);camera.fov=61;
   }else if(shot==="boardroom-wide"||shot==="group"){
@@ -270,7 +346,7 @@ function drawBranding(ctx:CanvasRenderingContext2D,pkg:ChampionshipPackage,time:
     ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(51*scale)+"px Arial Black,Arial";
     ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.515);
     ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(25*scale)+"px Arial";
-    ctx.fillText("CAPÍTULO 8 · EL CREATOR CHAMPIONSHIP",pkg.width/2,pkg.height*.59);
+    ctx.fillText("CAPÍTULO 8 · INGREDORA CREATORS CHAMPIONSHIP",pkg.width/2,pkg.height*.59);
     ctx.restore();
   }
   if(time>=pkg.endCardStart){
@@ -283,12 +359,12 @@ function drawBranding(ctx:CanvasRenderingContext2D,pkg:ChampionshipPackage,time:
     ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(56*scale)+"px Arial Black,Arial";
     ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.42);
     ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(24*scale)+"px Arial";
-    ctx.fillText("CAPÍTULO 8 · EL CREATOR CHAMPIONSHIP",pkg.width/2,pkg.height*.535);
+    ctx.fillText("CAPÍTULO 8 · INGREDORA CREATORS CHAMPIONSHIP",pkg.width/2,pkg.height*.535);
     ctx.font="900 "+Math.round(34*scale)+"px Arial";ctx.fillText("CONTINUARÁ…",pkg.width/2,pkg.height*.665);ctx.restore();
   }
 }
 export async function renderEntrePartidasChampionshipToMP4(pkg:ChampionshipPackage,onProgress:(progress:ChampionshipProgress)=>void,signal?:AbortSignal):Promise<Blob>{
-  if(pkg.schemaVersion!==1||pkg.engineVersion!=="entre-partidas-championship-1.0.0"||pkg.chapterNumber!==8||pkg.chapterTitle!=="El Creator Championship")
+  if(pkg.schemaVersion!==1||pkg.engineVersion!=="entre-partidas-championship-1.0.0"||pkg.chapterNumber!==8||pkg.chapterTitle!=="Ingredora Creators Championship")
     throw new Error("El paquete T2E8 no es compatible con este renderer.");
   if(pkg.width!==720||pkg.height!==1280||pkg.fps!==30||!pkg.dialogue.length||pkg.durationSeconds<=0||pkg.dialogue.some(c=>c.end<=c.start))
     throw new Error("T2E8 requiere un paquete vertical 720×1280 válido a 30 FPS.");
