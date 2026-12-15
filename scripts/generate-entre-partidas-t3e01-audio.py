@@ -73,7 +73,7 @@ RAW=[
 ("48-tomas-azucar","tomas","¡No borres eso!","auditorium","ep-station","martina",.12,False,2),
 ("49-martina-jarabe","martina","Estoy tratando de leer la pantalla.","auditorium","ep-station","group",.12,False,2),
 ("50-valentina-limon","valentina","¿Y si es limón?","auditorium","ep-station","martina",.12,False,2),
-("51-mora-carbonatada","mora","¡Se terminó!","auditorium","ep-station","group",.4,False,2),
+("51-mora-carbonatada","mora","¡Últimos cinco segundos!","auditorium","ep-station","group",.4,False,2),
 ("53-martina-gaseosa","martina","Era una gaseosa, Tomás.","auditorium","speaker","tomas",.12,False,None),
 ("54-tomas-por-eso","tomas","Por eso.","auditorium","speaker","martina",.2,True,None),
 
@@ -86,7 +86,8 @@ RAW=[
 ("63-martina-lista","tomas","¡Mandalo, que se termina!","auditorium","ep-station","martina",.12,False,3),
 ("64-valentina-canela","mora","¡Últimos segundos!","auditorium","ep-station","group",.12,False,3),
 ("65-tomas-azucar","tomas","¡Azúcar!","auditorium","speaker","group",.12,False,3),
-("66-ernesto-leche","ernesto","Leche entera.","auditorium","speaker","group",.5,False,3),
+("66-ernesto-leche","ernesto","Leche entera.","auditorium","ep-station","group",.22,False,3),
+("66b-mora-tiempo","mora","¡Últimos cinco segundos!","auditorium","ep-station","group",.3,False,3),
 
 ("67-mora-marcador","mora","Treinta y uno a siete.","auditorium","speaker","group",.25,False,None),
 ("68-tomas-numero","tomas","¿Siete no es un buen número?","auditorium","speaker","group",.12,True,None),
@@ -107,9 +108,9 @@ RAW=[
 ]
 
 ROUND_SPEC={
-  1:{"productId":"nutella-ar","productName":"Nutella","proPoints":7,"teamPoints":4,"endCue":"39-mora-tarde"},
-  2:{"productId":"coca-cola-original-ar","productName":"Coca-Cola Sabor Original","proPoints":6,"teamPoints":1,"endCue":"51-mora-carbonatada"},
-  3:{"productId":"jorgito-alfajor-choco-negro-55g","productName":"Alfajor Jorgito Negro","proPoints":18,"teamPoints":2,"endCue":"66-ernesto-leche"},
+  1:{"productId":"nutella-ar","productName":"Nutella","proPoints":7,"teamPoints":4,"endCue":"39-mora-tarde","durationSeconds":30},
+  2:{"productId":"coca-cola-original-ar","productName":"Coca-Cola Sabor Original","proPoints":6,"teamPoints":1,"endCue":"51-mora-carbonatada","durationSeconds":30},
+  3:{"productId":"jorgito-alfajor-choco-negro-55g","productName":"Alfajor Jorgito Negro","proPoints":18,"teamPoints":2,"endCue":"66b-mora-tiempo","durationSeconds":30},
 }
 
 def run(cmd):
@@ -152,8 +153,16 @@ async def main():
     correct=Sine(880).to_audio_segment(duration=120).set_frame_rate(48000).set_channels(2).apply_gain(-22).fade_out(80)
 
     cues=[];clips=[];cursor=START_MS
+    round_starts={}
+    round_deadlines={}
     for item in RAW:
         ident,speaker,line,zone,shot,look,pause,laugh_after,round_number=item
+        if round_number is not None and round_number not in round_starts:
+            round_starts[round_number]=cursor
+            round_deadlines[round_number]=cursor+ROUND_SPEC[round_number]["durationSeconds"]*1000
+        if round_number is not None and ident==ROUND_SPEC[round_number]["endCue"]:
+            # The host announces the final five seconds at second 25, not whenever the dialogue happens to end.
+            cursor=max(cursor,round_starts[round_number]+(ROUND_SPEC[round_number]["durationSeconds"]-5)*1000)
         path=await ensure_voice(item)
         clip=AudioSegment.from_file(path).set_frame_rate(48000).set_channels(2)
         start=cursor;end=start+len(clip)
@@ -164,6 +173,9 @@ async def main():
         cues.append(cue)
         clips.append((speaker,clip,start,laugh_after,ident))
         cursor=end+(45+len(laugh)+55 if laugh_after else 0)+round(min(pause,.07)*1000)
+        if round_number is not None and ident==ROUND_SPEC[round_number]["endCue"]:
+            # Let the last five-second warning finish, then close the round exactly at 30 s.
+            cursor=max(cursor,round_deadlines[round_number])
 
     rounds=[]
     pro_total=0;team_total=0
@@ -179,8 +191,8 @@ async def main():
             "roundIndex":index,
             "productId":spec["productId"],
             "productName":spec["productName"],
-            "start":max(0,round_cues[0]["start"]-.7),
-            "end":end_cue["end"]+.25,
+            "start":round(round_starts[index]/1000,3),
+            "end":round(round_deadlines[index]/1000,3),
             "proPoints":spec["proPoints"],
             "teamPoints":spec["teamPoints"],
             "proTotal":pro_total,
@@ -221,8 +233,8 @@ async def main():
         stem.export(stem_path,format="mp3",bitrate="160k")
         stem_urls[speaker]="studio/audio/entre-partidas/season3-episode1/stems/"+speaker+".mp3"
 
-    if total/1000>270:
-        raise RuntimeError("T3E1 supera el límite de render de 270 s: "+str(round(total/1000,1))+" s; revisar locuciones antes del render.")
+    if total/1000>360:
+        raise RuntimeError("T3E1 supera el límite de render de 360 s: "+str(round(total/1000,1))+" s; revisar locuciones antes del render.")
 
     package={
       "schemaVersion":1,
