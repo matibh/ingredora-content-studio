@@ -10,9 +10,18 @@ Incluye el flujo completo desde la idea hasta el MP4 aprobado, storyboard, paque
 
 ## Series originales
 
+### Entre Partidas — producción 3D vigente
+
+**[Índice de continuidad y producción 3D](docs/entre-partidas/README.md)**  
+**[Biblia narrativa de la Temporada 3 — El camino a la final](docs/entre-partidas/temporada-3-biblia-narrativa.md)**
+
+La biblia T3 contiene el arco de los nueve capítulos, el recorrido por lower bracket, los equipos rivales, los entrenamientos, la rivalidad Bruno–Damián, el pasado de Ernesto y el Tano, las locaciones y las reglas de producción. **Debe leerse antes de trabajar en cada capítulo de la temporada 3.**
+
+### Documentación histórica de la etapa 2D
+
 **[Biblia de la sitcom 2D — Entre Partidas](docs/serie-entre-partidas/README.md)**
 
-Documentación central de la serie de Ingredora: premisa, cinco protagonistas, relaciones, dirección de arte 2D vectorial, consistencia visual y protocolo de continuidad/producción.
+Conserva la premisa, personajes, dirección de arte vectorial y continuidad de la etapa 2D.
 
 ---
 
