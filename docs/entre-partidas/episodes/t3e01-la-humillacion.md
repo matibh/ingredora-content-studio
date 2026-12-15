@@ -137,7 +137,7 @@ Usar la identidad original de la serie. No animar varias placas ni llenar el enc
 **Tiempo estimado:** 0:27–0:54  
 **Tono:** escala épica, contraste de equipos.
 
-Antes de entrar al anfiteatro, reutilizar exactamente el exterior del edificio de Ingredora que aparece en T2E9 «La gran rivalidad»: el edificio de seis niveles, con pilares claros, bandas horizontales, ventanas apaisadas y la entrada monumental arqueada. No reconstruir ni reinterpretar la fachada. Mantener el cartel superior INGREDORA original y agregar, debajo, un segundo cartel horizontal y claramente legible: «INGREDORA CREATORS CHAMPIONSHIP · TEMPORADA 3». El cartel del evento es temporal y no modifica la arquitectura ni la identidad exterior ya aprobadas en T2E9. Es un plano breve sin diálogo. Así queda claro que salieron del loft y llegaron a la sede del campeonato.
+Antes de entrar al anfiteatro, reutilizar exactamente el exterior del edificio de Ingredora que aparece en T2E9 «La gran rivalidad»: el edificio de seis niveles, con pilares claros, bandas horizontales, ventanas apaisadas y la entrada monumental arqueada. No reconstruir ni reinterpretar la fachada. Mantener el cartel superior INGREDORA original y agregar, debajo, un cartel horizontal mucho más grande, de una sola línea, con el texto «INGREDORA CREATORS CHAMPIONSHIP». No agregar «Temporada 3» ni una segunda línea. El cartel del evento es temporal y no modifica la arquitectura ni la identidad exterior ya aprobadas en T2E9. Es un plano breve sin diálogo. Así queda claro que salieron del loft y llegaron a la sede del campeonato.
 
 Después, plano general vertical del enorme anfiteatro cerrado. La pantalla LED ocupa el fondo. El piso central está despejado. El catering se encuentra sobre una mesa lateral. No hay sillas, butacas ni gradas.
 
@@ -407,7 +407,7 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 | 0:08–0:24 | Cortes medios y primeros planos | Respuestas de Valentina, Martina, Tomás, Mora y Ernesto. Cortes directos, sin zoom-out. |
 | 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
 | 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
-| 0:27–0:30 | Plano exterior vertical | Mismo edificio de seis niveles de T2E9, con fachada y entrada arqueada intactas. Agregar el cartel INGREDORA CREATORS CHAMPIONSHIP · TEMPORADA 3 debajo del logo superior. |
+| 0:27–0:30 | Plano exterior vertical | Mismo edificio de seis niveles de T2E9, con fachada y entrada arqueada intactas. Agregar debajo del logo superior un cartel grande, de una sola línea: INGREDORA CREATORS CHAMPIONSHIP. Sin la leyenda «Temporada 3». |
 | 0:30–0:39 | Gran plano general vertical | Arena monumental completa, pantalla gigante y piso abierto. Presentar la escala antes de acercarse a los equipos. |
 | 0:36–0:54 | Plano simétrico de ambos equipos | Entre Partidas en un lado, Modo Pro en el otro. Damián da un paso adelante. |
 | 1:17–1:36 | Plano de reglas y puestos | Dos computadoras separadas, ambas orientadas hacia el equipo y cámara. Los dos contadores arrancan juntos. |
@@ -430,7 +430,7 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 - La pantalla de productos debe ser reconocible, pero el marcador y las reacciones deben seguir siendo legibles en vertical.
 - El panel completo «PRIMERA PRUEBA · RONDA» debe ser más pequeño y ocupar menos altura.
 - El exterior debe reutilizar el modelo exacto del edificio de T2E9; no crear una fachada alternativa. Solo se añade el cartel del Championship.
-- En el grupo `exterior` debe existir una sola fachada: eliminar íntegramente el bloque `Monolithic brutalist volume` de la versión previa; conservar únicamente el bloque de seis niveles y entrada arqueada de T2E9. El cartel del Championship va debajo del logo superior, nunca sobre la entrada.
+- En el grupo `exterior` debe existir una sola fachada: eliminar íntegramente el bloque `Monolithic brutalist volume` de la versión previa; conservar únicamente el bloque de seis niveles y entrada arqueada de T2E9. El cartel del Championship va debajo del logo superior, nunca sobre la entrada. Debe ser más grande que el de la versión anterior, de una sola línea y decir únicamente «INGREDORA CREATORS CHAMPIONSHIP», sin «Temporada 3».
 - Después de cada contador de 30 segundos, Mora anuncia «¡Tiempo!».
 - Damián y Martina verbalizan los aciertos y faltantes de sus equipos; Mora anuncia el ganador de cada ronda y el parcial acumulado.
 - Mora nunca habla como si perteneciera a un equipo ni usa expresiones como «nos faltaron» o «nosotros ganamos».

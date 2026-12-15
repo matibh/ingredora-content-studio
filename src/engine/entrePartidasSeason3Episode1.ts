@@ -626,11 +626,11 @@ function createSeason3Episode1Set():Season3Episode1Set{
     const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMat);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-7.0);exterior.add(shrub);
   }
   // Temporary Championship banner mounted directly below the original T2E9 INGREDORA crown sign.
-  const championshipBanner=textTexture(["INGREDORA CREATORS CHAMPIONSHIP","TEMPORADA 3"],{
-    width:1800,height:300,background:"#213b51",accent:"#d7b76e",fontSize:92
+  const championshipBanner=textTexture(["INGREDORA CREATORS CHAMPIONSHIP"],{
+    width:2600,height:320,background:"#213b51",accent:"#d7b76e",fontSize:152
   });
-  box(exterior,[13.8,.82,.34],navy,[0,22.85,-10.72],false);
-  plane(exterior,13.15,.68,new THREE.MeshBasicMaterial({map:championshipBanner,toneMapped:false}),[0,22.85,-10.52]);
+  box(exterior,[17.4,1.45,.48],navy,[0,22.75,-10.72],false);
+  plane(exterior,17.0,1.16,new THREE.MeshBasicMaterial({map:championshipBanner,toneMapped:false}),[0,22.75,-10.46]);
   const street=new THREE.Mesh(new THREE.PlaneGeometry(62,54),mat("#737b78",.98));
   street.rotation.x=-Math.PI/2;street.position.set(0,-2.16,1);exterior.add(street);
   box(exterior,[42,.16,15],mat("#aaa99f",.96),[0,-2.04,-2.6],false);
