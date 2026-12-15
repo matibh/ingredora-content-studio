@@ -50,7 +50,7 @@ RAW=[
 ("19-rival-experiencia","rival","Me alegra. La primera vez siempre cuesta.","auditorium","speaker","bruno",.14,False,None),
 ("20-valentina-experiencia","valentina","¿Ya estás hablando de experiencia?","auditorium","speaker","rival",.14,False,None),
 ("21-rival-numeros","rival","De números.","auditorium","speaker","valentina",.17,False,None),
-("22-tomas-paran","tomas","Hasta se paran igual.","auditorium","speaker","modo-pro",.12,False,None),
+("22-tomas-paran","tomas","Hasta se paran igual.","auditorium","speaker","rival",.12,False,None),
 ("23-mora-variedad","mora","Nosotros también podemos hacerlo.","auditorium","group","group",.15,False,None),
 ("24-ernesto-variedad","ernesto","Bueno, por lo menos tenemos variedad.","auditorium","speaker","group",.2,True,None),
 
