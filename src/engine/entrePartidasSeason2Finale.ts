@@ -37,14 +37,10 @@ const box = (parent: THREE.Object3D, size: [number,number,number], material: THR
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
   mesh.position.set(...pos); mesh.castShadow = cast; mesh.receiveShadow = true; parent.add(mesh); return mesh;
 };
-function addLowPolyFingers(parent:THREE.Object3D,skin:THREE.Material,side:number,centerX:number,palmY:number,palmZ:number){
-  // Four compact fingers and a thumb make the palm read clearly without detailed anatomy.
-  const offsets=[-.072,-.024,.024,.072],lengths=[.105,.125,.125,.105];
-  offsets.forEach((offset,index)=>{
-    box(parent,[.043,lengths[index],.09],skin,[centerX+offset,palmY-.105,palmZ+.035],false);
-  });
-  const thumb=box(parent,[.09,.055,.09],skin,[centerX+side*.115,palmY-.025,palmZ+.055],false);
-  thumb.rotation.z=side*.32;
+function addClosedFist(parent:THREE.Object3D,skin:THREE.Material,x:number,y:number,z:number){
+  // One compact low-poly closed fist: no separated fingers or visible finger detail.
+  const fist=new THREE.Mesh(new THREE.IcosahedronGeometry(.145,0),skin);
+  fist.scale.set(.92,.78,.82);fist.position.set(x,y,z);fist.castShadow=true;parent.add(fist);
 }
 const plane = (parent: THREE.Object3D,w:number,h:number,material:THREE.Material,pos:[number,number,number]) => {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w,h),material); mesh.position.set(...pos); parent.add(mesh); return mesh;
@@ -78,7 +74,7 @@ function createMora(x:number,z:number):ExtraRig{
   const ivory=mat("#fff5e8"),pupil=mat("#211a18");
   for(const side of [-1,1]){box(head,[.14,.09,.022],ivory,[side*.17,.04,.356],false);box(head,[.052,.068,.016],pupil,[side*.17,.035,.372],false);box(head,[.15,.026,.016],hair,[side*.17,.15,.35],false);}
   const mouth=box(head,[.25,.085,.035],mat("#a92742"),[0,-.25,.365],false);
-  const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.54,2.52,.02);root.add(p);box(p,[.22,.48,.22],skin,[side*.02,-.20,.03]);box(p,[.19,.46,.20],skin,[side*.03,-.64,.075]);box(p,[.19,.16,.19],skin,[side*.03,-.91,.10]);addLowPolyFingers(p,skin,side,side*.03,-.91,.10);return p;};
+  const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.54,2.52,.02);root.add(p);box(p,[.23,.62,.23],skin,[side*.02,-.28,.03]);box(p,[.21,.55,.21],skin,[side*.03,-.86,.075]);addClosedFist(p,skin,side*.03,-1.17,.12);return p;};
   return {name:"mora",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
 function makeCreatorCapBadge(){
@@ -122,7 +118,7 @@ function createCreator(x:number,z:number):ExtraRig{
   }
   const mouth=box(head,[.17,.035,.025],mat("#713d36"),[0,-.255,.455],false);
   const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);
-    box(p,[.34,.60,.36],shirt,[side*.02,-.06,.02]);box(p,[.22,.46,.24],skin,[side*.025,-.52,.04]);box(p,[.20,.16,.20],skin,[side*.025,-.78,.08]);addLowPolyFingers(p,skin,side,side*.025,-.78,.08);return p;};
+    box(p,[.34,.68,.36],shirt,[side*.02,-.10,.02]);box(p,[.23,.56,.25],skin,[side*.025,-.72,.04]);addClosedFist(p,skin,side*.025,-1.08,.13);return p;};
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});
   return {name:"creator",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
@@ -144,7 +140,7 @@ function createRival(x:number,z:number):ExtraRig{
     box(head,[.15,.025,.03],hair,[side*.18,.17,.386],false);}
   const mouth=box(head,[.20,.035,.025],mat("#713d36"),[0,-.255,.455],false);
   const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);
-    box(p,[.34,.60,.36],navy,[side*.02,-.06,.02]);box(p,[.22,.46,.24],skin,[side*.025,-.52,.04]);box(p,[.20,.16,.20],skin,[side*.025,-.78,.08]);addLowPolyFingers(p,skin,side,side*.025,-.78,.08);return p;};
+    box(p,[.34,.60,.36],navy,[side*.02,-.06,.02]);box(p,[.22,.46,.24],skin,[side*.025,-.52,.04]);box(p,[.20,.16,.20],skin,[side*.025,-.78,.08]);addClosedFist(p,skin,side,side*.025,-.78,.08);return p;};
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});
   return {name:"rival",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
@@ -189,8 +185,8 @@ function createModoProTeam():THREE.Group{
       box(arm,[.23,.43,.25],skin,[side*.02,-.50,.045]);
       box(arm,[.22,.16,.22],skin,[side*.025,-.78,.08]);
       // Keep the team-color wrist band at the wrist, not across the palm.
-      box(arm,[.12,.075,.12],accent,[side*.025,-.70,.18],false);
-      addLowPolyFingers(arm,skin,side,side*.025,-.78,.08);
+      box(arm,[.13,.07,.13],accent,[side*.025,-.99,.19],false);
+      addClosedFist(arm,skin,side,side*.025,-.78,.08);
     }
     // Faces have visible eyes, brows, ears, nose and mouth, not blank NPC heads.
     const head=new THREE.Group();head.position.set(0,3.03,.015);person.add(head);
