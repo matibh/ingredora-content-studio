@@ -202,20 +202,20 @@ function createCompetitionProducts():THREE.Group{
   const alfajor=new THREE.Group();
   const goldFilm=new THREE.MeshStandardMaterial({color:"#d7ad64",roughness:.38,metalness:.34,flatShading:true});
   const packageShape=new THREE.Shape();
-  packageShape.moveTo(-.80,-.215);packageShape.quadraticCurveTo(-.89,-.215,-.91,-.12);
-  packageShape.lineTo(-.91,.12);packageShape.quadraticCurveTo(-.89,.215,-.80,.215);
-  packageShape.lineTo(.80,.215);packageShape.quadraticCurveTo(.89,.215,.91,.12);
-  packageShape.lineTo(.91,-.12);packageShape.quadraticCurveTo(.89,-.215,.80,-.215);packageShape.closePath();
+  packageShape.moveTo(-.80,-.34);packageShape.quadraticCurveTo(-.89,-.34,-.91,-.22);
+  packageShape.lineTo(-.91,.22);packageShape.quadraticCurveTo(-.89,.34,-.80,.34);
+  packageShape.lineTo(.80,.34);packageShape.quadraticCurveTo(.89,.34,.91,.22);
+  packageShape.lineTo(.91,-.22);packageShape.quadraticCurveTo(.89,-.34,.80,-.34);packageShape.closePath();
   const wrapperGeometry=new THREE.ExtrudeGeometry(packageShape,{
     depth:.36,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:4
   });
   wrapperGeometry.translate(0,0,-.18);
   const wrapper=new THREE.Mesh(wrapperGeometry,goldFilm);wrapper.castShadow=true;wrapper.receiveShadow=true;alfajor.add(wrapper);
   for(const side of [-1,1]){
-    const fin=box(alfajor,[.15,.48,.38],goldFilm,[side*.88,0,0],false);
+    const fin=box(alfajor,[.15,.70,.38],goldFilm,[side*.88,0,0],false);
     fin.rotation.y=side*.08;
     for(let ridge=0;ridge<4;ridge++){
-      const line=box(alfajor,[.018,.43,.018],mat("#f2d394",.48,.2),[side*(.84+ridge*.025),0,.205],false);
+      const line=box(alfajor,[.018,.64,.018],mat("#f2d394",.48,.2),[side*(.84+ridge*.025),0,.205],false);
       line.rotation.z=side*.04;
     }
     void fin;
@@ -248,10 +248,13 @@ function createCompetitionProducts():THREE.Group{
   });
   const front=plane(alfajor,1.78,.70,new THREE.MeshBasicMaterial({map:jorgitoTexture,toneMapped:false}),[0,0,.226]);
   front.rotation.z=0;
-  const topSeam=box(alfajor,[1.72,.025,.37],mat("#d6ad68",.42,.28),[0,.238,0],false);
+  const topSeam=box(alfajor,[1.72,.025,.37],mat("#d6ad68",.42,.28),[0,.362,0],false);
   topSeam.rotation.z=0;
+  wrapperGeometry.computeBoundingBox();
+  const packageBottom=wrapperGeometry.boundingBox?.min.y??-.375;
   const packScale=1.65;
-  alfajor.position.set(0,platformY+.255*packScale,productZ);alfajor.scale.setScalar(packScale);display.add(alfajor);
+  // Place the actual beveled wrapper bounds exactly on the stage, not the label plane.
+  alfajor.position.set(0,platformY-packageBottom*packScale,productZ);alfajor.scale.setScalar(packScale);display.add(alfajor);
 
   display.children.forEach(child=>child.visible=false);
   return display;
