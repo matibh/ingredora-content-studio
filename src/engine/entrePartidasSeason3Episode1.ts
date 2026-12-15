@@ -113,7 +113,8 @@ function drawCompetitionStationScreen(
   ctx.fillText("00:"+String(seconds).padStart(2,"0"),952,142);
   ctx.textAlign="left";ctx.fillStyle="#c7d4d4";ctx.font="700 26px Arial";
   ctx.fillText("LISTA PRIVADA · SOLO ESTE EQUIPO",48,206);
-  ctx.fillStyle="#e3e9e5";ctx.font="800 28px Arial";ctx.fillText("INGREDIENTES REGISTRADOS",48,266);
+  ctx.textAlign="right";ctx.fillStyle="#e6c87d";ctx.font="800 25px Arial";ctx.fillText("OBJETIVO: "+target+" PUNTOS",952,206);
+  ctx.textAlign="left";ctx.fillStyle="#e3e9e5";ctx.font="800 28px Arial";ctx.fillText("INGREDIENTES REGISTRADOS",48,266);
   const visibleRows=Math.max(0,Math.min(5,entered));
   for(let i=0;i<5;i++){
     const y=322+i*56;
@@ -259,8 +260,8 @@ function createCompetitionProducts():THREE.Group{
   bottomRim.rotation.x=Math.PI/2;bottomRim.position.y=.075;cola.add(bottomRim);
   const baseFoot=new THREE.Mesh(new THREE.CylinderGeometry(.34,.355,.045,20),silverDark);
   baseFoot.position.y=.022;cola.add(baseFoot);
-  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.355,.355,.045,20),silver);
-  lid.position.y=1.765;cola.add(lid);
+  const canLid=new THREE.Mesh(new THREE.CylinderGeometry(.355,.355,.045,20),silver);
+  canLid.position.y=1.765;cola.add(lid);
   const topRim=new THREE.Mesh(new THREE.TorusGeometry(.352,.033,5,20),silver);
   topRim.rotation.x=Math.PI/2;topRim.position.y=1.775;cola.add(topRim);
   const lidPanel=new THREE.Mesh(new THREE.CylinderGeometry(.315,.315,.012,20),silverDark);
