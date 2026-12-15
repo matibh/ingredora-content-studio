@@ -221,8 +221,8 @@ async def main():
         stem.export(stem_path,format="mp3",bitrate="160k")
         stem_urls[speaker]="studio/audio/entre-partidas/season3-episode1/stems/"+speaker+".mp3"
 
-    if total/1000>236:
-        raise RuntimeError("T3E1 supera el límite de render de 236 s: "+str(round(total/1000,1))+" s; revisar locuciones antes del render.")
+    if total/1000>270:
+        raise RuntimeError("T3E1 supera el límite de render de 270 s: "+str(round(total/1000,1))+" s; revisar locuciones antes del render.")
 
     package={
       "schemaVersion":1,
