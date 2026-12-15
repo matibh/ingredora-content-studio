@@ -121,7 +121,9 @@ function createRival(x:number,z:number):ExtraRig{
   const root=new THREE.Group();root.position.set(x,-1.92,z);
   const skin=mat("#c99070"),hair=mat("#28252a",.94),navy=mat("#243545",.72);
   const cyan=mat("#31bec9",.6),pants=mat("#293641"),shoe=mat("#19232c");
-  box(root,[.98,1.34,.60],navy,[0,2.08,-.04]);box(root,[1.0,.56,.62],pants,[0,1.25,.015]);box(root,[.99,.11,.64],cyan,[0,1.43,.005]);
+  box(root,[.98,1.34,.60],navy,[0,2.08,-.04]);box(root,[1.0,.56,.62],pants,[0,1.25,.015]);// Float the cyan belt slightly in front of the trousers to prevent coplanar z-fighting.
+  box(root,[1.02,.105,.10],cyan,[0,1.43,.37]);
+  box(root,[.17,.075,.035],mat("#d7b76e",.55,.25),[0,1.43,.44],false);
   const legs:THREE.Group[]=[];
   for(const side of [-1,1]){const leg=new THREE.Group();leg.position.set(side*.24,.82,.025);root.add(leg);legs.push(leg);
     box(leg,[.50,.88,.46],pants,[0,.08,.02]);box(leg,[.47,.62,.42],pants,[0,-.43,.045]);box(leg,[.50,.18,.50],shoe,[0,-.91,.14]);}
@@ -141,7 +143,7 @@ function createModoProTeam():THREE.Group{
   const team=new THREE.Group();
   const pants=mat("#293641",.84),shoe=mat("#17232c",.78),ivory=mat("#fff5e8");
   const designs=[
-    {skin:"#925b49",hair:"#b24ad0",shirt:"#243545",accent:"#31bec9",style:"bob"},
+    {skin:"#925b49",hair:"#c77be8",shirt:"#243545",accent:"#31bec9",style:"bob"},
     {skin:"#e1b18e",hair:"#29b8d0",shirt:"#2b4055",accent:"#50d5db",style:"spikes"},
     {skin:"#b87857",hair:"#d94c91",shirt:"#26394b",accent:"#31bec9",style:"ponytail"},
     {skin:"#c9916c",hair:"#d87937",shirt:"#30465a",accent:"#4dd0d4",style:"curls"},
@@ -193,9 +195,10 @@ function createModoProTeam():THREE.Group{
     // Four different colorful hair silhouettes.
     if(design.style==="bob"){
       box(head,[.82,.48,.72],hair,[0,.32,-.045]);
-      box(head,[.82,.43,.18],hair,[0,.015,.335],false);
-      box(head,[.19,.64,.27],hair,[-.34,-.16,.23],false);
-      box(head,[.19,.64,.27],hair,[.34,-.16,.23],false);
+      // Keep the forehead fringe above the eyes; leave the face fully unobstructed.
+      box(head,[.82,.12,.07],hair,[0,.29,.365],false);
+      box(head,[.16,.54,.22],hair,[-.35,-.04,.15],false);
+      box(head,[.16,.54,.22],hair,[.35,-.04,.15],false);
       box(head,[.42,.18,.12],hair,[-.07,.37,.34],false);
     }else if(design.style==="spikes"){
       box(head,[.78,.25,.70],hair,[0,.40,-.04]);
@@ -355,11 +358,11 @@ function createFinaleSet():FinaleSet{
   const lettuce=mat("#67a65b",.94),cheese=mat("#edc65e",.9),pastry=mat("#bd713b",.92);
   const fruitRed=mat("#d34e49",.74),fruitGreen=mat("#71b75d",.78),fruitYellow=mat("#edc34a",.8);
   const drinkRed=mat("#be4647",.48),drinkOrange=mat("#e28b35",.48),drinkBlue=mat("#438eaf",.48);
-  box(buffet,[2.8,.24,10.2],tableWood,[0,1.22,0],false);
-  box(buffet,[2.84,.08,10.24],tableGreen,[0,1.34,0],false);
-  box(buffet,[2.82,.88,.12],tableWood,[0,.78,5.0],false);
-  box(buffet,[2.82,.88,.12],tableWood,[0,.78,-5.0],false);
-  for(const x of [-1.18,1.18])for(const z of [-4.35,4.35]){
+  box(buffet,[3.55,.24,10.2],tableWood,[0,1.22,0],false);
+  box(buffet,[3.59,.08,10.24],tableGreen,[0,1.34,0],false);
+  box(buffet,[3.57,.88,.12],tableWood,[0,.78,5.0],false);
+  box(buffet,[3.57,.88,.12],tableWood,[0,.78,-5.0],false);
+  for(const x of [-1.48,1.48])for(const z of [-4.35,4.35]){
     box(buffet,[.16,1.12,.16],tableWood,[x,.56,z],false);
     box(buffet,[.22,.12,.22],steel,[x,.06,z],false);
   }
@@ -410,22 +413,23 @@ function createFinaleSet():FinaleSet{
     box(buffet,[.30,.035,.30],mat("#fff1d7",.7),[cake.position.x,1.80,cake.position.z],false);
   }
   const bottle=(x:number,z:number,color:THREE.Material)=>{
-    const body=new THREE.Mesh(new THREE.CylinderGeometry(.16,.20,.72,8),color);body.position.set(x,1.91,z);buffet.add(body);
-    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.18,8),color);neck.position.set(x,2.36,z);buffet.add(neck);
-    box(buffet,[.15,.10,.15],mat("#d7b76e",.55),[x,2.50,z],false);
+    // All drink bottles use a clear side lane, away from every food tray and sandwich.
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(.16,.20,.72,8),color);body.position.set(x,1.74,z);buffet.add(body);
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.18,8),color);neck.position.set(x,2.19,z);buffet.add(neck);
+    box(buffet,[.15,.10,.15],mat("#d7b76e",.55),[x,2.33,z],false);
   };
-  bottle(-.72,-4.25,drinkRed);bottle(.70,-3.75,drinkOrange);
-  bottle(-.72,-1.95,drinkBlue);bottle(.70,-1.65,drinkRed);
+  bottle(-1.43,-3.7,drinkRed);bottle(-1.43,-1.2,drinkOrange);
+  bottle(-1.43,1.2,drinkBlue);bottle(-1.43,3.7,drinkRed);
   for(let i=0;i<5;i++){
     const cup=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.25,8),ivory);
-    cup.position.set(-.78+i*.37,1.63,-.62);buffet.add(cup);
+    cup.position.set(1.40,1.505,-2.90+i*.62);buffet.add(cup);
   }
   for(let stack=0;stack<3;stack++)for(let layer=0;layer<3;layer++){
     const plate=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.035,12),ivory);
-    plate.position.set(-.70+stack*.70,1.63+layer*.045,4.0);buffet.add(plate);
+    plate.position.set(1.40,1.3975+layer*.035,4.0);buffet.add(plate);
   }
-  for(const z of [-.60,-.26,.08,.42,.76]){
-    const napkin=box(buffet,[.28,.055,.32],ivory,[.80,1.62,z],false);
+  for(const z of [.05,.65,1.25,1.85,2.45]){
+    const napkin=box(buffet,[.28,.055,.32],ivory,[1.40,1.4075,z],false);
     napkin.rotation.y=.12;
   }
   const cateringLabel=textTexture(["CATERING"],{width:700,height:220,fontSize:126,accent:"#dfc37e"});
@@ -494,7 +498,7 @@ function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undef
     camera.position.set(0,8.5,5.5);camera.lookAt(0,7.2,-20.1);camera.fov=64;
   }else{
     const x=actor?.x??0,z=actor?.z??-3.1;
-    camera.position.set(x+.75,1.25,z+7.2);camera.lookAt(x,1.15,z);camera.fov=39;
+    camera.position.set(x+.75,.85,z+7.2);camera.lookAt(x,0,z);camera.fov=44;
   }
   camera.updateProjectionMatrix();
 }
