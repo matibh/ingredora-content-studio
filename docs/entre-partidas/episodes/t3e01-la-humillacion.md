@@ -174,10 +174,10 @@ Los seis intentan acomodarse; cada uno queda mirando a un lado distinto.
 **ERNESTO:** Bueno, por lo menos tenemos variedad.
 
 ## ESCENA 3 — LAS REGLAS
-**Tiempo estimado:** 0:54–1:08  
-**Objetivo:** explicar el desafío y mostrar una computadora independiente para cada equipo.
+**Tiempo estimado:** 1:17–1:36  
+**Objetivo:** dejar clara la competencia simultánea y privada.
 
-La pantalla principal se enciende. Aparece una interfaz de campeonato clara:
+La pantalla principal se enciende. Aparece:
 
 **PRIMERA PRUEBA**  
 **3 PRODUCTOS**  
@@ -186,51 +186,45 @@ La pantalla principal se enciende. Aparece una interfaz de campeonato clara:
 
 Debajo aparecen los dos nombres de equipo.
 
-Mora lee la regla.
+Mora señala los dos puestos: una computadora independiente para Entre Partidas y otra para Modo Pro. Cada escritorio tiene monitor, teclado y mouse. Los equipos quedan detrás de sus respectivas mesas, orientados hacia su pantalla y hacia la cámara. Martina ocupa el teclado de Entre Partidas; Damián hace lo mismo en Modo Pro.
 
 **MORA:** Tres productos. Un punto por cada ingrediente correcto.
 
-**MARTINA:** Escucharon: por turnos. Uno habla y los demás esperan.
+**MARTINA:** Cada equipo tiene su computadora. Las respuestas no se ven del otro lado.
 
-**BRUNO:** Obvio.
+**DAMIÁN:** Treinta segundos. Los dos equipos al mismo tiempo.
 
-**TOMÁS:** ¿Quién empieza?
+**BRUNO:** Yo también puedo escribir.
 
-**BRUNO:** Yo.
+**MARTINA:** No. Vos pensá.
 
-**MARTINA:** Ni siquiera lo pensamos.
+**TOMÁS:** ¿Y si pensamos todos lo mismo?
 
-Se enciende el contador. Un sonido corto marca el inicio.
+**MORA:** Por eso hay una sola persona tipeando.
+
+Se encienden los dos contadores al mismo tiempo. Cada equipo ve solamente su propia lista.
 
 ## ESCENA 4 — RONDA 1: NUTELLA
-**Tiempo estimado:** 1:08–1:36  
+**Tiempo de juego:** 30 segundos, más presentación y resultado.  
 **Resultado:** Modo Pro 7/7 — Entre Partidas 4/7.
 
-La pantalla muestra un frasco reconocible de **Nutella**, presentación argentina. El producto aparece en primer plano y luego se ven las posiciones de ambos equipos.
+La pantalla revela un frasco reconocible de **Nutella**, presentación argentina. Los dos monitores muestran el mismo producto y sus respectivos contadores de treinta segundos.
 
-Modo Pro trabaja con precisión. Damián mira a sus compañeros y comienza a enumerar, sin apuro y sin superponerse.
+Modo Pro trabaja con precisión. Damián escribe en su computadora y sus cuatro compañeros revisan la lista privada en su propia pantalla. Los siete aciertos quedan registrados.
 
-**DAMIÁN:** Azúcar. Aceite de palma. Avellanas. Cacao. Leche. Lecitinas. Vainillina.
+En Entre Partidas, Martina está frente al teclado. Bruno se inclina para proponer respuestas, Tomás mira el envase y Valentina intenta ordenar las ideas.
 
-Cada respuesta correcta ilumina una marca verde en la pantalla de Modo Pro. Las siete quedan registradas.
+**BRUNO:** ¡Se me ocurren un montón!
 
-En Entre Partidas, Bruno se adelanta.
+**MARTINA:** ¡No me dictes, estoy escribiendo!
 
-**BRUNO:** ¡Azúcar!
+**TOMÁS:** ¿La avellana cuenta como fruto seco?
 
-Martina espera su turno.
+**VALENTINA:** ¡Dejá de mover el teclado!
 
-**MARTINA:** ¡Cacao!
+**MORA:** ¡Cinco segundos! ¡Terminen!
 
-**TOMÁS:** ¡Avellanas!
-
-**VALENTINA:** ¡Leche!
-
-El contador de Entre Partidas registra cuatro aciertos. Mora intenta completar el resto.
-
-**MORA:** ¡Aceite de palma!
-
-El buzzer ya sonó: su respuesta llega tarde y no suma puntos.
+Martina envía la lista. La computadora registra cuatro aciertos. El rival tiene siete.
 
 En pantalla:
 
@@ -245,10 +239,10 @@ En pantalla:
 Damián los observa con una sonrisa pequeña. No hace falta que se burle.
 
 ## ESCENA 5 — RONDA 2: COCA-COLA
-**Tiempo estimado:** 1:36–2:00  
+**Tiempo de juego:** 30 segundos, más presentación y resultado.  
 **Resultado:** Modo Pro 6/6 — Entre Partidas 1/6.
 
-La pantalla cambia a **Coca-Cola Sabor Original**, presentación argentina.
+La pantalla cambia a una **lata de Coca-Cola Sabor Original de 354 ml**, presentación argentina. La cámara deja ver su cuerpo rojo, el logo blanco, los dos sellos negros y el borde metálico.
 
 Damián y su equipo vuelven a coordinarse. La computadora de Modo Pro registra seis respuestas.
 
@@ -262,7 +256,7 @@ En Entre Partidas, la discusión vuelve a superponerse mientras Martina intenta 
 
 **VALENTINA:** ¿Y si es limón?
 
-**MORA:** ¡Se terminó!
+**MORA:** ¡Últimos cinco segundos!
 
 Martina envía la lista. La computadora registra un único acierto.
 
@@ -279,7 +273,7 @@ Pausa. Todos miran el resultado.
 **TOMÁS:** Por eso.
 
 ## ESCENA 6 — RONDA 3: ALFAJOR JORGITO NEGRO
-**Tiempo estimado:** 2:00–2:27  
+**Tiempo de juego:** 30 segundos, más presentación y resultado.  
 **Resultado:** Modo Pro 18/19 — Entre Partidas 2/19.
 
 La pantalla revela el **Alfajor Jorgito Negro de 55 g**.
@@ -296,21 +290,15 @@ En Entre Partidas, Martina intenta mantener el orden mientras los demás propone
 
 **VALENTINA:** ¿Eso va junto o separado?
 
-**TOMÁS:** ¡Mandalo, que se termina!
+**ERNESTO:** Leche entera.
+
+**TOMÁS:** ¡Enviá ya, que se termina!
 
 **MORA:** ¡Últimos cinco segundos!
 
-**ERNESTO:** Leche entera.
-
 Martina envía la lista. La computadora registra dos aciertos para Entre Partidas: azúcar y leche entera.
 
-Bruno mira el contador, desesperado.
-
-**BRUNO:** ¡¿Qué más tiene un alfajor?!
-
-Suena el cierre de tiempo.
-
-En pantalla:
+Suena el buzzer y aparece el resultado:
 
 **MODO PRO 18 — ENTRE PARTIDAS 2**
 
@@ -408,15 +396,15 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 | 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
 | 0:27–0:36 | Gran plano general vertical | Arena monumental completa, pantalla gigante y piso abierto. Presentar la escala antes de acercarse a los equipos. |
 | 0:36–0:54 | Plano simétrico de ambos equipos | Entre Partidas en un lado, Modo Pro en el otro. Damián da un paso adelante. |
-| 0:54–1:08 | Plano de pantalla + reacciones | La regla del desafío aparece legible y se muestran los equipos en sus puestos. |
-| 1:08–1:36 | Montaje de ronda 1 | Frasco de Nutella en LED; cortes a Damián, respuestas de Entre Partidas, contador de aciertos y buzzer. |
-| 1:36–2:00 | Montaje de ronda 2 | Botella de Coca-Cola; Modo Pro coordinado y Entre Partidas superponiendo respuestas. |
-| 2:00–2:27 | Plano de producto y panel largo | Alfajor Jorgito Negro; el panel de 19 ingredientes debe sentirse abrumador, sin que el texto pequeño ocupe toda la pantalla vertical. |
-| 2:27–2:40 | Plano general de pantalla | El marcador final 31–7 domina el encuadre. Dejar una pausa de silencio. |
-| 2:40–2:52 | Plano medio y contraplano | Damián y Bruno intercambian dos frases. Sin apretón de manos ni gestos exagerados. |
-| 2:52–3:07 | Plano de pantalla | El cuadro del campeonato anima la caída de Entre Partidas a lower bracket y el avance de Modo Pro por upper bracket. |
-| 3:07–3:15 | Plano medio de equipo | Ernesto abre el bolso y ofrece los sándwiches. El equipo se agrupa naturalmente. |
-| 3:15–3:20 | Placa final | Título del capítulo y CONTINUARÁ… |
+| 1:17–1:36 | Plano de reglas y puestos | Dos computadoras separadas, ambas orientadas hacia el equipo y cámara. Los dos contadores arrancan juntos. |
+| 1:36–2:06 | Ronda 1 · Nutella | Alternar plano completo de Modo Pro tipeando y plano completo de Entre Partidas alrededor de su computadora. Treinta segundos reales. |
+| 2:08–2:38 | Ronda 2 · Coca-Cola | Lata argentina de 354 ml; alternar ambos puestos y revelar las listas después del buzzer. |
+| 2:46–3:16 | Ronda 3 · Jorgito Negro | Mostrar ambos equipos concentrados en sus pantallas. El tiempo real dura treinta segundos. |
+| 3:16–3:30 | Plano general de pantalla | El marcador final 31–7 domina el encuadre. Dejar una pausa de silencio. |
+| 3:30–3:44 | Plano medio y contraplano | Damián y Bruno intercambian dos frases. Sin apretón de manos ni gestos exagerados. |
+| 3:44–3:59 | Plano de pantalla | El cuadro del campeonato anima la caída de Entre Partidas a lower bracket y el avance de Modo Pro por upper bracket. |
+| 3:59–4:08 | Plano medio de equipo | Ernesto abre el bolso y ofrece los sándwiches. El equipo se agrupa naturalmente. |
+| 4:08–4:16 | Placa final | Título del capítulo y CONTINUARÁ… |
 
 ## Reglas de montaje
 
@@ -426,6 +414,8 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 - Mantener reacciones cortas pero visibles; los personajes no pueden parecer congelados.
 - Usar primeros planos solo para la reacción a la derrota, la mirada de Bruno a Damián y el marcador final.
 - La pantalla de productos debe ser reconocible, pero el marcador y las reacciones deben seguir siendo legibles en vertical.
+- En cada toma de estación, el equipo aparece de frente a cámara y mirando su computadora. La pantalla y el teclado son claramente visibles.
+- Las listas de los dos equipos no se muestran juntas ni se filtran antes del cierre.
 
 ---
 
@@ -476,6 +466,7 @@ Mantener exactamente la identidad visual establecida en T2E9:
 ## Productos
 
 - Usar las presentaciones argentinas de los productos y los registros del catálogo.
+- Coca-Cola: lata roja Sabor Original argentina de 354 ml, no botella. Referencia visual: [MasOnline — Coca-Cola Original 354 ml](https://www.masonline.com.ar/gaseosa-coca-cola-sabor-original-354-ml-2/p).
 - Representar los envases mediante modelos o texturas legibles, sin deformar la marca.
 - No inventar claims, ingredientes ni información nutricional.
 - La pantalla no debe revelar la lista completa de ingredientes al público antes de que termine el desafío; solo muestra aciertos y contador.
@@ -537,7 +528,8 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 - [ ] El catering está separado del área de competencia.
 - [ ] La placa de apertura es única, limpia y legible.
 - [ ] El remate final combina lower bracket, comida y la personalidad de Ernesto.
-- [ ] Duración objetivo entre 3:10 y 3:25.
+- [ ] Las tres rondas usan un contador real de 30 segundos y el buzzer suena al llegar a cero.
+- [ ] Duración final aproximada 4:10–4:25, sujeta al render.
 - [ ] MP4 vertical 720×1280, 30 FPS, con audio sincronizado.
 - [ ] Presupuesto USD 0.
 
