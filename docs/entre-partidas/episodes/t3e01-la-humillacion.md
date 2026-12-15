@@ -5,8 +5,8 @@
 **Continuidad:** continuación directa de T2E9 «La gran rivalidad». El sorteo ya se hizo: no repetir presentaciones ni sorteo.  
 **Biblia obligatoria:** [Temporada 3 — El camino a la final](../temporada-3-biblia-narrativa.md).  
 **Elenco:** Bruno, Martina, Tomás, Valentina y Ernesto en Entre Partidas; Mora como anfitriona independiente; Damián y los cuatro integrantes de Modo Pro.  
-**Locaciones:** loft de Entre Partidas, exterior del edificio de Ingredora y arena principal del campeonato.  
-**Duración estimada:** aproximadamente 5:00–5:40, con tres rondas reales de 30 segundos y risas completas.  
+**Locaciones:** exterior de las oficinas centrales de Ingredora y arena principal del campeonato. El capítulo abre directamente en la sede; no hay escena previa en el loft.  
+**Duración estimada:** se recalcula con las locuciones del render; se mantienen tres rondas reales de 30 segundos y risas completas.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.  
 **Motor previsto:** Three.js, reutilizando la arena, los rigs y el diseño de Modo Pro establecidos en T2E9.  
 **Presupuesto:** USD 0.
@@ -81,63 +81,19 @@ La utilería 3D debe representar los envases reconocibles de las presentaciones 
 
 # 4. Guion dialogado
 
-## ESCENA 1 — LOFT, ANTES DE SALIR
-**Tiempo estimado:** 0:00–0:24  
-**Tono:** confianza exagerada y humor cotidiano.  
-**Objetivo:** mostrar que Bruno confunde seguridad con preparación.
+## ESCENA 1 — OFICINAS DE INGREDORA
+**Tiempo estimado:** 0:00–0:04  
+**Tono:** apertura directa; una presentación breve de la sede del campeonato.
 
-Bruno está frente a un espejo practicando una mirada de competidor profesional. Se acomoda la ropa, respira hondo y se habla a sí mismo. Los demás están terminando de prepararse.
+El capítulo comienza directamente con un plano exterior vertical de las oficinas centrales de Ingredora. Reutilizar exactamente la fachada aprobada de T2E9: edificio de seis niveles, pilares claros, bandas horizontales, ventanas apaisadas y entrada monumental arqueada. Mantener el logo superior original y el cartel grande, debajo, con una sola línea: **INGREDORA CREATORS CHAMPIONSHIP**. No agregar «Temporada 3», una placa de apertura ni una escena previa en el loft.
 
-**BRUNO:** Modo Pro. Hoy se van a acordar de nosotros.
-
-Valentina aparece detrás y lo mira.
-
-**VALENTINA:** ¿Te estás dando ánimo o te estás retando?
-
-**BRUNO:** Las dos. Así aprovecho el tiempo.
-
-Martina revisa una hoja con las reglas del torneo.
-
-**MARTINA:** ¿Repasaste cómo se juega?
-
-**BRUNO:** Sí. Tres productos, ingredientes, puntos. Fácil.
-
-**MARTINA:** ¿Y cómo nos vamos a organizar?
-
-**BRUNO:** Nos organizamos cuando aparezca el producto.
-
-**MORA:** Eso no es organizarse.
-
-Tomás aparece con un paquete de alfajores.
-
-**TOMÁS:** Yo ya tengo provisiones.
-
-**ERNESTO:** Eso sí es planificación.
-
-**MORA:** Vamos. La partida empieza en una hora.
-
-**BRUNO:** Perfecto. Una hora les sobra para ponerse nerviosos.
-
-**VALENTINA:** Los nerviosos somos nosotros.
-
-Corte directo a la placa de apertura.
-
-## PLACA DE APERTURA
-**Tiempo estimado:** 0:24–0:27
-
-Placa limpia y legible:
-
-**INGREDORA ORIGINALS**  
-**ENTRE PARTIDAS**  
-**T3E1 · LA HUMILLACIÓN**
-
-Usar la identidad original de la serie. No animar varias placas ni llenar el encuadre de texto.
+La música original de apertura de Entre Partidas acompaña este plano. Después, corte directo al interior de la arena del campeonato.
 
 ## ESCENA 2 — LLEGADA A LA ARENA
-**Tiempo estimado:** 0:27–0:54  
+**Tiempo estimado:** desde 0:04  
 **Tono:** escala épica, contraste de equipos.
 
-Antes de entrar al anfiteatro, reutilizar exactamente el exterior del edificio de Ingredora que aparece en T2E9 «La gran rivalidad»: el edificio de seis niveles, con pilares claros, bandas horizontales, ventanas apaisadas y la entrada monumental arqueada. No reconstruir ni reinterpretar la fachada. Mantener el cartel superior INGREDORA original y agregar, debajo, un cartel horizontal mucho más grande, de una sola línea, con el texto «INGREDORA CREATORS CHAMPIONSHIP». No agregar «Temporada 3» ni una segunda línea. El cartel del evento es temporal y no modifica la arquitectura ni la identidad exterior ya aprobadas en T2E9. Es un plano breve sin diálogo. Así queda claro que salieron del loft y llegaron a la sede del campeonato.
+Corte directo desde el exterior de las oficinas al interior del anfiteatro cerrado. No intercalar otra placa ni volver a mostrar la fachada.
 
 Después, plano general vertical del enorme anfiteatro cerrado. La pantalla LED ocupa el fondo. El piso central está despejado. El catering se encuentra sobre una mesa lateral. No hay sillas, butacas ni gradas.
 
@@ -403,11 +359,9 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 
 | Tiempo aprox. | Plano | Acción y dirección |
 |---|---|---|
-| 0:00–0:08 | Plano medio en loft | Bruno frente al espejo. Cámara estable; el humor sale de su pose excesivamente seria. |
-| 0:08–0:24 | Cortes medios y primeros planos | Respuestas de Valentina, Martina, Tomás, Mora y Ernesto. Cortes directos, sin zoom-out. |
-| 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
-| 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
-| 0:27–0:30 | Plano exterior vertical | Mismo edificio de seis niveles de T2E9, con fachada y entrada arqueada intactas. Agregar debajo del logo superior un cartel grande, de una sola línea: INGREDORA CREATORS CHAMPIONSHIP. Sin la leyenda «Temporada 3». |
+| 0:00–0:04 | Plano exterior vertical | Oficinas centrales de Ingredora. Fachada exacta de T2E9 y cartel grande «INGREDORA CREATORS CHAMPIONSHIP». La música original acompaña; sin diálogo ni placa. |
+| Desde 0:04 | Gran plano general vertical | Corte directo al interior de la arena monumental: pantalla gigante, techo visible y piso abierto. |
+| Llegada de los equipos | Plano simétrico de ambos equipos | Entre Partidas en un lado, Modo Pro en el otro. Damián da un paso adelante. |
 | 0:30–0:39 | Gran plano general vertical | Arena monumental completa, pantalla gigante y piso abierto. Presentar la escala antes de acercarse a los equipos. |
 | 0:36–0:54 | Plano simétrico de ambos equipos | Entre Partidas en un lado, Modo Pro en el otro. Damián da un paso adelante. |
 | 1:17–1:36 | Plano de reglas y puestos | Dos computadoras separadas, ambas orientadas hacia el equipo y cámara. Los dos contadores arrancan juntos. |
@@ -444,12 +398,12 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 
 # 6. Dirección de arte, modelos y escenarios
 
-## Loft
+## Oficinas de Ingredora
 
-- Reutilizar el loft brutalista de la serie, con techos altos, ventanales y mucho espacio.
-- Luz natural cálida de mañana.
-- La escena tiene utilería mínima: espejo, hoja de reglas, bolso de Ernesto y paquete de alfajores de Tomás.
-- No convertir el loft en un gimnasio: en T3E1 todavía no empezaron el entrenamiento serio.
+- Reutilizar exactamente el exterior de seis niveles aprobado en T2E9.
+- Conservar pilares claros, bandas horizontales, ventanas apaisadas y entrada monumental arqueada.
+- Mantener el logo superior original y el cartel horizontal «INGREDORA CREATORS CHAMPIONSHIP» debajo.
+- No agregar «Temporada 3», placas de apertura ni una escena de loft antes de llegar a la arena.
 
 ## Arena principal
 
@@ -511,7 +465,7 @@ Mantener exactamente la identidad visual establecida en T2E9:
 # 7. Sonido y música
 
 - Música de apertura: identidad original de Entre Partidas, reutilizada.
-- Loft: ambiente cálido y ligero.
+- Apertura en las oficinas: música original sobre el plano exterior; corte directo a la arena.
 - Llegada a la arena: subida breve de música épica.
 - Inicio de cada ronda: señal sonora diferente o variación corta del mismo buzzer.
 - Respuesta correcta: confirmación breve y limpia.
@@ -531,7 +485,7 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 - [ ] El capítulo continúa directamente el sorteo anunciado en T2E9.
 - [ ] No repite la presentación ni el sorteo de equipos.
 - [ ] La arena es la misma locación monumental de T2E9.
-- [ ] El loft conserva la arquitectura brutalista y la paleta aprobada.
+- [ ] El primer plano muestra directamente las oficinas de Ingredora; no hay escena de loft ni preámbulo.
 - [ ] Entre Partidas tiene seis integrantes.
 - [ ] Modo Pro tiene cinco integrantes, con cuatro compañeros visualmente distintos.
 - [ ] Damián es seguro y competente, nunca un villano caricaturesco.
@@ -549,7 +503,7 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 - [ ] No hay zoom-out al cambiar de interlocutor.
 - [ ] No hay sillas, butacas ni gradas en la arena.
 - [ ] El catering está separado del área de competencia.
-- [ ] La placa de apertura es única, limpia y legible.
+- [ ] No aparece una placa de apertura: el capítulo comienza en la fachada de las oficinas.
 - [ ] El remate final combina lower bracket, comida y la personalidad de Ernesto.
 - [ ] Las tres rondas usan un contador real de 30 segundos y el buzzer suena al llegar a cero.
 - [ ] Duración final aproximada 4:10–4:25, sujeta al render.
@@ -570,7 +524,7 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 
 **Archivo verificado:** `ingredora-entre-partidas-t3e01-la-humillacion.mp4` — H.264 + AAC, 720×1280, 30 FPS, 214.967 s (3:34.967), 18,449,756 bytes.  
 **Audio:** pista estéreo AAC a 48 kHz.  
-**Control visual:** se revisaron el loft, la arena, los tres productos, el marcador y la placa final. Se corrigió el solapamiento de la placa y se reencuadraron los envases en el render v5.
+**Control visual previo:** se revisaron la fachada, la arena, los tres productos, el marcador y la placa final. El nuevo render debe confirmar la apertura directa en las oficinas y la ausencia de la secuencia del loft.
 
 **Pendiente para aprobación definitiva:** revisar el nuevo render, en particular continuidad de todas las risas, encuadre de cada plano hablado y apoyo de los tres productos sobre la plataforma. La versión v5 anterior no se considera aprobada.
 

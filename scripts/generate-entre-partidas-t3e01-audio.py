@@ -12,7 +12,7 @@ from pydub.generators import Sine
 AUDIO_DIR=Path("public/studio/audio/entre-partidas/season3-episode1")
 PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e01-la-humillacion.v1.json")
 FPS=30
-START_MS=4200
+START_MS=0
 INTRO_SECONDS=3.25
 
 CAST={
@@ -27,16 +27,7 @@ CAST={
 
 # id, speaker, line, zone, shot, eyeline, pause, laugh_after, round_number
 RAW=[
-("01-bruno-espejo","bruno","Modo Pro. Hoy se van a acordar de nosotros.","loft","loft-detail","group",.12,False,None),
-("02-valentina-reta","valentina","¿Te estás dando ánimo o te estás retando?","loft","loft-detail","bruno",.15,True,None),
-("03-bruno-ambas","bruno","Las dos. Así aprovecho el tiempo.","loft","speaker","valentina",.18,True,None),
-("04-martina-reglas","martina","¿Repasaste las reglas y la estrategia?","loft","speaker","bruno",.12,False,None),
-("05-bruno-facil","bruno","Tres productos, ingredientes, puntos. Nos organizamos cuando aparezca el producto.","loft","speaker","martina",.14,False,None),
-("08-mora-no","mora","Eso no es organizarse. Vamos, empieza en una hora.","loft","speaker","bruno",.12,False,None),
-("09-tomas-provisiones","tomas","Yo ya tengo provisiones.","loft","speaker","group",.12,False,None),
-("10-ernesto-plan","ernesto","Eso sí es planificación.","loft","speaker","tomas",.17,True,None),
-("12-bruno-nerviosos","bruno","Perfecto. Una hora les sobra para ponerse nerviosos.","loft","speaker","group",.2,True,None),
-("13-exterior-ingredora","creator","","exterior","building-exterior","group",2.8,False,None),
+("01-oficinas-ingredora","creator","","exterior","building-exterior","group",4.2,False,None),
 
 ("14-rival-llegaron","rival","Llegaron.","auditorium","speaker","group",.12,False,None),
 ("15-bruno-esperando","bruno","¿Nos estabas esperando?","auditorium","speaker","rival",.14,False,None),
