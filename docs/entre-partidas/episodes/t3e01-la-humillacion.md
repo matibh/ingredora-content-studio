@@ -229,7 +229,7 @@ El contador de Entre Partidas registra cuatro aciertos. Mora intenta completar e
 
 **MORA:** ¡Aceite de palma!
 
-Su respuesta llega justo después del cierre del tiempo. El sonido de fin de ronda corta su frase.
+El buzzer ya sonó: su respuesta llega tarde y no suma puntos.
 
 En pantalla:
 
@@ -531,8 +531,12 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 
 ## 9. Estado de producción
 
-Este documento contiene el guion y storyboard narrativo de T3E1. La implementación del motor específico del capítulo, la generación de voces, el render y la verificación del MP4 son etapas posteriores.
+El renderer dedicado y el flujo de generación de voz/render están preparados en la rama de trabajo:
 
-No marcar el episodio como renderizado ni como terminado hasta que GitHub Actions haya generado el archivo, se haya verificado el MP4 y se haya revisado el resultado visual y sonoro.
+- Motor Three.js: [entrePartidasSeason3Episode1.ts](../../../src/engine/entrePartidasSeason3Episode1.ts).
+- Generador de voces gratuito: [generate-entre-partidas-t3e01-audio.py](../../../scripts/generate-entre-partidas-t3e01-audio.py).
+- Workflow de render: [render-entre-partidas-t3e01.yml](../../../.github/workflows/render-entre-partidas-t3e01.yml).
+
+El episodio sigue en estado de producción hasta que GitHub Actions termine, el MP4 se verifique y se revisen los fotogramas y el audio. No marcarlo como terminado antes de esos controles.
 
 **FIN DEL GUION Y STORYBOARD — T3E1 «LA HUMILLACIÓN»**
