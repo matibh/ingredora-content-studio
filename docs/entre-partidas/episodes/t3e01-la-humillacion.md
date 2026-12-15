@@ -6,7 +6,7 @@
 **Biblia obligatoria:** [Temporada 3 — El camino a la final](../temporada-3-biblia-narrativa.md).  
 **Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto, Mora; Damián y los cuatro integrantes de Modo Pro.  
 **Locaciones:** loft de Entre Partidas y arena principal del campeonato.  
-**Duración objetivo:** 3:10–3:25.  
+**Duración estimada:** aproximadamente 5:00–5:40, con tres rondas reales de 30 segundos y risas completas.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.  
 **Motor previsto:** Three.js, reutilizando la arena, los rigs y el diseño de Modo Pro establecidos en T2E9.  
 **Presupuesto:** USD 0.
@@ -298,7 +298,7 @@ En Entre Partidas, Martina intenta mantener el orden mientras los demás propone
 
 **TOMÁS:** ¡Mandalo, que se termina!
 
-**MORA:** ¡Últimos segundos!
+**MORA:** ¡Últimos cinco segundos!
 
 **ERNESTO:** Leche entera.
 
