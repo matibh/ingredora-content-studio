@@ -522,7 +522,8 @@ function drawCaptions(ctx:CanvasRenderingContext2D,pkg:Season3Episode1Package,ti
 }
 
 function drawCompetitionOverlay(ctx:CanvasRenderingContext2D,pkg:Season3Episode1Package,time:number){
-  if(!pkg.rounds.length||time<pkg.rounds[0].start)return;
+  // The final card replaces the live scoreboard; never let the last round panel cover it.
+  if(!pkg.rounds.length||time<pkg.rounds[0].start||time>=pkg.endCardStart)return;
   const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
   if(!round)return;
   const completed=time>=round.end;
