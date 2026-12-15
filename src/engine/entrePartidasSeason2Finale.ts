@@ -599,4 +599,3 @@ export async function renderEntrePartidasSeason2FinaleToMP4(pkg:ChampionshipPack
     });
   }
 }
-}
