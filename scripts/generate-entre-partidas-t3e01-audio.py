@@ -14,7 +14,6 @@ PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e01-la-humillacion.v1
 FPS=30
 START_MS=4200
 INTRO_SECONDS=3.25
-LAUGH_SECONDS=.72
 
 CAST={
     "bruno":{"voice":"es-AR-TomasNeural","rate":"+22%","pitch":"+4Hz","volume":"+7%"},
@@ -49,7 +48,7 @@ RAW=[
 ("22-tomas-paran","tomas","Hasta se paran igual.","auditorium","speaker","rival",.12,False,None),
 ("24-ernesto-variedad","ernesto","Bueno, por lo menos tenemos variedad.","auditorium","speaker","group",.2,True,None),
 
-("25-mora-reglas","mora","Tres productos. Un punto por cada ingrediente correcto.","auditorium","match-screen","group",.14,False,None),
+("25-mora-reglas","mora","Tres productos. Un punto por cada ingrediente correcto.","auditorium","speaker","group",.14,False,None),
 ("26-martina-turnos","martina","Respondemos por turnos. Uno habla y los demás esperan.","auditorium","speaker","group",.12,False,None),
 ("28-tomas-empieza","tomas","¿Quién empieza?","auditorium","speaker","group",.12,False,None),
 ("29-bruno-yo","bruno","Yo.","auditorium","speaker","group",.12,False,None),
@@ -89,7 +88,7 @@ RAW=[
 ("65-tomas-azucar","tomas","¡Azúcar!","auditorium","speaker","group",.12,False,3),
 ("66-ernesto-leche","ernesto","Leche entera.","auditorium","speaker","group",.5,False,3),
 
-("67-mora-marcador","mora","Treinta y uno a siete.","auditorium","match-screen","group",.25,False,None),
+("67-mora-marcador","mora","Treinta y uno a siete.","auditorium","speaker","group",.25,False,None),
 ("68-tomas-numero","tomas","¿Siete no es un buen número?","auditorium","speaker","group",.12,True,None),
 ("69-martina-numero","martina","No cuando el otro tiene treinta y uno.","auditorium","speaker","tomas",.12,False,None),
 ("70-tomas-escala","tomas","Depende de la escala.","auditorium","speaker","martina",.22,True,None),
@@ -97,7 +96,7 @@ RAW=[
 ("72-bruno-recien","bruno","Esto recién empieza.","auditorium","speaker","rival",.14,False,None),
 ("73-rival-ustedes","rival","Para ustedes, sí.","auditorium","speaker","bruno",.24,False,None),
 
-("74-mora-lower","mora","Seguimos en el campeonato. Pero ahora estamos en lower bracket.","auditorium","match-screen","group",.14,False,None),
+("74-mora-lower","mora","Seguimos en el campeonato. Pero ahora estamos en lower bracket.","auditorium","speaker","group",.14,False,None),
 ("75-martina-eliminados","martina","Y una derrota más nos deja afuera.","auditorium","speaker","group",.14,False,None),
 ("76-bruno-no-perdemos","bruno","Entonces no perdemos más.","auditorium","speaker","group",.14,False,None),
 ("77-valentina-plan","valentina","Ese plan sí me gusta.","auditorium","speaker","bruno",.18,True,None),
@@ -142,11 +141,12 @@ async def main():
     for required in (intro_path,laugh_path,outro_path):
         if not required.is_file() or required.stat().st_size<100:
             raise FileNotFoundError("Falta recurso original: "+str(required))
-    if duration_ms(laugh_path)<LAUGH_SECONDS*1000 or duration_ms(outro_path)<1000:
+    if duration_ms(laugh_path)<350 or duration_ms(outro_path)<1000:
         raise RuntimeError("Risa/outro original no válido.")
 
     intro=AudioSegment.from_file(intro_path).set_frame_rate(48000).set_channels(2)[:round(INTRO_SECONDS*1000)].fade_in(120).fade_out(260).apply_gain(-2.5)
-    laugh=AudioSegment.from_file(laugh_path).set_frame_rate(48000).set_channels(2)[:round(LAUGH_SECONDS*1000)].fade_in(35).fade_out(240).apply_gain(-5)
+    # Keep the full source laugh: cropping it to 720 ms made every reaction sound abruptly cut.
+    laugh=AudioSegment.from_file(laugh_path).set_frame_rate(48000).set_channels(2).fade_in(35).fade_out(180).apply_gain(-5)
     outro=AudioSegment.from_file(outro_path).set_frame_rate(48000).set_channels(2).apply_gain(-2)
     buzzer=Sine(180).to_audio_segment(duration=360).set_frame_rate(48000).set_channels(2).apply_gain(-17).fade_in(8).fade_out(160)
     correct=Sine(880).to_audio_segment(duration=120).set_frame_rate(48000).set_channels(2).apply_gain(-22).fade_out(80)
@@ -188,8 +188,11 @@ async def main():
         })
 
     last_voice_end=round(cues[-1]["end"]*1000)
-    outro_start=last_voice_end+520
-    end_card_start=last_voice_end+1100
+    last_cue_has_laugh=bool(clips[-1][3])
+    last_laugh_end=last_voice_end+(80+len(laugh) if last_cue_has_laugh else 0)
+    # Never let the outro begin over the last complete character laugh.
+    outro_start=last_laugh_end+260
+    end_card_start=outro_start+560
     total=math.ceil((max(outro_start+len(outro)+600,end_card_start+3000))/(1000/FPS))*(1000/FPS)
     total=round(total)
 
@@ -218,8 +221,8 @@ async def main():
         stem.export(stem_path,format="mp3",bitrate="160k")
         stem_urls[speaker]="studio/audio/entre-partidas/season3-episode1/stems/"+speaker+".mp3"
 
-    if total/1000>220:
-        raise RuntimeError("T3E1 sigue demasiado largo: "+str(round(total/1000,1))+" s; revisar locuciones antes del render.")
+    if total/1000>236:
+        raise RuntimeError("T3E1 supera el límite de render de 236 s: "+str(round(total/1000,1))+" s; revisar locuciones antes del render.")
 
     package={
       "schemaVersion":1,
