@@ -92,7 +92,7 @@ function createCompetitionStation(team:"ENTRE PARTIDAS"|"MODO PRO",x:number):Com
   const mouseWheel=box(root,[.035,.018,.08],metal,[1.36,-.435,.84],false);
   mouseWheel.castShadow=false;
   const station:CompetitionStation={root,canvas,context,texture,team};
-  drawCompetitionStationScreen(station,"Esperando producto",0,0,0);
+  drawCompetitionStationScreen(station,"Esperando producto",0,0);
   return station;
 }
 function drawCompetitionStationScreen(
