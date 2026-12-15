@@ -499,7 +499,7 @@ function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undef
   }else if(shot==="auditorium-wide"||shot==="group"){
     camera.position.set(0,9.5,31);camera.lookAt(0,4.8,-8.0);camera.fov=64;
   }else if(shot==="match-screen"||shot==="championship-screen"){
-    camera.position.set(0,.15,-2.3);camera.lookAt(0,-.40,-12.1);camera.fov=37;
+    camera.position.set(0,.15,-2.3);camera.lookAt(0,.20,-12.1);camera.fov=37;
   }else{
     const x=actor?.x??0,z=actor?.z??-3.1;
     camera.position.set(x+.75,.85,z+7.2);camera.lookAt(x,0,z);camera.fov=44;
