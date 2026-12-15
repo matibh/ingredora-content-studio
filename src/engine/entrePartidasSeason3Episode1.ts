@@ -66,33 +66,196 @@ function textTexture(lines:string[], options:{width?:number;height?:number;backg
 
 function createCompetitionProducts():THREE.Group{
   const display=new THREE.Group();
-  const darkGlass=mat("#3a2118",.38),nutellaRed=mat("#9d1f28",.42);
+  const platformY=-1.09,productZ=-12.1;
+
+  const makeTexture=(width:number,height:number,draw:(ctx:CanvasRenderingContext2D)=>void)=>{
+    const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext("2d");if(!ctx)throw new Error("No se pudo crear una etiqueta de producto.");
+    draw(ctx);
+    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+    texture.anisotropy=8;return texture;
+  };
+  const addCurvedLabel=(parent:THREE.Group,width:number,height:number,radius:number,y:number,texture:THREE.Texture)=>{
+    const segments=24,positions:number[]=[],uvs:number[]=[],indices:number[]=[];
+    for(let row=0;row<=1;row++){
+      for(let column=0;column<=segments;column++){
+        const u=column/segments,x=(u-.5)*width;
+        const z=Math.sqrt(Math.max(.001,radius*radius-x*x))+.008;
+        positions.push(x,y+(row===0?height/2:-height/2),z);
+        uvs.push(u,row===0?1:0);
+      }
+    }
+    for(let column=0;column<segments;column++){
+      const a=column,b=segments+1+column,c=column+1,d=segments+2+column;
+      indices.push(a,b,c,c,b,d);
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+    geometry.setAttribute("uv",new THREE.Float32BufferAttribute(uvs,2));
+    geometry.setIndex(indices);geometry.computeVertexNormals();
+    const label=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map:texture,toneMapped:false,side:THREE.DoubleSide}));
+    parent.add(label);return label;
+  };
+  const warning=(ctx:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,label:string)=>{
+    const cut=w*.12;
+    ctx.beginPath();ctx.moveTo(x+cut,y);ctx.lineTo(x+w-cut,y);ctx.lineTo(x+w,y+h*.22);
+    ctx.lineTo(x+w,y+h*.78);ctx.lineTo(x+w-cut,y+h);ctx.lineTo(x+cut,y+h);
+    ctx.lineTo(x,y+h*.78);ctx.lineTo(x,y+h*.22);ctx.closePath();
+    ctx.fillStyle="#151515";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.stroke();
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="900 28px Arial";ctx.fillText("EXCESO EN",x+w/2,y+h*.32,w*.84);
+    const words=label.split(" ");
+    ctx.font="900 30px Arial";
+    if(words.length>1){ctx.fillText(words.slice(0,2).join(" "),x+w/2,y+h*.58,w*.84);ctx.fillText(words.slice(2).join(" "),x+w/2,y+h*.82,w*.84);}
+    else ctx.fillText(label,x+w/2,y+h*.68,w*.84);
+  };
+
+  // NUTELLA 350 g — squat brown spread jar, white ribbed screw cap and Argentine front label.
   const nutella=new THREE.Group();
-  const jar=new THREE.Mesh(new THREE.CylinderGeometry(.52,.58,1.18,10),darkGlass);jar.position.y=.12;nutella.add(jar);
-  const jarShoulder=new THREE.Mesh(new THREE.CylinderGeometry(.48,.52,.20,10),darkGlass);jarShoulder.position.y=.80;nutella.add(jarShoulder);
-  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.20,10),nutellaRed);lid.position.y=.99;nutella.add(lid);
-  const nutellaLabel=textTexture(["nutella","FERRERO"],{width:900,height:360,background:"#f4ead4",accent:"#a51d2a",fontSize:150});
-  plane(nutella,1.03,.48,new THREE.MeshBasicMaterial({map:nutellaLabel,toneMapped:false}),[0,.18,.575]);
-  nutella.position.set(0,-.86,-12.1);nutella.scale.setScalar(1.75);display.add(nutella);
+  const spread=mat("#492316",.24,.015);spread.flatShading=true;
+  const jarProfile=[
+    new THREE.Vector2(0,0),new THREE.Vector2(.45,0),new THREE.Vector2(.54,.035),
+    new THREE.Vector2(.60,.13),new THREE.Vector2(.615,.30),new THREE.Vector2(.615,.82),
+    new THREE.Vector2(.59,1.00),new THREE.Vector2(.51,1.11),new THREE.Vector2(.49,1.20),
+    new THREE.Vector2(.49,1.25),new THREE.Vector2(0,1.25)
+  ];
+  const jarBody=new THREE.Mesh(new THREE.LatheGeometry(jarProfile,16),spread);
+  jarBody.castShadow=true;jarBody.receiveShadow=true;nutella.add(jarBody);
+  const baseRim=new THREE.Mesh(new THREE.CylinderGeometry(.54,.56,.075,16),mat("#32180f",.3));
+  baseRim.position.y=.055;nutella.add(baseRim);
+  const jarShoulder=new THREE.Mesh(new THREE.CylinderGeometry(.50,.49,.12,16),spread);
+  jarShoulder.position.y=1.20;nutella.add(jarShoulder);
+  const whiteLid=mat("#f5f2e9",.64);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.56,.55,.22,18),whiteLid);
+  lid.position.y=1.35;nutella.add(lid);
+  const lidTop=new THREE.Mesh(new THREE.CylinderGeometry(.545,.56,.045,18),mat("#fffdf6",.62));
+  lidTop.position.y=1.482;nutella.add(lidTop);
+  for(let rib=0;rib<20;rib++){
+    const angle=rib*Math.PI*2/20;
+    const ridge=new THREE.Mesh(new THREE.BoxGeometry(.026,.15,.026),mat("#dedbd2",.72));
+    ridge.position.set(Math.sin(angle)*.558,1.35,Math.cos(angle)*.558);
+    ridge.rotation.y=angle;nutella.add(ridge);
+  }
+  const nutellaTexture=makeTexture(1200,660,ctx=>{
+    const bg=ctx.createLinearGradient(0,0,0,660);bg.addColorStop(0,"#fffef9");bg.addColorStop(1,"#f2eee2");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,1200,660);
+    warning(ctx,30,24,265,190,"AZÚCARES");warning(ctx,322,24,265,190,"GRASAS TOTALES");
+    warning(ctx,615,24,265,190,"GRASAS SATURADAS");warning(ctx,908,24,265,190,"CALORÍAS");
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="900 italic 220px Arial";ctx.fillStyle="#111";ctx.fillText("nut",430,355);
+    ctx.fillStyle="#df1825";ctx.fillText("ella",760,355);
+    ctx.font="600 42px Arial";ctx.fillStyle="#303030";ctx.fillText("PASTA DULCE CON AVELLANAS Y CACAO",600,425);
+    // Simple low-poly bread, spread and hazelnut illustration, matching the real label's lower panel.
+    ctx.save();ctx.translate(565,535);ctx.rotate(-.12);
+    ctx.fillStyle="#d6a35f";ctx.beginPath();ctx.moveTo(-220,-48);ctx.lineTo(-40,-78);ctx.lineTo(110,-24);ctx.lineTo(90,70);ctx.lineTo(-155,68);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#61311b";ctx.beginPath();ctx.moveTo(-178,-34);ctx.lineTo(-45,-62);ctx.lineTo(85,-20);ctx.lineTo(72,48);ctx.lineTo(-142,48);ctx.closePath();ctx.fill();ctx.restore();
+    for(const [x,y] of [[815,510],[870,535],[920,500]] as const){
+      ctx.fillStyle="#a96b2e";ctx.beginPath();ctx.ellipse(x,y,30,23,.2,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle="#6e401e";ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,y,30,23,.2,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.font="800 34px Arial";ctx.fillStyle="#222";ctx.textAlign="right";ctx.fillText("FERRERO",1150,555);
+    ctx.font="800 42px Arial";ctx.fillText("350 g",1145,615);
+  });
+  addCurvedLabel(nutella,1.18,.67,.622,.66,nutellaTexture);
+  nutella.position.set(0,platformY,productZ);nutella.scale.setScalar(1.72);display.add(nutella);
 
-  const cola=new THREE.Group(),colaMat=mat("#4b151b",.28),colaRed=mat("#c51d2d",.48);
-  const bottleBody=new THREE.Mesh(new THREE.CylinderGeometry(.34,.40,1.36,10),colaMat);bottleBody.position.y=-.05;cola.add(bottleBody);
-  const bottleNeck=new THREE.Mesh(new THREE.CylinderGeometry(.16,.25,.42,10),colaMat);bottleNeck.position.y=.82;cola.add(bottleNeck);
-  const bottleCap=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.16,10),colaRed);bottleCap.position.y=1.11;cola.add(bottleCap);
-  const colaLabel=textTexture(["Coca-Cola","SABOR ORIGINAL"],{width:900,height:360,background:"#bd1e2d",accent:"#fff5e8",fontSize:118});
-  plane(cola,1.04,.52,new THREE.MeshBasicMaterial({map:colaLabel,toneMapped:false}),[0,-.05,.405]);
-  cola.position.set(0,-.72,-12.1);cola.scale.setScalar(1.75);display.add(cola);
+  // COCA-COLA SABOR ORIGINAL 500 ml — contoured PET bottle, cola, red cap and Argentine red label.
+  const cola=new THREE.Group();
+  const colaLiquid=new THREE.MeshStandardMaterial({color:"#43110c",roughness:.22,metalness:.03,flatShading:true});
+  const bottleProfile=[
+    new THREE.Vector2(0,0),new THREE.Vector2(.23,0),new THREE.Vector2(.34,.045),
+    new THREE.Vector2(.395,.14),new THREE.Vector2(.405,.27),new THREE.Vector2(.365,.42),
+    new THREE.Vector2(.33,.58),new THREE.Vector2(.34,.76),new THREE.Vector2(.39,.92),
+    new THREE.Vector2(.41,1.08),new THREE.Vector2(.385,1.24),new THREE.Vector2(.31,1.39),
+    new THREE.Vector2(.205,1.52),new THREE.Vector2(.18,1.62),new THREE.Vector2(.18,1.68),
+    new THREE.Vector2(0,1.68)
+  ];
+  const bottleBody=new THREE.Mesh(new THREE.LatheGeometry(bottleProfile,18),colaLiquid);
+  bottleBody.castShadow=true;bottleBody.receiveShadow=true;cola.add(bottleBody);
+  for(const y of [.17,.30,.43,1.08,1.17]){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(y<.5?.385:.39,.018,4,18),mat("#66251b",.3));
+    ring.rotation.x=Math.PI/2;ring.position.y=y;cola.add(ring);
+  }
+  const neckRing=new THREE.Mesh(new THREE.CylinderGeometry(.205,.205,.085,16),mat("#7b221a",.34));
+  neckRing.position.y=1.58;cola.add(neckRing);
+  const redCap=mat("#df1d2c",.52);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.195,.195,.17,16),redCap);
+  cap.position.y=1.76;cola.add(cap);
+  for(let rib=0;rib<16;rib++){
+    const angle=rib*Math.PI*2/16;
+    const ridge=new THREE.Mesh(new THREE.BoxGeometry(.018,.12,.018),mat("#a91421",.58));
+    ridge.position.set(Math.sin(angle)*.196,1.76,Math.cos(angle)*.196);ridge.rotation.y=angle;cola.add(ridge);
+  }
+  const colaTexture=makeTexture(1200,520,ctx=>{
+    ctx.fillStyle="#c7192b";ctx.fillRect(0,0,1200,520);
+    ctx.fillStyle="#f6e9df";ctx.fillRect(0,0,1200,8);
+    warning(ctx,35,22,240,142,"AZÚCARES");warning(ctx,295,22,240,142,"CALORÍAS");
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fff";
+    ctx.font="italic 900 175px Georgia";ctx.fillText("Coca-Cola",770,270);
+    ctx.font="900 38px Arial";ctx.fillText("SABOR ORIGINAL",770,365);
+    ctx.font="700 24px Arial";ctx.fillText("BEBIDA SIN ALCOHOL · 500 mL",770,430);
+  });
+  addCurvedLabel(cola,.79,.49,.414,.82,colaTexture);
+  cola.position.set(0,platformY,productZ);cola.scale.setScalar(1.67);display.add(cola);
 
-  const alfajor=new THREE.Group(),wrapper=mat("#302322",.56),gold=mat("#d9b46f",.52);
-  box(alfajor,[1.78,.52,.30],wrapper,[0,0,0]);
-  box(alfajor,[1.78,.045,.315],gold,[0,.22,0],false);
-  const alfajorLabel=textTexture(["JORGITO","ALFAJOR NEGRO"],{width:900,height:360,background:"#382323",accent:"#e3bd72",fontSize:126});
-  plane(alfajor,1.58,.43,new THREE.MeshBasicMaterial({map:alfajorLabel,toneMapped:false}),[0,0,.157]);
-  alfajor.position.set(0,-.65,-12.1);alfajor.scale.setScalar(1.8);display.add(alfajor);
+  // JORGITO NEGRO 55 g — gold pillow wrapper, red top bands, warning octagons and the mascot badge.
+  const alfajor=new THREE.Group();
+  const goldFilm=new THREE.MeshStandardMaterial({color:"#d7ad64",roughness:.38,metalness:.34,flatShading:true});
+  const packageShape=new THREE.Shape();
+  packageShape.moveTo(-.80,-.215);packageShape.quadraticCurveTo(-.89,-.215,-.91,-.12);
+  packageShape.lineTo(-.91,.12);packageShape.quadraticCurveTo(-.89,.215,-.80,.215);
+  packageShape.lineTo(.80,.215);packageShape.quadraticCurveTo(.89,.215,.91,.12);
+  packageShape.lineTo(.91,-.12);packageShape.quadraticCurveTo(.89,-.215,.80,-.215);packageShape.closePath();
+  const wrapperGeometry=new THREE.ExtrudeGeometry(packageShape,{
+    depth:.36,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:4
+  });
+  wrapperGeometry.translate(0,0,-.18);
+  const wrapper=new THREE.Mesh(wrapperGeometry,goldFilm);wrapper.castShadow=true;wrapper.receiveShadow=true;alfajor.add(wrapper);
+  for(const side of [-1,1]){
+    const fin=box(alfajor,[.15,.48,.38],goldFilm,[side*.88,0,0],false);
+    fin.rotation.y=side*.08;
+    for(let ridge=0;ridge<4;ridge++){
+      const line=box(alfajor,[.018,.43,.018],mat("#f2d394",.48,.2),[side*(.84+ridge*.025),0,.205],false);
+      line.rotation.z=side*.04;
+    }
+    void fin;
+  }
+  const jorgitoTexture=makeTexture(1400,620,ctx=>{
+    const goldGradient=ctx.createLinearGradient(0,0,0,620);goldGradient.addColorStop(0,"#f6d796");goldGradient.addColorStop(.5,"#d9ad67");goldGradient.addColorStop(1,"#f5d69b");
+    ctx.fillStyle=goldGradient;ctx.fillRect(0,0,1400,620);
+    ctx.fillStyle="#b72b24";ctx.fillRect(0,0,1400,38);ctx.fillRect(0,48,1400,14);ctx.fillRect(0,78,1400,9);
+    warning(ctx,25,104,170,132,"AZÚCARES");warning(ctx,210,104,170,132,"GRASAS TOTALES");
+    warning(ctx,395,104,170,132,"GRASAS SATURADAS");warning(ctx,580,104,170,132,"CALORÍAS");
+    // Red round mascot badge with a simple cream face silhouette.
+    ctx.beginPath();ctx.arc(240,415,142,0,Math.PI*2);ctx.fillStyle="#c93430";ctx.fill();
+    ctx.beginPath();ctx.arc(240,415,112,0,Math.PI*2);ctx.fillStyle="#f6e3bd";ctx.fill();
+    ctx.fillStyle="#6a3824";ctx.beginPath();ctx.arc(240,380,82,Math.PI,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#25201d";ctx.fillRect(190,404,22,14);ctx.fillRect(270,404,22,14);
+    ctx.beginPath();ctx.arc(240,445,42,0,Math.PI);ctx.strokeStyle="#542d26";ctx.lineWidth=10;ctx.stroke();
+    ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillStyle="#28211d";
+    ctx.font="900 70px Georgia";ctx.fillText("ALFAJOR",435,315);
+    ctx.font="italic 900 150px Georgia";ctx.fillText("Jorgito",435,430);
+    ctx.font="900 35px Arial";ctx.fillText("INDUSTRIA ARGENTINA",445,510);
+    ctx.textAlign="right";ctx.font="900 39px Arial";ctx.fillText("PESO NETO",1350,330);ctx.fillText("55 g",1350,380);
+    // Cut alfajor illustration: two biscuit layers, dulce de leche and dark coating.
+    ctx.save();ctx.translate(1110,495);
+    ctx.fillStyle="#3d211b";ctx.beginPath();ctx.ellipse(0,0,190,70,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#c88b4c";ctx.fillRect(-140,-32,280,40);
+    ctx.fillStyle="#a54e27";ctx.fillRect(-140,8,280,30);
+    ctx.fillStyle="#d7a05b";ctx.fillRect(-140,38,280,28);
+    ctx.fillStyle="#4b241d";ctx.fillRect(-140,-38,280,16);ctx.restore();
+    for(let y=560;y<620;y+=22){ctx.fillStyle="#28211d";ctx.fillRect(0,y,1400,10);}
+  });
+  const front=plane(alfajor,1.78,.70,new THREE.MeshBasicMaterial({map:jorgitoTexture,toneMapped:false}),[0,0,.226]);
+  front.rotation.z=0;
+  const topSeam=box(alfajor,[1.72,.025,.37],mat("#d6ad68",.42,.28),[0,.238,0],false);
+  topSeam.rotation.z=0;
+  const packScale=1.65;
+  alfajor.position.set(0,platformY+.255*packScale,productZ);alfajor.scale.setScalar(packScale);display.add(alfajor);
+
   display.children.forEach(child=>child.visible=false);
   return display;
 }
-
 function createMora(x:number,z:number):ExtraRig{
   const root=new THREE.Group();root.position.set(x,-1.92,z);
   const skin=mat("#925d47"),hair=mat("#211915",.98),dress=mat("#783f98",.72),shade=mat("#5d2e78",.78),shoe=mat("#29252e");
@@ -453,7 +616,7 @@ function findActor(actors:CastRig[],name:Season3Episode1Speaker|undefined):CastR
 function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:THREE.Group,zone:Season3Episode1Zone){
   const positions:Record<Season3Episode1Zone,Record<string,[number,number]>>={
     loft:{bruno:[-4.8,-2.5],martina:[-3.0,-2.2],tomas:[-1.2,-2.6],valentina:[.7,-2.2],ernesto:[2.6,-2.5],mora:[4.5,-2.2],creator:[6.2,-4.3],rival:[8.0,-2.5]},
-    auditorium:{mora:[-8.0,-1.0],bruno:[-6.2,-1.0],martina:[-4.4,-1.0],tomas:[-2.6,-1.0],valentina:[-.8,-1.0],ernesto:[1.0,-1.0],creator:[3.0,-4.3],rival:[8.0,-1.0]},
+    auditorium:{mora:[-6.2,-1.0],bruno:[-4.4,-1.0],martina:[-2.6,-1.0],tomas:[-.8,-1.0],valentina:[1.0,-1.0],ernesto:[2.8,-1.0],creator:[4.2,-4.3],rival:[8.0,-1.0]},
   };
   for(const actor of actors){
     const [x,z]=positions[zone][actor.name];actor.x=x;actor.z=z;
@@ -491,18 +654,31 @@ function animateActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,cue:Seas
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
   if(shot==="loft-wide"){
     camera.position.set(0,5.0,18.5);camera.lookAt(0,1.3,-5.7);camera.fov=64;
-  }else if(shot==="loft-detail"){
-    const x=actor?.x??0,z=actor?.z??-2.5;
-    camera.position.set(x+.45,2.0,z+7.4);camera.lookAt(x,1.65,z);camera.fov=44;
   }else if(shot==="loft-group"){
     camera.position.set(0,3.9,15.5);camera.lookAt(0,1.05,-1.45);camera.fov=52;
   }else if(shot==="auditorium-wide"||shot==="group"){
     camera.position.set(0,9.5,31);camera.lookAt(0,4.8,-8.0);camera.fov=64;
   }else if(shot==="match-screen"||shot==="championship-screen"){
     camera.position.set(0,.15,-2.3);camera.lookAt(0,.20,-12.1);camera.fov=37;
+  }else if(actor){
+    // Every dialogue close-up/detail cue is reframed from the complete rig bounds:
+    // head, torso, legs and shoes stay inside the vertical 9:16 composition.
+    const bounds=new THREE.Box3().setFromObject(actor.root);
+    if(!bounds.isEmpty()){
+      const size=bounds.getSize(new THREE.Vector3());
+      const center=bounds.getCenter(new THREE.Vector3());
+      const fov=34;
+      const fitDistance=(size.y*.5)/Math.tan(THREE.MathUtils.degToRad(fov*.5))*1.38;
+      const distance=Math.max(9.4,fitDistance);
+      camera.position.set(center.x+.34,center.y+.30,center.z+distance);
+      camera.lookAt(center.x,center.y,center.z);
+      camera.fov=fov;
+    }else{
+      camera.position.set(actor.x+.34,2.1,actor.z+9.4);
+      camera.lookAt(actor.x,0,actor.z);camera.fov=34;
+    }
   }else{
-    const x=actor?.x??0,z=actor?.z??-3.1;
-    camera.position.set(x+.75,.85,z+7.2);camera.lookAt(x,0,z);camera.fov=44;
+    camera.position.set(0,2.1,9.4);camera.lookAt(0,0,0);camera.fov=34;
   }
   camera.updateProjectionMatrix();
 }
