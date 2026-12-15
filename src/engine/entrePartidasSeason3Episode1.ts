@@ -625,7 +625,7 @@ function createSeason3Episode1Set():Season3Episode1Set{
     const planter=new THREE.Mesh(new THREE.CylinderGeometry(.82,.72,.72,7),wood);planter.position.set(x,-1.57,-7.0);exterior.add(planter);
     const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMat);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-7.0);exterior.add(shrub);
   }
-  // Temporary Championship banner mounted directly below the original T2E9 INGREDORA crown sign.
+  // Larger single-line Championship banner mounted below the original T2E9 INGREDORA crown sign.
   const championshipBanner=textTexture(["INGREDORA CREATORS CHAMPIONSHIP"],{
     width:2600,height:320,background:"#213b51",accent:"#d7b76e",fontSize:152
   });
