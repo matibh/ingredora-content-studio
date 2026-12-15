@@ -531,12 +531,17 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 
 ## 9. Estado de producción
 
-El renderer dedicado y el flujo de generación de voz/render están preparados en la rama de trabajo:
+**Render de revisión v5 generado y controles técnicos aprobados.** El workflow de GitHub Actions terminó en `success` el 15 de diciembre de 2026.
 
 - Motor Three.js: [entrePartidasSeason3Episode1.ts](../../../src/engine/entrePartidasSeason3Episode1.ts).
 - Generador de voces gratuito: [generate-entre-partidas-t3e01-audio.py](../../../scripts/generate-entre-partidas-t3e01-audio.py).
 - Workflow de render: [render-entre-partidas-t3e01.yml](../../../.github/workflows/render-entre-partidas-t3e01.yml).
+- [Ejecución de render v5 y artefactos](https://github.com/matibh/ingredora-content-studio/actions/runs/49558198161).
 
-El episodio sigue en estado de producción hasta que GitHub Actions termine, el MP4 se verifique y se revisen los fotogramas y el audio. No marcarlo como terminado antes de esos controles.
+**Archivo verificado:** `ingredora-entre-partidas-t3e01-la-humillacion.mp4` — H.264 + AAC, 720×1280, 30 FPS, 214.967 s (3:34.967), 18,449,756 bytes.  
+**Audio:** pista estéreo AAC a 48 kHz.  
+**Control visual:** se revisaron el loft, la arena, los tres productos, el marcador y la placa final. Se corrigió el solapamiento de la placa y se reencuadraron los envases en el render v5.
+
+**Pendiente para aprobación definitiva:** la duración del render supera en aproximadamente 10 segundos el rango objetivo original de 3:10–3:25. Este MP4 queda como versión completa de revisión, no como publicación aprobada hasta decidir el recorte o aceptar esa duración.
 
 **FIN DEL GUION Y STORYBOARD — T3E1 «LA HUMILLACIÓN»**
