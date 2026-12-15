@@ -73,7 +73,7 @@ function createCompetitionProducts():THREE.Group{
   const lid=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.20,10),nutellaRed);lid.position.y=.99;nutella.add(lid);
   const nutellaLabel=textTexture(["nutella","FERRERO"],{width:900,height:360,background:"#f4ead4",accent:"#a51d2a",fontSize:150});
   plane(nutella,1.03,.48,new THREE.MeshBasicMaterial({map:nutellaLabel,toneMapped:false}),[0,.18,.575]);
-  nutella.position.set(0,-.86,-12.1);nutella.scale.setScalar(2.05);display.add(nutella);
+  nutella.position.set(0,-.86,-12.1);nutella.scale.setScalar(1.75);display.add(nutella);
 
   const cola=new THREE.Group(),colaMat=mat("#4b151b",.28),colaRed=mat("#c51d2d",.48);
   const bottleBody=new THREE.Mesh(new THREE.CylinderGeometry(.34,.40,1.36,10),colaMat);bottleBody.position.y=-.05;cola.add(bottleBody);
@@ -81,7 +81,7 @@ function createCompetitionProducts():THREE.Group{
   const bottleCap=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.16,10),colaRed);bottleCap.position.y=1.11;cola.add(bottleCap);
   const colaLabel=textTexture(["Coca-Cola","SABOR ORIGINAL"],{width:900,height:360,background:"#bd1e2d",accent:"#fff5e8",fontSize:118});
   plane(cola,1.04,.52,new THREE.MeshBasicMaterial({map:colaLabel,toneMapped:false}),[0,-.05,.405]);
-  cola.position.set(0,-.72,-12.1);cola.scale.setScalar(2.05);display.add(cola);
+  cola.position.set(0,-.72,-12.1);cola.scale.setScalar(1.75);display.add(cola);
 
   const alfajor=new THREE.Group(),wrapper=mat("#302322",.56),gold=mat("#d9b46f",.52);
   box(alfajor,[1.78,.52,.30],wrapper,[0,0,0]);
@@ -339,7 +339,7 @@ function createSeason3Episode1Set():Season3Episode1Set{
   box(auditorium,[31,.20,7.6],gold,[0,-1.19,-15.4],false);
   box(auditorium,[22.0,10.4,.82],navy,[0,7.25,-21.05],false);
   box(auditorium,[19.9,9.0,.24],dark,[0,7.25,-20.53],false);
-  const matchTexture=textTexture(["PRIMERA PRUEBA","TRES PRODUCTOS"],{width:1800,height:900,fontSize:82,accent:"#dfc37e"});
+  const matchTexture=textTexture(["INGREDORA"],{width:1800,height:900,fontSize:66,accent:"#dfc37e"});
   const screen=plane(auditorium,17.6,8.0,new THREE.MeshBasicMaterial({map:matchTexture,toneMapped:false}),[0,7.25,-20.36]);
   screen.visible=true;
   const productDisplay=createCompetitionProducts();auditorium.add(productDisplay);
@@ -499,7 +499,7 @@ function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undef
   }else if(shot==="auditorium-wide"||shot==="group"){
     camera.position.set(0,9.5,31);camera.lookAt(0,4.8,-8.0);camera.fov=64;
   }else if(shot==="match-screen"||shot==="championship-screen"){
-    camera.position.set(0,.15,-2.3);camera.lookAt(0,-.67,-12.1);camera.fov=37;
+    camera.position.set(0,.15,-2.3);camera.lookAt(0,-.40,-12.1);camera.fov=37;
   }else{
     const x=actor?.x??0,z=actor?.z??-3.1;
     camera.position.set(x+.75,.85,z+7.2);camera.lookAt(x,0,z);camera.fov=44;
@@ -530,7 +530,7 @@ function drawCompetitionOverlay(ctx:CanvasRenderingContext2D,pkg:Season3Episode1
   const proScore=completed?round.proTotal:round.proTotal-round.proPoints;
   const teamScore=completed?round.teamTotal:round.teamTotal-round.teamPoints;
   const scale=pkg.width/720,x=pkg.width*.055,y=pkg.height*.052,w=pkg.width*.89,h=pkg.height*.205;
-  ctx.save();ctx.fillStyle="rgba(7,20,28,.88)";ctx.fillRect(x,y,w,h);
+  ctx.save();ctx.fillStyle="rgba(7,20,28,.97)";ctx.fillRect(x,y,w,h);
   ctx.strokeStyle="#d7b76e";ctx.lineWidth=2*scale;ctx.strokeRect(x,y,w,h);
   ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.fillStyle="#e8c97e";ctx.font="900 "+Math.round(15*scale)+"px Arial";
