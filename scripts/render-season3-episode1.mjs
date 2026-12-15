@@ -50,7 +50,7 @@ try{
     if(!stream.write(chunk))await once(stream,"drain");
   });
   await page.evaluate(async()=>{
-    const blob=(window as Window & {__renderedSeason3Episode1Mp4?:Blob}).__renderedSeason3Episode1Mp4;
+    const blob=window.__renderedSeason3Episode1Mp4;
     if(!(blob instanceof Blob)||blob.size===0)
       throw new Error("El MP4 T3E1 no quedó disponible en la página.");
     const chunkSize=512*1024;
