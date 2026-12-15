@@ -9,6 +9,16 @@ const mat=(color:string,roughness=.78,metalness=0)=>new THREE.MeshStandardMateri
 const box=(parent:THREE.Object3D,size:[number,number,number],material:THREE.Material,pos:[number,number,number],cast=true)=>{
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),material);mesh.position.set(...pos);mesh.castShadow=cast;mesh.receiveShadow=true;parent.add(mesh);return mesh;
 };
+const addLowPolyFingers=(parent:THREE.Object3D,skin:THREE.Material,side:number,centerX:number,palmY:number,palmZ:number)=>{
+  // Four short blocky fingers and one thumb extend from the existing palm.
+  const fingerOffsets=[-.072,-.024,.024,.072];
+  fingerOffsets.forEach((offset,index)=>{
+    const length=[.105,.125,.125,.105][index];
+    box(parent,[.043,length,.09],skin,[centerX+offset,palmY-.105,palmZ+.035],false);
+  });
+  const thumb=box(parent,[.09,.055,.09],skin,[centerX+side*.115,palmY-.025,palmZ+.055],false);
+  thumb.rotation.z=side*.32;
+};
 const sphere=(parent:THREE.Object3D,scale:[number,number,number],material:THREE.Material,pos:[number,number,number],segments=14)=>{
   const mesh=new THREE.Mesh(new THREE.SphereGeometry(.5,segments,10),material);mesh.position.set(...pos);mesh.scale.set(...scale);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
 };
@@ -196,14 +206,17 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
       box(pivot,[.23,.54,.25],skin,[side*.025,-.07,.02]);
       box(pivot,[.19,.44,.21],skin,[side*.035,-.50,.055]);
       box(pivot,[.18,.16,.18],skin,[side*.035,-.78,.085]);
+      addLowPolyFingers(pivot,skin,side,side*.035,-.78,.085);
     }else if(standing){
       // Sleeve is embedded slightly into the shoulder; forearm and hand have deliberate overlap.
       const sleeve=box(pivot,[.34,.62,.38],shirt,[side*.025,-.06,.02]);sleeve.rotation.z=side*-.035;
       box(pivot,[.22,.44,.24],skin,[side*.025,-.50,.055]);
       box(pivot,[.20,.16,.20],skin,[side*.025,-.78,.085]);
+      addLowPolyFingers(pivot,skin,side,side*.025,-.78,.085);
     }else{
       const sleeve=box(pivot,[.31,.60,.35],shirt,[side*.04,-.05,.12]);sleeve.rotation.z=side*-.10;
       box(pivot,[.21,.42,.22],skin,[side*.08,-.43,.32]);box(pivot,[.20,.15,.20],skin,[side*.08,-.66,.42]);
+      addLowPolyFingers(pivot,skin,side,side*.08,-.66,.42);
     }
     return pivot;
   };
