@@ -6,20 +6,20 @@
   "chapterNumber": 1,
   "chapterTitle": "La humillación",
   "outputFileName": "ingredora-entre-partidas-t3e01-la-humillacion.mp4",
-  "createdAt": "2026-12-15T18:42:31Z",
+  "createdAt": "2026-12-15T20:07:05Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 260.833,
-  "endCardStart": 251.232,
-  "revealAt": 96.266,
+  "durationSeconds": 306.367,
+  "endCardStart": 296.756,
+  "revealAt": 99.066,
   "rounds": [
     {
       "roundIndex": 1,
       "productId": "nutella-ar",
       "productName": "Nutella",
-      "start": 96.266,
-      "end": 126.266,
+      "start": 99.066,
+      "end": 129.066,
       "proPoints": 7,
       "teamPoints": 4,
       "proTotal": 7,
@@ -29,8 +29,8 @@
       "roundIndex": 2,
       "productId": "coca-cola-original-ar",
       "productName": "Coca-Cola Sabor Original",
-      "start": 131.446,
-      "end": 161.446,
+      "start": 147.272,
+      "end": 177.272,
       "proPoints": 6,
       "teamPoints": 1,
       "proTotal": 13,
@@ -40,8 +40,8 @@
       "roundIndex": 3,
       "productId": "jorgito-alfajor-choco-negro-55g",
       "productName": "Alfajor Jorgito Negro",
-      "start": 173.142,
-      "end": 203.142,
+      "start": 203.768,
+      "end": 233.768,
       "proPoints": 18,
       "teamPoints": 2,
       "proTotal": 31,
@@ -149,14 +149,25 @@
       "laugh": true
     },
     {
+      "id": "13-exterior-ingredora",
+      "speaker": "creator",
+      "text": "",
+      "zone": "exterior",
+      "shot": "building-exterior",
+      "look": "group",
+      "start": 47.366,
+      "end": 50.166,
+      "laugh": false
+    },
+    {
       "id": "14-rival-llegaron",
       "speaker": "rival",
       "text": "Llegaron.",
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 47.366,
-      "end": 49.238,
+      "start": 50.166,
+      "end": 52.038,
       "laugh": false
     },
     {
@@ -166,8 +177,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 49.308,
-      "end": 51.18,
+      "start": 52.108,
+      "end": 53.98,
       "laugh": false
     },
     {
@@ -177,8 +188,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 51.25,
-      "end": 54.49,
+      "start": 54.05,
+      "end": 57.29,
       "laugh": false
     },
     {
@@ -188,8 +199,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 54.56,
-      "end": 56.432,
+      "start": 57.36,
+      "end": 59.232,
       "laugh": false
     },
     {
@@ -199,8 +210,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 56.502,
-      "end": 58.374,
+      "start": 59.302,
+      "end": 61.174,
       "laugh": true
     },
     {
@@ -210,8 +221,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 61.626,
-      "end": 65.418,
+      "start": 64.426,
+      "end": 68.218,
       "laugh": false
     },
     {
@@ -221,8 +232,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 65.488,
-      "end": 67.912,
+      "start": 68.288,
+      "end": 70.712,
       "laugh": false
     },
     {
@@ -232,8 +243,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "valentina",
-      "start": 67.982,
-      "end": 69.854,
+      "start": 70.782,
+      "end": 72.654,
       "laugh": false
     },
     {
@@ -243,8 +254,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 69.924,
-      "end": 71.796,
+      "start": 72.724,
+      "end": 74.596,
       "laugh": false
     },
     {
@@ -254,8 +265,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 71.866,
-      "end": 74.722,
+      "start": 74.666,
+      "end": 77.522,
       "laugh": true
     },
     {
@@ -265,8 +276,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 77.974,
-      "end": 82.174,
+      "start": 80.774,
+      "end": 84.974,
       "laugh": false
     },
     {
@@ -276,8 +287,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 82.244,
-      "end": 86.9,
+      "start": 85.044,
+      "end": 89.7,
       "laugh": false
     },
     {
@@ -287,8 +298,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 86.97,
-      "end": 88.842,
+      "start": 89.77,
+      "end": 91.642,
       "laugh": false
     },
     {
@@ -298,8 +309,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 88.912,
-      "end": 90.784,
+      "start": 91.712,
+      "end": 93.584,
       "laugh": false
     },
     {
@@ -309,8 +320,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 90.854,
-      "end": 93.014,
+      "start": 93.654,
+      "end": 95.814,
       "laugh": true
     },
     {
@@ -320,8 +331,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 96.266,
-      "end": 98.594,
+      "start": 99.066,
+      "end": 101.394,
       "laugh": false,
       "round": 1
     },
@@ -332,8 +343,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 98.664,
-      "end": 101.904,
+      "start": 101.464,
+      "end": 104.704,
       "laugh": false,
       "round": 1
     },
@@ -344,8 +355,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 101.974,
-      "end": 104.758,
+      "start": 104.774,
+      "end": 107.558,
       "laugh": false,
       "round": 1
     },
@@ -356,8 +367,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 104.828,
-      "end": 107.06,
+      "start": 107.628,
+      "end": 109.86,
       "laugh": false,
       "round": 1
     },
@@ -368,8 +379,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 107.13,
-      "end": 109.05,
+      "start": 109.93,
+      "end": 111.85,
       "laugh": false,
       "round": 1
     },
@@ -380,8 +391,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 109.12,
-      "end": 111.88,
+      "start": 111.92,
+      "end": 114.68,
       "laugh": false,
       "round": 1
     },
@@ -392,8 +403,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "martina",
-      "start": 111.95,
-      "end": 114.158,
+      "start": 114.75,
+      "end": 116.958,
       "laugh": false,
       "round": 1
     },
@@ -404,8 +415,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "martina",
-      "start": 114.228,
-      "end": 116.316,
+      "start": 117.028,
+      "end": 119.116,
       "laugh": false,
       "round": 1
     },
@@ -416,20 +427,53 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 121.266,
-      "end": 124.218,
+      "start": 124.066,
+      "end": 127.018,
       "laugh": false,
       "round": 1
     },
     {
+      "id": "40-mora-tiempo-nutella",
+      "speaker": "mora",
+      "text": "¡Tiempo!",
+      "zone": "auditorium",
+      "shot": "speaker",
+      "look": "group",
+      "start": 129.066,
+      "end": 130.938,
+      "laugh": false
+    },
+    {
+      "id": "40a-damian-aciertos-nutella",
+      "speaker": "rival",
+      "text": "Siete aciertos. No nos faltó ninguno.",
+      "zone": "auditorium",
+      "shot": "pro-station",
+      "look": "group",
+      "start": 131.008,
+      "end": 134.848,
+      "laugh": false
+    },
+    {
       "id": "41-martina-faltaron",
       "speaker": "martina",
-      "text": "Nos faltaron tres.",
+      "text": "Acertamos cuatro. Nos faltaron tres.",
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 126.266,
-      "end": 128.138,
+      "start": 134.918,
+      "end": 138.542,
+      "laugh": false
+    },
+    {
+      "id": "41b-mora-parcial-nutella",
+      "speaker": "mora",
+      "text": "Modo Pro gana la primera ronda, siete a cuatro. El parcial está siete a cuatro.",
+      "zone": "auditorium",
+      "shot": "speaker",
+      "look": "group",
+      "start": 138.612,
+      "end": 143.964,
       "laugh": false
     },
     {
@@ -439,8 +483,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 128.208,
-      "end": 131.376,
+      "start": 144.034,
+      "end": 147.202,
       "laugh": false
     },
     {
@@ -450,8 +494,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 131.446,
-      "end": 134.686,
+      "start": 147.272,
+      "end": 150.512,
       "laugh": false,
       "round": 2
     },
@@ -462,8 +506,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 134.756,
-      "end": 138.98,
+      "start": 150.582,
+      "end": 154.806,
       "laugh": false,
       "round": 2
     },
@@ -474,8 +518,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 139.05,
-      "end": 140.922,
+      "start": 154.876,
+      "end": 156.748,
       "laugh": false,
       "round": 2
     },
@@ -486,8 +530,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 140.992,
-      "end": 142.96,
+      "start": 156.818,
+      "end": 158.786,
       "laugh": false,
       "round": 2
     },
@@ -498,8 +542,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 143.03,
-      "end": 145.478,
+      "start": 158.856,
+      "end": 161.304,
       "laugh": false,
       "round": 2
     },
@@ -510,8 +554,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "martina",
-      "start": 145.548,
-      "end": 147.42,
+      "start": 161.374,
+      "end": 163.246,
       "laugh": false,
       "round": 2
     },
@@ -522,8 +566,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 147.49,
-      "end": 150.082,
+      "start": 163.316,
+      "end": 165.908,
       "laugh": false,
       "round": 2
     },
@@ -534,8 +578,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "martina",
-      "start": 150.152,
-      "end": 152.024,
+      "start": 165.978,
+      "end": 167.85,
       "laugh": false,
       "round": 2
     },
@@ -546,10 +590,43 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 156.446,
-      "end": 158.486,
+      "start": 172.272,
+      "end": 174.312,
       "laugh": false,
       "round": 2
+    },
+    {
+      "id": "52-mora-tiempo-cola",
+      "speaker": "mora",
+      "text": "¡Tiempo!",
+      "zone": "auditorium",
+      "shot": "speaker",
+      "look": "group",
+      "start": 177.272,
+      "end": 179.144,
+      "laugh": false
+    },
+    {
+      "id": "52a-damian-aciertos-cola",
+      "speaker": "rival",
+      "text": "Seis aciertos. No nos faltó ninguno.",
+      "zone": "auditorium",
+      "shot": "pro-station",
+      "look": "group",
+      "start": 179.214,
+      "end": 183.03,
+      "laugh": false
+    },
+    {
+      "id": "52b-martina-aciertos-cola",
+      "speaker": "martina",
+      "text": "Un acierto. Nos faltaron cinco.",
+      "zone": "auditorium",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 183.1,
+      "end": 186.532,
+      "laugh": false
     },
     {
       "id": "53-martina-gaseosa",
@@ -558,8 +635,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "tomas",
-      "start": 161.446,
-      "end": 164.038,
+      "start": 186.602,
+      "end": 189.194,
       "laugh": false
     },
     {
@@ -569,9 +646,20 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "martina",
-      "start": 164.108,
-      "end": 165.98,
+      "start": 189.264,
+      "end": 191.136,
       "laugh": true
+    },
+    {
+      "id": "54a-mora-parcial-cola",
+      "speaker": "mora",
+      "text": "Modo Pro gana seis a uno. El acumulado es trece a cinco; sigue primero.",
+      "zone": "auditorium",
+      "shot": "speaker",
+      "look": "group",
+      "start": 194.388,
+      "end": 199.788,
+      "laugh": false
     },
     {
       "id": "54-modo-pro-celebra-cola",
@@ -580,8 +668,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 169.232,
-      "end": 173.072,
+      "start": 199.858,
+      "end": 203.698,
       "laugh": false
     },
     {
@@ -591,8 +679,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 173.142,
-      "end": 178.302,
+      "start": 203.768,
+      "end": 208.928,
       "laugh": false,
       "round": 3
     },
@@ -603,8 +691,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 178.372,
-      "end": 180.94,
+      "start": 208.998,
+      "end": 211.566,
       "laugh": false,
       "round": 3
     },
@@ -615,8 +703,8 @@
       "zone": "auditorium",
       "shot": "pro-station",
       "look": "group",
-      "start": 181.01,
-      "end": 184.682,
+      "start": 211.636,
+      "end": 215.308,
       "laugh": false,
       "round": 3
     },
@@ -627,8 +715,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 184.752,
-      "end": 186.624,
+      "start": 215.378,
+      "end": 217.25,
       "laugh": false,
       "round": 3
     },
@@ -639,8 +727,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 186.694,
-      "end": 188.974,
+      "start": 217.32,
+      "end": 219.6,
       "laugh": false,
       "round": 3
     },
@@ -651,8 +739,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "martina",
-      "start": 189.044,
-      "end": 191.204,
+      "start": 219.67,
+      "end": 221.83,
       "laugh": false,
       "round": 3
     },
@@ -663,8 +751,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "martina",
-      "start": 191.274,
-      "end": 193.242,
+      "start": 221.9,
+      "end": 223.868,
       "laugh": false,
       "round": 3
     },
@@ -675,8 +763,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 193.312,
-      "end": 195.184,
+      "start": 223.938,
+      "end": 225.81,
       "laugh": false,
       "round": 3
     },
@@ -687,8 +775,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "martina",
-      "start": 195.254,
-      "end": 197.366,
+      "start": 225.88,
+      "end": 227.992,
       "laugh": false,
       "round": 3
     },
@@ -699,8 +787,8 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 197.436,
-      "end": 199.308,
+      "start": 228.062,
+      "end": 229.934,
       "laugh": false,
       "round": 3
     },
@@ -711,20 +799,53 @@
       "zone": "auditorium",
       "shot": "ep-station",
       "look": "group",
-      "start": 199.378,
-      "end": 201.418,
+      "start": 230.004,
+      "end": 232.044,
       "laugh": false,
       "round": 3
     },
     {
-      "id": "67-mora-marcador",
+      "id": "66c-mora-tiempo-final",
       "speaker": "mora",
-      "text": "Treinta y uno a siete.",
+      "text": "¡Tiempo!",
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 203.142,
-      "end": 205.014,
+      "start": 233.768,
+      "end": 235.64,
+      "laugh": false
+    },
+    {
+      "id": "66d-damian-aciertos-jorgito",
+      "speaker": "rival",
+      "text": "Dieciocho aciertos. Solo nos faltó uno.",
+      "zone": "auditorium",
+      "shot": "pro-station",
+      "look": "group",
+      "start": 235.71,
+      "end": 239.742,
+      "laugh": false
+    },
+    {
+      "id": "66e-martina-aciertos-jorgito",
+      "speaker": "martina",
+      "text": "Dos aciertos. Nos faltaron diecisiete.",
+      "zone": "auditorium",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 239.812,
+      "end": 243.628,
+      "laugh": false
+    },
+    {
+      "id": "67-mora-marcador",
+      "speaker": "mora",
+      "text": "Modo Pro gana la tercera ronda, dieciocho a dos. El acumulado final es treinta y uno a siete.",
+      "zone": "auditorium",
+      "shot": "speaker",
+      "look": "group",
+      "start": 243.698,
+      "end": 249.986,
       "laugh": false
     },
     {
@@ -734,8 +855,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 205.084,
-      "end": 206.956,
+      "start": 250.056,
+      "end": 251.928,
       "laugh": true
     },
     {
@@ -745,8 +866,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "tomas",
-      "start": 210.208,
-      "end": 212.848,
+      "start": 255.18,
+      "end": 257.82,
       "laugh": false
     },
     {
@@ -756,8 +877,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "martina",
-      "start": 212.918,
-      "end": 214.79,
+      "start": 257.89,
+      "end": 259.762,
       "laugh": true
     },
     {
@@ -767,8 +888,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 218.042,
-      "end": 220.73,
+      "start": 263.014,
+      "end": 265.702,
       "laugh": false
     },
     {
@@ -778,8 +899,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 220.8,
-      "end": 222.672,
+      "start": 265.772,
+      "end": 267.644,
       "laugh": false
     },
     {
@@ -789,19 +910,19 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 222.742,
-      "end": 224.782,
+      "start": 267.714,
+      "end": 269.754,
       "laugh": false
     },
     {
       "id": "74-mora-lower",
       "speaker": "mora",
-      "text": "Seguimos en el campeonato. Pero ahora estamos en lower bracket.",
+      "text": "Modo Pro avanza por upper bracket. Entre Partidas cae a lower bracket.",
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 224.852,
-      "end": 229.196,
+      "start": 269.824,
+      "end": 274.72,
       "laugh": false
     },
     {
@@ -811,8 +932,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 229.266,
-      "end": 231.906,
+      "start": 274.79,
+      "end": 277.43,
       "laugh": false
     },
     {
@@ -822,8 +943,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 231.976,
-      "end": 234.232,
+      "start": 277.5,
+      "end": 279.756,
       "laugh": false
     },
     {
@@ -833,8 +954,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 234.302,
-      "end": 236.246,
+      "start": 279.826,
+      "end": 281.77,
       "laugh": true
     },
     {
@@ -844,8 +965,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 239.498,
-      "end": 241.37,
+      "start": 285.022,
+      "end": 286.894,
       "laugh": false
     },
     {
@@ -855,8 +976,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 241.44,
-      "end": 245.16,
+      "start": 286.964,
+      "end": 290.684,
       "laugh": false
     },
     {
@@ -866,8 +987,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 245.23,
-      "end": 247.966,
+      "start": 290.754,
+      "end": 293.49,
       "laugh": false
     },
     {
@@ -877,8 +998,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 248.036,
-      "end": 250.412,
+      "start": 293.56,
+      "end": 295.936,
       "laugh": false
     }
   ],
