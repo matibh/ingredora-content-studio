@@ -137,7 +137,7 @@ Usar la identidad original de la serie. No animar varias placas ni llenar el enc
 **Tiempo estimado:** 0:27–0:54  
 **Tono:** escala épica, contraste de equipos.
 
-Antes de entrar al anfiteatro, reutilizar exactamente el exterior del edificio de Ingredora que aparece en T2E9 «La gran rivalidad»: el edificio de seis niveles, con pilares claros, bandas horizontales, ventanas apaisadas y la entrada monumental arqueada. No reconstruir ni reinterpretar la fachada. Mantener el cartel superior INGREDORA original y agregar, debajo, un segundo cartel horizontal y claramente legible: «INGREDORA CREATORS CHAMPIONSHIP · TEMPORADA 3». Es un plano breve sin diálogo. Así queda claro que salieron del loft y llegaron a la sede del campeonato.
+Antes de entrar al anfiteatro, reutilizar exactamente el exterior del edificio de Ingredora que aparece en T2E9 «La gran rivalidad»: el edificio de seis niveles, con pilares claros, bandas horizontales, ventanas apaisadas y la entrada monumental arqueada. No reconstruir ni reinterpretar la fachada. Mantener el cartel superior INGREDORA original y agregar, debajo, un segundo cartel horizontal y claramente legible: «INGREDORA CREATORS CHAMPIONSHIP · TEMPORADA 3». El cartel del evento es temporal y no modifica la arquitectura ni la identidad exterior ya aprobadas en T2E9. Es un plano breve sin diálogo. Así queda claro que salieron del loft y llegaron a la sede del campeonato.
 
 Después, plano general vertical del enorme anfiteatro cerrado. La pantalla LED ocupa el fondo. El piso central está despejado. El catering se encuentra sobre una mesa lateral. No hay sillas, butacas ni gradas.
 
