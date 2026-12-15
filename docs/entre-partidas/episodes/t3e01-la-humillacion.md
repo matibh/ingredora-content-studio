@@ -1,0 +1,538 @@
+# ENTRE PARTIDAS — T3E1
+# La humillación
+
+**Estado:** guion dialogado y storyboard v1 para revisión de producción.  
+**Continuidad:** continuación directa de T2E9 «La gran rivalidad». El sorteo ya se hizo: no repetir presentaciones ni sorteo.  
+**Biblia obligatoria:** [Temporada 3 — El camino a la final](../temporada-3-biblia-narrativa.md).  
+**Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto, Mora; Damián y los cuatro integrantes de Modo Pro.  
+**Locaciones:** loft de Entre Partidas y arena principal del campeonato.  
+**Duración objetivo:** 3:10–3:25.  
+**Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.  
+**Motor previsto:** Three.js, reutilizando la arena, los rigs y el diseño de Modo Pro establecidos en T2E9.  
+**Presupuesto:** USD 0.
+
+---
+
+## 1. Función del episodio
+
+Este es el primer capítulo de la temporada 3 y la primera partida real del Ingredora Creators Championship.
+
+Entre Partidas llega confiado, pero sin una preparación ni una estrategia clara. Modo Pro llega organizado, concentrado y con experiencia. La diferencia no debe sentirse como una trampa ni como una casualidad: **Modo Pro es realmente mejor en este primer encuentro**.
+
+La derrota tiene que ser catastrófica, visible y difícil de disimular. Entre Partidas suma algunos aciertos aislados, pero nunca llega a estar cerca de ganar. Nadie salva la partida. Cada integrante aporta una o dos respuestas por intuición, pero no logra convertirlas en una estrategia de equipo.
+
+El resultado los manda a la lower bracket. Ahora una derrota más los elimina del campeonato.
+
+El capítulo también instala el tono de la temporada: comedia cotidiana, competencia auténtica, rivalidad deportiva y un primer paso en el aprendizaje de Bruno.
+
+## 2. Continuidad exacta desde T2E9
+
+- T2E9 terminó anunciando y sorteando **Entre Partidas vs. Modo Pro** como primer enfrentamiento de la temporada 3.
+- No volver a presentar a los equipos, no repetir el sorteo y no usar otra escena de recepción.
+- Damián continúa siendo capitán de Modo Pro. Es seguro, metódico y provocador, pero no es tramposo ni villano.
+- Modo Pro sigue integrado por Damián y cuatro compañeros con diseños individuales. Mantener la identidad azul marino, grafito y cian.
+- Entre Partidas conserva a sus seis integrantes y sus modelos, colores, voces y proporciones aprobados.
+- La arena principal es la misma locación monumental presentada al final de T2E9: anfiteatro cerrado, pantalla LED gigante, techo visible y piso abierto. No agregar butacas, sillas ni gradas.
+- La mesa de catering permanece en un lateral, separada del área de competencia.
+- En T3E1 no aparece el Tano ni se revela el pasado de Ernesto. La única pequeña semilla de su conocimiento es que reconoce «leche entera» como respuesta sin darle importancia.
+- No usar todavía los montajes de entrenamiento heroicos completos. Los entrenamientos más elaborados crecen durante la lower bracket. En este capítulo vemos que Entre Partidas confundió confianza con preparación.
+
+## 3. Formato de la primera partida
+
+Para hacer comprensible la competencia, esta primera prueba usa una regla sencilla:
+
+1. Se presentan tres productos sorpresa.
+2. Cada ingrediente correcto descubierto por el equipo suma un punto.
+3. Las respuestas se ingresan por el micrófono de equipo durante el tiempo de cada producto.
+4. Los equipos pueden turnarse para responder; las respuestas superpuestas y poco claras no se contabilizan.
+5. El resultado es la suma de los tres productos.
+
+Este formato se presenta como la modalidad de la primera prueba de T3. Mantenerlo para las partidas siguientes salvo que se acuerde otra modalidad.
+
+### Productos y resultado previsto
+
+Los productos se toman del catálogo argentino existente de Ingredora. No inventar etiquetas ni ingredientes.
+
+| Ronda | Producto | Ingredientes del catálogo | Modo Pro | Entre Partidas |
+|---|---|---:|---:|---:|
+| 1 | Nutella — presentación argentina | 7 | 7 | 4 |
+| 2 | Coca-Cola Sabor Original — Argentina | 6 | 6 | 1 |
+| 3 | Alfajor Jorgito Negro — 55 g | 19 | 18 | 2 |
+| **Total** | | **32** | **31** | **7** |
+
+**Marcador final visible: MODO PRO 31 — ENTRE PARTIDAS 7.**
+
+La diferencia debe resultar contundente. No presentar el marcador como una derrota ajustada ni fingir que Entre Partidas estuvo a punto de remontar.
+
+### Fuente de datos de los productos
+
+Repositorio del catálogo: [matibh/whats-inside-catalog — data/products.json](https://github.com/matibh/whats-inside-catalog/blob/main/data/products.json).
+
+IDs y respuestas correctas:
+
+- `nutella-ar`: azúcar, aceite de palma, avellanas, cacao, leche, lecitinas y vainillina.
+- `coca-cola-original-ar`: agua carbonatada, azúcar o jarabe de maíz de alta fructosa, colorante caramelo (E150d), ácido fosfórico (E338), aromatizantes y sucralosa. La cafeína se declara como contenido de la etiqueta, no como ingrediente separado en el registro del catálogo.
+- `jorgito-alfajor-choco-negro-55g`: leche entera, azúcar, glucosa, sorbato de potasio (INS 202), agar (INS 406), bicarbonato de sodio (INS 500ii), aromatizante vainilla, harina de trigo enriquecida, baño de repostería semiamargo, grasa vacuna refinada, miel, cacao en polvo, leche entera en polvo, yema de huevo en polvo, sal, bicarbonato de amonio (INS 503ii), mono y diglicéridos (INS 471), lecitina de soja (INS 322) y aromatizantes.
+
+La utilería 3D debe representar los envases reconocibles de las presentaciones argentinas registradas. No alterar el contenido del catálogo ni añadir ingredientes para facilitar la actuación.
+
+---
+
+# 4. Guion dialogado
+
+## ESCENA 1 — LOFT, ANTES DE SALIR
+**Tiempo estimado:** 0:00–0:24  
+**Tono:** confianza exagerada y humor cotidiano.  
+**Objetivo:** mostrar que Bruno confunde seguridad con preparación.
+
+Bruno está frente a un espejo practicando una mirada de competidor profesional. Se acomoda la ropa, respira hondo y se habla a sí mismo. Los demás están terminando de prepararse.
+
+**BRUNO:** Modo Pro. Hoy se van a acordar de nosotros.
+
+Valentina aparece detrás y lo mira.
+
+**VALENTINA:** ¿Te estás dando ánimo o te estás retando?
+
+**BRUNO:** Las dos. Así aprovecho el tiempo.
+
+Martina revisa una hoja con las reglas del torneo.
+
+**MARTINA:** ¿Repasaste cómo se juega?
+
+**BRUNO:** Sí. Tres productos, ingredientes, puntos. Fácil.
+
+**MARTINA:** ¿Y cómo nos vamos a organizar?
+
+**BRUNO:** Nos organizamos cuando aparezca el producto.
+
+**MORA:** Eso no es organizarse.
+
+Tomás aparece con un paquete de alfajores.
+
+**TOMÁS:** Yo ya tengo provisiones.
+
+**ERNESTO:** Eso sí es planificación.
+
+**MORA:** Vamos. La partida empieza en una hora.
+
+**BRUNO:** Perfecto. Una hora les sobra para ponerse nerviosos.
+
+**VALENTINA:** Los nerviosos somos nosotros.
+
+Corte directo a la placa de apertura.
+
+## PLACA DE APERTURA
+**Tiempo estimado:** 0:24–0:27
+
+Placa limpia y legible:
+
+**INGREDORA ORIGINALS**  
+**ENTRE PARTIDAS**  
+**T3E1 · LA HUMILLACIÓN**
+
+Usar la identidad original de la serie. No animar varias placas ni llenar el encuadre de texto.
+
+## ESCENA 2 — LLEGADA A LA ARENA
+**Tiempo estimado:** 0:27–0:54  
+**Tono:** escala épica, contraste de equipos.
+
+Plano general vertical del enorme anfiteatro cerrado. La pantalla LED ocupa el fondo. El piso central está despejado. El catering se encuentra sobre una mesa lateral. No hay sillas, butacas ni gradas.
+
+Entre Partidas entra junto, pero conversando y mirando el lugar. Al otro lado, Modo Pro ya espera en formación, con sus cinco integrantes diferenciados y vestuario coordinado.
+
+Damián avanza un paso.
+
+**DAMIÁN:** Llegaron.
+
+**BRUNO:** ¿Nos estabas esperando?
+
+**DAMIÁN:** No. Ya estábamos listos.
+
+**BRUNO:** Nosotros también.
+
+Martina mira a Bruno.
+
+**MARTINA:** Más o menos.
+
+**DAMIÁN:** Me alegra. La primera vez siempre cuesta.
+
+**VALENTINA:** ¿Ya estás hablando de experiencia?
+
+**DAMIÁN:** De números.
+
+Damián vuelve con su equipo. Sus cuatro compañeros se acomodan en sus posiciones casi al mismo tiempo.
+
+Tomás los mira.
+
+**TOMÁS:** Hasta se paran igual.
+
+**MORA:** Nosotros también podemos hacerlo.
+
+Los seis intentan acomodarse; cada uno queda mirando a un lado distinto.
+
+**ERNESTO:** Bueno, por lo menos tenemos variedad.
+
+## ESCENA 3 — LAS REGLAS
+**Tiempo estimado:** 0:54–1:08  
+**Objetivo:** explicar el desafío sin detener la historia.
+
+La pantalla principal se enciende. Aparece una interfaz de campeonato clara:
+
+**PRIMERA PRUEBA**  
+**3 PRODUCTOS**  
+**1 PUNTO POR INGREDIENTE CORRECTO**  
+**RESPONDAN POR TURNOS**
+
+Debajo aparecen los dos nombres de equipo.
+
+Mora lee la regla.
+
+**MORA:** Tres productos. Un punto por cada ingrediente correcto.
+
+**MARTINA:** Escucharon: por turnos. Uno habla y los demás esperan.
+
+**BRUNO:** Obvio.
+
+**TOMÁS:** ¿Quién empieza?
+
+**BRUNO:** Yo.
+
+**MARTINA:** Ni siquiera lo pensamos.
+
+Se enciende el contador. Un sonido corto marca el inicio.
+
+## ESCENA 4 — RONDA 1: NUTELLA
+**Tiempo estimado:** 1:08–1:36  
+**Resultado:** Modo Pro 7/7 — Entre Partidas 4/7.
+
+La pantalla muestra un frasco reconocible de **Nutella**, presentación argentina. El producto aparece en primer plano y luego se ven las posiciones de ambos equipos.
+
+Modo Pro trabaja con precisión. Damián mira a sus compañeros y comienza a enumerar, sin apuro y sin superponerse.
+
+**DAMIÁN:** Azúcar. Aceite de palma. Avellanas. Cacao. Leche. Lecitinas. Vainillina.
+
+Cada respuesta correcta ilumina una marca verde en la pantalla de Modo Pro. Las siete quedan registradas.
+
+En Entre Partidas, Bruno se adelanta.
+
+**BRUNO:** ¡Azúcar!
+
+Martina espera su turno.
+
+**MARTINA:** ¡Cacao!
+
+**TOMÁS:** ¡Avellanas!
+
+**VALENTINA:** ¡Leche!
+
+El contador de Entre Partidas registra cuatro aciertos. Mora intenta completar el resto.
+
+**MORA:** ¡Aceite de palma!
+
+Su respuesta llega justo después del cierre del tiempo. El sonido de fin de ronda corta su frase.
+
+En pantalla:
+
+**MODO PRO 7 — ENTRE PARTIDAS 4**
+
+**BRUNO:** Bueno. Estamos ahí.
+
+**MARTINA:** Nos faltaron tres.
+
+**TOMÁS:** Pero arrancamos.
+
+Damián los observa con una sonrisa pequeña. No hace falta que se burle.
+
+## ESCENA 5 — RONDA 2: COCA-COLA
+**Tiempo estimado:** 1:36–2:00  
+**Resultado:** Modo Pro 6/6 — Entre Partidas 1/6.
+
+La pantalla cambia a **Coca-Cola Sabor Original**, presentación argentina.
+
+Damián y su equipo vuelven a coordinarse. La pantalla registra seis ingredientes correctos sin interrupciones.
+
+En Entre Partidas, la discusión vuelve a superponerse.
+
+**BRUNO:** Agua.
+
+**TOMÁS:** Azúcar.
+
+**MARTINA:** ¿Jarabe de maíz?
+
+**VALENTINA:** ¿Tiene limón?
+
+**MORA:** ¡No tiene limón! ¡Agua carbonatada!
+
+La pantalla registra un único acierto para Entre Partidas. El contador termina.
+
+En pantalla:
+
+**MODO PRO 6 — ENTRE PARTIDAS 1**
+
+Pausa. Todos miran el resultado.
+
+**TOMÁS:** Bueno... el agua la sacamos.
+
+**MARTINA:** Era una gaseosa, Tomás.
+
+**TOMÁS:** Por eso.
+
+## ESCENA 6 — RONDA 3: ALFAJOR JORGITO NEGRO
+**Tiempo estimado:** 2:00–2:27  
+**Resultado:** Modo Pro 18/19 — Entre Partidas 2/19.
+
+La pantalla revela el **Alfajor Jorgito Negro de 55 g**.
+
+Se ve que es el desafío más difícil: el panel muestra una lista mucho más larga que las anteriores.
+
+Modo Pro empieza a responder de manera ordenada. Sus integrantes se turnan; Damián coordina y la pantalla suma aciertos rápidamente. Dieciocho de los diecinueve ingredientes quedan marcados.
+
+Entre Partidas entra en pánico.
+
+**BRUNO:** Harina, chocolate, dulce de leche...
+
+**MARTINA:** ¡Eso no es toda la lista!
+
+**VALENTINA:** ¿Miel?
+
+**TOMÁS:** ¡Azúcar!
+
+**ERNESTO:** Leche entera.
+
+La pantalla registra dos aciertos para Entre Partidas: azúcar y leche entera.
+
+Bruno mira el contador, desesperado.
+
+**BRUNO:** ¡¿Qué más tiene un alfajor?!
+
+Suena el cierre de tiempo.
+
+En pantalla:
+
+**MODO PRO 18 — ENTRE PARTIDAS 2**
+
+Un instante de silencio. El equipo mira el resultado.
+
+## ESCENA 7 — EL MARCADOR FINAL
+**Tiempo estimado:** 2:27–2:52  
+**Objetivo:** hacer sentir la magnitud de la derrota.
+
+La pantalla reúne los resultados:
+
+- Nutella: 7–4.
+- Coca-Cola Sabor Original: 6–1.
+- Alfajor Jorgito Negro: 18–2.
+
+El total aparece con una animación sobria, contundente:
+
+# MODO PRO 31
+# ENTRE PARTIDAS 7
+
+No usar una animación de empate, remontada ni suspenso falso. Es una derrota clara.
+
+**MORA:** Treinta y uno a siete.
+
+**TOMÁS:** ¿Siete no es un buen número?
+
+**MARTINA:** No cuando el otro tiene treinta y uno.
+
+**TOMÁS:** Depende de la escala.
+
+**VALENTINA:** La escala era la misma.
+
+Damián se acerca a Bruno.
+
+**DAMIÁN:** Pensé que iban a llegar más preparados.
+
+**BRUNO:** Esto recién empieza.
+
+**DAMIÁN:** Para ustedes, sí.
+
+Damián se retira con su equipo. No festejan de forma exagerada ni humillan físicamente al rival. Su seguridad y el marcador alcanzan.
+
+## ESCENA 8 — UPPER Y LOWER BRACKET
+**Tiempo estimado:** 2:52–3:15  
+**Objetivo:** presentar la consecuencia real y dejar planteado el arco de la temporada.
+
+La pantalla muestra el cuadro del campeonato.
+
+**MODO PRO → UPPER BRACKET**  
+**ENTRE PARTIDAS → LOWER BRACKET**
+
+Mora lee el cuadro.
+
+**MORA:** Seguimos en el campeonato. Pero ahora estamos en lower bracket.
+
+**MARTINA:** Y una derrota más nos deja afuera.
+
+Bruno sigue mirando el nombre de Modo Pro en la pantalla.
+
+**BRUNO:** Entonces no perdemos más.
+
+**VALENTINA:** Ese plan sí me gusta.
+
+**TOMÁS:** ¿Ya podemos comer?
+
+Ernesto abre su bolso y muestra los sándwiches que había llevado.
+
+**ERNESTO:** Sí. Traje por si no llegábamos al catering.
+
+**BRUNO:** Acabamos de perder por veinticuatro puntos.
+
+**ERNESTO:** Y con hambre no se piensa mejor.
+
+El grupo empieza a comer. Bruno mira una última vez el cuadro de lower bracket y después se une a los demás.
+
+## OUTRO
+**Tiempo estimado:** 3:15–3:20
+
+Corte a negro y placa:
+
+**ENTRE PARTIDAS**  
+**T3E1 · LA HUMILLACIÓN**  
+**CONTINUARÁ…**
+
+Mantener la música original de cierre. Sin escena postcréditos: el marcador de lower bracket es el gancho suficiente para el siguiente capítulo.
+
+---
+
+# 5. Storyboard y dirección de cámara
+
+| Tiempo aprox. | Plano | Acción y dirección |
+|---|---|---|
+| 0:00–0:08 | Plano medio en loft | Bruno frente al espejo. Cámara estable; el humor sale de su pose excesivamente seria. |
+| 0:08–0:24 | Cortes medios y primeros planos | Respuestas de Valentina, Martina, Tomás, Mora y Ernesto. Cortes directos, sin zoom-out. |
+| 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
+| 0:27–0:36 | Gran plano general vertical | Arena monumental completa, pantalla gigante y piso abierto. Presentar la escala antes de acercarse a los equipos. |
+| 0:36–0:54 | Plano simétrico de ambos equipos | Entre Partidas en un lado, Modo Pro en el otro. Damián da un paso adelante. |
+| 0:54–1:08 | Plano de pantalla + reacciones | La regla del desafío aparece legible y se muestran los equipos en sus puestos. |
+| 1:08–1:36 | Montaje de ronda 1 | Frasco de Nutella en LED; cortes a Damián, respuestas de Entre Partidas, contador de aciertos y buzzer. |
+| 1:36–2:00 | Montaje de ronda 2 | Botella de Coca-Cola; Modo Pro coordinado y Entre Partidas superponiendo respuestas. |
+| 2:00–2:27 | Plano de producto y panel largo | Alfajor Jorgito Negro; el panel de 19 ingredientes debe sentirse abrumador, sin que el texto pequeño ocupe toda la pantalla vertical. |
+| 2:27–2:40 | Plano general de pantalla | El marcador final 31–7 domina el encuadre. Dejar una pausa de silencio. |
+| 2:40–2:52 | Plano medio y contraplano | Damián y Bruno intercambian dos frases. Sin apretón de manos ni gestos exagerados. |
+| 2:52–3:07 | Plano de pantalla | El cuadro del campeonato anima la caída de Entre Partidas a lower bracket y el avance de Modo Pro por upper bracket. |
+| 3:07–3:15 | Plano medio de equipo | Ernesto abre el bolso y ofrece los sándwiches. El equipo se agrupa naturalmente. |
+| 3:15–3:20 | Placa final | Título del capítulo y CONTINUARÁ… |
+
+## Reglas de montaje
+
+- Cortes directos cuando cambia el personaje que habla.
+- No hacer zoom-out cada vez que cambia el interlocutor.
+- No intercalar planos vacíos de la arena durante diálogos.
+- Mantener reacciones cortas pero visibles; los personajes no pueden parecer congelados.
+- Usar primeros planos solo para la reacción a la derrota, la mirada de Bruno a Damián y el marcador final.
+- La pantalla de productos debe ser reconocible, pero el marcador y las reacciones deben seguir siendo legibles en vertical.
+
+---
+
+# 6. Dirección de arte, modelos y escenarios
+
+## Loft
+
+- Reutilizar el loft brutalista de la serie, con techos altos, ventanales y mucho espacio.
+- Luz natural cálida de mañana.
+- La escena tiene utilería mínima: espejo, hoja de reglas, bolso de Ernesto y paquete de alfajores de Tomás.
+- No convertir el loft en un gimnasio: en T3E1 todavía no empezaron el entrenamiento serio.
+
+## Arena principal
+
+Reutilizar el anfiteatro cerrado y monumental de T2E9:
+
+- Techo sólido visible.
+- Pantalla LED gigante al fondo.
+- Piso amplio y abierto.
+- Sin sillas, butacas ni gradas.
+- Catering en una mesa larga lateral.
+- Área de Entre Partidas claramente diferenciada del área de Modo Pro.
+- Identidad de Ingredora en verde oscuro, marfil y dorado.
+- Modo Pro en azul marino, grafito y cian.
+
+La derrota puede modificar la iluminación de la pantalla y el marcador, pero no el diseño arquitectónico del set.
+
+## Entre Partidas
+
+Conservar modelos, vestuario, colores y proporciones ya aprobados. Los seis personajes deben verse completos cuando comparten cuadro.
+
+- Brazos alargados, sin manos visibles.
+- No agregar dedos, puños ni manos nuevas.
+- Animaciones de respiración y postura mientras no hablan.
+- No usar poses idénticas para los seis.
+
+## Modo Pro
+
+Mantener exactamente la identidad visual establecida en T2E9:
+
+- Damián es el capitán visible y hablante.
+- Cuatro compañeros diferenciados: dos mujeres y dos hombres.
+- Rasgos, tonos de piel, peinados y vestuarios propios; no clonar modelos.
+- Paleta coordinada azul marino, grafito y cian.
+- No colocar ningún símbolo turquesa flotando sobre la cabeza de Damián.
+- Su superioridad se representa con coordinación, precisión y serenidad. Evitar que se comporten como matones.
+
+## Productos
+
+- Usar las presentaciones argentinas de los productos y los registros del catálogo.
+- Representar los envases mediante modelos o texturas legibles, sin deformar la marca.
+- No inventar claims, ingredientes ni información nutricional.
+- La pantalla no debe revelar la lista completa de ingredientes al público antes de que termine el desafío; solo muestra aciertos y contador.
+- El panel de Jorgito debe sugerir que hay 19 ingredientes, pero no necesita hacer cada línea minúscula legible en pantalla vertical.
+
+---
+
+# 7. Sonido y música
+
+- Música de apertura: identidad original de Entre Partidas, reutilizada.
+- Loft: ambiente cálido y ligero.
+- Llegada a la arena: subida breve de música épica.
+- Inicio de cada ronda: señal sonora diferente o variación corta del mismo buzzer.
+- Respuesta correcta: confirmación breve y limpia.
+- Fin de tiempo: buzzer claro.
+- Ronda final: tensión creciente durante el contador.
+- Marcador final: cortar casi toda la música durante un instante. El silencio hace que el 31–7 pese más.
+- Lower bracket: recuperar la música original con un tono esperanzador.
+- Outro: tema original de cierre.
+- No imitar música reconocible de Rocky, Karate Kid ni otras películas.
+
+Diálogos en español rioplatense, con ritmo natural y remates que respiren. No acelerar la locución para encajar demasiadas palabras en un plano.
+
+---
+
+# 8. Control de calidad antes de renderizar
+
+- [ ] El capítulo continúa directamente el sorteo anunciado en T2E9.
+- [ ] No repite la presentación ni el sorteo de equipos.
+- [ ] La arena es la misma locación monumental de T2E9.
+- [ ] El loft conserva la arquitectura brutalista y la paleta aprobada.
+- [ ] Entre Partidas tiene seis integrantes.
+- [ ] Modo Pro tiene cinco integrantes, con cuatro compañeros visualmente distintos.
+- [ ] Damián es seguro y competente, nunca un villano caricaturesco.
+- [ ] Los tres productos coinciden con los IDs y etiquetas del catálogo argentino.
+- [ ] La puntuación de la primera ronda es 7–4.
+- [ ] La puntuación de la segunda ronda es 6–1.
+- [ ] La puntuación de la tercera ronda es 18–2.
+- [ ] El marcador final es exactamente 31–7.
+- [ ] Se entiende que Entre Partidas cae a lower bracket.
+- [ ] Se entiende que otra derrota los elimina.
+- [ ] Nadie salva la partida ni hay una remontada falsa.
+- [ ] Ernesto no revela todavía su pasado profesional ni su relación con el Tano.
+- [ ] Ernesto solo deja una pequeña pista involuntaria al reconocer «leche entera».
+- [ ] Se mantienen brazos largos y sin manos visibles.
+- [ ] No hay zoom-out al cambiar de interlocutor.
+- [ ] No hay sillas, butacas ni gradas en la arena.
+- [ ] El catering está separado del área de competencia.
+- [ ] La placa de apertura es única, limpia y legible.
+- [ ] El remate final combina lower bracket, comida y la personalidad de Ernesto.
+- [ ] Duración objetivo entre 3:10 y 3:25.
+- [ ] MP4 vertical 720×1280, 30 FPS, con audio sincronizado.
+- [ ] Presupuesto USD 0.
+
+---
+
+## 9. Estado de producción
+
+Este documento contiene el guion y storyboard narrativo de T3E1. La implementación del motor específico del capítulo, la generación de voces, el render y la verificación del MP4 son etapas posteriores.
+
+No marcar el episodio como renderizado ni como terminado hasta que GitHub Actions haya generado el archivo, se haya verificado el MP4 y se haya revisado el resultado visual y sonoro.
+
+**FIN DEL GUION Y STORYBOARD — T3E1 «LA HUMILLACIÓN»**
