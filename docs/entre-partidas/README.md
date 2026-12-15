@@ -33,3 +33,10 @@ Para T3, la referencia principal es **[temporada-3-biblia-narrativa.md](./tempor
 - Mantener diferenciados los diseños de los rivales; nunca clonar integrantes de un equipo.
 
 La guía histórica de la sitcom 2D y los documentos de personajes/arte se conservan en [../serie-entre-partidas/README.md](../serie-entre-partidas/README.md). Para T3 3D, aplicar esta continuidad y la biblia específica de la temporada.
+
+
+## Episodios de la temporada 3
+
+- **[T3E1 — La humillación](./episodes/t3e01-la-humillacion.md)** — guion dialogado y storyboard; primera partida contra Modo Pro, marcador 31–7 y caída a lower bracket.
+
+Antes de trabajar en cualquier episodio siguiente, consultar la [biblia narrativa de la temporada 3](./temporada-3-biblia-narrativa.md), este índice y el episodio inmediatamente anterior. Mantener resultados, personajes, productos, locaciones y pistas de continuidad.
