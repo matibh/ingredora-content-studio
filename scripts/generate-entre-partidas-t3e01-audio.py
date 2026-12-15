@@ -14,16 +14,16 @@ PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e01-la-humillacion.v1
 FPS=30
 START_MS=4200
 INTRO_SECONDS=3.25
-LAUGH_SECONDS=1.05
+LAUGH_SECONDS=.72
 
 CAST={
-    "bruno":{"voice":"es-AR-TomasNeural","rate":"+7%","pitch":"+4Hz","volume":"+7%"},
-    "martina":{"voice":"es-AR-ElenaNeural","rate":"-3%","pitch":"-2Hz","volume":"+5%"},
-    "tomas":{"voice":"es-UY-MateoNeural","rate":"+9%","pitch":"+7Hz","volume":"+5%"},
-    "valentina":{"voice":"es-UY-ValentinaNeural","rate":"-5%","pitch":"-1Hz","volume":"+5%"},
-    "ernesto":{"voice":"es-CL-LorenzoNeural","rate":"-12%","pitch":"-6Hz","volume":"+6%"},
-    "mora":{"voice":"es-CL-CatalinaNeural","rate":"-2%","pitch":"+0Hz","volume":"+5%"},
-    "rival":{"voice":"es-ES-AlvaroNeural","rate":"-7%","pitch":"-2Hz","volume":"+5%"},
+    "bruno":{"voice":"es-AR-TomasNeural","rate":"+22%","pitch":"+4Hz","volume":"+7%"},
+    "martina":{"voice":"es-AR-ElenaNeural","rate":"+15%","pitch":"-2Hz","volume":"+5%"},
+    "tomas":{"voice":"es-UY-MateoNeural","rate":"+24%","pitch":"+7Hz","volume":"+5%"},
+    "valentina":{"voice":"es-UY-ValentinaNeural","rate":"+15%","pitch":"-1Hz","volume":"+5%"},
+    "ernesto":{"voice":"es-CL-LorenzoNeural","rate":"+7%","pitch":"-6Hz","volume":"+6%"},
+    "mora":{"voice":"es-CL-CatalinaNeural","rate":"+16%","pitch":"+0Hz","volume":"+5%"},
+    "rival":{"voice":"es-ES-AlvaroNeural","rate":"+14%","pitch":"-2Hz","volume":"+5%"},
 }
 
 # id, speaker, line, zone, shot, eyeline, pause, laugh_after, round_number
@@ -31,17 +31,13 @@ RAW=[
 ("01-bruno-espejo","bruno","Modo Pro. Hoy se van a acordar de nosotros.","loft","loft-detail","group",.12,False,None),
 ("02-valentina-reta","valentina","¿Te estás dando ánimo o te estás retando?","loft","loft-detail","bruno",.15,True,None),
 ("03-bruno-ambas","bruno","Las dos. Así aprovecho el tiempo.","loft","speaker","valentina",.18,True,None),
-("04-martina-reglas","martina","¿Repasaste cómo se juega?","loft","speaker","bruno",.12,False,None),
-("05-bruno-facil","bruno","Sí. Tres productos, ingredientes, puntos. Fácil.","loft","speaker","martina",.14,False,None),
-("06-martina-organizar","martina","¿Y cómo nos vamos a organizar?","loft","speaker","bruno",.12,False,None),
-("07-bruno-cuando","bruno","Nos organizamos cuando aparezca el producto.","loft","speaker","martina",.15,False,None),
-("08-mora-no","mora","Eso no es organizarse.","loft","speaker","bruno",.12,False,None),
+("04-martina-reglas","martina","¿Repasaste las reglas y la estrategia?","loft","speaker","bruno",.12,False,None),
+("05-bruno-facil","bruno","Tres productos, ingredientes, puntos. Nos organizamos cuando aparezca el producto.","loft","speaker","martina",.14,False,None),
+("08-mora-no","mora","Eso no es organizarse. Vamos, empieza en una hora.","loft","speaker","bruno",.12,False,None),
 ("09-tomas-provisiones","tomas","Yo ya tengo provisiones.","loft","speaker","group",.12,False,None),
 ("10-ernesto-plan","ernesto","Eso sí es planificación.","loft","speaker","tomas",.17,True,None),
-("11-mora-hora","mora","Vamos. La partida empieza en una hora.","loft","loft-wide","group",.30,False,None),
 ("12-bruno-nerviosos","bruno","Perfecto. Una hora les sobra para ponerse nerviosos.","loft","speaker","group",.2,True,None),
 
-("13-mora-arena","mora","Ya están en posición.","auditorium","auditorium-wide","group",.2,False,None),
 ("14-rival-llegaron","rival","Llegaron.","auditorium","speaker","group",.12,False,None),
 ("15-bruno-esperando","bruno","¿Nos estabas esperando?","auditorium","speaker","rival",.14,False,None),
 ("16-rival-listos","rival","No. Ya estábamos listos.","auditorium","speaker","bruno",.14,False,None),
@@ -51,12 +47,10 @@ RAW=[
 ("20-valentina-experiencia","valentina","¿Ya estás hablando de experiencia?","auditorium","speaker","rival",.14,False,None),
 ("21-rival-numeros","rival","De números.","auditorium","speaker","valentina",.17,False,None),
 ("22-tomas-paran","tomas","Hasta se paran igual.","auditorium","speaker","rival",.12,False,None),
-("23-mora-variedad","mora","Nosotros también podemos hacerlo.","auditorium","group","group",.15,False,None),
 ("24-ernesto-variedad","ernesto","Bueno, por lo menos tenemos variedad.","auditorium","speaker","group",.2,True,None),
 
 ("25-mora-reglas","mora","Tres productos. Un punto por cada ingrediente correcto.","auditorium","match-screen","group",.14,False,None),
 ("26-martina-turnos","martina","Respondemos por turnos. Uno habla y los demás esperan.","auditorium","speaker","group",.12,False,None),
-("27-bruno-obvio","bruno","Obvio.","auditorium","speaker","martina",.12,False,None),
 ("28-tomas-empieza","tomas","¿Quién empieza?","auditorium","speaker","group",.12,False,None),
 ("29-bruno-yo","bruno","Yo.","auditorium","speaker","group",.12,False,None),
 ("30-martina-pensamos","martina","Ni siquiera lo pensamos.","auditorium","speaker","bruno",.18,True,None),
@@ -70,9 +64,7 @@ RAW=[
 ("37-tomas-avellanas","tomas","¡Avellanas!","auditorium","speaker","group",.12,False,1),
 ("38-valentina-leche","valentina","¡Leche!","auditorium","speaker","group",.38,False,1),
 ("39-mora-tarde","mora","¡Aceite de palma!","auditorium","speaker","group",.22,False,1),
-("40-bruno-casi","bruno","Bueno. Estamos ahí.","auditorium","speaker","group",.12,False,None),
 ("41-martina-faltaron","martina","Nos faltaron tres.","auditorium","speaker","bruno",.12,False,None),
-("42-tomas-arrancamos","tomas","Pero arrancamos.","auditorium","speaker","group",.2,True,None),
 
 ("43-mora-cocacola","mora","Segundo producto: Coca-Cola Sabor Original.","auditorium","match-screen","group",.14,False,2),
 ("44-damian-cola-a","rival","Agua carbonatada y azúcar o jarabe de maíz de alta fructosa.","auditorium","speaker","group",.14,False,2),
@@ -83,16 +75,13 @@ RAW=[
 ("49-martina-jarabe","martina","¿Jarabe de maíz?","auditorium","speaker","group",.12,False,2),
 ("50-valentina-limon","valentina","¿Tiene limón?","auditorium","speaker","group",.12,False,2),
 ("51-mora-carbonatada","mora","¡Agua carbonatada!","auditorium","speaker","group",.4,False,2),
-("52-tomas-gaseosa","tomas","Bueno... el agua la sacamos.","auditorium","speaker","group",.12,False,None),
 ("53-martina-gaseosa","martina","Era una gaseosa, Tomás.","auditorium","speaker","tomas",.12,False,None),
 ("54-tomas-por-eso","tomas","Por eso.","auditorium","speaker","martina",.2,True,None),
 
 ("55-mora-jorgito","mora","Último producto: alfajor Jorgito Negro. Este tiene una lista larga.","auditorium","match-screen","group",.14,False,3),
 ("56-damian-jorgito-a","rival","Leche entera, azúcar y glucosa.","auditorium","speaker","group",.12,False,3),
-("57-damian-jorgito-b","rival","Sorbato de potasio, agar y bicarbonato de sodio.","auditorium","speaker","group",.12,False,3),
-("58-damian-jorgito-c","rival","Aromatizante de vainilla y harina de trigo enriquecida.","auditorium","speaker","group",.12,False,3),
-("59-damian-jorgito-d","rival","Baño de repostería semiamargo y grasa vacuna refinada.","auditorium","speaker","group",.12,False,3),
-("60-damian-jorgito-e","rival","Cacao en polvo, leche entera en polvo y yema de huevo en polvo.","auditorium","speaker","group",.12,False,3),
+("57-damian-jorgito-b","rival","Sorbato de potasio, agar, bicarbonato, vainilla y harina enriquecida.","auditorium","speaker","group",.12,False,3),
+("59-damian-jorgito-d","rival","Cobertura semiamarga, grasa vacuna, miel, cacao, leche en polvo y yema.","auditorium","speaker","group",.12,False,3),
 ("61-damian-jorgito-f","rival","Sal, bicarbonato de amonio, mono y diglicéridos, lecitina de soja y aromatizantes.","auditorium","speaker","group",.18,False,3),
 ("62-bruno-desespera","bruno","Harina, chocolate, dulce de leche...","auditorium","speaker","group",.12,False,3),
 ("63-martina-lista","martina","¡Eso no es toda la lista!","auditorium","speaker","bruno",.12,False,3),
@@ -132,11 +121,12 @@ def duration_ms(path:Path)->int:
 
 async def ensure_voice(item):
     ident,speaker,line,*_=item
-    digest=hashlib.sha1(line.encode("utf-8")).hexdigest()[:10]
+    voice=CAST[speaker]
+    cache_key="|".join([line,voice["voice"],voice["rate"],voice["pitch"],voice["volume"]])
+    digest=hashlib.sha1(cache_key.encode("utf-8")).hexdigest()[:10]
     path=AUDIO_DIR/("line-"+ident+"-"+digest+".mp3")
     if path.is_file() and path.stat().st_size>=1024:
         return path
-    voice=CAST[speaker]
     await edge_tts.Communicate(
         line,voice["voice"],rate=voice["rate"],pitch=voice["pitch"],volume=voice["volume"]
     ).save(str(path))
@@ -173,7 +163,7 @@ async def main():
             cue["round"]=round_number
         cues.append(cue)
         clips.append((speaker,clip,start,laugh_after,ident))
-        cursor=end+(80+len(laugh)+100 if laugh_after else 0)+round(pause*1000)
+        cursor=end+(45+len(laugh)+55 if laugh_after else 0)+round(min(pause,.07)*1000)
 
     rounds=[]
     pro_total=0;team_total=0
@@ -227,6 +217,9 @@ async def main():
         stem_path=stem_dir/(speaker+".mp3")
         stem.export(stem_path,format="mp3",bitrate="160k")
         stem_urls[speaker]="studio/audio/entre-partidas/season3-episode1/stems/"+speaker+".mp3"
+
+    if total/1000>220:
+        raise RuntimeError("T3E1 sigue demasiado largo: "+str(round(total/1000,1))+" s; revisar locuciones antes del render.")
 
     package={
       "schemaVersion":1,
