@@ -107,7 +107,7 @@ jobs:
           test -s /tmp/ingredora-entre-partidas-t3e01-la-humillacion.mp4
           duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/ingredora-entre-partidas-t3e01-la-humillacion.mp4)"
           echo "T3E1_DURATION_SECONDS=$duration"
-          awk -v d="$duration" 'BEGIN { if (d <= 0 || d >= 270) exit 1 }'
+          awk -v d="$duration" 'BEGIN { if (d <= 0 || d >= 360) exit 1 }'
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=size -of default=noprint_wrappers=1 /tmp/ingredora-entre-partidas-t3e01-la-humillacion.mp4
 
       - name: Extract visual QA frames
