@@ -68,7 +68,7 @@ RAW=[
 ("35-bruno-azucar","bruno","¡Azúcar!","auditorium","speaker","group",.12,False,1),
 ("36-martina-cacao","martina","¡Cacao!","auditorium","speaker","group",.12,False,1),
 ("37-tomas-avellanas","tomas","¡Avellanas!","auditorium","speaker","group",.12,False,1),
-("38-valentina-leche","valentina","¡Leche!","auditorium","speaker","group",.12,False,1),
+("38-valentina-leche","valentina","¡Leche!","auditorium","speaker","group",.38,False,1),
 ("39-mora-tarde","mora","¡Aceite de palma!","auditorium","speaker","group",.22,False,1),
 ("40-bruno-casi","bruno","Bueno. Estamos ahí.","auditorium","speaker","group",.12,False,None),
 ("41-martina-faltaron","martina","Nos faltaron tres.","auditorium","speaker","bruno",.12,False,None),
@@ -82,7 +82,7 @@ RAW=[
 ("48-tomas-azucar","tomas","Azúcar.","auditorium","speaker","group",.12,False,2),
 ("49-martina-jarabe","martina","¿Jarabe de maíz?","auditorium","speaker","group",.12,False,2),
 ("50-valentina-limon","valentina","¿Tiene limón?","auditorium","speaker","group",.12,False,2),
-("51-mora-carbonatada","mora","¡Agua carbonatada!","auditorium","speaker","group",.2,False,2),
+("51-mora-carbonatada","mora","¡Agua carbonatada!","auditorium","speaker","group",.4,False,2),
 ("52-tomas-gaseosa","tomas","Bueno... el agua la sacamos.","auditorium","speaker","group",.12,False,None),
 ("53-martina-gaseosa","martina","Era una gaseosa, Tomás.","auditorium","speaker","tomas",.12,False,None),
 ("54-tomas-por-eso","tomas","Por eso.","auditorium","speaker","martina",.2,True,None),
@@ -98,7 +98,7 @@ RAW=[
 ("63-martina-lista","martina","¡Eso no es toda la lista!","auditorium","speaker","bruno",.12,False,3),
 ("64-valentina-canela","valentina","¿Canela?","auditorium","speaker","group",.12,False,3),
 ("65-tomas-azucar","tomas","¡Azúcar!","auditorium","speaker","group",.12,False,3),
-("66-ernesto-leche","ernesto","Leche entera.","auditorium","speaker","group",.3,False,3),
+("66-ernesto-leche","ernesto","Leche entera.","auditorium","speaker","group",.5,False,3),
 
 ("67-mora-marcador","mora","Treinta y uno a siete.","auditorium","match-screen","group",.25,False,None),
 ("68-tomas-numero","tomas","¿Siete no es un buen número?","auditorium","speaker","group",.12,True,None),
@@ -119,9 +119,9 @@ RAW=[
 ]
 
 ROUND_SPEC={
-  1:{"productId":"nutella-ar","productName":"Nutella","proPoints":7,"teamPoints":4},
-  2:{"productId":"coca-cola-original-ar","productName":"Coca-Cola Sabor Original","proPoints":6,"teamPoints":1},
-  3:{"productId":"jorgito-alfajor-choco-negro-55g","productName":"Alfajor Jorgito Negro","proPoints":18,"teamPoints":2},
+  1:{"productId":"nutella-ar","productName":"Nutella","proPoints":7,"teamPoints":4,"endCue":"38-valentina-leche"},
+  2:{"productId":"coca-cola-original-ar","productName":"Coca-Cola Sabor Original","proPoints":6,"teamPoints":1,"endCue":"51-mora-carbonatada"},
+  3:{"productId":"jorgito-alfajor-choco-negro-55g","productName":"Alfajor Jorgito Negro","proPoints":18,"teamPoints":2,"endCue":"66-ernesto-leche"},
 }
 
 def run(cmd):
@@ -182,12 +182,15 @@ async def main():
         if not round_cues:
             raise RuntimeError("No hay diálogos para la ronda "+str(index))
         pro_total+=spec["proPoints"];team_total+=spec["teamPoints"]
+        end_cue=next((cue for cue in cues if cue["id"]==spec["endCue"]),None)
+        if end_cue is None:
+            raise RuntimeError("No se encontró el cierre de puntuación para la ronda "+str(index))
         rounds.append({
             "roundIndex":index,
             "productId":spec["productId"],
             "productName":spec["productName"],
             "start":max(0,round_cues[0]["start"]-.7),
-            "end":round_cues[-1]["end"]+.25,
+            "end":end_cue["end"]+.25,
             "proPoints":spec["proPoints"],
             "teamPoints":spec["teamPoints"],
             "proTotal":pro_total,
