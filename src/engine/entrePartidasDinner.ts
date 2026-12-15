@@ -9,11 +9,6 @@ const mat=(color:string,roughness=.78,metalness=0)=>new THREE.MeshStandardMateri
 const box=(parent:THREE.Object3D,size:[number,number,number],material:THREE.Material,pos:[number,number,number],cast=true)=>{
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),material);mesh.position.set(...pos);mesh.castShadow=cast;mesh.receiveShadow=true;parent.add(mesh);return mesh;
 };
-const addClosedFist=(parent:THREE.Object3D,skin:THREE.Material,x:number,y:number,z:number)=>{
-  // Small low-poly closed fist, without individually modeled fingers.
-  const fist=new THREE.Mesh(new THREE.IcosahedronGeometry(.145,0),skin);
-  fist.scale.set(.92,.78,.82);fist.position.set(x,y,z);fist.castShadow=true;parent.add(fist);
-};
 const sphere=(parent:THREE.Object3D,scale:[number,number,number],material:THREE.Material,pos:[number,number,number],segments=14)=>{
   const mesh=new THREE.Mesh(new THREE.SphereGeometry(.5,segments,10),material);mesh.position.set(...pos);mesh.scale.set(...scale);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
 };
@@ -200,16 +195,13 @@ export function createDiner(name:DinnerSpeaker,x:number,z:number,turn:number,inc
       // Bare, narrower arms keep the tank-top shoulders visibly uncovered.
       box(pivot,[.24,.68,.26],skin,[side*.025,-.12,.02]);
       box(pivot,[.21,.56,.23],skin,[side*.035,-.76,.055]);
-      addClosedFist(pivot,skin,side*.035,-1.10,.13);
     }else if(standing){
-      // Sleeve is embedded slightly into the shoulder; forearm and hand have deliberate overlap.
+      // Sleeve and elongated forearm meet cleanly at the wrist.
       const sleeve=box(pivot,[.35,.70,.39],shirt,[side*.025,-.12,.02]);sleeve.rotation.z=side*-.035;
       box(pivot,[.23,.56,.25],skin,[side*.025,-.76,.055]);
-      addClosedFist(pivot,skin,side*.025,-1.10,.13);
     }else{
       const sleeve=box(pivot,[.32,.68,.36],shirt,[side*.04,-.10,.12]);sleeve.rotation.z=side*-.10;
       box(pivot,[.22,.54,.24],skin,[side*.08,-.70,.32]);
-      addClosedFist(pivot,skin,side*.08,-1.04,.47);
     }
     return pivot;
   };
