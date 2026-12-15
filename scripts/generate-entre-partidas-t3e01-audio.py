@@ -49,7 +49,7 @@ RAW=[
 ("24-ernesto-variedad","ernesto","Bueno, por lo menos tenemos variedad.","auditorium","speaker","group",.2,True,None),
 
 ("25-mora-reglas","mora","Tres productos. Un punto por cada ingrediente correcto.","auditorium","speaker","group",.14,False,None),
-("26-martina-turnos","martina","Respondemos por turnos. Uno habla y los demás esperan.","auditorium","speaker","group",.12,False,None),
+("26-martina-turnos","martina","Cada equipo tiene su computadora. Las listas no se comparten.","auditorium","speaker","group",.12,False,None),
 ("28-tomas-empieza","tomas","¿Quién empieza?","auditorium","speaker","group",.12,False,None),
 ("29-bruno-yo","bruno","Yo.","auditorium","speaker","group",.12,False,None),
 ("30-martina-pensamos","martina","Ni siquiera lo pensamos.","auditorium","speaker","bruno",.18,True,None),
@@ -85,7 +85,7 @@ RAW=[
 ("62-bruno-desespera","valentina","¿Eso va junto o separado?","auditorium","ep-station","martina",.12,False,3),
 ("63-martina-lista","tomas","¡Mandalo, que se termina!","auditorium","ep-station","martina",.12,False,3),
 ("64-valentina-canela","mora","¡Últimos segundos!","auditorium","ep-station","group",.12,False,3),
-("65-tomas-azucar","tomas","¡Azúcar!","auditorium","speaker","group",.12,False,3),
+("65-tomas-azucar","tomas","¡Enviá ya, que se termina!","auditorium","ep-station","martina",.12,False,3),
 ("66-ernesto-leche","ernesto","Leche entera.","auditorium","ep-station","group",.22,False,3),
 ("66b-mora-tiempo","mora","¡Últimos cinco segundos!","auditorium","ep-station","group",.3,False,3),
 
