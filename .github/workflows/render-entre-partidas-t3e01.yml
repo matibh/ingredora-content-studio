@@ -1,18 +1,6 @@
 name: Render Entre Partidas T3E1 — La humillación
 
 on:
-  push:
-    branches: ["feature/entre-partidas-t2e09-season2-finale"]
-    paths:
-      - "src/engine/entrePartidasSeason3Episode1.ts"
-      - "src/engine/entrePartidasDinner.ts"
-      - "src/render-season3-episode1.ts"
-      - "render-season3-episode1.html"
-      - "scripts/render-season3-episode1.mjs"
-      - "scripts/generate-entre-partidas-t3e01-audio.py"
-      - "docs/entre-partidas/episodes/t3e01-la-humillacion.md"
-      - "docs/entre-partidas/temporada-3-biblia-narrativa.md"
-      - ".github/workflows/render-entre-partidas-t3e01.yml"
   workflow_dispatch:
 
 permissions:
