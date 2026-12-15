@@ -625,49 +625,16 @@ function createSeason3Episode1Set():Season3Episode1Set{
     const planter=new THREE.Mesh(new THREE.CylinderGeometry(.82,.72,.72,7),wood);planter.position.set(x,-1.57,-7.0);exterior.add(planter);
     const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMat);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-7.0);exterior.add(shrub);
   }
-  // A separate banner announces the event without changing the approved facade.
+  // Temporary Championship banner mounted directly below the original T2E9 INGREDORA crown sign.
   const championshipBanner=textTexture(["INGREDORA CREATORS CHAMPIONSHIP","TEMPORADA 3"],{
     width:1800,height:300,background:"#213b51",accent:"#d7b76e",fontSize:92
   });
-  box(exterior,[14.2,1.0,.42],navy,[0,8.88,-10.12],false);
-  plane(exterior,13.45,.82,new THREE.MeshBasicMaterial({map:championshipBanner,toneMapped:false}),[0,8.88,-9.88]);
+  box(exterior,[13.8,.82,.34],navy,[0,22.85,-10.72],false);
+  plane(exterior,13.15,.68,new THREE.MeshBasicMaterial({map:championshipBanner,toneMapped:false}),[0,22.85,-10.52]);
   const street=new THREE.Mesh(new THREE.PlaneGeometry(62,54),mat("#737b78",.98));
   street.rotation.x=-Math.PI/2;street.position.set(0,-2.16,1);exterior.add(street);
   box(exterior,[42,.16,15],mat("#aaa99f",.96),[0,-2.04,-2.6],false);
   box(exterior,[38,.10,4.8],mat("#c7c4b8",.96),[0,-1.91,-7.3],false);
-  const hqConcrete=mat("#c9c8be",.94),hqShadow=mat("#8f928b",.94);
-  const hqGlass=new THREE.MeshStandardMaterial({color:"#78aeb8",roughness:.22,metalness:.08,transparent:true,opacity:.86,flatShading:true});
-  const hqDarkGlass=new THREE.MeshStandardMaterial({color:"#294c56",roughness:.22,metalness:.12,flatShading:true});
-  // Monolithic brutalist volume, recessed glazing, central entry and a broad canopy.
-  box(exterior,[25,13.2,9.2],hqConcrete,[0,4.55,-12.1],false);
-  box(exterior,[27,.55,10.0],hqShadow,[0,10.9,-12.0],false);
-  box(exterior,[25.8,.38,9.7],hqConcrete,[0,-1.88,-12.0],false);
-  box(exterior,[21.6,3.9,.18],hqGlass,[0,1.0,-7.44],false);
-  box(exterior,[21.6,3.75,.18],hqGlass,[0,6.0,-7.44],false);
-  box(exterior,[21.6,.32,.28],hqShadow,[0,3.15,-7.34],false);
-  box(exterior,[21.6,.32,.28],hqShadow,[0,8.0,-7.34],false);
-  for(const x of [-10.2,-5.1,0,5.1,10.2])box(exterior,[.30,9.1,.42],hqConcrete,[x,3.9,-7.22],false);
-  box(exterior,[3.5,3.1,.12],hqDarkGlass,[0,-.42,-7.28],false);
-  box(exterior,[.12,3.1,.18],hqConcrete,[0,-.42,-7.17],false);
-  box(exterior,[8.2,.36,2.4],hqShadow,[0,1.25,-6.1],false);
-  box(exterior,[10,.22,2.5],hqConcrete,[0,-1.72,-5.7],false);
-  box(exterior,[12,.20,2.7],hqShadow,[0,-1.88,-4.0],false);
-  box(exterior,[10.8,1.45,.35],navy,[0,9.35,-7.20],false);
-  const hqSign=textTexture(["INGREDORA"],{width:1500,height:220,background:"#183d32",accent:"#d7b76e",fontSize:142});
-  plane(exterior,10.15,1.05,new THREE.MeshBasicMaterial({map:hqSign,toneMapped:false}),[0,9.35,-7.00]);
-  // Sparse planters and geometric trees frame, but do not hide, the entrance.
-  const planter=mat("#566b5c",.95),foliage=mat("#4c805a",.96);
-  for(const x of [-15.0,15.0]){
-    box(exterior,[2.0,.78,2.0],planter,[x,-1.43,-4.6],false);
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,2.0,6),hqShadow);
-    trunk.position.set(x,-.03,-4.6);exterior.add(trunk);
-    const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.45,1),foliage);
-    crown.position.set(x,1.60,-4.6);exterior.add(crown);
-  }
-  for(const x of [-7.0,7.0]){
-    box(exterior,[.18,1.0,.18],gold,[x,.2,-5.8],false);
-    const lamp=new THREE.PointLight(0xffd99a,.55,7,2);lamp.position.set(x,.95,-5.8);exterior.add(lamp);
-  }
   // LOFT — spacious brutalist apartment, bright daylight and uncluttered geometry.
   const loftFloor=new THREE.Mesh(new THREE.PlaneGeometry(42,38),mat("#b9b5a9",.94));
   loftFloor.rotation.x=-Math.PI/2;loftFloor.position.set(0,-2.12,-1);loft.add(loftFloor);
