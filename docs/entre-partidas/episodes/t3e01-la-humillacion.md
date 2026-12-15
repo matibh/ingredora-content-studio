@@ -4,7 +4,7 @@
 **Estado:** guion dialogado y storyboard v1 para revisión de producción.  
 **Continuidad:** continuación directa de T2E9 «La gran rivalidad». El sorteo ya se hizo: no repetir presentaciones ni sorteo.  
 **Biblia obligatoria:** [Temporada 3 — El camino a la final](../temporada-3-biblia-narrativa.md).  
-**Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto, Mora; Damián y los cuatro integrantes de Modo Pro.  
+**Elenco:** Bruno, Martina, Tomás, Valentina y Ernesto en Entre Partidas; Mora como anfitriona independiente; Damián y los cuatro integrantes de Modo Pro.  
 **Locaciones:** loft de Entre Partidas, exterior del edificio de Ingredora y arena principal del campeonato.  
 **Duración estimada:** aproximadamente 5:00–5:40, con tres rondas reales de 30 segundos y risas completas.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.  
