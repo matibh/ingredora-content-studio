@@ -36,6 +36,7 @@ RAW=[
 ("09-tomas-provisiones","tomas","Yo ya tengo provisiones.","loft","speaker","group",.12,False,None),
 ("10-ernesto-plan","ernesto","Eso sí es planificación.","loft","speaker","tomas",.17,True,None),
 ("12-bruno-nerviosos","bruno","Perfecto. Una hora les sobra para ponerse nerviosos.","loft","speaker","group",.2,True,None),
+("13-exterior-ingredora","creator","","exterior","building-exterior","group",2.8,False,None),
 
 ("14-rival-llegaron","rival","Llegaron.","auditorium","speaker","group",.12,False,None),
 ("15-bruno-esperando","bruno","¿Nos estabas esperando?","auditorium","speaker","rival",.14,False,None),
@@ -63,7 +64,10 @@ RAW=[
 ("37-tomas-avellanas","tomas","¿La avellana cuenta como fruto seco?","auditorium","ep-station","martina",.12,False,1),
 ("38-valentina-leche","valentina","¡Dejá de mover el teclado!","auditorium","ep-station","martina",.38,False,1),
 ("39-mora-tarde","mora","¡Cinco segundos! ¡Terminen!","auditorium","ep-station","group",.22,False,1),
-("41-martina-faltaron","martina","Nos faltaron tres.","auditorium","speaker","bruno",.12,False,None),
+("40-mora-tiempo-nutella","mora","¡Tiempo!","auditorium","speaker","group",.12,False,None),
+("40a-damian-aciertos-nutella","rival","Siete aciertos. No nos faltó ninguno.","auditorium","pro-station","group",.12,False,None),
+("41-martina-faltaron","martina","Acertamos cuatro. Nos faltaron tres.","auditorium","speaker","bruno",.12,False,None),
+("41b-mora-parcial-nutella","mora","Modo Pro gana la primera ronda, siete a cuatro. El parcial está siete a cuatro.","auditorium","speaker","group",.14,False,None),
 ("42-modo-pro-celebra","rival","¡Bien, equipo! ¡Bien hecho!","auditorium","pro-station","group",.22,False,None),
 
 ("43-mora-cocacola","mora","Segundo producto: Coca-Cola Sabor Original.","auditorium","match-screen","group",.14,False,2),
@@ -75,8 +79,12 @@ RAW=[
 ("49-martina-jarabe","martina","Estoy tratando de leer la pantalla.","auditorium","ep-station","group",.12,False,2),
 ("50-valentina-limon","valentina","¿Y si es limón?","auditorium","ep-station","martina",.12,False,2),
 ("51-mora-carbonatada","mora","¡Últimos cinco segundos!","auditorium","ep-station","group",.4,False,2),
+("52-mora-tiempo-cola","mora","¡Tiempo!","auditorium","speaker","group",.12,False,None),
+("52a-damian-aciertos-cola","rival","Seis aciertos. No nos faltó ninguno.","auditorium","pro-station","group",.12,False,None),
+("52b-martina-aciertos-cola","martina","Un acierto. Nos faltaron cinco.","auditorium","speaker","bruno",.12,False,None),
 ("53-martina-gaseosa","martina","Era una gaseosa, Tomás.","auditorium","speaker","tomas",.12,False,None),
 ("54-tomas-por-eso","tomas","Por eso.","auditorium","speaker","martina",.2,True,None),
+("54a-mora-parcial-cola","mora","Modo Pro gana seis a uno. El acumulado es trece a cinco; sigue primero.","auditorium","speaker","group",.14,False,None),
 ("54-modo-pro-celebra-cola","rival","¡Vamos, equipo! ¡Otra ronda impecable!","auditorium","pro-station","group",.22,False,None),
 
 ("55-mora-jorgito","mora","Último producto: alfajor Jorgito Negro. Este tiene una lista larga.","auditorium","match-screen","group",.14,False,3),
@@ -90,8 +98,11 @@ RAW=[
 ("65-tomas-azucar","tomas","¡Enviá ya, que se termina!","auditorium","ep-station","martina",.12,False,3),
 ("66-ernesto-leche","ernesto","Leche entera.","auditorium","ep-station","group",.22,False,3),
 ("66b-mora-tiempo","mora","¡Últimos cinco segundos!","auditorium","ep-station","group",.3,False,3),
+("66c-mora-tiempo-final","mora","¡Tiempo!","auditorium","speaker","group",.12,False,None),
+("66d-damian-aciertos-jorgito","rival","Dieciocho aciertos. Solo nos faltó uno.","auditorium","pro-station","group",.12,False,None),
+("66e-martina-aciertos-jorgito","martina","Dos aciertos. Nos faltaron diecisiete.","auditorium","speaker","bruno",.12,False,None),
 
-("67-mora-marcador","mora","Treinta y uno a siete.","auditorium","speaker","group",.25,False,None),
+("67-mora-marcador","mora","Modo Pro gana la tercera ronda, dieciocho a dos. El acumulado final es treinta y uno a siete.","auditorium","speaker","group",.25,False,None),
 ("68-tomas-numero","tomas","¿Siete no es un buen número?","auditorium","speaker","group",.12,True,None),
 ("69-martina-numero","martina","No cuando el otro tiene treinta y uno.","auditorium","speaker","tomas",.12,False,None),
 ("70-tomas-escala","tomas","Depende de la escala.","auditorium","speaker","martina",.22,True,None),
@@ -99,7 +110,7 @@ RAW=[
 ("72-bruno-recien","bruno","Esto recién empieza.","auditorium","speaker","rival",.14,False,None),
 ("73-rival-ustedes","rival","Para ustedes, sí.","auditorium","speaker","bruno",.24,False,None),
 
-("74-mora-lower","mora","Seguimos en el campeonato. Pero ahora estamos en lower bracket.","auditorium","speaker","group",.14,False,None),
+("74-mora-lower","mora","Modo Pro avanza por upper bracket. Entre Partidas cae a lower bracket.","auditorium","speaker","group",.14,False,None),
 ("75-martina-eliminados","martina","Y una derrota más nos deja afuera.","auditorium","speaker","group",.14,False,None),
 ("76-bruno-no-perdemos","bruno","Entonces no perdemos más.","auditorium","speaker","group",.14,False,None),
 ("77-valentina-plan","valentina","Ese plan sí me gusta.","auditorium","speaker","bruno",.18,True,None),
@@ -159,6 +170,12 @@ async def main():
     round_deadlines={}
     for item in RAW:
         ident,speaker,line,zone,shot,look,pause,laugh_after,round_number=item
+        if not line.strip():
+            start=cursor;end=start+round(float(pause)*1000)
+            cues.append({"id":ident,"speaker":speaker,"text":"","zone":zone,"shot":shot,"look":look,
+                         "start":round(start/1000,3),"end":round(end/1000,3),"laugh":False})
+            cursor=end
+            continue
         if round_number is not None and round_number not in round_starts:
             round_starts[round_number]=cursor
             round_deadlines[round_number]=cursor+ROUND_SPEC[round_number]["durationSeconds"]*1000

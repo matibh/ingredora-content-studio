@@ -5,7 +5,7 @@
 **Continuidad:** continuación directa de T2E9 «La gran rivalidad». El sorteo ya se hizo: no repetir presentaciones ni sorteo.  
 **Biblia obligatoria:** [Temporada 3 — El camino a la final](../temporada-3-biblia-narrativa.md).  
 **Elenco:** Bruno, Martina, Tomás, Valentina, Ernesto, Mora; Damián y los cuatro integrantes de Modo Pro.  
-**Locaciones:** loft de Entre Partidas y arena principal del campeonato.  
+**Locaciones:** loft de Entre Partidas, exterior del edificio de Ingredora y arena principal del campeonato.  
 **Duración estimada:** aproximadamente 5:00–5:40, con tres rondas reales de 30 segundos y risas completas.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.  
 **Motor previsto:** Three.js, reutilizando la arena, los rigs y el diseño de Modo Pro establecidos en T2E9.  
@@ -137,11 +137,13 @@ Usar la identidad original de la serie. No animar varias placas ni llenar el enc
 **Tiempo estimado:** 0:27–0:54  
 **Tono:** escala épica, contraste de equipos.
 
-Plano general vertical del enorme anfiteatro cerrado. La pantalla LED ocupa el fondo. El piso central está despejado. El catering se encuentra sobre una mesa lateral. No hay sillas, butacas ni gradas.
+Antes de entrar al anfiteatro, mostrar el exterior del edificio de Ingredora: una fachada brutalista amplia, entrada vidriada, vereda y un cartel INGREDORA grande y legible. Es un plano breve sin diálogo. Así queda claro que ya salieron del loft y llegaron a otra locación.
+
+Después, plano general vertical del enorme anfiteatro cerrado. La pantalla LED ocupa el fondo. El piso central está despejado. El catering se encuentra sobre una mesa lateral. No hay sillas, butacas ni gradas.
 
 Entre Partidas entra junto, pero conversando y mirando el lugar. Al otro lado, Modo Pro ya espera en formación, con sus cinco integrantes diferenciados y vestuario coordinado.
 
-Damián avanza un paso.
+Damián avanza un paso. Mora permanece separada de ambos equipos, en el espacio central de la arena, como anfitriona del campeonato.
 
 **DAMIÁN:** Llegaron.
 
@@ -167,7 +169,7 @@ Tomás los mira.
 
 **TOMÁS:** Hasta se paran igual.
 
-**MORA:** Nosotros también podemos hacerlo.
+**MORA:** A ver si lo demuestran cuando empiece la prueba.
 
 Los seis intentan acomodarse; cada uno queda mirando a un lado distinto.
 
@@ -212,7 +214,7 @@ La pantalla revela un frasco reconocible de **Nutella**, presentación argentina
 
 Modo Pro trabaja con precisión. Damián escribe en su computadora y sus cuatro compañeros revisan la lista privada en su propia pantalla. Los siete aciertos quedan registrados.
 
-En ambos equipos, los integrantes están del lado del teclado, de espaldas a cámara y mirando sus propios monitores. Las seis personas de Entre Partidas quedan separadas en una misma línea; Ernesto está inmediatamente a la izquierda de Mora. Martina tipea mientras Bruno, Tomás y Valentina se reparten las ideas.
+En ambos equipos, los integrantes están del lado del teclado, de espaldas a cámara y mirando sus propios monitores. En Entre Partidas, Bruno y Martina —que ocupa el teclado— quedan juntos en el centro. Tomás y Valentina se ubican a un lado y Ernesto al otro. Mora no integra ningún equipo: se mantiene como anfitriona en el pasillo central, separada de los puestos.
 
 **BRUNO:** ¡Se me ocurren un montón!
 
@@ -224,17 +226,17 @@ En ambos equipos, los integrantes están del lado del teclado, de espaldas a cá
 
 **MORA:** ¡Cinco segundos! ¡Terminen!
 
-Martina envía la lista. La computadora registra cuatro aciertos. El rival tiene siete.
+Al llegar a cero, Mora anuncia:
 
-En pantalla:
+**MORA:** ¡Tiempo!
 
-**MODO PRO 7 — ENTRE PARTIDAS 4**
+**DAMIÁN:** Siete aciertos. No nos faltó ninguno.
 
-**BRUNO:** Bueno. Estamos ahí.
+**MARTINA:** Acertamos cuatro. Nos faltaron tres.
 
-**MARTINA:** Nos faltaron tres.
+**MORA:** Modo Pro gana la primera ronda, siete a cuatro. El parcial está siete a cuatro.
 
-**TOMÁS:** Pero arrancamos.
+El equipo de Modo Pro festeja desde su propio puesto. La mesa, el monitor y el teclado permanecen visibles durante todo el festejo.
 
 Modo Pro celebra desde su estación, con Damián y sus compañeros levantando los brazos:
 
@@ -262,19 +264,21 @@ En Entre Partidas, la discusión vuelve a superponerse mientras Martina intenta 
 
 **MORA:** ¡Últimos cinco segundos!
 
-Martina envía la lista. La computadora registra un único acierto.
+Al llegar a cero:
 
-En pantalla:
+**MORA:** ¡Tiempo!
 
-**MODO PRO 6 — ENTRE PARTIDAS 1**
+**DAMIÁN:** Seis aciertos. No nos faltó ninguno.
 
-Pausa. Todos miran el resultado.
+**MARTINA:** Un acierto. Nos faltaron cinco.
 
 **TOMÁS:** Bueno... el agua la sacamos.
 
 **MARTINA:** Era una gaseosa, Tomás.
 
 **TOMÁS:** Por eso.
+
+**MORA:** Modo Pro gana seis a uno. El acumulado es trece a cinco; sigue primero.
 
 Modo Pro vuelve a festejar desde su computadora:
 
@@ -306,11 +310,17 @@ En Entre Partidas, Martina intenta mantener el orden mientras los demás propone
 
 Martina envía la lista. La computadora registra dos aciertos para Entre Partidas: azúcar y leche entera.
 
-Suena el buzzer y aparece el resultado:
+Suena el buzzer.
 
-**MODO PRO 18 — ENTRE PARTIDAS 2**
+**MORA:** ¡Tiempo!
 
-Un instante de silencio. El equipo mira el resultado.
+**DAMIÁN:** Dieciocho aciertos. Solo nos faltó uno.
+
+**MARTINA:** Dos aciertos. Nos faltaron diecisiete.
+
+**MORA:** Modo Pro gana la tercera ronda, dieciocho a dos. El acumulado final es treinta y uno a siete.
+
+La pantalla muestra el resultado final **MODO PRO 31 — ENTRE PARTIDAS 7**.
 
 ## ESCENA 7 — EL MARCADOR FINAL
 **Tiempo estimado:** 2:27–2:52  
@@ -358,9 +368,9 @@ La pantalla muestra el cuadro del campeonato.
 **MODO PRO → UPPER BRACKET**  
 **ENTRE PARTIDAS → LOWER BRACKET**
 
-Mora lee el cuadro.
+Mora, como anfitriona, lee el cuadro sin hablar como integrante de ningún equipo.
 
-**MORA:** Seguimos en el campeonato. Pero ahora estamos en lower bracket.
+**MORA:** Modo Pro avanza por upper bracket. Entre Partidas cae a lower bracket.
 
 **MARTINA:** Y una derrota más nos deja afuera.
 
@@ -402,7 +412,9 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 | 0:00–0:08 | Plano medio en loft | Bruno frente al espejo. Cámara estable; el humor sale de su pose excesivamente seria. |
 | 0:08–0:24 | Cortes medios y primeros planos | Respuestas de Valentina, Martina, Tomás, Mora y Ernesto. Cortes directos, sin zoom-out. |
 | 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
-| 0:27–0:36 | Gran plano general vertical | Arena monumental completa, pantalla gigante y piso abierto. Presentar la escala antes de acercarse a los equipos. |
+| 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
+| 0:27–0:30 | Plano exterior vertical | Frente del edificio de Ingredora, cartel legible, entrada y vereda. Establece la nueva locación. |
+| 0:30–0:39 | Gran plano general vertical | Arena monumental completa, pantalla gigante y piso abierto. Presentar la escala antes de acercarse a los equipos. |
 | 0:36–0:54 | Plano simétrico de ambos equipos | Entre Partidas en un lado, Modo Pro en el otro. Damián da un paso adelante. |
 | 1:17–1:36 | Plano de reglas y puestos | Dos computadoras separadas, ambas orientadas hacia el equipo y cámara. Los dos contadores arrancan juntos. |
 | 1:36–2:06 | Ronda 1 · Nutella | Alternar plano completo de Modo Pro tipeando y plano completo de Entre Partidas alrededor de su computadora. Treinta segundos reales. |
@@ -422,7 +434,14 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 - Mantener reacciones cortas pero visibles; los personajes no pueden parecer congelados.
 - Usar primeros planos solo para la reacción a la derrota, la mirada de Bruno a Damián y el marcador final.
 - La pantalla de productos debe ser reconocible, pero el marcador y las reacciones deben seguir siendo legibles en vertical.
-- En cada toma de estación, el equipo aparece de frente a cámara y mirando su computadora. La pantalla y el teclado son claramente visibles.
+- El panel completo «PRIMERA PRUEBA · RONDA» debe ser más pequeño y ocupar menos altura.
+- Después de cada contador de 30 segundos, Mora anuncia «¡Tiempo!».
+- Damián y Martina verbalizan los aciertos y faltantes de sus equipos; Mora anuncia el ganador de cada ronda y el parcial acumulado.
+- Mora nunca habla como si perteneciera a un equipo ni usa expresiones como «nos faltaron» o «nosotros ganamos».
+- En cada toma de estación, el equipo aparece de espaldas a cámara y mirando su computadora. La pantalla y el teclado son claramente visibles.
+- Bruno y Martina se ubican juntos en el centro de Entre Partidas; Tomás, Valentina y Ernesto quedan a los costados.
+- Mora permanece en el pasillo central como anfitriona y no se integra a ninguna fila de equipo.
+- Las mesas, monitores, teclados y mouses permanecen visibles durante los anuncios de resultados y los festejos.
 - Las listas de los dos equipos no se muestran juntas ni se filtran antes del cierre.
 
 ---

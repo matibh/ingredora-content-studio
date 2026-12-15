@@ -5,7 +5,7 @@ import {
 import { createDiner, type DinnerSpeaker, type DinerRig } from "./entrePartidasDinner";
 
 export type Season3Episode1Speaker = DinnerSpeaker | "mora" | "creator" | "rival";
-export type Season3Episode1Zone = "loft" | "auditorium";
+export type Season3Episode1Zone = "loft" | "exterior" | "auditorium";
 export type Season3Episode1Cue = {
   id: string; speaker: Season3Episode1Speaker; text: string; start: number; end: number;
   zone: Season3Episode1Zone; shot: string; look?: Season3Episode1Speaker | "group"; laugh?: boolean;
@@ -36,7 +36,7 @@ type CompetitionStation = {
   texture: THREE.CanvasTexture; team: "ENTRE PARTIDAS" | "MODO PRO";
 };
 type Season3Episode1Set = {
-  scene: THREE.Scene; loft: THREE.Group; auditorium: THREE.Group;
+  scene: THREE.Scene; loft: THREE.Group; exterior: THREE.Group; auditorium: THREE.Group;
   actors: CastRig[]; creator: ExtraRig; rival: ExtraRig; rivalTeam: THREE.Group;
   screen: THREE.Mesh; revealLight: THREE.PointLight; productDisplay: THREE.Group;
   stations: CompetitionStation[];
@@ -109,8 +109,9 @@ function drawCompetitionStationScreen(
   ctx.strokeStyle="rgba(220,231,223,.30)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(42,87);ctx.lineTo(958,87);ctx.stroke();
   ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font="800 37px Arial";ctx.fillText(productName.toUpperCase(),48,142,720);
   const seconds=Math.max(0,Math.ceil(30*(1-progress)));
-  ctx.textAlign="right";ctx.fillStyle=seconds<=6?"#ffca66":"#8de3b7";ctx.font="900 65px Arial";
-  ctx.fillText("00:"+String(seconds).padStart(2,"0"),952,142);
+  ctx.textAlign="right";ctx.fillStyle=seconds<=6?"#ffca66":"#8de3b7";
+  ctx.font="900 "+(seconds===0?"54px":"65px")+" Arial";
+  ctx.fillText(seconds===0?"TIEMPO":"00:"+String(seconds).padStart(2,"0"),952,142);
   ctx.textAlign="left";ctx.fillStyle="#c7d4d4";ctx.font="700 26px Arial";
   ctx.fillText("LISTA PRIVADA · SOLO ESTE EQUIPO",48,206);
   ctx.textAlign="right";ctx.fillStyle="#e6c87d";ctx.font="800 25px Arial";ctx.fillText("BORRADORES: "+entered,952,206);
@@ -553,12 +554,50 @@ function animateModoProTeam(team:THREE.Group,cue:Season3Episode1Cue|undefined,ti
 }
 function createSeason3Episode1Set():Season3Episode1Set{
   const scene=new THREE.Scene();scene.background=new THREE.Color("#a5d5ed");scene.fog=new THREE.Fog("#d7edf4",92,190);
-  const loft=new THREE.Group(),auditorium=new THREE.Group();scene.add(loft,auditorium);
+  const loft=new THREE.Group(),exterior=new THREE.Group(),auditorium=new THREE.Group();scene.add(loft,exterior,auditorium);
   const daylight=new THREE.DirectionalLight(0xffe5bf,3.1);daylight.position.set(-14,24,18);scene.add(daylight);
   const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
   scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
   const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82),ivory=mat("#fff5e8");
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
+  // EXTERIOR — a brief establishing view of Ingredora headquarters before the arena.
+  const street=new THREE.Mesh(new THREE.PlaneGeometry(62,54),mat("#737b78",.98));
+  street.rotation.x=-Math.PI/2;street.position.set(0,-2.16,1);exterior.add(street);
+  box(exterior,[42,.16,15],mat("#aaa99f",.96),[0,-2.04,-2.6],false);
+  box(exterior,[38,.10,4.8],mat("#c7c4b8",.96),[0,-1.91,-7.3],false);
+  const hqConcrete=mat("#c9c8be",.94),hqShadow=mat("#8f928b",.94);
+  const hqGlass=new THREE.MeshStandardMaterial({color:"#78aeb8",roughness:.22,metalness:.08,transparent:true,opacity:.86,flatShading:true});
+  const hqDarkGlass=new THREE.MeshStandardMaterial({color:"#294c56",roughness:.22,metalness:.12,flatShading:true});
+  // Monolithic brutalist volume, recessed glazing, central entry and a broad canopy.
+  box(exterior,[25,13.2,9.2],hqConcrete,[0,4.55,-12.1],false);
+  box(exterior,[27,.55,10.0],hqShadow,[0,10.9,-12.0],false);
+  box(exterior,[25.8,.38,9.7],hqConcrete,[0,-1.88,-12.0],false);
+  box(exterior,[21.6,3.9,.18],hqGlass,[0,1.0,-7.44],false);
+  box(exterior,[21.6,3.75,.18],hqGlass,[0,6.0,-7.44],false);
+  box(exterior,[21.6,.32,.28],hqShadow,[0,3.15,-7.34],false);
+  box(exterior,[21.6,.32,.28],hqShadow,[0,8.0,-7.34],false);
+  for(const x of [-10.2,-5.1,0,5.1,10.2])box(exterior,[.30,9.1,.42],hqConcrete,[x,3.9,-7.22],false);
+  box(exterior,[3.5,3.1,.12],hqDarkGlass,[0,-.42,-7.28],false);
+  box(exterior,[.12,3.1,.18],hqConcrete,[0,-.42,-7.17],false);
+  box(exterior,[8.2,.36,2.4],hqShadow,[0,1.25,-6.1],false);
+  box(exterior,[10,.22,2.5],hqConcrete,[0,-1.72,-5.7],false);
+  box(exterior,[12,.20,2.7],hqShadow,[0,-1.88,-4.0],false);
+  box(exterior,[10.8,1.45,.35],navy,[0,9.35,-7.20],false);
+  const hqSign=textTexture(["INGREDORA"],{width:1500,height:220,background:"#183d32",accent:"#d7b76e",fontSize:142});
+  plane(exterior,10.15,1.05,new THREE.MeshBasicMaterial({map:hqSign,toneMapped:false}),[0,9.35,-7.00]);
+  // Sparse planters and geometric trees frame, but do not hide, the entrance.
+  const planter=mat("#566b5c",.95),foliage=mat("#4c805a",.96);
+  for(const x of [-15.0,15.0]){
+    box(exterior,[2.0,.78,2.0],planter,[x,-1.43,-4.6],false);
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,2.0,6),hqShadow);
+    trunk.position.set(x,-.03,-4.6);exterior.add(trunk);
+    const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.45,1),foliage);
+    crown.position.set(x,1.60,-4.6);exterior.add(crown);
+  }
+  for(const x of [-7.0,7.0]){
+    box(exterior,[.18,1.0,.18],gold,[x,.2,-5.8],false);
+    const lamp=new THREE.PointLight(0xffd99a,.55,7,2);lamp.position.set(x,.95,-5.8);exterior.add(lamp);
+  }
   // LOFT — spacious brutalist apartment, bright daylight and uncluttered geometry.
   const loftFloor=new THREE.Mesh(new THREE.PlaneGeometry(42,38),mat("#b9b5a9",.94));
   loftFloor.rotation.x=-Math.PI/2;loftFloor.position.set(0,-2.12,-1);loft.add(loftFloor);
@@ -730,7 +769,7 @@ function createSeason3Episode1Set():Season3Episode1Set{
   const rival=createRival(0,0);rival.root.scale.setScalar(.72);scene.add(rival.root);
   const rivalTeam=createModoProTeam();scene.add(rivalTeam);
   loft.visible=true;auditorium.visible=false;
-  return {scene,loft,auditorium,actors,creator,rival,rivalTeam,screen,revealLight,productDisplay,stations};
+  return {scene,loft,exterior,auditorium,actors,creator,rival,rivalTeam,screen,revealLight,productDisplay,stations};
 }
 function findActor(actors:CastRig[],name:Season3Episode1Speaker|undefined):CastRig|undefined{
   return name?actors.find(actor=>actor.name===name):undefined;
@@ -738,15 +777,18 @@ function findActor(actors:CastRig[],name:Season3Episode1Speaker|undefined):CastR
 function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:THREE.Group,zone:Season3Episode1Zone){
   const positions:Record<Season3Episode1Zone,Record<string,[number,number]>>={
     loft:{bruno:[-4.8,-2.5],martina:[-3.0,-2.2],tomas:[-1.2,-2.6],valentina:[.7,-2.2],ernesto:[2.6,-2.5],mora:[4.5,-2.2],creator:[6.2,-4.3],rival:[8.0,-2.5]},
+    exterior:{bruno:[-4.8,-2.5],martina:[-3.0,-2.2],tomas:[-1.2,-2.6],valentina:[.7,-2.2],ernesto:[2.6,-2.5],mora:[4.5,-2.2],creator:[6.2,-4.3],rival:[8.0,-2.5]},
     auditorium:{
-      bruno:[-9.1,2.55],martina:[-7.8,2.55],tomas:[-6.5,2.55],
-      valentina:[-5.2,2.55],ernesto:[-3.9,2.55],mora:[-2.6,2.55],
-      creator:[3.0,-4.3],rival:[6.4,2.55]
+      tomas:[-9.1,2.55],valentina:[-7.9,2.55],bruno:[-6.8,2.55],
+      martina:[-5.4,2.55],ernesto:[-4.0,2.55],mora:[0,3.8],
+      creator:[3.0,-4.3],rival:[10.2,2.55]
     },
   };
   for(const actor of actors){
     const [x,z]=positions[zone][actor.name];actor.x=x;actor.z=z;
-    actor.root.position.set(x,-1.92,z);actor.root.rotation.y=zone==="auditorium"?Math.PI:0;
+    actor.root.position.set(x,-1.92,z);
+    actor.root.rotation.y=zone==="auditorium"&&actor.name!=="mora"?Math.PI:0;
+    actor.root.visible=zone!=="exterior";
   }
   const [cx,cz]=positions[zone].creator;creator.x=cx;creator.z=cz;
   creator.root.position.set(cx,-1.92,cz);creator.root.rotation.y=0;creator.root.visible=false;
@@ -796,7 +838,9 @@ function animateActors(
   });
 }
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
-  if(shot==="loft-wide"){
+  if(shot==="building-exterior"){
+    camera.position.set(0,8.5,38);camera.lookAt(0,4.2,-10.5);camera.fov=54;
+  }else if(shot==="loft-wide"){
     camera.position.set(0,5.0,18.5);camera.lookAt(0,1.3,-5.7);camera.fov=64;
   }else if(shot==="loft-group"){
     camera.position.set(0,3.9,15.5);camera.lookAt(0,1.05,-1.45);camera.fov=52;
@@ -831,7 +875,7 @@ function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undef
   camera.updateProjectionMatrix();
 }
 function drawCaptions(ctx:CanvasRenderingContext2D,pkg:Season3Episode1Package,time:number){
-  const cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);if(!cue)return;
+  const cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);if(!cue||!cue.text.trim())return;
   const labels:Record<Season3Episode1Speaker,string>={rival:"DAMIÁN · MODO PRO",bruno:"BRUNO",martina:"MARTINA",tomas:"TOMÁS",valentina:"VALENTINA",ernesto:"ERNESTO",mora:"MORA",creator:"CREADOR DE INGREDORA"};
   const scale=pkg.width/720,maxWidth=pkg.width*.88;let font=27*scale,lines:string[]=[];
   const wrap=()=>{ctx.font="900 "+Math.round(font)+"px Arial";const result:string[]=[];let line="";for(const word of cue.text.split(/\s+/)){const next=line?line+" "+word:word;if(ctx.measureText(next).width>maxWidth&&line){result.push(line);line=word;}else line=next;}if(line)result.push(line);return result;};
@@ -853,17 +897,17 @@ function drawCompetitionOverlay(ctx:CanvasRenderingContext2D,pkg:Season3Episode1
   const completed=time>=round.end;
   const proScore=completed?round.proTotal:round.proTotal-round.proPoints;
   const teamScore=completed?round.teamTotal:round.teamTotal-round.teamPoints;
-  const scale=pkg.width/720,x=pkg.width*.055,y=pkg.height*.052,w=pkg.width*.89,h=pkg.height*.205;
+  const scale=pkg.width/720,x=pkg.width*.13,y=pkg.height*.035,w=pkg.width*.74,h=pkg.height*.132;
   ctx.save();ctx.fillStyle="rgba(7,20,28,.97)";ctx.fillRect(x,y,w,h);
-  ctx.strokeStyle="#d7b76e";ctx.lineWidth=2*scale;ctx.strokeRect(x,y,w,h);
+  ctx.strokeStyle="#d7b76e";ctx.lineWidth=1.6*scale;ctx.strokeRect(x,y,w,h);
   ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillStyle="#e8c97e";ctx.font="900 "+Math.round(15*scale)+"px Arial";
-  ctx.fillText("PRIMERA PRUEBA · RONDA "+round.roundIndex+"/3",pkg.width/2,y+h*.19);
-  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(24*scale)+"px Arial";
-  ctx.fillText(round.productName,pkg.width/2,y+h*.42);
-  ctx.fillStyle="#50d5db";ctx.font="900 "+Math.round(19*scale)+"px Arial";
-  ctx.fillText("MODO PRO  "+proScore,pkg.width*.30,y+h*.76);
-  ctx.fillStyle="#d8bd7b";ctx.fillText("ENTRE PARTIDAS  "+teamScore,pkg.width*.70,y+h*.76);
+  ctx.fillStyle="#e8c97e";ctx.font="900 "+Math.round(12*scale)+"px Arial";
+  ctx.fillText("PRIMERA PRUEBA · RONDA "+round.roundIndex+"/3",pkg.width/2,y+h*.20);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(19*scale)+"px Arial";
+  ctx.fillText(round.productName,pkg.width/2,y+h*.47);
+  ctx.fillStyle="#50d5db";ctx.font="900 "+Math.round(15*scale)+"px Arial";
+  ctx.fillText("MODO PRO  "+proScore,pkg.width*.31,y+h*.79);
+  ctx.fillStyle="#d8bd7b";ctx.fillText("ENTRE PARTIDAS  "+teamScore,pkg.width*.69,y+h*.79);
   ctx.restore();
 }
 
@@ -924,7 +968,7 @@ export async function renderEntrePartidasSeason3Episode1ToMP4(pkg:Season3Episode
       const time=frame/pkg.fps,cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);
       const held=cue?undefined:pkg.dialogue.reduce<Season3Episode1Cue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.zone??"loft",shot=active?.shot??"loft-wide";
-      set.loft.visible=zone==="loft";set.auditorium.visible=zone==="auditorium";
+      set.loft.visible=zone==="loft";set.exterior.visible=zone==="exterior";set.auditorium.visible=zone==="auditorium";
       placeActors(set.actors,set.creator,set.rival,set.rivalTeam,zone);
       set.screen.visible=zone==="auditorium";
       set.revealLight.intensity=zone==="auditorium"?.45:0;
@@ -935,19 +979,19 @@ export async function renderEntrePartidasSeason3Episode1ToMP4(pkg:Season3Episode
       const roundProgress=activeRound
         ?Math.max(0,Math.min(1,(time-activeRound.start)/Math.max(.1,activeRound.end-activeRound.start)))
         :0;
-      const stationsVisible=zone==="auditorium"&&Boolean(activeRound&&time<=activeRound.end+3);
+      const stationsVisible=zone==="auditorium";
       set.stations.forEach(station=>{
         station.root.visible=stationsVisible;
-        if(stationsVisible&&activeRound&&frame%6===0){
+        if(stationsVisible&&frame%6===0){
           drawCompetitionStationScreen(
-            station,activeRound.productName,roundProgress,
-            Math.min(5,Math.max(1,Math.floor(roundProgress*(station.team==="MODO PRO"?activeRound.proPoints:activeRound.teamPoints))+1))
+            station,activeRound?.productName??"Esperando producto",roundProgress,
+            activeRound?Math.min(5,Math.max(1,Math.floor(roundProgress*(station.team==="MODO PRO"?activeRound.proPoints:activeRound.teamPoints))+1)):0
           );
         }
       });
       if(zone==="auditorium"){
         const facingStations=shot==="ep-station"||shot==="pro-station"||shot==="match-screen";
-        [...set.actors,set.creator,set.rival].forEach(actor=>{actor.root.rotation.y=facingStations?Math.PI:0;});
+        [...set.actors,set.creator,set.rival].forEach(actor=>{actor.root.rotation.y=actor.name==="mora"?0:(facingStations?Math.PI:0);});
         set.rivalTeam.rotation.y=facingStations?Math.PI:0;
       }
       animateActors(set.actors,set.creator,set.rival,active,time,Boolean(activeRound&&time<=activeRound.end));
