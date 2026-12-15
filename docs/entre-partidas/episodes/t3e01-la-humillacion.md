@@ -430,6 +430,7 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 - La pantalla de productos debe ser reconocible, pero el marcador y las reacciones deben seguir siendo legibles en vertical.
 - El panel completo «PRIMERA PRUEBA · RONDA» debe ser más pequeño y ocupar menos altura.
 - El exterior debe reutilizar el modelo exacto del edificio de T2E9; no crear una fachada alternativa. Solo se añade el cartel del Championship.
+- En el grupo `exterior` debe existir una sola fachada: eliminar íntegramente el bloque `Monolithic brutalist volume` de la versión previa; conservar únicamente el bloque de seis niveles y entrada arqueada de T2E9. El cartel del Championship va debajo del logo superior, nunca sobre la entrada.
 - Después de cada contador de 30 segundos, Mora anuncia «¡Tiempo!».
 - Damián y Martina verbalizan los aciertos y faltantes de sus equipos; Mora anuncia el ganador de cada ronda y el parcial acumulado.
 - Mora nunca habla como si perteneciera a un equipo ni usa expresiones como «nos faltaron» o «nosotros ganamos».
