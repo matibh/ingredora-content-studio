@@ -83,7 +83,7 @@ La gran final debe respetar esta lógica: no alcanza con que Entre Partidas gane
 
 | Episodio | Enfrentamiento | Resultado | Quién salva la partida |
 |---|---|---|---|
-| T3E1 — La humillación | Entre Partidas vs. Modo Pro | Derrota catastrófica | Nadie |
+| T3E1 — La humillación | Entre Partidas vs. Modo Pro | Derrota catastrófica (31–7) | Nadie |
 | T3E2 — Los Etiquetadores | Entre Partidas vs. Los Etiquetadores | Victoria | Martina |
 | T3E3 — Los Hermanos Flash | Entre Partidas vs. Los Hermanos Flash | Victoria | Tomás |
 | T3E4 — Las Gemelas del Sabor | Entre Partidas vs. Las Gemelas del Sabor | Victoria | Valentina |
@@ -94,6 +94,8 @@ La gran final debe respetar esta lógica: no alcanza con que Entre Partidas gane
 | T3E9 — La gran final | Entre Partidas vs. Modo Pro | Campeonato | Todo el equipo |
 
 Los resultados son continuidad obligatoria. No adelantar la victoria, no cambiar quién salva cada partida ni eliminar rivales sin actualizar la biblia.
+
+**Guion y storyboard de T3E1:** [La humillación](./episodes/t3e01-la-humillacion.md). Resultado fijado: Modo Pro 31 — Entre Partidas 7; caída a lower bracket. Antes de escribir T3E2, leer este episodio completo para conservar marcador, productos, consecuencias y tono del cierre.
 
 ---
 
