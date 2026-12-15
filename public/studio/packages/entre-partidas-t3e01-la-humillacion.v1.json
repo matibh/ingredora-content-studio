@@ -6,20 +6,20 @@
   "chapterNumber": 1,
   "chapterTitle": "La humillación",
   "outputFileName": "ingredora-entre-partidas-t3e01-la-humillacion.mp4",
-  "createdAt": "2026-12-15T13:41:32Z",
+  "createdAt": "2026-12-15T13:46:04Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 281.033,
-  "endCardStart": 271.448,
-  "revealAt": 107.272,
+  "durationSeconds": 214.967,
+  "endCardStart": 205.366,
+  "revealAt": 78.984,
   "rounds": [
     {
       "roundIndex": 1,
       "productId": "nutella-ar",
       "productName": "Nutella",
-      "start": 107.27199999999999,
-      "end": 127.906,
+      "start": 78.984,
+      "end": 97.32,
       "proPoints": 7,
       "teamPoints": 4,
       "proTotal": 7,
@@ -29,8 +29,8 @@
       "roundIndex": 2,
       "productId": "coca-cola-original-ar",
       "productName": "Coca-Cola Sabor Original",
-      "start": 138.178,
-      "end": 164.956,
+      "start": 100.324,
+      "end": 123.434,
       "proPoints": 6,
       "teamPoints": 1,
       "proTotal": 13,
@@ -40,8 +40,8 @@
       "roundIndex": 3,
       "productId": "jorgito-alfajor-choco-negro-55g",
       "productName": "Alfajor Jorgito Negro",
-      "start": 173.51600000000002,
-      "end": 221.514,
+      "start": 127.978,
+      "end": 164.262,
       "proPoints": 18,
       "teamPoints": 2,
       "proTotal": 31,
@@ -57,7 +57,7 @@
       "shot": "loft-detail",
       "look": "group",
       "start": 4.2,
-      "end": 8.16,
+      "end": 7.68,
       "laugh": false
     },
     {
@@ -67,8 +67,8 @@
       "zone": "loft",
       "shot": "loft-detail",
       "look": "bruno",
-      "start": 8.28,
-      "end": 11.52,
+      "start": 7.75,
+      "end": 10.438,
       "laugh": true
     },
     {
@@ -78,63 +78,41 @@
       "zone": "loft",
       "shot": "speaker",
       "look": "valentina",
-      "start": 12.9,
-      "end": 16.5,
+      "start": 11.328,
+      "end": 14.496,
       "laugh": true
     },
     {
       "id": "04-martina-reglas",
       "speaker": "martina",
-      "text": "¿Repasaste cómo se juega?",
+      "text": "¿Repasaste las reglas y la estrategia?",
       "zone": "loft",
       "shot": "speaker",
       "look": "bruno",
-      "start": 17.91,
-      "end": 20.526,
+      "start": 15.386,
+      "end": 18.122,
       "laugh": false
     },
     {
       "id": "05-bruno-facil",
       "speaker": "bruno",
-      "text": "Sí. Tres productos, ingredientes, puntos. Fácil.",
+      "text": "Tres productos, ingredientes, puntos. Nos organizamos cuando aparezca el producto.",
       "zone": "loft",
       "shot": "speaker",
       "look": "martina",
-      "start": 20.646,
-      "end": 26.454,
-      "laugh": false
-    },
-    {
-      "id": "06-martina-organizar",
-      "speaker": "martina",
-      "text": "¿Y cómo nos vamos a organizar?",
-      "zone": "loft",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 26.594,
-      "end": 29.33,
-      "laugh": false
-    },
-    {
-      "id": "07-bruno-cuando",
-      "speaker": "bruno",
-      "text": "Nos organizamos cuando aparezca el producto.",
-      "zone": "loft",
-      "shot": "speaker",
-      "look": "martina",
-      "start": 29.45,
-      "end": 32.378,
+      "start": 18.192,
+      "end": 23.664,
       "laugh": false
     },
     {
       "id": "08-mora-no",
       "speaker": "mora",
-      "text": "Eso no es organizarse.",
+      "text": "Eso no es organizarse. Vamos, empieza en una hora.",
       "zone": "loft",
       "shot": "speaker",
       "look": "bruno",
-      "start": 32.528,
-      "end": 34.928,
+      "start": 23.734,
+      "end": 28.126,
       "laugh": false
     },
     {
@@ -144,8 +122,8 @@
       "zone": "loft",
       "shot": "speaker",
       "look": "group",
-      "start": 35.048,
-      "end": 37.064,
+      "start": 28.196,
+      "end": 30.068,
       "laugh": false
     },
     {
@@ -155,20 +133,9 @@
       "zone": "loft",
       "shot": "speaker",
       "look": "tomas",
-      "start": 37.184,
-      "end": 39.752,
+      "start": 30.138,
+      "end": 32.25,
       "laugh": true
-    },
-    {
-      "id": "11-mora-hora",
-      "speaker": "mora",
-      "text": "Vamos. La partida empieza en una hora.",
-      "zone": "loft",
-      "shot": "loft-wide",
-      "look": "group",
-      "start": 41.152,
-      "end": 45.304,
-      "laugh": false
     },
     {
       "id": "12-bruno-nerviosos",
@@ -177,20 +144,9 @@
       "zone": "loft",
       "shot": "speaker",
       "look": "group",
-      "start": 45.604,
-      "end": 50.02,
+      "start": 33.14,
+      "end": 37.028,
       "laugh": true
-    },
-    {
-      "id": "13-mora-arena",
-      "speaker": "mora",
-      "text": "Ya están en posición.",
-      "zone": "auditorium",
-      "shot": "auditorium-wide",
-      "look": "group",
-      "start": 51.45,
-      "end": 53.634,
-      "laugh": false
     },
     {
       "id": "14-rival-llegaron",
@@ -199,8 +155,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 53.834,
-      "end": 55.706,
+      "start": 37.918,
+      "end": 39.79,
       "laugh": false
     },
     {
@@ -210,8 +166,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 55.826,
-      "end": 57.794,
+      "start": 39.86,
+      "end": 41.732,
       "laugh": false
     },
     {
@@ -221,8 +177,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 57.934,
-      "end": 61.894,
+      "start": 41.802,
+      "end": 45.042,
       "laugh": false
     },
     {
@@ -232,8 +188,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 62.034,
-      "end": 63.906,
+      "start": 45.112,
+      "end": 46.984,
       "laugh": false
     },
     {
@@ -243,8 +199,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 64.026,
-      "end": 66.066,
+      "start": 47.054,
+      "end": 48.926,
       "laugh": true
     },
     {
@@ -254,8 +210,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 67.456,
-      "end": 72.112,
+      "start": 49.816,
+      "end": 53.608,
       "laugh": false
     },
     {
@@ -265,8 +221,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 72.252,
-      "end": 75.18,
+      "start": 53.678,
+      "end": 56.102,
       "laugh": false
     },
     {
@@ -276,8 +232,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "valentina",
-      "start": 75.32,
-      "end": 77.312,
+      "start": 56.172,
+      "end": 58.044,
       "laugh": false
     },
     {
@@ -287,19 +243,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 77.482,
-      "end": 79.354,
-      "laugh": false
-    },
-    {
-      "id": "23-mora-variedad",
-      "speaker": "mora",
-      "text": "Nosotros también podemos hacerlo.",
-      "zone": "auditorium",
-      "shot": "group",
-      "look": "group",
-      "start": 79.474,
-      "end": 82.33,
+      "start": 58.114,
+      "end": 59.986,
       "laugh": false
     },
     {
@@ -309,8 +254,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 82.48,
-      "end": 85.936,
+      "start": 60.056,
+      "end": 62.912,
       "laugh": true
     },
     {
@@ -320,8 +265,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 87.366,
-      "end": 92.334,
+      "start": 63.802,
+      "end": 68.002,
       "laugh": false
     },
     {
@@ -331,19 +276,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 92.474,
-      "end": 97.922,
-      "laugh": false
-    },
-    {
-      "id": "27-bruno-obvio",
-      "speaker": "bruno",
-      "text": "Obvio.",
-      "zone": "auditorium",
-      "shot": "speaker",
-      "look": "martina",
-      "start": 98.042,
-      "end": 99.914,
+      "start": 68.072,
+      "end": 72.68,
       "laugh": false
     },
     {
@@ -353,8 +287,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 100.034,
-      "end": 101.906,
+      "start": 72.75,
+      "end": 74.622,
       "laugh": false
     },
     {
@@ -364,8 +298,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 102.026,
-      "end": 103.898,
+      "start": 74.692,
+      "end": 76.564,
       "laugh": false
     },
     {
@@ -375,8 +309,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 104.018,
-      "end": 106.562,
+      "start": 76.634,
+      "end": 78.794,
       "laugh": true
     },
     {
@@ -386,8 +320,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 107.972,
-      "end": 110.732,
+      "start": 79.684,
+      "end": 82.012,
       "laugh": false,
       "round": 1
     },
@@ -398,8 +332,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 110.872,
-      "end": 114.568,
+      "start": 82.082,
+      "end": 85.106,
       "laugh": false,
       "round": 1
     },
@@ -410,8 +344,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 114.708,
-      "end": 116.844,
+      "start": 85.176,
+      "end": 87.048,
       "laugh": false,
       "round": 1
     },
@@ -422,8 +356,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 116.964,
-      "end": 119.628,
+      "start": 87.118,
+      "end": 89.302,
       "laugh": false,
       "round": 1
     },
@@ -434,8 +368,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 119.808,
-      "end": 121.68,
+      "start": 89.372,
+      "end": 91.244,
       "laugh": false,
       "round": 1
     },
@@ -446,8 +380,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 121.8,
-      "end": 123.672,
+      "start": 91.314,
+      "end": 93.186,
       "laugh": false,
       "round": 1
     },
@@ -458,8 +392,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 123.792,
-      "end": 125.664,
+      "start": 93.256,
+      "end": 95.128,
       "laugh": false,
       "round": 1
     },
@@ -470,8 +404,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 125.784,
-      "end": 127.656,
+      "start": 95.198,
+      "end": 97.07,
       "laugh": false,
       "round": 1
     },
@@ -482,21 +416,10 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 128.036,
-      "end": 130.076,
+      "start": 97.14,
+      "end": 99.012,
       "laugh": false,
       "round": 1
-    },
-    {
-      "id": "40-bruno-casi",
-      "speaker": "bruno",
-      "text": "Bueno. Estamos ahí.",
-      "zone": "auditorium",
-      "shot": "speaker",
-      "look": "group",
-      "start": 130.296,
-      "end": 133.128,
-      "laugh": false
     },
     {
       "id": "41-martina-faltaron",
@@ -505,20 +428,9 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 133.248,
-      "end": 135.456,
+      "start": 99.082,
+      "end": 100.954,
       "laugh": false
-    },
-    {
-      "id": "42-tomas-arrancamos",
-      "speaker": "tomas",
-      "text": "Pero arrancamos.",
-      "zone": "auditorium",
-      "shot": "speaker",
-      "look": "group",
-      "start": 135.576,
-      "end": 137.448,
-      "laugh": true
     },
     {
       "id": "43-mora-cocacola",
@@ -527,8 +439,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 138.878,
-      "end": 142.694,
+      "start": 101.024,
+      "end": 104.264,
       "laugh": false,
       "round": 2
     },
@@ -539,8 +451,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 142.834,
-      "end": 147.586,
+      "start": 104.334,
+      "end": 108.222,
       "laugh": false,
       "round": 2
     },
@@ -551,8 +463,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 147.726,
-      "end": 151.158,
+      "start": 108.292,
+      "end": 111.1,
       "laugh": false,
       "round": 2
     },
@@ -563,8 +475,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 151.278,
-      "end": 154.086,
+      "start": 111.17,
+      "end": 113.474,
       "laugh": false,
       "round": 2
     },
@@ -575,8 +487,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 154.266,
-      "end": 156.138,
+      "start": 113.544,
+      "end": 115.416,
       "laugh": false,
       "round": 2
     },
@@ -587,8 +499,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 156.258,
-      "end": 158.13,
+      "start": 115.486,
+      "end": 117.358,
       "laugh": false,
       "round": 2
     },
@@ -599,8 +511,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 158.25,
-      "end": 160.458,
+      "start": 117.428,
+      "end": 119.3,
       "laugh": false,
       "round": 2
     },
@@ -611,8 +523,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 160.578,
-      "end": 162.45,
+      "start": 119.37,
+      "end": 121.242,
       "laugh": false,
       "round": 2
     },
@@ -623,21 +535,10 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 162.57,
-      "end": 164.706,
+      "start": 121.312,
+      "end": 123.184,
       "laugh": false,
       "round": 2
-    },
-    {
-      "id": "52-tomas-gaseosa",
-      "speaker": "tomas",
-      "text": "Bueno... el agua la sacamos.",
-      "zone": "auditorium",
-      "shot": "speaker",
-      "look": "group",
-      "start": 165.106,
-      "end": 167.602,
-      "laugh": false
     },
     {
       "id": "53-martina-gaseosa",
@@ -646,8 +547,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "tomas",
-      "start": 167.722,
-      "end": 170.794,
+      "start": 123.254,
+      "end": 125.846,
       "laugh": false
     },
     {
@@ -657,8 +558,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "martina",
-      "start": 170.914,
-      "end": 172.786,
+      "start": 125.916,
+      "end": 127.788,
       "laugh": true
     },
     {
@@ -668,8 +569,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 174.216,
-      "end": 180.312,
+      "start": 128.678,
+      "end": 133.838,
       "laugh": false,
       "round": 3
     },
@@ -680,56 +581,32 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 180.452,
-      "end": 183.98,
+      "start": 133.908,
+      "end": 136.788,
       "laugh": false,
       "round": 3
     },
     {
       "id": "57-damian-jorgito-b",
       "speaker": "rival",
-      "text": "Sorbato de potasio, agar y bicarbonato de sodio.",
+      "text": "Sorbato de potasio, agar, bicarbonato, vainilla y harina enriquecida.",
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 184.1,
-      "end": 188.396,
-      "laugh": false,
-      "round": 3
-    },
-    {
-      "id": "58-damian-jorgito-c",
-      "speaker": "rival",
-      "text": "Aromatizante de vainilla y harina de trigo enriquecida.",
-      "zone": "auditorium",
-      "shot": "speaker",
-      "look": "group",
-      "start": 188.516,
-      "end": 192.716,
+      "start": 136.858,
+      "end": 141.97,
       "laugh": false,
       "round": 3
     },
     {
       "id": "59-damian-jorgito-d",
       "speaker": "rival",
-      "text": "Baño de repostería semiamargo y grasa vacuna refinada.",
+      "text": "Cobertura semiamarga, grasa vacuna, miel, cacao, leche en polvo y yema.",
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 192.836,
-      "end": 197.204,
-      "laugh": false,
-      "round": 3
-    },
-    {
-      "id": "60-damian-jorgito-e",
-      "speaker": "rival",
-      "text": "Cacao en polvo, leche entera en polvo y yema de huevo en polvo.",
-      "zone": "auditorium",
-      "shot": "speaker",
-      "look": "group",
-      "start": 197.324,
-      "end": 202.172,
+      "start": 142.04,
+      "end": 147.392,
       "laugh": false,
       "round": 3
     },
@@ -740,8 +617,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 202.292,
-      "end": 209.3,
+      "start": 147.462,
+      "end": 153.198,
       "laugh": false,
       "round": 3
     },
@@ -752,8 +629,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 209.48,
-      "end": 212.576,
+      "start": 153.268,
+      "end": 155.98,
       "laugh": false,
       "round": 3
     },
@@ -764,8 +641,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 212.696,
-      "end": 215.216,
+      "start": 156.05,
+      "end": 158.186,
       "laugh": false,
       "round": 3
     },
@@ -776,8 +653,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 215.336,
-      "end": 217.208,
+      "start": 158.256,
+      "end": 160.128,
       "laugh": false,
       "round": 3
     },
@@ -788,8 +665,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 217.328,
-      "end": 219.2,
+      "start": 160.198,
+      "end": 162.07,
       "laugh": false,
       "round": 3
     },
@@ -800,8 +677,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 219.32,
-      "end": 221.264,
+      "start": 162.14,
+      "end": 164.012,
       "laugh": false,
       "round": 3
     },
@@ -812,8 +689,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 221.764,
-      "end": 223.876,
+      "start": 164.082,
+      "end": 165.954,
       "laugh": false
     },
     {
@@ -823,8 +700,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 224.126,
-      "end": 226.262,
+      "start": 166.024,
+      "end": 167.896,
       "laugh": true
     },
     {
@@ -834,8 +711,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "tomas",
-      "start": 227.612,
-      "end": 230.732,
+      "start": 168.786,
+      "end": 171.426,
       "laugh": false
     },
     {
@@ -845,8 +722,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "martina",
-      "start": 230.852,
-      "end": 232.724,
+      "start": 171.496,
+      "end": 173.368,
       "laugh": true
     },
     {
@@ -856,8 +733,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 234.174,
-      "end": 237.462,
+      "start": 174.258,
+      "end": 176.946,
       "laugh": false
     },
     {
@@ -867,8 +744,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "rival",
-      "start": 237.602,
-      "end": 239.642,
+      "start": 177.016,
+      "end": 178.888,
       "laugh": false
     },
     {
@@ -878,8 +755,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 239.782,
-      "end": 242.278,
+      "start": 178.958,
+      "end": 180.998,
       "laugh": false
     },
     {
@@ -889,8 +766,8 @@
       "zone": "auditorium",
       "shot": "match-screen",
       "look": "group",
-      "start": 242.518,
-      "end": 247.654,
+      "start": 181.068,
+      "end": 185.412,
       "laugh": false
     },
     {
@@ -900,8 +777,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 247.794,
-      "end": 250.914,
+      "start": 185.482,
+      "end": 188.122,
       "laugh": false
     },
     {
@@ -911,8 +788,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 251.054,
-      "end": 253.622,
+      "start": 188.192,
+      "end": 190.448,
       "laugh": false
     },
     {
@@ -922,8 +799,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 253.762,
-      "end": 256.114,
+      "start": 190.518,
+      "end": 192.462,
       "laugh": true
     },
     {
@@ -933,8 +810,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 257.524,
-      "end": 259.396,
+      "start": 193.352,
+      "end": 195.224,
       "laugh": false
     },
     {
@@ -944,8 +821,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "group",
-      "start": 259.536,
-      "end": 264.048,
+      "start": 195.294,
+      "end": 199.014,
       "laugh": false
     },
     {
@@ -955,8 +832,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 264.208,
-      "end": 267.328,
+      "start": 199.084,
+      "end": 201.82,
       "laugh": false
     },
     {
@@ -966,8 +843,8 @@
       "zone": "auditorium",
       "shot": "speaker",
       "look": "bruno",
-      "start": 267.468,
-      "end": 270.348,
+      "start": 201.89,
+      "end": 204.266,
       "laugh": true
     }
   ],
@@ -985,43 +862,43 @@
   "voiceCast": {
     "bruno": {
       "voice": "es-AR-TomasNeural",
-      "rate": "+7%",
+      "rate": "+22%",
       "pitch": "+4Hz",
       "volume": "+7%"
     },
     "martina": {
       "voice": "es-AR-ElenaNeural",
-      "rate": "-3%",
+      "rate": "+15%",
       "pitch": "-2Hz",
       "volume": "+5%"
     },
     "tomas": {
       "voice": "es-UY-MateoNeural",
-      "rate": "+9%",
+      "rate": "+24%",
       "pitch": "+7Hz",
       "volume": "+5%"
     },
     "valentina": {
       "voice": "es-UY-ValentinaNeural",
-      "rate": "-5%",
+      "rate": "+15%",
       "pitch": "-1Hz",
       "volume": "+5%"
     },
     "ernesto": {
       "voice": "es-CL-LorenzoNeural",
-      "rate": "-12%",
+      "rate": "+7%",
       "pitch": "-6Hz",
       "volume": "+6%"
     },
     "mora": {
       "voice": "es-CL-CatalinaNeural",
-      "rate": "-2%",
+      "rate": "+16%",
       "pitch": "+0Hz",
       "volume": "+5%"
     },
     "rival": {
       "voice": "es-ES-AlvaroNeural",
-      "rate": "-7%",
+      "rate": "+14%",
       "pitch": "-2Hz",
       "volume": "+5%"
     }
