@@ -31,10 +31,15 @@ type ExtraRig = {
   x: number; z: number;
 };
 type CastRig = DinerRig | ExtraRig;
+type CompetitionStation = {
+  root: THREE.Group; canvas: HTMLCanvasElement; context: CanvasRenderingContext2D;
+  texture: THREE.CanvasTexture; team: "ENTRE PARTIDAS" | "MODO PRO";
+};
 type Season3Episode1Set = {
   scene: THREE.Scene; loft: THREE.Group; auditorium: THREE.Group;
   actors: CastRig[]; creator: ExtraRig; rival: ExtraRig; rivalTeam: THREE.Group;
   screen: THREE.Mesh; revealLight: THREE.PointLight; productDisplay: THREE.Group;
+  stations: CompetitionStation[];
 };
 
 const mat = (color: string, roughness = .82, metalness = 0) =>
@@ -47,6 +52,84 @@ const box = (parent: THREE.Object3D, size: [number,number,number], material: THR
 const plane = (parent: THREE.Object3D,w:number,h:number,material:THREE.Material,pos:[number,number,number]) => {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w,h),material); mesh.position.set(...pos); parent.add(mesh); return mesh;
 };
+
+function createCompetitionStation(team:"ENTRE PARTIDAS"|"MODO PRO",x:number):CompetitionStation{
+  const root=new THREE.Group();root.position.set(x,0,.48);
+  const isPro=team==="MODO PRO";
+  const wood=mat(isPro?"#263e51":"#17583d",.7);
+  const trim=mat(isPro?"#43c8d2":"#d7b76e",.52,.18);
+  const dark=mat("#17262d",.46,.08);
+  const metal=mat("#aeb9be",.42,.42);
+  const key=mat("#e6e8df",.72);
+  // One substantial team desk, with legs and a broad front fascia.
+  box(root,[6.6,.16,1.95],wood,[0,-.65,.47],false);
+  for(const xLeg of [-3.08,3.08])for(const zLeg of [-.27,1.20]){
+    box(root,[.16,1.36,.16],metal,[xLeg,-1.35,zLeg],false);
+    box(root,[.28,.08,.25],dark,[xLeg,-2.01,zLeg],false);
+  }
+  box(root,[6.45,.75,.10],dark,[0,-1.12,1.43],false);
+  box(root,[6.45,.045,.12],trim,[0,-.745,1.43],false);
+  const badgeTexture=textTexture([isPro?"MODO PRO":"ENTRE PARTIDAS"],{width:1000,height:220,
+    background:isPro?"#173047":"#17583d",accent:isPro?"#4bd0d9":"#d7b76e",fontSize:104});
+  const badge=plane(root,4.65,.46,new THREE.MeshBasicMaterial({map:badgeTexture,toneMapped:false}),[0,-1.10,1.49]);
+  badge.rotation.z=0;
+  // Monitor body, stand, screen and a full keyboard; the screen texture is double-sided for the broadcast.
+  box(root,[2.38,1.48,.16],dark,[0,.18,-.20],false);
+  box(root,[.17,.64,.15],metal,[0,-.25,-.30],false);
+  box(root,[.78,.08,.42],metal,[0,-.47,-.05],false);
+  const canvas=document.createElement("canvas");canvas.width=1000;canvas.height=640;
+  const context=canvas.getContext("2d");if(!context)throw new Error("No se pudo crear la pantalla de la computadora.");
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;
+  const screenMat=new THREE.MeshBasicMaterial({map:texture,toneMapped:false,side:THREE.DoubleSide});
+  plane(root,2.16,1.25,screenMat,[0,.18,-.108]);
+  // Keyboard plate and individual keycaps, all visibly resting on the desktop.
+  box(root,[2.18,.075,.62],dark,[0,-.48,.83],false);
+  for(let row=0;row<4;row++)for(let col=0;col<15;col++){
+    const k=box(root,[.105,.025,.092],key,[-1.0+col*.143,-.433,.61+row*.135],false);
+    k.castShadow=false;
+  }
+  box(root,[.20,.07,.28],dark,[1.36,-.48,.84],false);
+  const mouseWheel=box(root,[.035,.018,.08],metal,[1.36,-.435,.84],false);
+  mouseWheel.castShadow=false;
+  const station:CompetitionStation={root,canvas,context,texture,team};
+  drawCompetitionStationScreen(station,"Esperando producto",0,0,0);
+  return station;
+}
+function drawCompetitionStationScreen(
+  station:CompetitionStation,productName:string,progress:number,entered:number,target:number
+){
+  const {context:ctx,canvas,texture}=station;
+  const isPro=station.team==="MODO PRO";
+  const bg=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  bg.addColorStop(0,isPro?"#132b3b":"#0f3025");bg.addColorStop(1,"#07151d");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillStyle="#e6c87d";
+  ctx.font="900 36px Arial";ctx.fillText("INGREDORA",48,47);
+  ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="800 31px Arial";ctx.fillText(station.team,952,47);
+  ctx.strokeStyle="rgba(220,231,223,.30)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(42,87);ctx.lineTo(958,87);ctx.stroke();
+  ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font="800 37px Arial";ctx.fillText(productName.toUpperCase(),48,142,720);
+  const seconds=Math.max(0,Math.ceil(30*(1-progress)));
+  ctx.textAlign="right";ctx.fillStyle=seconds<=6?"#ffca66":"#8de3b7";ctx.font="900 65px Arial";
+  ctx.fillText("00:"+String(seconds).padStart(2,"0"),952,142);
+  ctx.textAlign="left";ctx.fillStyle="#c7d4d4";ctx.font="700 26px Arial";
+  ctx.fillText("LISTA PRIVADA · SOLO ESTE EQUIPO",48,206);
+  ctx.fillStyle="#e3e9e5";ctx.font="800 28px Arial";ctx.fillText("INGREDIENTES REGISTRADOS",48,266);
+  const visibleRows=Math.max(0,Math.min(5,entered));
+  for(let i=0;i<5;i++){
+    const y=322+i*56;
+    ctx.fillStyle=i<visibleRows?(isPro?"#255b6b":"#246749"):"rgba(255,255,255,.055)";
+    ctx.fillRect(48,y,904,42);
+    ctx.fillStyle=i<visibleRows?"#fff":"rgba(255,255,255,.22)";
+    ctx.font="700 23px Arial";
+    ctx.fillText(i<visibleRows?"RESPUESTA REGISTRADA":"ESCRIBIR INGREDIENTE…",68,y+22);
+    if(i<visibleRows){
+      ctx.fillStyle=isPro?"#55d5de":"#e6c87d";ctx.fillRect(875,y+12,46,17);
+    }
+  }
+  ctx.fillStyle="#b6c7c7";ctx.font="700 22px Arial";ctx.fillText("ENTER PARA ENVIAR",48,618);
+  ctx.fillStyle="#e6c87d";ctx.fillRect(335,605,4,28);
+  texture.needsUpdate=true;
+}
 function textTexture(lines:string[], options:{width?:number;height?:number;background?:string;accent?:string;fontSize?:number}={}) {
   const canvas=document.createElement("canvas");canvas.width=options.width??1200;canvas.height=options.height??520;
   const ctx=canvas.getContext("2d");if(!ctx)throw new Error("No se pudo crear el cartel de Ingredora.");
@@ -159,43 +242,61 @@ function createCompetitionProducts():THREE.Group{
   addCurvedLabel(nutella,1.18,.67,.622,.66,nutellaTexture);
   nutella.position.set(0,platformY,productZ);nutella.scale.setScalar(1.72);display.add(nutella);
 
-  // COCA-COLA SABOR ORIGINAL 500 ml — contoured PET bottle, cola, red cap and Argentine red label.
+  // COCA-COLA SABOR ORIGINAL 354 ml CAN — Argentine red aluminium can with silver rims.
   const cola=new THREE.Group();
-  const colaLiquid=new THREE.MeshStandardMaterial({color:"#43110c",roughness:.22,metalness:.03,flatShading:true});
-  const bottleProfile=[
-    new THREE.Vector2(0,0),new THREE.Vector2(.23,0),new THREE.Vector2(.34,.045),
-    new THREE.Vector2(.395,.14),new THREE.Vector2(.405,.27),new THREE.Vector2(.365,.42),
-    new THREE.Vector2(.33,.58),new THREE.Vector2(.34,.76),new THREE.Vector2(.39,.92),
-    new THREE.Vector2(.41,1.08),new THREE.Vector2(.385,1.24),new THREE.Vector2(.31,1.39),
-    new THREE.Vector2(.205,1.52),new THREE.Vector2(.18,1.62),new THREE.Vector2(.18,1.68),
-    new THREE.Vector2(0,1.68)
+  const canRed=new THREE.MeshStandardMaterial({color:"#e51b2b",roughness:.38,metalness:.34,flatShading:true});
+  const silver=new THREE.MeshStandardMaterial({color:"#c8cdd0",roughness:.32,metalness:.72,flatShading:true});
+  const silverDark=new THREE.MeshStandardMaterial({color:"#818b91",roughness:.42,metalness:.64,flatShading:true});
+  const canProfile=[
+    new THREE.Vector2(0,0),new THREE.Vector2(.34,0),new THREE.Vector2(.415,.025),
+    new THREE.Vector2(.455,.075),new THREE.Vector2(.462,.15),new THREE.Vector2(.462,1.48),
+    new THREE.Vector2(.445,1.56),new THREE.Vector2(.375,1.64),new THREE.Vector2(.355,1.70),
+    new THREE.Vector2(.355,1.77),new THREE.Vector2(0,1.77)
   ];
-  const bottleBody=new THREE.Mesh(new THREE.LatheGeometry(bottleProfile,18),colaLiquid);
-  bottleBody.castShadow=true;bottleBody.receiveShadow=true;cola.add(bottleBody);
-  for(const y of [.17,.30,.43,1.08,1.17]){
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(y<.5?.385:.39,.018,4,18),mat("#66251b",.3));
-    ring.rotation.x=Math.PI/2;ring.position.y=y;cola.add(ring);
+  const canBody=new THREE.Mesh(new THREE.LatheGeometry(canProfile,20),canRed);
+  canBody.castShadow=true;canBody.receiveShadow=true;cola.add(canBody);
+  const bottomRim=new THREE.Mesh(new THREE.TorusGeometry(.405,.038,5,20),silver);
+  bottomRim.rotation.x=Math.PI/2;bottomRim.position.y=.075;cola.add(bottomRim);
+  const baseFoot=new THREE.Mesh(new THREE.CylinderGeometry(.34,.355,.045,20),silverDark);
+  baseFoot.position.y=.022;cola.add(baseFoot);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.355,.355,.045,20),silver);
+  lid.position.y=1.765;cola.add(lid);
+  const topRim=new THREE.Mesh(new THREE.TorusGeometry(.352,.033,5,20),silver);
+  topRim.rotation.x=Math.PI/2;topRim.position.y=1.775;cola.add(topRim);
+  const lidPanel=new THREE.Mesh(new THREE.CylinderGeometry(.315,.315,.012,20),silverDark);
+  lidPanel.position.y=1.795;cola.add(lidPanel);
+  const pullTab=new THREE.Mesh(new THREE.TorusGeometry(.105,.026,5,10),silver);
+  pullTab.rotation.x=Math.PI/2;pullTab.position.set(0,1.815,.045);cola.add(pullTab);
+  const tabRivet=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.016,10),silver);
+  tabRivet.position.set(0,1.815,-.085);cola.add(tabRivet);
+  for(let rib=0;rib<18;rib++){
+    const angle=rib*Math.PI*2/18;
+    const ridge=new THREE.Mesh(new THREE.BoxGeometry(.012,.07,.012),silverDark);
+    ridge.position.set(Math.sin(angle)*.354,1.70,Math.cos(angle)*.354);
+    ridge.rotation.y=angle;cola.add(ridge);
   }
-  const neckRing=new THREE.Mesh(new THREE.CylinderGeometry(.205,.205,.085,16),mat("#7b221a",.34));
-  neckRing.position.y=1.58;cola.add(neckRing);
-  const redCap=mat("#df1d2c",.52);
-  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.195,.195,.17,16),redCap);
-  cap.position.y=1.76;cola.add(cap);
-  for(let rib=0;rib<16;rib++){
-    const angle=rib*Math.PI*2/16;
-    const ridge=new THREE.Mesh(new THREE.BoxGeometry(.018,.12,.018),mat("#a91421",.58));
-    ridge.position.set(Math.sin(angle)*.196,1.76,Math.cos(angle)*.196);ridge.rotation.y=angle;cola.add(ridge);
-  }
-  const colaTexture=makeTexture(1200,520,ctx=>{
-    ctx.fillStyle="#c7192b";ctx.fillRect(0,0,1200,520);
-    ctx.fillStyle="#f6e9df";ctx.fillRect(0,0,1200,8);
-    warning(ctx,35,22,240,142,"AZÚCARES");warning(ctx,295,22,240,142,"CALORÍAS");
+  const colaTexture=makeTexture(1200,920,ctx=>{
+    ctx.fillStyle="#e51b2b";ctx.fillRect(0,0,1200,920);
+    const shine=ctx.createLinearGradient(0,0,1200,0);
+    shine.addColorStop(0,"rgba(90,0,0,.30)");shine.addColorStop(.18,"rgba(255,255,255,.05)");
+    shine.addColorStop(.48,"rgba(255,255,255,.20)");shine.addColorStop(.82,"rgba(255,255,255,.02)");
+    shine.addColorStop(1,"rgba(90,0,0,.26)");ctx.fillStyle=shine;ctx.fillRect(0,0,1200,920);
+    warning(ctx,65,35,285,210,"AZÚCARES");warning(ctx,390,35,285,210,"CALORÍAS");
+    ctx.fillStyle="#101010";ctx.fillRect(705,55,430,170);
+    ctx.strokeStyle="#f5f5f5";ctx.lineWidth=8;ctx.strokeRect(705,55,430,170);
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fff";
-    ctx.font="italic 900 175px Georgia";ctx.fillText("Coca-Cola",770,270);
-    ctx.font="900 38px Arial";ctx.fillText("SABOR ORIGINAL",770,365);
-    ctx.font="700 24px Arial";ctx.fillText("BEBIDA SIN ALCOHOL · 500 mL",770,430);
+    ctx.font="900 34px Arial";ctx.fillText("CONTIENE CAFEÍNA",920,115);
+    ctx.font="700 25px Arial";ctx.fillText("EVITAR EN NIÑOS/AS",920,175);
+    ctx.font="italic 900 185px Georgia,serif";ctx.fillStyle="#fff";
+    ctx.shadowColor="rgba(90,0,0,.18)";ctx.shadowBlur=8;ctx.fillText("Coca-Cola",600,470);
+    ctx.shadowBlur=0;ctx.font="900 48px Arial";ctx.fillText("SABOR ORIGINAL",600,575);
+    ctx.font="800 35px Arial";ctx.fillText("354 mL",250,805);
+    ctx.font="600 24px Arial";ctx.textAlign="right";
+    ctx.fillText("BEBIDA SIN ALCOHOL GASIFICADA",1125,760);
+    ctx.fillText("DE EXTRACTOS VEGETALES",1125,800);
+    ctx.font="700 22px Arial";ctx.fillText("INDUSTRIA ARGENTINA",1125,845);
   });
-  addCurvedLabel(cola,.79,.49,.414,.82,colaTexture);
+  addCurvedLabel(cola,.88,1.19,.468,1.02,colaTexture);
   cola.position.set(0,platformY,productZ);cola.scale.setScalar(1.67);display.add(cola);
 
   // JORGITO NEGRO 55 g — gold pillow wrapper, red top bands, warning octagons and the mascot badge.
@@ -509,6 +610,8 @@ function createSeason3Episode1Set():Season3Episode1Set{
   const screen=plane(auditorium,17.6,8.0,new THREE.MeshBasicMaterial({map:matchTexture,toneMapped:false}),[0,7.25,-20.36]);
   screen.visible=true;
   const productDisplay=createCompetitionProducts();auditorium.add(productDisplay);
+  const stations=[createCompetitionStation("ENTRE PARTIDAS",-6.1),createCompetitionStation("MODO PRO",6.4)];
+  stations.forEach(station=>auditorium.add(station.root));
   // Team banners flank the screen and make both identities readable in the wide shots.
   const entreLabel=textTexture(["ENTRE","PARTIDAS"],{width:700,height:520,fontSize:112,accent:"#dfc37e"});
   const modoLabel=textTexture(["MODO","PRO"],{width:700,height:520,fontSize:112,accent:"#52dce2"});
@@ -605,13 +708,18 @@ function createSeason3Episode1Set():Season3Episode1Set{
   const revealLight=new THREE.PointLight(0x75ffb0,0,34,1.65);revealLight.position.set(0,7.4,-13.0);auditorium.add(revealLight);
 
   const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];const actors:CastRig[]=[];
-  names.forEach(name=>{const actor=createDiner(name,0,0,0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");actor.root.scale.setScalar(.72);scene.add(actor.root);actors.push(actor);});
+  names.forEach(name=>{
+    const actor=createDiner(name,0,0,0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
+    actor.root.scale.setScalar(.72);
+    if(name==="martina"||name==="valentina")actor.head.scale.setScalar(.92);
+    scene.add(actor.root);actors.push(actor);
+  });
   const mora=createMora(0,0);mora.root.scale.setScalar(.72);scene.add(mora.root);actors.push(mora);
   const creator=createCreator(0,0);creator.root.scale.setScalar(.72);scene.add(creator.root);
   const rival=createRival(0,0);rival.root.scale.setScalar(.72);scene.add(rival.root);
   const rivalTeam=createModoProTeam();scene.add(rivalTeam);
   loft.visible=true;auditorium.visible=false;
-  return {scene,loft,auditorium,actors,creator,rival,rivalTeam,screen,revealLight,productDisplay};
+  return {scene,loft,auditorium,actors,creator,rival,rivalTeam,screen,revealLight,productDisplay,stations};
 }
 function findActor(actors:CastRig[],name:Season3Episode1Speaker|undefined):CastRig|undefined{
   return name?actors.find(actor=>actor.name===name):undefined;
@@ -619,7 +727,11 @@ function findActor(actors:CastRig[],name:Season3Episode1Speaker|undefined):CastR
 function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:THREE.Group,zone:Season3Episode1Zone){
   const positions:Record<Season3Episode1Zone,Record<string,[number,number]>>={
     loft:{bruno:[-4.8,-2.5],martina:[-3.0,-2.2],tomas:[-1.2,-2.6],valentina:[.7,-2.2],ernesto:[2.6,-2.5],mora:[4.5,-2.2],creator:[6.2,-4.3],rival:[8.0,-2.5]},
-    auditorium:{mora:[-6.2,-1.0],bruno:[-4.4,-1.0],martina:[-2.6,-1.0],tomas:[-.8,-1.0],valentina:[1.0,-1.0],ernesto:[2.8,-1.0],creator:[4.2,-4.3],rival:[8.0,-1.0]},
+    auditorium:{
+      mora:[-8.2,-1.8],bruno:[-7.2,-1.35],martina:[-6.1,-1.05],
+      tomas:[-5.0,-1.35],valentina:[-4.0,-1.8],ernesto:[-6.1,-3.65],
+      creator:[3.0,-4.3],rival:[6.4,-1.05]
+    },
   };
   for(const actor of actors){
     const [x,z]=positions[zone][actor.name];actor.x=x;actor.z=z;
@@ -629,24 +741,35 @@ function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:
   creator.root.position.set(cx,-1.92,cz);creator.root.rotation.y=0;creator.root.visible=false;
   const [rx,rz]=positions[zone].rival;rival.x=rx;rival.z=rz;
   rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=0;rival.root.visible=zone==="auditorium";
-  rivalTeam.position.set(10.6,-2.43,-7.0);
+  rivalTeam.position.set(6.4,-2.43,-3.45);
   rivalTeam.visible=zone==="auditorium";
 }
-function animateActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,cue:Season3Episode1Cue|undefined,time:number){
+function animateActors(
+  actors:CastRig[],creator:ExtraRig,rival:ExtraRig,cue:Season3Episode1Cue|undefined,time:number,typing:boolean
+){
   const all=[...actors,creator,rival];
   all.forEach((actor,index)=>{
     const talking=actor.name===cue?.speaker,phase=index*.77;
+    const isTypist=typing&&(actor.name==="martina"||actor.name==="rival");
     const progress=cue?Math.max(0,Math.min(.999,(time-cue.start)/Math.max(.1,cue.end-cue.start))):0;
     const syllables=cue?.text.toLowerCase().match(/[aeiouáéíóúü]/g)?.length??2;
     const open=talking?.035+Math.pow(Math.max(0,Math.sin(progress*Math.max(2,syllables)*Math.PI*2)),.8)*.40:.025;
     actor.mouth.scale.set(1,open,1);
     actor.head.rotation.y=THREE.MathUtils.lerp(actor.head.rotation.y,cue?.look===actor.name?-.04:Math.sin(time*.38+phase)*.014,.12);
-    actor.head.rotation.x=talking?Math.sin(time*3.0+phase)*.018:Math.sin(time*.60+phase)*.008;
+    actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3.0+phase)*.018:Math.sin(time*.60+phase)*.008);
     const amplitude=talking?.075:.022;
-    actor.leftArm.rotation.z=-.05-Math.sin(time*1.6+phase)*amplitude;
-    actor.rightArm.rotation.z=.05+Math.sin(time*1.6+phase+.6)*amplitude;
-    actor.leftArm.rotation.x=-.08+Math.sin(time*1.2+phase)*.02-(talking?.045:0);
-    actor.rightArm.rotation.x=-.08+Math.sin(time*1.25+phase+.7)*.02-(talking?.045:0);
+    if(isTypist){
+      const keys=Math.sin(time*15+phase)*.045;
+      actor.leftArm.rotation.z=-.035+keys;
+      actor.rightArm.rotation.z=.035-keys;
+      actor.leftArm.rotation.x=-.58+Math.sin(time*13+phase)*.035;
+      actor.rightArm.rotation.x=-.66+Math.sin(time*14+phase+.6)*.035;
+    }else{
+      actor.leftArm.rotation.z=-.05-Math.sin(time*1.6+phase)*amplitude;
+      actor.rightArm.rotation.z=.05+Math.sin(time*1.6+phase+.6)*amplitude;
+      actor.leftArm.rotation.x=-.08+Math.sin(time*1.2+phase)*.02-(talking?.045:0);
+      actor.rightArm.rotation.x=-.08+Math.sin(time*1.25+phase+.7)*.02-(talking?.045:0);
+    }
     if(actor.leftLeg&&actor.rightLeg){
       actor.leftLeg.rotation.x=Math.sin(time*.7+phase)*.012;
       actor.rightLeg.rotation.x=Math.sin(time*.7+phase+Math.PI)*.012;
@@ -661,6 +784,10 @@ function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undef
     camera.position.set(0,3.9,15.5);camera.lookAt(0,1.05,-1.45);camera.fov=52;
   }else if(shot==="auditorium-wide"||shot==="group"){
     camera.position.set(0,9.5,31);camera.lookAt(0,4.8,-8.0);camera.fov=64;
+  }else if(shot==="ep-station"){
+    camera.position.set(-6.1,5.5,14.2);camera.lookAt(-6.1,-.15,-1.95);camera.fov=44;
+  }else if(shot==="pro-station"){
+    camera.position.set(6.4,5.5,14.2);camera.lookAt(6.4,-.15,-1.95);camera.fov=44;
   }else if(shot==="match-screen"||shot==="championship-screen"){
     camera.position.set(0,.15,-2.3);camera.lookAt(0,.20,-12.1);camera.fov=37;
   }else if(actor){
@@ -787,7 +914,19 @@ export async function renderEntrePartidasSeason3Episode1ToMP4(pkg:Season3Episode
       const productRound=activeRound&&time<=activeRound.end+2.0?activeRound.roundIndex:0;
       set.productDisplay.visible=zone==="auditorium"&&productRound>0;
       set.productDisplay.children.forEach((product,index)=>{product.visible=productRound===index+1;});
-      animateActors(set.actors,set.creator,set.rival,active,time);
+      const roundProgress=activeRound?Math.max(0,Math.min(1,(time-activeRound.start)/Math.max(.1,activeRound.end-activeRound.start)):0;
+      const stationsVisible=zone==="auditorium"&&Boolean(activeRound&&time<=activeRound.end+3);
+      set.stations.forEach(station=>{
+        station.root.visible=stationsVisible;
+        if(stationsVisible&&activeRound&&frame%6===0){
+          drawCompetitionStationScreen(
+            station,activeRound.productName,roundProgress,
+            Math.min(5,Math.max(1,Math.floor(roundProgress*(station.team==="MODO PRO"?activeRound.proPoints:activeRound.teamPoints))+1)),
+            station.team==="MODO PRO"?activeRound.proPoints:activeRound.teamPoints
+          );
+        }
+      });
+      animateActors(set.actors,set.creator,set.rival,active,time,Boolean(activeRound&&time<=activeRound.end));
       const subject=cue?findActor([...set.actors,set.creator,set.rival],cue.speaker):undefined;
       frameCamera(desired,subject,shot);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
