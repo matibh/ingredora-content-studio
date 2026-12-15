@@ -41,13 +41,14 @@ El capítulo también instala el tono de la temporada: comedia cotidiana, compet
 
 Para hacer comprensible la competencia, esta primera prueba usa una regla sencilla:
 
-1. Se presentan tres productos sorpresa.
-2. Cada ingrediente correcto descubierto por el equipo suma un punto.
-3. Las respuestas se ingresan por el micrófono de equipo durante el tiempo de cada producto.
-4. Los equipos pueden turnarse para responder; las respuestas superpuestas y poco claras no se contabilizan.
-5. El resultado es la suma de los tres productos.
+1. Se presenta un producto sorpresa, visible para los dos equipos.
+2. Cada equipo tiene **su propia computadora** sobre una mesa, con una lista privada de respuestas. Ningún equipo ve la pantalla del rival.
+3. Los equipos responden **al mismo tiempo**, durante 30 segundos. Pueden discutir entre sí, pero una sola persona por equipo escribe las respuestas en la computadora.
+4. Para esta partida, Martina tipea por Entre Partidas y Damián por Modo Pro. Los demás integrantes colaboran, revisan y proponen; no dictan una lista en voz alta al otro equipo.
+5. Al terminar el tiempo, ambos envían sus listas. Ingredora valida cada ingrediente contra el catálogo: un punto por respuesta correcta y única. Las respuestas repetidas, inválidas o enviadas tarde no suman.
+6. Se revelan los aciertos y el marcador de ambos equipos. La puntuación final es la suma de las tres rondas.
 
-Este formato se presenta como la modalidad de la primera prueba de T3. Mantenerlo para las partidas siguientes salvo que se acuerde otra modalidad.
+**Regla fundamental:** las dos listas permanecen privadas hasta el cierre de la ronda. Damián ya no enumera las respuestas correctas en voz alta antes de que Entre Partidas juegue. Los dos equipos compiten en igualdad de condiciones, con el mismo producto, tiempo y catálogo.
 
 ### Productos y resultado previsto
 
@@ -174,14 +175,14 @@ Los seis intentan acomodarse; cada uno queda mirando a un lado distinto.
 
 ## ESCENA 3 — LAS REGLAS
 **Tiempo estimado:** 0:54–1:08  
-**Objetivo:** explicar el desafío sin detener la historia.
+**Objetivo:** explicar el desafío y mostrar una computadora independiente para cada equipo.
 
 La pantalla principal se enciende. Aparece una interfaz de campeonato clara:
 
 **PRIMERA PRUEBA**  
 **3 PRODUCTOS**  
 **1 PUNTO POR INGREDIENTE CORRECTO**  
-**RESPONDAN POR TURNOS**
+**30 SEGUNDOS · RESPUESTAS PRIVADAS · SIMULTÁNEAS**
 
 Debajo aparecen los dos nombres de equipo.
 
@@ -249,21 +250,21 @@ Damián los observa con una sonrisa pequeña. No hace falta que se burle.
 
 La pantalla cambia a **Coca-Cola Sabor Original**, presentación argentina.
 
-Damián y su equipo vuelven a coordinarse. La pantalla registra seis ingredientes correctos sin interrupciones.
+Damián y su equipo vuelven a coordinarse. La computadora de Modo Pro registra seis respuestas.
 
-En Entre Partidas, la discusión vuelve a superponerse.
+En Entre Partidas, la discusión vuelve a superponerse mientras Martina intenta tipear.
 
-**BRUNO:** Agua.
+**BRUNO:** ¿Esto cuenta como uno o como dos?
 
-**TOMÁS:** Azúcar.
+**TOMÁS:** ¡No borres eso!
 
-**MARTINA:** ¿Jarabe de maíz?
+**MARTINA:** Estoy tratando de leer la pantalla.
 
-**VALENTINA:** ¿Tiene limón?
+**VALENTINA:** ¿Y si es limón?
 
-**MORA:** ¡No tiene limón! ¡Agua carbonatada!
+**MORA:** ¡Se terminó!
 
-La pantalla registra un único acierto para Entre Partidas. El contador termina.
+Martina envía la lista. La computadora registra un único acierto.
 
 En pantalla:
 
@@ -285,21 +286,23 @@ La pantalla revela el **Alfajor Jorgito Negro de 55 g**.
 
 Se ve que es el desafío más difícil: el panel muestra una lista mucho más larga que las anteriores.
 
-Modo Pro empieza a responder de manera ordenada. Sus integrantes se turnan; Damián coordina y la pantalla suma aciertos rápidamente. Dieciocho de los diecinueve ingredientes quedan marcados.
+Modo Pro trabaja concentrado. Damián y los cuatro compañeros revisan la larga lista en su computadora privada; dieciocho de los diecinueve espacios quedan registrados.
 
-Entre Partidas entra en pánico.
+En Entre Partidas, Martina intenta mantener el orden mientras los demás proponen cosas a la vez.
 
-**BRUNO:** Harina, chocolate, dulce de leche...
+**BRUNO:** ¡Son demasiados!
 
-**MARTINA:** ¡Eso no es toda la lista!
+**MARTINA:** ¡No escribas cualquier cosa!
 
-**VALENTINA:** ¿Miel?
+**VALENTINA:** ¿Eso va junto o separado?
 
-**TOMÁS:** ¡Azúcar!
+**TOMÁS:** ¡Mandalo, que se termina!
+
+**MORA:** ¡Últimos segundos!
 
 **ERNESTO:** Leche entera.
 
-La pantalla registra dos aciertos para Entre Partidas: azúcar y leche entera.
+Martina envía la lista. La computadora registra dos aciertos para Entre Partidas: azúcar y leche entera.
 
 Bruno mira el contador, desesperado.
 
@@ -545,6 +548,7 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 **Render de revisión v5:** disponible como referencia previa. Se preparó una nueva pasada correctiva con risas completas, cámara de cuerpo entero y modelos low-poly fieles al packaging argentino. El nuevo render queda pendiente de ejecución y revisión.
 
 - Motor Three.js: [entrePartidasSeason3Episode1.ts](../../../src/engine/entrePartidasSeason3Episode1.ts).
+- Generador de audio y diálogos con la mecánica simultánea: [generate-entre-partidas-t3e01-audio.py](../../../scripts/generate-entre-partidas-t3e01-audio.py).
 - Generador de voces gratuito: [generate-entre-partidas-t3e01-audio.py](../../../scripts/generate-entre-partidas-t3e01-audio.py).
 - Workflow de render: [render-entre-partidas-t3e01.yml](../../../.github/workflows/render-entre-partidas-t3e01.yml).
 - [Ejecución de render v5 y artefactos](https://github.com/matibh/ingredora-content-studio/actions/runs/49558198161).
