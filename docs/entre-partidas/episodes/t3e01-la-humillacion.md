@@ -212,7 +212,7 @@ La pantalla revela un frasco reconocible de **Nutella**, presentación argentina
 
 Modo Pro trabaja con precisión. Damián escribe en su computadora y sus cuatro compañeros revisan la lista privada en su propia pantalla. Los siete aciertos quedan registrados.
 
-En Entre Partidas, Martina está frente al teclado. Bruno se inclina para proponer respuestas, Tomás mira el envase y Valentina intenta ordenar las ideas.
+En ambos equipos, los integrantes están del lado del teclado, de espaldas a cámara y mirando sus propios monitores. Las seis personas de Entre Partidas quedan separadas en una misma línea; Ernesto está inmediatamente a la izquierda de Mora. Martina tipea mientras Bruno, Tomás y Valentina se reparten las ideas.
 
 **BRUNO:** ¡Se me ocurren un montón!
 
@@ -236,13 +236,17 @@ En pantalla:
 
 **TOMÁS:** Pero arrancamos.
 
-Damián los observa con una sonrisa pequeña. No hace falta que se burle.
+Modo Pro celebra desde su estación, con Damián y sus compañeros levantando los brazos:
+
+**DAMIÁN:** ¡Bien, equipo! ¡Bien hecho!
+
+Después, Mora presenta el siguiente producto.
 
 ## ESCENA 5 — RONDA 2: COCA-COLA
 **Tiempo de juego:** 30 segundos, más presentación y resultado.  
 **Resultado:** Modo Pro 6/6 — Entre Partidas 1/6.
 
-La pantalla cambia a una **lata de Coca-Cola Sabor Original de 354 ml**, presentación argentina. La cámara deja ver su cuerpo rojo, el logo blanco, los dos sellos negros y el borde metálico.
+La pantalla cambia a una **lata de Coca-Cola Sabor Original de 354 ml**, presentación argentina. La cámara deja ver el cuerpo rojo cilíndrico de 12 caras, los dos sellos negros superiores, el aviso de cafeína, el logo blanco, «Sabor Original» y el contenido de 354 ml. La tapa metálica superior es pequeña; no debe aparecer un aro gris ancho alrededor de la lata.
 
 Damián y su equipo vuelven a coordinarse. La computadora de Modo Pro registra seis respuestas.
 
@@ -271,6 +275,10 @@ Pausa. Todos miran el resultado.
 **MARTINA:** Era una gaseosa, Tomás.
 
 **TOMÁS:** Por eso.
+
+Modo Pro vuelve a festejar desde su computadora:
+
+**DAMIÁN:** ¡Vamos, equipo! ¡Otra ronda impecable!
 
 ## ESCENA 6 — RONDA 3: ALFAJOR JORGITO NEGRO
 **Tiempo de juego:** 30 segundos, más presentación y resultado.  
@@ -474,13 +482,13 @@ Mantener exactamente la identidad visual establecida en T2E9:
 
 ### Correcciones solicitadas para el siguiente render
 
-- Las risas se reproducen completas desde el archivo original; no recortarlas a 0,72 s ni permitir que el outro tape la última risa.
+- Las risas intermedias se reproducen completas desde «risa.mp3». El último remate no debe superponer «risa.mp3»: después de la última frase se reproduce directamente el archivo combinado «risa y outro.mp3», que contiene las risas y el cierre.
 - Toda toma de diálogo individual encuadra el rig entero (cabeza, torso, piernas y calzado) en vertical. Revisar especialmente los dos primeros intercambios entre Bruno y Valentina.
 - Cuando Mora explica las reglas («Tres productos. Un punto por cada ingrediente correcto»), la cámara la sigue a ella en cuerpo entero; no debe quedar una toma vacía de la pantalla. Mora queda integrada junto al grupo en la arena.
-- Nutella 350 g: frasco ancho de pasta marrón, tapa blanca acanalada y etiqueta frontal blanca con sellos negros, logotipo rojo/negro e ilustración inferior. La base debe descansar exactamente sobre la plataforma, sin atravesarla.
-- Coca-Cola 500 ml: botella PET contorneada con líquido oscuro, hombros y cintura moldeados, tapa roja y etiqueta roja con logotipo blanco y advertencias argentinas.
+- Nutella 350 g: frasco ancho de pasta marrón, tapa blanca sencilla y lisa, low-poly de 12 caras, sin nervaduras decorativas; etiqueta frontal blanca con sellos negros, logotipo rojo/negro e ilustración inferior. La base debe descansar exactamente sobre la plataforma, sin atravesarla.
+- Coca-Cola 354 ml: lata argentina roja de Sabor Original, perfil cilíndrico low-poly, hombros ligeramente cerrados, tapa metálica pequeña y base inferior oscura. Sin aros metálicos grises sobredimensionados. La etiqueta replica el orden del envase real: dos octágonos negros arriba, aviso de cafeína debajo, logo blanco, «Sabor Original» y datos de 354 ml/Industria Argentina.
 - Jorgito Negro 55 g: envoltorio almohadillado dorado, franjas rojas superiores, líneas negras inferiores, sellos frontales, medallón del personaje, nombre Jorgito y peso de 55 g. Modelado low-poly, pero con la presentación reconocible.
-- Referencias visuales consultadas: [Nutella Argentina — frasco de 350 g](https://www.nutella.com/ar/es/productos/nutella), [Coca-Cola Argentina — botella Sabor Original](https://www.coca-cola.com/ar/es/brands/coca-cola/original), [Club Jorgito — Jorgito Negro](https://www.clubjorgito.com.ar/producto/jorgito-choco-negro).
+- Referencias visuales consultadas: [Nutella 350 g — foto del envase argentino](https://www.masonline.com.ar/pasta-de-avellana-nutella-350-gr-2/p), [Coca-Cola Sabor Original 354 ml — lata argentina](https://www.masonline.com.ar/gaseosa-coca-cola-sabor-original-354-ml-2/p), [Club Jorgito — Jorgito Negro](https://www.clubjorgito.com.ar/producto/jorgito-choco-negro).
 
 
 ---

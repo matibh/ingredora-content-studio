@@ -159,8 +159,8 @@ function createCompetitionProducts():THREE.Group{
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
     texture.anisotropy=8;return texture;
   };
-  const addCurvedLabel=(parent:THREE.Group,width:number,height:number,radius:number,y:number,texture:THREE.Texture)=>{
-    const segments=24,positions:number[]=[],uvs:number[]=[],indices:number[]=[];
+  const addCurvedLabel=(parent:THREE.Group,width:number,height:number,radius:number,y:number,texture:THREE.Texture,segments=24)=>{
+    const positions:number[]=[],uvs:number[]=[],indices:number[]=[];
     for(let row=0;row<=1;row++){
       for(let column=0;column<=segments;column++){
         const u=column/segments,x=(u-.5)*width;
@@ -209,17 +209,11 @@ function createCompetitionProducts():THREE.Group{
   baseRim.position.y=.055;nutella.add(baseRim);
   const jarShoulder=new THREE.Mesh(new THREE.CylinderGeometry(.50,.49,.12,16),spread);
   jarShoulder.position.y=1.20;nutella.add(jarShoulder);
-  const whiteLid=mat("#f5f2e9",.64);
-  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.56,.55,.22,18),whiteLid);
-  lid.position.y=1.35;nutella.add(lid);
-  const lidTop=new THREE.Mesh(new THREE.CylinderGeometry(.545,.56,.045,18),mat("#fffdf6",.62));
-  lidTop.position.y=1.482;nutella.add(lidTop);
-  for(let rib=0;rib<20;rib++){
-    const angle=rib*Math.PI*2/20;
-    const ridge=new THREE.Mesh(new THREE.BoxGeometry(.026,.15,.026),mat("#dedbd2",.72));
-    ridge.position.set(Math.sin(angle)*.558,1.35,Math.cos(angle)*.558);
-    ridge.rotation.y=angle;nutella.add(ridge);
-  }
+  const whiteLid=mat("#f5f2e9",.68);whiteLid.flatShading=true;
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.19,12),whiteLid);
+  lid.position.y=1.355;nutella.add(lid);
+  const lidTop=new THREE.Mesh(new THREE.CylinderGeometry(.548,.55,.025,12),whiteLid);
+  lidTop.position.y=1.462;nutella.add(lidTop);
   const nutellaTexture=makeTexture(1200,660,ctx=>{
     const bg=ctx.createLinearGradient(0,0,0,660);bg.addColorStop(0,"#fffef9");bg.addColorStop(1,"#f2eee2");
     ctx.fillStyle=bg;ctx.fillRect(0,0,1200,660);
@@ -245,37 +239,27 @@ function createCompetitionProducts():THREE.Group{
 
   // COCA-COLA SABOR ORIGINAL 354 ml CAN — Argentine red aluminium can with silver rims.
   const cola=new THREE.Group();
-  const canRed=new THREE.MeshStandardMaterial({color:"#e51b2b",roughness:.38,metalness:.34,flatShading:true});
-  const silver=new THREE.MeshStandardMaterial({color:"#c8cdd0",roughness:.32,metalness:.72,flatShading:true});
-  const silverDark=new THREE.MeshStandardMaterial({color:"#818b91",roughness:.42,metalness:.64,flatShading:true});
+  const canRed=new THREE.MeshStandardMaterial({color:"#e51b2b",roughness:.42,metalness:.08,flatShading:true});
+  const silver=mat("#c5c9c9",.42,.58);silver.flatShading=true;
+  const darkFoot=mat("#303438",.48,.35);darkFoot.flatShading=true;
   const canProfile=[
-    new THREE.Vector2(0,0),new THREE.Vector2(.34,0),new THREE.Vector2(.415,.025),
-    new THREE.Vector2(.455,.075),new THREE.Vector2(.462,.15),new THREE.Vector2(.462,1.48),
-    new THREE.Vector2(.445,1.56),new THREE.Vector2(.375,1.64),new THREE.Vector2(.355,1.70),
-    new THREE.Vector2(.355,1.77),new THREE.Vector2(0,1.77)
+    new THREE.Vector2(0,0),new THREE.Vector2(.34,0),new THREE.Vector2(.405,.035),
+    new THREE.Vector2(.447,.09),new THREE.Vector2(.462,.16),new THREE.Vector2(.462,1.46),
+    new THREE.Vector2(.438,1.54),new THREE.Vector2(.378,1.62),new THREE.Vector2(.355,1.66),
+    new THREE.Vector2(.355,1.72),new THREE.Vector2(0,1.72)
   ];
-  const canBody=new THREE.Mesh(new THREE.LatheGeometry(canProfile,20),canRed);
+  const canBody=new THREE.Mesh(new THREE.LatheGeometry(canProfile,12),canRed);
   canBody.castShadow=true;canBody.receiveShadow=true;cola.add(canBody);
-  const bottomRim=new THREE.Mesh(new THREE.TorusGeometry(.405,.038,5,20),silver);
-  bottomRim.rotation.x=Math.PI/2;bottomRim.position.y=.075;cola.add(bottomRim);
-  const baseFoot=new THREE.Mesh(new THREE.CylinderGeometry(.34,.355,.045,20),silverDark);
-  baseFoot.position.y=.022;cola.add(baseFoot);
-  const canLid=new THREE.Mesh(new THREE.CylinderGeometry(.355,.355,.045,20),silver);
-  canLid.position.y=1.765;cola.add(lid);
-  const topRim=new THREE.Mesh(new THREE.TorusGeometry(.352,.033,5,20),silver);
-  topRim.rotation.x=Math.PI/2;topRim.position.y=1.775;cola.add(topRim);
-  const lidPanel=new THREE.Mesh(new THREE.CylinderGeometry(.315,.315,.012,20),silverDark);
-  lidPanel.position.y=1.795;cola.add(lidPanel);
-  const pullTab=new THREE.Mesh(new THREE.TorusGeometry(.105,.026,5,10),silver);
-  pullTab.rotation.x=Math.PI/2;pullTab.position.set(0,1.815,.045);cola.add(pullTab);
-  const tabRivet=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.016,10),silver);
-  tabRivet.position.set(0,1.815,-.085);cola.add(tabRivet);
-  for(let rib=0;rib<18;rib++){
-    const angle=rib*Math.PI*2/18;
-    const ridge=new THREE.Mesh(new THREE.BoxGeometry(.012,.07,.012),silverDark);
-    ridge.position.set(Math.sin(angle)*.354,1.70,Math.cos(angle)*.354);
-    ridge.rotation.y=angle;cola.add(ridge);
-  }
+  const baseFoot=new THREE.Mesh(new THREE.CylinderGeometry(.345,.36,.035,12),darkFoot);
+  baseFoot.position.y=.018;cola.add(baseFoot);
+  const canLid=new THREE.Mesh(new THREE.CylinderGeometry(.352,.352,.028,12),silver);
+  canLid.position.y=1.728;cola.add(canLid);
+  const pullTab=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.13,2,8),silver);
+  pullTab.rotation.x=Math.PI/2;pullTab.position.set(0,1.75,.035);cola.add(pullTab);
+  const tabOpening=new THREE.Mesh(new THREE.CylinderGeometry(.043,.043,.009,8),darkFoot);
+  tabOpening.position.set(0,1.747,.035);cola.add(tabOpening);
+  const tabRivet=new THREE.Mesh(new THREE.CylinderGeometry(.027,.027,.012,8),silver);
+  tabRivet.position.set(0,1.748,-.075);cola.add(tabRivet);
   const colaTexture=makeTexture(1200,920,ctx=>{
     ctx.fillStyle="#e51b2b";ctx.fillRect(0,0,1200,920);
     const shine=ctx.createLinearGradient(0,0,1200,0);
@@ -288,8 +272,8 @@ function createCompetitionProducts():THREE.Group{
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fff";
     ctx.font="900 34px Arial";ctx.fillText("CONTIENE CAFEÍNA",920,115);
     ctx.font="700 25px Arial";ctx.fillText("EVITAR EN NIÑOS/AS",920,175);
-    ctx.font="italic 900 185px Georgia,serif";ctx.fillStyle="#fff";
-    ctx.shadowColor="rgba(90,0,0,.18)";ctx.shadowBlur=8;ctx.fillText("Coca-Cola",600,470);
+    ctx.font="italic 900 188px 'Brush Script MT','Segoe Script',cursive";ctx.fillStyle="#fff";
+    ctx.shadowColor="rgba(90,0,0,.14)";ctx.shadowBlur=5;ctx.fillText("Coca-Cola",600,470);
     ctx.shadowBlur=0;ctx.font="900 48px Arial";ctx.fillText("SABOR ORIGINAL",600,575);
     ctx.font="800 35px Arial";ctx.fillText("354 mL",250,805);
     ctx.font="600 24px Arial";ctx.textAlign="right";
@@ -297,7 +281,7 @@ function createCompetitionProducts():THREE.Group{
     ctx.fillText("DE EXTRACTOS VEGETALES",1125,800);
     ctx.font="700 22px Arial";ctx.fillText("INDUSTRIA ARGENTINA",1125,845);
   });
-  addCurvedLabel(cola,.88,1.19,.468,1.02,colaTexture);
+  addCurvedLabel(cola,.88,1.19,.468,1.02,colaTexture,16);
   cola.position.set(0,platformY,productZ);cola.scale.setScalar(1.67);display.add(cola);
 
   // JORGITO NEGRO 55 g — gold pillow wrapper, red top bands, warning octagons and the mascot badge.
@@ -538,8 +522,34 @@ function createModoProTeam():THREE.Group{
       box(person,[.42,.14,.05],accent,[-.08,2.18,.31],false);
       leftArm.rotation.z=.38;rightArm.rotation.z=-.38;leftArm.rotation.x=-.35;rightArm.rotation.x=-.35;
     }
+    person.userData.cheerArms=[leftArm,rightArm];
+    person.userData.cheerBase={
+      y:person.position.y,z:person.rotation.z,
+      leftZ:leftArm.rotation.z,rightZ:rightArm.rotation.z,
+      leftX:leftArm.rotation.x,rightX:rightArm.rotation.x
+    };
   });
   return team;
+}
+function animateModoProTeam(team:THREE.Group,cue:Season3Episode1Cue|undefined,time:number){
+  const cheering=cue?.id==="42-modo-pro-celebra"||cue?.id==="54-modo-pro-celebra-cola";
+  team.children.forEach((child,index)=>{
+    const person=child as THREE.Group;
+    const [leftArm,rightArm]=(person.userData.cheerArms as THREE.Group[]|undefined)??[];
+    const base=person.userData.cheerBase as {y:number;z:number;leftZ:number;rightZ:number;leftX:number;rightX:number}|undefined;
+    if(!leftArm||!rightArm||!base)return;
+    if(cheering){
+      const wave=Math.sin(time*10+index*.8)*.10;
+      person.position.y=base.y+Math.abs(Math.sin(time*7+index*.7))*.075;
+      person.rotation.z=base.z+Math.sin(time*4.5+index)*.035;
+      leftArm.rotation.z=-1.02+wave;rightArm.rotation.z=1.02-wave;
+      leftArm.rotation.x=-.16;rightArm.rotation.x=-.16;
+    }else{
+      person.position.y=base.y;person.rotation.z=base.z;
+      leftArm.rotation.z=base.leftZ;rightArm.rotation.z=base.rightZ;
+      leftArm.rotation.x=base.leftX;rightArm.rotation.x=base.rightX;
+    }
+  });
 }
 function createSeason3Episode1Set():Season3Episode1Set{
   const scene=new THREE.Scene();scene.background=new THREE.Color("#a5d5ed");scene.fog=new THREE.Fog("#d7edf4",92,190);
@@ -729,20 +739,22 @@ function placeActors(actors:CastRig[],creator:ExtraRig,rival:ExtraRig,rivalTeam:
   const positions:Record<Season3Episode1Zone,Record<string,[number,number]>>={
     loft:{bruno:[-4.8,-2.5],martina:[-3.0,-2.2],tomas:[-1.2,-2.6],valentina:[.7,-2.2],ernesto:[2.6,-2.5],mora:[4.5,-2.2],creator:[6.2,-4.3],rival:[8.0,-2.5]},
     auditorium:{
-      mora:[-8.2,-1.8],bruno:[-7.2,-1.35],martina:[-6.1,-1.05],
-      tomas:[-5.0,-1.35],valentina:[-4.0,-1.8],ernesto:[-6.1,-3.65],
-      creator:[3.0,-4.3],rival:[6.4,-1.05]
+      bruno:[-9.1,2.55],martina:[-7.8,2.55],tomas:[-6.5,2.55],
+      valentina:[-5.2,2.55],ernesto:[-3.9,2.55],mora:[-2.6,2.55],
+      creator:[3.0,-4.3],rival:[6.4,2.55]
     },
   };
   for(const actor of actors){
     const [x,z]=positions[zone][actor.name];actor.x=x;actor.z=z;
-    actor.root.position.set(x,-1.92,z);actor.root.rotation.y=0;
+    actor.root.position.set(x,-1.92,z);actor.root.rotation.y=zone==="auditorium"?Math.PI:0;
   }
   const [cx,cz]=positions[zone].creator;creator.x=cx;creator.z=cz;
   creator.root.position.set(cx,-1.92,cz);creator.root.rotation.y=0;creator.root.visible=false;
   const [rx,rz]=positions[zone].rival;rival.x=rx;rival.z=rz;
-  rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=0;rival.root.visible=zone==="auditorium";
-  rivalTeam.position.set(6.4,-2.43,-3.45);
+  rival.root.position.set(rx,-1.92,rz);rival.root.rotation.y=zone==="auditorium"?Math.PI:0;
+  rival.root.visible=zone==="auditorium";
+  rivalTeam.position.set(6.4,-2.43,2.55);
+  rivalTeam.rotation.y=zone==="auditorium"?Math.PI:0;
   rivalTeam.visible=zone==="auditorium";
 }
 function animateActors(
@@ -759,7 +771,12 @@ function animateActors(
     actor.head.rotation.y=THREE.MathUtils.lerp(actor.head.rotation.y,cue?.look===actor.name?-.04:Math.sin(time*.38+phase)*.014,.12);
     actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3.0+phase)*.018:Math.sin(time*.60+phase)*.008);
     const amplitude=talking?.075:.022;
-    if(isTypist){
+    const cheering=cue?.id==="42-modo-pro-celebra"||cue?.id==="54-modo-pro-celebra-cola";
+    if(cheering&&actor.name==="rival"){
+      const wave=Math.sin(time*10+phase)*.10;
+      actor.leftArm.rotation.z=-1.0+wave;actor.rightArm.rotation.z=1.0-wave;
+      actor.leftArm.rotation.x=-.18;actor.rightArm.rotation.x=-.18;
+    }else if(isTypist){
       const keys=Math.sin(time*15+phase)*.045;
       actor.leftArm.rotation.z=-.035+keys;
       actor.rightArm.rotation.z=.035-keys;
@@ -775,7 +792,7 @@ function animateActors(
       actor.leftLeg.rotation.x=Math.sin(time*.7+phase)*.012;
       actor.rightLeg.rotation.x=Math.sin(time*.7+phase+Math.PI)*.012;
     }
-    actor.root.position.y=-1.92+Math.abs(Math.sin(time*.75+phase))*.006;
+    actor.root.position.y=-1.92+(cheering&&actor.name==="rival"?Math.abs(Math.sin(time*7+phase))*.075:Math.abs(Math.sin(time*.75+phase))*.006);
   });
 }
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
@@ -786,9 +803,9 @@ function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undef
   }else if(shot==="auditorium-wide"||shot==="group"){
     camera.position.set(0,9.5,31);camera.lookAt(0,4.8,-8.0);camera.fov=64;
   }else if(shot==="ep-station"){
-    camera.position.set(-6.1,5.5,14.2);camera.lookAt(-6.1,-.15,-1.95);camera.fov=44;
+    camera.position.set(-5.85,13.2,15.5);camera.lookAt(-5.85,-.10,-.15);camera.fov=49;
   }else if(shot==="pro-station"){
-    camera.position.set(6.4,5.5,14.2);camera.lookAt(6.4,-.15,-1.95);camera.fov=44;
+    camera.position.set(6.4,13.2,15.5);camera.lookAt(6.4,-.10,-.15);camera.fov=49;
   }else if(shot==="match-screen"||shot==="championship-screen"){
     camera.position.set(0,.15,-2.3);camera.lookAt(0,.20,-12.1);camera.fov=37;
   }else if(actor){
@@ -928,7 +945,13 @@ export async function renderEntrePartidasSeason3Episode1ToMP4(pkg:Season3Episode
           );
         }
       });
+      if(zone==="auditorium"){
+        const facingStations=shot==="ep-station"||shot==="pro-station"||shot==="match-screen";
+        [...set.actors,set.creator,set.rival].forEach(actor=>{actor.root.rotation.y=facingStations?Math.PI:0;});
+        set.rivalTeam.rotation.y=facingStations?Math.PI:0;
+      }
       animateActors(set.actors,set.creator,set.rival,active,time,Boolean(activeRound&&time<=activeRound.end));
+      animateModoProTeam(set.rivalTeam,active,time);
       const subject=cue?findActor([...set.actors,set.creator,set.rival],cue.speaker):undefined;
       frameCamera(desired,subject,shot);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");

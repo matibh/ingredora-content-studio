@@ -64,6 +64,7 @@ RAW=[
 ("38-valentina-leche","valentina","¡Dejá de mover el teclado!","auditorium","ep-station","martina",.38,False,1),
 ("39-mora-tarde","mora","¡Cinco segundos! ¡Terminen!","auditorium","ep-station","group",.22,False,1),
 ("41-martina-faltaron","martina","Nos faltaron tres.","auditorium","speaker","bruno",.12,False,None),
+("42-modo-pro-celebra","rival","¡Bien, equipo! ¡Bien hecho!","auditorium","pro-station","group",.22,False,None),
 
 ("43-mora-cocacola","mora","Segundo producto: Coca-Cola Sabor Original.","auditorium","match-screen","group",.14,False,2),
 ("44-damian-cola-a","rival","Mismo método. Lean, piensen y escriban.","auditorium","pro-station","group",.14,False,2),
@@ -76,6 +77,7 @@ RAW=[
 ("51-mora-carbonatada","mora","¡Últimos cinco segundos!","auditorium","ep-station","group",.4,False,2),
 ("53-martina-gaseosa","martina","Era una gaseosa, Tomás.","auditorium","speaker","tomas",.12,False,None),
 ("54-tomas-por-eso","tomas","Por eso.","auditorium","speaker","martina",.2,True,None),
+("54-modo-pro-celebra-cola","rival","¡Vamos, equipo! ¡Otra ronda impecable!","auditorium","pro-station","group",.22,False,None),
 
 ("55-mora-jorgito","mora","Último producto: alfajor Jorgito Negro. Este tiene una lista larga.","auditorium","match-screen","group",.14,False,3),
 ("56-damian-jorgito-a","rival","Esta vez revisen cada respuesta.","auditorium","pro-station","group",.12,False,3),
@@ -104,7 +106,7 @@ RAW=[
 ("78-tomas-comer","tomas","¿Ya podemos comer?","auditorium","speaker","ernesto",.14,False,None),
 ("79-ernesto-provisiones","ernesto","Sí. Traje por si no llegábamos al catering.","auditorium","speaker","group",.16,False,None),
 ("80-bruno-veinticuatro","bruno","Acabamos de perder por veinticuatro puntos.","auditorium","speaker","ernesto",.14,False,None),
-("81-ernesto-hambre","ernesto","Y con hambre no se piensa mejor.","auditorium","speaker","bruno",.28,True,None),
+("81-ernesto-hambre","ernesto","Y con hambre no se piensa mejor.","auditorium","speaker","bruno",.28,False,None),
 ]
 
 ROUND_SPEC={
@@ -200,9 +202,10 @@ async def main():
         })
 
     last_voice_end=round(cues[-1]["end"]*1000)
+    # The final punchline closes with the single original "risa y outro.mp3" asset.
+    # Do not place the separate "risa.mp3" under it.
     last_cue_has_laugh=bool(clips[-1][3])
     last_laugh_end=last_voice_end+(80+len(laugh) if last_cue_has_laugh else 0)
-    # Never let the outro begin over the last complete character laugh.
     outro_start=last_laugh_end+260
     end_card_start=outro_start+560
     total=math.ceil((max(outro_start+len(outro)+600,end_card_start+3000))/(1000/FPS))*(1000/FPS)
