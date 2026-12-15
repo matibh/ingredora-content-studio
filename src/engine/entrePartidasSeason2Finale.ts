@@ -140,7 +140,7 @@ function createRival(x:number,z:number):ExtraRig{
     box(head,[.15,.025,.03],hair,[side*.18,.17,.386],false);}
   const mouth=box(head,[.20,.035,.025],mat("#713d36"),[0,-.255,.455],false);
   const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);
-    box(p,[.34,.60,.36],navy,[side*.02,-.06,.02]);box(p,[.22,.46,.24],skin,[side*.025,-.52,.04]);box(p,[.20,.16,.20],skin,[side*.025,-.78,.08]);addClosedFist(p,skin,side,side*.025,-.78,.08);return p;};
+    box(p,[.34,.68,.36],navy,[side*.02,-.10,.02]);box(p,[.23,.56,.25],skin,[side*.025,-.72,.04]);addClosedFist(p,skin,side*.025,-1.08,.13);return p;};
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});
   return {name:"rival",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
@@ -181,12 +181,11 @@ function createModoProTeam():THREE.Group{
     leftArm.position.set(-.52,2.48,.015);rightArm.position.set(.52,2.48,.015);
     person.add(leftArm,rightArm);
     for(const [arm,side] of [[leftArm,-1],[rightArm,1]] as const){
-      box(arm,[.30,.58,.34],shirt,[side*.015,-.10,0]);
-      box(arm,[.23,.43,.25],skin,[side*.02,-.50,.045]);
-      box(arm,[.22,.16,.22],skin,[side*.025,-.78,.08]);
-      // Keep the team-color wrist band at the wrist, not across the palm.
+      box(arm,[.31,.68,.35],shirt,[side*.015,-.12,0]);
+      box(arm,[.24,.56,.26],skin,[side*.02,-.76,.045]);
+      // Keep the team-color wrist band above the closed fist.
       box(arm,[.13,.07,.13],accent,[side*.025,-.99,.19],false);
-      addClosedFist(arm,skin,side,side*.025,-.78,.08);
+      addClosedFist(arm,skin,side*.025,-1.12,.13);
     }
     // Faces have visible eyes, brows, ears, nose and mouth, not blank NPC heads.
     const head=new THREE.Group();head.position.set(0,3.03,.015);person.add(head);
