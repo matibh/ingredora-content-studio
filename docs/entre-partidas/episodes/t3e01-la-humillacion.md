@@ -478,6 +478,17 @@ Mantener exactamente la identidad visual establecida en T2E9:
 - La pantalla no debe revelar la lista completa de ingredientes al público antes de que termine el desafío; solo muestra aciertos y contador.
 - El panel de Jorgito debe sugerir que hay 19 ingredientes, pero no necesita hacer cada línea minúscula legible en pantalla vertical.
 
+### Correcciones solicitadas para el siguiente render
+
+- Las risas se reproducen completas desde el archivo original; no recortarlas a 0,72 s ni permitir que el outro tape la última risa.
+- Toda toma de diálogo individual encuadra el rig entero (cabeza, torso, piernas y calzado) en vertical. Revisar especialmente los dos primeros intercambios entre Bruno y Valentina.
+- Cuando Mora explica las reglas («Tres productos. Un punto por cada ingrediente correcto»), la cámara la sigue a ella en cuerpo entero; no debe quedar una toma vacía de la pantalla. Mora queda integrada junto al grupo en la arena.
+- Nutella 350 g: frasco ancho de pasta marrón, tapa blanca acanalada y etiqueta frontal blanca con sellos negros, logotipo rojo/negro e ilustración inferior. La base debe descansar exactamente sobre la plataforma, sin atravesarla.
+- Coca-Cola 500 ml: botella PET contorneada con líquido oscuro, hombros y cintura moldeados, tapa roja y etiqueta roja con logotipo blanco y advertencias argentinas.
+- Jorgito Negro 55 g: envoltorio almohadillado dorado, franjas rojas superiores, líneas negras inferiores, sellos frontales, medallón del personaje, nombre Jorgito y peso de 55 g. Modelado low-poly, pero con la presentación reconocible.
+- Referencias visuales consultadas: [Nutella Argentina — frasco de 350 g](https://www.nutella.com/ar/es/productos/nutella), [Coca-Cola Argentina — botella Sabor Original](https://www.coca-cola.com/ar/es/brands/coca-cola/original), [Club Jorgito — Jorgito Negro](https://www.clubjorgito.com.ar/producto/jorgito-choco-negro).
+
+
 ---
 
 # 7. Sonido y música
@@ -531,7 +542,7 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 
 ## 9. Estado de producción
 
-**Render de revisión v5 generado y controles técnicos aprobados.** El workflow de GitHub Actions terminó en `success` el 15 de diciembre de 2026.
+**Render de revisión v5:** disponible como referencia previa. Se preparó una nueva pasada correctiva con risas completas, cámara de cuerpo entero y modelos low-poly fieles al packaging argentino. El nuevo render queda pendiente de ejecución y revisión.
 
 - Motor Three.js: [entrePartidasSeason3Episode1.ts](../../../src/engine/entrePartidasSeason3Episode1.ts).
 - Generador de voces gratuito: [generate-entre-partidas-t3e01-audio.py](../../../scripts/generate-entre-partidas-t3e01-audio.py).
@@ -542,6 +553,6 @@ Diálogos en español rioplatense, con ritmo natural y remates que respiren. No 
 **Audio:** pista estéreo AAC a 48 kHz.  
 **Control visual:** se revisaron el loft, la arena, los tres productos, el marcador y la placa final. Se corrigió el solapamiento de la placa y se reencuadraron los envases en el render v5.
 
-**Pendiente para aprobación definitiva:** la duración del render supera en aproximadamente 10 segundos el rango objetivo original de 3:10–3:25. Este MP4 queda como versión completa de revisión, no como publicación aprobada hasta decidir el recorte o aceptar esa duración.
+**Pendiente para aprobación definitiva:** revisar el nuevo render, en particular continuidad de todas las risas, encuadre de cada plano hablado y apoyo de los tres productos sobre la plataforma. La versión v5 anterior no se considera aprobada.
 
 **FIN DEL GUION Y STORYBOARD — T3E1 «LA HUMILLACIÓN»**
