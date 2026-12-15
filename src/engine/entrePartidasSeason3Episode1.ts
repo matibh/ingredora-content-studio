@@ -560,7 +560,77 @@ function createSeason3Episode1Set():Season3Episode1Set{
   scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
   const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82),ivory=mat("#fff5e8");
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
-  // EXTERIOR — a brief establishing view of Ingredora headquarters before the arena.
+  const wood=mat("#a97850",.9);
+  const glass=new THREE.MeshStandardMaterial({color:"#a8d8e8",roughness:.28,metalness:.02,transparent:true,opacity:.72,flatShading:true});
+  const logo=textTexture(["INGREDORA"],{width:1000,height:260,fontSize:160,accent:"#d8bd7b"});
+  // EXTERIOR — a six-level Ingredora headquarters with strong, simple architectural masses.
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,56),mat("#c0c9c1",.98));
+  ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,1);ground.receiveShadow=true;exterior.add(ground);
+  box(exterior,[19.4,27.6,3.2],concrete,[0,12.0,-13.5],false);
+  box(exterior,[20.8,.8,4.1],dark,[0,-1.72,-13.25],false);
+  box(exterior,[20.6,.62,4.0],white,[0,26.15,-13.35],false);
+  box(exterior,[19.8,.42,3.5],gold,[0,26.72,-13.45],false);
+  // Broad corner piers and horizontal floor bands make each storey easy to read.
+  for(const x of [-9.3,9.3]){
+    box(exterior,[.42,26.0,.62],white,[x,11.9,-11.76],false);
+    box(exterior,[.62,26.4,.72],concrete,[x*1.035,11.8,-12.35],false);
+  }
+  for(let floor=0;floor<5;floor++){
+    const y=7.0+floor*3.75;
+    box(exterior,[19.65,.22,3.45],white,[0,y+1.58,-13.05],false);
+    for(const x of [-6.45,-2.15,2.15,6.45]){
+      box(exterior,[3.25,2.35,.10],dark,[x,y,-11.77],false);
+      box(exterior,[3.02,2.12,.07],glass,[x,y,-11.69],false);
+      box(exterior,[.075,2.14,.08],white,[x,y,-11.62],false);
+    }
+  }
+  // Crown sign over the top floor.
+  box(exterior,[10.2,1.55,.42],green,[0,24.68,-11.00],false);
+  plane(exterior,9.25,1.05,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,24.68,-10.76]);
+
+  // Monumental palace-like entrance: a clean arched stone portal and paired green doors.
+  const portal=new THREE.Shape();
+  portal.moveTo(-3.25,-1.9);portal.lineTo(-3.25,4.45);
+  portal.quadraticCurveTo(-3.25,6.65,0,7.05);portal.quadraticCurveTo(3.25,6.65,3.25,4.45);
+  portal.lineTo(3.25,-1.9);portal.closePath();
+  const portalHole=new THREE.Path();
+  portalHole.moveTo(-2.58,-1.9);portalHole.lineTo(2.58,-1.9);portalHole.lineTo(2.58,4.35);
+  portalHole.quadraticCurveTo(2.58,6.0,0,6.42);portalHole.quadraticCurveTo(-2.58,6.0,-2.58,4.35);portalHole.closePath();
+  portal.holes.push(portalHole);
+  const portalMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(portal,{depth:.58,bevelEnabled:false,steps:1}),white);
+  portalMesh.position.set(0,0,-10.95);portalMesh.castShadow=true;exterior.add(portalMesh);
+  box(exterior,[5.12,6.10,.16],dark,[0,1.12,-10.68],false);
+  for(const side of [-1,1]){
+    box(exterior,[2.50,5.75,.20],green,[side*1.24,1.00,-10.48],false);
+    box(exterior,[.10,4.9,.06],gold,[side*1.24,1.00,-10.34],false);
+    box(exterior,[.08,.56,.10],gold,[side*.18,1.0,-10.30],false);
+    const column=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,6.2,8),white);
+    column.position.set(side*3.65,1.15,-10.48);exterior.add(column);
+    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.55,.58,.42,8),concrete);
+    plinth.position.set(side*3.65,-1.75,-10.48);exterior.add(plinth);
+    box(exterior,[1.05,.38,1.05],gold,[side*3.65,4.45,-10.48],false);
+  }
+  box(exterior,[8.7,.48,1.2],white,[0,5.1,-10.48],false);
+  const entranceCrest=new THREE.Shape();entranceCrest.moveTo(-4.3,0);entranceCrest.lineTo(0,2.35);entranceCrest.lineTo(4.3,0);entranceCrest.closePath();
+  const crestMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(entranceCrest,{depth:.42,bevelEnabled:false}),green);
+  crestMesh.position.set(0,5.15,-10.45);exterior.add(crestMesh);
+  plane(exterior,4.3,.82,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,6.28,-9.98]);
+  // Broad shallow steps lead up to the doors.
+  box(exterior,[13.8,.22,3.1],white,[0,-1.88,-7.95],false);
+  box(exterior,[11.8,.22,2.1],concrete,[0,-1.66,-8.72],false);
+  box(exterior,[9.8,.20,1.35],white,[0,-1.45,-9.36],false);
+  // Two simple low-poly planters frame the approach without competing with the building.
+  const shrubMat=new THREE.MeshStandardMaterial({color:"#3d8550",roughness:.98,flatShading:true});
+  for(const x of [-8.0,8.0]){
+    const planter=new THREE.Mesh(new THREE.CylinderGeometry(.82,.72,.72,7),wood);planter.position.set(x,-1.57,-7.0);exterior.add(planter);
+    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMat);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-7.0);exterior.add(shrub);
+  }
+  // A separate banner announces the event without changing the approved facade.
+  const championshipBanner=textTexture(["INGREDORA CREATORS CHAMPIONSHIP","TEMPORADA 3"],{
+    width:1800,height:300,background:"#213b51",accent:"#d7b76e",fontSize:92
+  });
+  box(exterior,[14.2,1.0,.42],navy,[0,8.88,-10.12],false);
+  plane(exterior,13.45,.82,new THREE.MeshBasicMaterial({map:championshipBanner,toneMapped:false}),[0,8.88,-9.88]);
   const street=new THREE.Mesh(new THREE.PlaneGeometry(62,54),mat("#737b78",.98));
   street.rotation.x=-Math.PI/2;street.position.set(0,-2.16,1);exterior.add(street);
   box(exterior,[42,.16,15],mat("#aaa99f",.96),[0,-2.04,-2.6],false);
@@ -839,7 +909,7 @@ function animateActors(
 }
 function frameCamera(camera:THREE.PerspectiveCamera,actor:CastRig|ExtraRig|undefined,shot:string){
   if(shot==="building-exterior"){
-    camera.position.set(0,8.5,38);camera.lookAt(0,4.2,-10.5);camera.fov=54;
+    camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;
   }else if(shot==="loft-wide"){
     camera.position.set(0,5.0,18.5);camera.lookAt(0,1.3,-5.7);camera.fov=64;
   }else if(shot==="loft-group"){

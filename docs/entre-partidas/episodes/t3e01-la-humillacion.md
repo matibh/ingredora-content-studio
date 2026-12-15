@@ -137,7 +137,7 @@ Usar la identidad original de la serie. No animar varias placas ni llenar el enc
 **Tiempo estimado:** 0:27–0:54  
 **Tono:** escala épica, contraste de equipos.
 
-Antes de entrar al anfiteatro, mostrar el exterior del edificio de Ingredora: una fachada brutalista amplia, entrada vidriada, vereda y un cartel INGREDORA grande y legible. Es un plano breve sin diálogo. Así queda claro que ya salieron del loft y llegaron a otra locación.
+Antes de entrar al anfiteatro, reutilizar exactamente el exterior del edificio de Ingredora que aparece en T2E9 «La gran rivalidad»: el edificio de seis niveles, con pilares claros, bandas horizontales, ventanas apaisadas y la entrada monumental arqueada. No reconstruir ni reinterpretar la fachada. Mantener el cartel superior INGREDORA original y agregar, debajo, un segundo cartel horizontal y claramente legible: «INGREDORA CREATORS CHAMPIONSHIP · TEMPORADA 3». Es un plano breve sin diálogo. Así queda claro que salieron del loft y llegaron a la sede del campeonato.
 
 Después, plano general vertical del enorme anfiteatro cerrado. La pantalla LED ocupa el fondo. El piso central está despejado. El catering se encuentra sobre una mesa lateral. No hay sillas, butacas ni gradas.
 
@@ -149,31 +149,25 @@ Damián avanza un paso. Mora permanece separada de ambos equipos, en el espacio 
 
 **BRUNO:** ¿Nos estabas esperando?
 
-**DAMIÁN:** No. Ya estábamos listos.
+**DAMIÁN:** No. Nosotros ya tenemos las posiciones asignadas.
 
-**BRUNO:** Nosotros también.
+**VALENTINA:** ¿Y si alguno se olvida?
 
-Martina mira a Bruno.
+**DAMIÁN:** No pasa. Lo practicamos.
 
-**MARTINA:** Más o menos.
+Modo Pro se acomoda en formación, todos en su lugar a la vez.
 
-**DAMIÁN:** Me alegra. La primera vez siempre cuesta.
+**TOMÁS:** Nosotros también practicamos.
 
-**VALENTINA:** ¿Ya estás hablando de experiencia?
+**BRUNO:** ¿Las posiciones?
 
-**DAMIÁN:** De números.
+**TOMÁS:** Discutir dónde va cada uno.
 
-Damián vuelve con su equipo. Sus cuatro compañeros se acomodan en sus posiciones casi al mismo tiempo.
+**ERNESTO:** Y todavía no nos ponemos de acuerdo.
 
-Tomás los mira.
+Mora observa a los dos equipos y, como anfitriona, los apura:
 
-**TOMÁS:** Hasta se paran igual.
-
-**MORA:** A ver si lo demuestran cuando empiece la prueba.
-
-Los seis intentan acomodarse; cada uno queda mirando a un lado distinto.
-
-**ERNESTO:** Bueno, por lo menos tenemos variedad.
+**MORA:** Bueno, cuando terminen de ubicarse, arrancamos.
 
 ## ESCENA 3 — LAS REGLAS
 **Tiempo estimado:** 1:17–1:36  
@@ -413,7 +407,7 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 | 0:08–0:24 | Cortes medios y primeros planos | Respuestas de Valentina, Martina, Tomás, Mora y Ernesto. Cortes directos, sin zoom-out. |
 | 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
 | 0:24–0:27 | Placa gráfica | INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E1. |
-| 0:27–0:30 | Plano exterior vertical | Frente del edificio de Ingredora, cartel legible, entrada y vereda. Establece la nueva locación. |
+| 0:27–0:30 | Plano exterior vertical | Mismo edificio de seis niveles de T2E9, con fachada y entrada arqueada intactas. Agregar el cartel INGREDORA CREATORS CHAMPIONSHIP · TEMPORADA 3 debajo del logo superior. |
 | 0:30–0:39 | Gran plano general vertical | Arena monumental completa, pantalla gigante y piso abierto. Presentar la escala antes de acercarse a los equipos. |
 | 0:36–0:54 | Plano simétrico de ambos equipos | Entre Partidas en un lado, Modo Pro en el otro. Damián da un paso adelante. |
 | 1:17–1:36 | Plano de reglas y puestos | Dos computadoras separadas, ambas orientadas hacia el equipo y cámara. Los dos contadores arrancan juntos. |
@@ -435,6 +429,7 @@ Mantener la música original de cierre. Sin escena postcréditos: el marcador de
 - Usar primeros planos solo para la reacción a la derrota, la mirada de Bruno a Damián y el marcador final.
 - La pantalla de productos debe ser reconocible, pero el marcador y las reacciones deben seguir siendo legibles en vertical.
 - El panel completo «PRIMERA PRUEBA · RONDA» debe ser más pequeño y ocupar menos altura.
+- El exterior debe reutilizar el modelo exacto del edificio de T2E9; no crear una fachada alternativa. Solo se añade el cartel del Championship.
 - Después de cada contador de 30 segundos, Mora anuncia «¡Tiempo!».
 - Damián y Martina verbalizan los aciertos y faltantes de sus equipos; Mora anuncia el ganador de cada ronda y el parcial acumulado.
 - Mora nunca habla como si perteneciera a un equipo ni usa expresiones como «nos faltaron» o «nosotros ganamos».
