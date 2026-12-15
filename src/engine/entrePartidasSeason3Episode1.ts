@@ -63,7 +63,6 @@ function textTexture(lines:string[], options:{width?:number;height?:number;backg
   });
   const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;return map;
 }
-function makeLogoTexture(){return textTexture(["INGREDORA"],{width:1000,height:260,fontSize:160,accent:"#d8bd7b"});}
 
 function createCompetitionProducts():THREE.Group{
   const display=new THREE.Group();
@@ -280,11 +279,8 @@ function createSeason3Episode1Set():Season3Episode1Set{
   const daylight=new THREE.DirectionalLight(0xffe5bf,3.1);daylight.position.set(-14,24,18);scene.add(daylight);
   const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
   scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
-  const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82),wood=mat("#a97850",.9),ivory=mat("#fff5e8");
+  const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82),ivory=mat("#fff5e8");
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
-  const glass=new THREE.MeshStandardMaterial({color:"#a8d8e8",roughness:.28,metalness:.02,transparent:true,opacity:.72,flatShading:true});
-  const logo=makeLogoTexture();
-
   // LOFT — spacious brutalist apartment, bright daylight and uncluttered geometry.
   const loftFloor=new THREE.Mesh(new THREE.PlaneGeometry(42,38),mat("#b9b5a9",.94));
   loftFloor.rotation.x=-Math.PI/2;loftFloor.position.set(0,-2.12,-1);loft.add(loftFloor);
