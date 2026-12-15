@@ -570,6 +570,7 @@ function drawBranding(ctx:CanvasRenderingContext2D,pkg:Season3Episode1Package,ti
     ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(29*scale)+"px Arial";
     ctx.fillText("LOWER BRACKET",pkg.width/2,pkg.height*.605);
     ctx.fillStyle="#dfc37e";ctx.font="900 "+Math.round(36*scale)+"px Arial Black,Arial";
+    ctx.font="900 "+Math.round(23*scale)+"px Arial Black,Arial";
     ctx.fillText("UNA DERROTA MÁS Y QUEDAN ELIMINADOS",pkg.width/2,pkg.height*.715);
     ctx.restore();
   }
@@ -603,7 +604,7 @@ export async function renderEntrePartidasSeason3Episode1ToMP4(pkg:Season3Episode
       set.screen.visible=zone==="auditorium";
       set.revealLight.intensity=zone==="auditorium"?.45:0;
       const activeRound=pkg.rounds.filter(round=>time>=round.start).slice(-1)[0];
-      const productRound=activeRound&&time<=activeRound.end?activeRound.roundIndex:0;
+      const productRound=activeRound&&time<=activeRound.end+2.0?activeRound.roundIndex:0;
       set.productDisplay.visible=zone==="auditorium"&&productRound>0;
       set.productDisplay.children.forEach((product,index)=>{product.visible=productRound===index+1;});
       animateActors(set.actors,set.creator,set.rival,active,time);
