@@ -96,7 +96,7 @@ function createCompetitionStation(team:"ENTRE PARTIDAS"|"MODO PRO",x:number):Com
   return station;
 }
 function drawCompetitionStationScreen(
-  station:CompetitionStation,productName:string,progress:number,entered:number,target:number
+  station:CompetitionStation,productName:string,progress:number,entered:number
 ){
   const {context:ctx,canvas,texture}=station;
   const isPro=station.team==="MODO PRO";
@@ -113,7 +113,7 @@ function drawCompetitionStationScreen(
   ctx.fillText("00:"+String(seconds).padStart(2,"0"),952,142);
   ctx.textAlign="left";ctx.fillStyle="#c7d4d4";ctx.font="700 26px Arial";
   ctx.fillText("LISTA PRIVADA · SOLO ESTE EQUIPO",48,206);
-  ctx.textAlign="right";ctx.fillStyle="#e6c87d";ctx.font="800 25px Arial";ctx.fillText("OBJETIVO: "+target+" PUNTOS",952,206);
+  ctx.textAlign="right";ctx.fillStyle="#e6c87d";ctx.font="800 25px Arial";ctx.fillText("BORRADORES: "+entered,952,206);
   ctx.textAlign="left";ctx.fillStyle="#e3e9e5";ctx.font="800 28px Arial";ctx.fillText("INGREDIENTES REGISTRADOS",48,266);
   const visibleRows=Math.max(0,Math.min(5,entered));
   for(let i=0;i<5;i++){
@@ -924,8 +924,7 @@ export async function renderEntrePartidasSeason3Episode1ToMP4(pkg:Season3Episode
         if(stationsVisible&&activeRound&&frame%6===0){
           drawCompetitionStationScreen(
             station,activeRound.productName,roundProgress,
-            Math.min(5,Math.max(1,Math.floor(roundProgress*(station.team==="MODO PRO"?activeRound.proPoints:activeRound.teamPoints))+1)),
-            station.team==="MODO PRO"?activeRound.proPoints:activeRound.teamPoints
+            Math.min(5,Math.max(1,Math.floor(roundProgress*(station.team==="MODO PRO"?activeRound.proPoints:activeRound.teamPoints))+1))
           );
         }
       });
