@@ -69,6 +69,7 @@ function createMora(x:number,z:number):ExtraRig{
   const ivory=mat("#fff5e8"),pupil=mat("#211a18");
   for(const side of [-1,1]){box(head,[.14,.09,.022],ivory,[side*.17,.04,.356],false);box(head,[.052,.068,.016],pupil,[side*.17,.035,.372],false);box(head,[.15,.026,.016],hair,[side*.17,.15,.35],false);}
   const mouth=box(head,[.25,.085,.035],mat("#a92742"),[0,-.25,.365],false);
+  const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.54,2.52,.02);root.add(p);box(p,[.23,.68,.23],skin,[side*.02,-.30,.03]);box(p,[.21,.62,.21],skin,[side*.03,-.94,.075]);return p;};
   return {name:"mora",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
 function makeCreatorCapBadge(){
@@ -111,7 +112,7 @@ function createCreator(x:number,z:number):ExtraRig{
     box(head,[.15,.025,.03],hair,[side*.18,.17,.386],false);
   }
   const mouth=box(head,[.17,.035,.025],mat("#713d36"),[0,-.255,.455],false);
-  const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);
+  const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);box(p,[.34,.72,.34],shirt,[side*.02,-.13,.02]);box(p,[.23,.68,.23],skin,[side*.03,-.82,.075]);return p;};
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});
   return {name:"creator",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
@@ -132,7 +133,7 @@ function createRival(x:number,z:number):ExtraRig{
   for(const side of [-1,1]){box(head,[.14,.095,.025],ivory,[side*.18,.06,.374],false);box(head,[.052,.07,.02],pupil,[side*.18,.055,.395],false);
     box(head,[.15,.025,.03],hair,[side*.18,.17,.386],false);}
   const mouth=box(head,[.20,.035,.025],mat("#713d36"),[0,-.255,.455],false);
-  const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);
+  const arm=(side:number)=>{const p=new THREE.Group();p.position.set(side*.59,2.50,.02);root.add(p);box(p,[.34,.72,.34],navy,[side*.02,-.13,.02]);box(p,[.23,.68,.23],skin,[side*.03,-.82,.075]);return p;};
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});
   return {name:"rival",root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg:legs[0],rightLeg:legs[1],x,z};
 }
