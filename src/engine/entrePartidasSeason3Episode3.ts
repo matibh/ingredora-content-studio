@@ -38,7 +38,7 @@ type Station={
 type ArenaScreenSurface={mesh:THREE.Mesh;canvas:HTMLCanvasElement;context:CanvasRenderingContext2D;texture:THREE.CanvasTexture};
 type EpisodeSet={
   scene:THREE.Scene;intro:THREE.Group;studio:THREE.Group;arena:THREE.Group;
-  actors:DinerRig[];extras:ExtraRig[];stations:Station[];products:THREE.Group;
+  actors:DinerRig[];extras:ExtraRig[];stations:Station[];products:THREE.Group;memoryProps:THREE.Group;
   arenaScreen:ArenaScreenSurface;
 };
 
@@ -431,6 +431,18 @@ function drawArenaScreen(ctx:CanvasRenderingContext2D,canvas:HTMLCanvasElement,t
   ctx.fillText(round?"RONDA "+round+"/3 · "+productName.toUpperCase()+" · "+score+" PUNTOS HERMANOS FLASH":"PARTIDA OFICIAL",canvas.width/2,606,canvas.width*.92);
   texture.needsUpdate=true;
 }
+function createMemoryProps():THREE.Group{
+  const props=new THREE.Group();
+  const fabric=mat("#28758b",.92),edge=mat("#174b61",.9),strap=mat("#d8ad50",.78),zipper=mat("#c4c8c2",.42,.25);
+  // A small school backpack enters only during Tomás's warm memory insert.
+  box(props,[.92,1.12,.42],fabric,[1.42,-1.18,-8.85],false);
+  box(props,[.78,.36,.16],edge,[1.42,-.72,-8.60],false);
+  box(props,[.62,.32,.12],fabric,[1.42,-1.65,-8.58],false);
+  box(props,[.12,1.02,.14],strap,[1.06,-1.18,-8.59],false);
+  box(props,[.12,1.02,.14],strap,[1.78,-1.18,-8.59],false);
+  box(props,[.46,.035,.035],zipper,[1.42,-.96,-8.57],false);
+  props.visible=false;return props;
+}
 function createEpisodeSet():EpisodeSet{
   const scene=new THREE.Scene();scene.background=new THREE.Color("#a5d5ed");scene.fog=new THREE.Fog("#d7edf4",92,190);
   scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
@@ -448,8 +460,9 @@ function createEpisodeSet():EpisodeSet{
   extras.forEach(extra=>{extra.root.scale.setScalar(.72);scene.add(extra.root);});
   const stations=[createStation("ENTRE PARTIDAS",-8.2),createStation("LOS HERMANOS FLASH",7.3)];stations.forEach(station=>arena.add(station.root));
   const products=createProducts();arena.add(products);
+  const memoryProps=createMemoryProps();arena.add(memoryProps);
   intro.visible=true;studio.visible=false;arena.visible=false;
-  return {scene,intro,studio,arena,actors,extras,stations,products,arenaScreen};
+  return {scene,intro,studio,arena,actors,extras,stations,products,memoryProps,arenaScreen};
 }
 function placeCast(set:EpisodeSet,zone:Season3Episode3Zone,typing=false){
   // T2E6 studio blocking: the cast stays behind the same warm wood recording desk.
@@ -483,7 +496,7 @@ function animateActors(set:EpisodeSet,cue:Season3Episode3Cue|undefined,time:numb
     actor.mouth.scale.set(1,open,1);
     actor.head.rotation.y=THREE.MathUtils.lerp(actor.head.rotation.y,cue?.look===actor.name?-.04:Math.sin(time*.38+phase)*.014,.12);
     actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3+phase)*.018:Math.sin(time*.6+phase)*.008);
-    const celebrating=cue?.id==="63-tomas-diecinueve"||cue?.id==="64-mora-final-parcial";
+    const celebrating=cue?.id==="69-tomas-diecinueve"||cue?.id==="64-mora-final-parcial";
     const finalApplause=cue?.id==="studio-outro";
     const isTeam=actor.name!=="mora"&&actor.name!=="nico"&&actor.name!=="fede";
     const dance=celebrating&&isTeam,clapping=finalApplause&&isTeam;
@@ -622,6 +635,7 @@ export async function renderEntrePartidasSeason3Episode3ToMP4(pkg:Season3Episode
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;
       set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
+      set.memoryProps.visible=zone==="arena"&&active?.shot==="memory-product";
       set.stations.forEach(station=>{
         station.root.visible=zone==="arena";
         if(zone==="arena"&&frame%6===0)
