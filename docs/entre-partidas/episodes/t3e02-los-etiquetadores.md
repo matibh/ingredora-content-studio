@@ -326,20 +326,19 @@ Martina guarda sus fichas.
 
 El equipo se retira junto, más tranquilo y coordinado que al comienzo del capítulo.
 
-## POSTCRÉDITOS — LA MEMORIA SELECTIVA
-**Tiempo estimado:** 3:05–3:15
+## REMATE FINAL — ESTUDIO DE GRABACIÓN
 
-De vuelta en la cocina:
+La locación no cambia: el equipo está en el estudio de grabación de Ingredora, frente a los micrófonos y la consola.
 
-**BRUNO:** ¿Y ahora qué vas a hacer con esa memoria?
+**BRUNO:** Última toma: digan que ganamos con autoridad.
 
-**MARTINA:** Buscar dónde dejé el celular.
+**MARTINA:** Ganamos con autoridad.
 
-**BRUNO:** Lo tenés en la mano.
+**TOMÁS:** Por un punto.
 
-**MARTINA:** Entonces funciona por productos, no por objetos.
+**MARTINA:** ¡Un punto de autoridad!
 
-Corte a negro.
+El equipo se ríe y aplaude. Se escucha una sola vez el archivo original **risa y outro.mp3**, que contiene las risas, los aplausos y el cierre musical. La cámara permanece en el estudio durante todo el outro.
 
 ## OUTRO
 
@@ -349,7 +348,7 @@ Placa final:
 **T3E2 · LOS ETIQUETADORES**  
 **CONTINUARÁ…**
 
-Mantener el tema original de cierre. Sin una segunda escena postcréditos.
+Usar únicamente el archivo original `risa y outro.mp3`, una sola vez al final. No mezclar una pista separada de risas ni insertar risas aisladas durante el capítulo. Mantener el plano general del estudio mientras se escuchan risas y aplausos.
 
 ---
 
@@ -357,28 +356,31 @@ Mantener el tema original de cierre. Sin una segunda escena postcréditos.
 
 | Tiempo aprox. | Plano | Acción |
 |---|---|---|
-| 0:00–0:07 | Plano medio en cocina | Martina organiza etiquetas y fichas; diálogo con Bruno. |
-| 0:07–0:17 | Cortes directos | Tomás y el resto intervienen; remate «Lo voy a leer». |
-| 0:17–0:20 | Placa gráfica | Única placa: INGREDORA ORIGINALS / ENTRE PARTIDAS / T3E2. |
-| 0:20–0:43 | Plano general y medios | Presentación del escenario lower bracket y de Inés y Ramiro. |
-| 0:43–0:55 | Plano de pantalla y estaciones | Reglas, puestos privados y contadores. |
+| 0:00–0:04 | Exterior con cielo celeste | Fachada de Ingredora; placa superior compacta al estilo de T3E1. |
+| 0:04–0:40 | Plano general y medios | Presentación del lower bracket, equipos y pantalla del campeonato. |
+
+
+| 0:40–0:55 | Plano de pantalla y estaciones | Reglas, puestos privados y contadores. |
 | 0:55–1:25 | Ronda 1 | Mantecol; estaciones, producto y parcial 9–8. |
 | 1:25–1:55 | Ronda 2 | Milka; coordinación de Los Etiquetadores y parcial acumulado 19–17. |
-| 1:55–2:25 | Ronda 3 | Cindor; tensión, flashback de supermercado y respuesta escrita de Martina. |
+| 1:55–2:50 | Ronda 3 y marcador | Cindor, respuesta de Martina, validación del resultado y planos de los equipos. |
 | 2:25–2:40 | Plano de marcador | Validación del 31–30. |
-| 2:40–3:05 | Plano medio y contraplano | Remate de Inés y Martina. |
-| 3:05–3:13 | Cocina de Martina | Postcréditos: no queda espacio en la heladera. |
-| 3:13–3:20 | Placa final | Título y CONTINUARÁ… |
+| 2:50–3:03 | Plano cenital de los equipos | Solo el plano desde arriba de los dos equipos; sin góndola ni flashback. |
+| 3:03–final | Estudio de grabación | Chiste final, risas, aplausos y outro sin cambiar de locación. |
+
 
 ## Reglas de montaje
 
 - Cortes directos al cambiar de interlocutor; nunca hacer zoom-out para presentar al siguiente personaje.
+- En los diálogos, todos los cuerpos permanecen orientados de frente a cámara; no giran para hablar ni vuelven a girar al terminar.
+- La cámara se mueve al interlocutor manteniendo un plano frontal ligeramente elevado.
+- Conservar intactos los encuadres de las estaciones durante los 30 segundos de competencia.
 - Mantener las listas privadas. No escribir las respuestas del rival en pantallas visibles para el otro equipo.
 - No verbalizar ingredientes correctos durante el tiempo de juego.
-- El flashback del supermercado debe ser breve, reconocible y visual. No explicar con una voz en off lo que ya muestra la imagen.
+- No mostrar una góndola ni una lista de ingredientes en el momento de recuerdo de Cindor. Entre 2:50 y 3:03 solo aparece el plano cenital de los equipos.
 - El punto decisivo de Martina debe sentirse como reconocimiento y memoria, no como una respuesta inventada.
 - Inés y Ramiro no son torpes: su derrota es ajustada y su especialidad debe verse durante toda la partida.
-- La victoria se muestra con un marcador definitivo, sin suspenso falso después del buzzer.
+- La victoria se muestra con un marcador definitivo, sin suspenso falso después del buzzer. Al anunciar los 14 puntos, el equipo festeja saltando y bailando; al final del outro, aplaude en el estudio.
 - Mantener movimientos de respiración, postura y mirada en personajes que no hablan.
 - Las estaciones permanecen visibles durante los anuncios y resultados.
 
@@ -386,18 +388,22 @@ Mantener el tema original de cierre. Sin una segunda escena postcréditos.
 
 # 7. Dirección de arte y locaciones
 
-## Casa de Martina
+## Intro exterior
 
-- Cocina doméstica cálida, ordenada y luminosa.
-- Heladera con etiquetas y tarjetas pegadas, sin llenar todo el ambiente de utilería.
-- Mesa amplia con fichas, hojas y etiquetas clasificadas.
-- Luz natural de mañana, tonos cálidos y colores saturados.
-- El postcréditos cierra con el chiste de la memoria selectiva de Martina.
+- Cielo celeste visible y fachada monumental de Ingredora, con luz diurna.
+- La placa de apertura imita la de T3E1: panel discreto en la parte superior; nunca cubrir toda la imagen.
+- No mostrar ni un fotograma de la escena de cocina eliminada.
+
+## Estudio de grabación
+
+- Sala interior cerrada, con techo opaco y visible, paneles acústicos, consola, micrófonos, monitores y luces de estudio.
+- El remate y todo el outro suceden en este mismo estudio, sin corte a otra locación.
 
 ## Escenario lower bracket
 
 - Menor escala que la arena principal, pero arquitectura cuidada.
-- Pantalla grande, piso abierto, áreas laterales y luces de competencia.
+- Pantalla gigante con el título «INGREDORA CREATORS CHAMPIONSHIP · LOS ETIQUETADORES VS ENTRE PARTIDAS · LOWER BRACKET», ordenado en jerarquía clara.
+- Techo interior completamente opaco; no debe verse el cielo desde dentro.
 - No usar gradas dominantes, filas de asientos ni sillas alrededor del área central.
 - Estaciones independientes, monitores y teclados visibles.
 - Catering lateral solo si aparece de fondo; no distraer de la partida.

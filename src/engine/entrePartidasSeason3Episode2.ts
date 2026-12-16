@@ -5,7 +5,7 @@ import {
 import { createDiner, type DinnerSpeaker, type DinerRig } from "./entrePartidasDinner";
 
 export type Season3Episode2Speaker = DinnerSpeaker | "mora" | "ines" | "ramiro";
-export type Season3Episode2Zone = "home" | "arena" | "memory";
+export type Season3Episode2Zone = "intro" | "studio" | "arena";
 export type Season3Episode2Cue = {
   id:string; speaker:Season3Episode2Speaker; text:string; start:number; end:number;
   zone:Season3Episode2Zone; shot:string; look?:Season3Episode2Speaker|"group"; laugh?:boolean; round?:number;
@@ -37,7 +37,7 @@ type Station={
 };
 type ArenaScreenSurface={mesh:THREE.Mesh;canvas:HTMLCanvasElement;context:CanvasRenderingContext2D;texture:THREE.CanvasTexture};
 type EpisodeSet={
-  scene:THREE.Scene;home:THREE.Group;arena:THREE.Group;memory:THREE.Group;
+  scene:THREE.Scene;intro:THREE.Group;studio:THREE.Group;arena:THREE.Group;
   actors:DinerRig[];extras:ExtraRig[];stations:Station[];products:THREE.Group;
   arenaScreen:ArenaScreenSurface;
 };
@@ -280,46 +280,78 @@ function createProducts():THREE.Group{
   const cindor=createProduct("cindor");cindor.position.set(0,1.12,0);cindor.scale.setScalar(.82);
   group.add(mantecol,milka,cindor);return group;
 }
-function createHomeSet(home:THREE.Group){
-  const floor=mat("#c9bda8",.92),wall=mat("#e5ddcc",.96),cabinet=mat("#a77c58",.84),counter=mat("#484c47",.7);
-  const tile=new THREE.Mesh(new THREE.PlaneGeometry(34,30),floor);tile.rotation.x=-Math.PI/2;tile.position.set(0,-2.12,-1);home.add(tile);
-  box(home,[34,13,.5],wall,[0,4.25,-13],false);
-  box(home,[.5,13,30],wall,[-17,4.25,-1],false);box(home,[.5,13,30],wall,[17,4.25,-1],false);
-  // Broad windows and soft morning light.
-  box(home,[11,5.5,.08],mat("#8fc0d0",.35),[5.2,6.1,-12.68],false);
-  for(const x of [0,5.2,10.4])box(home,[.14,5.6,.12],mat("#f1eee1"),[x,6.1,-12.56],false);
-  box(home,[11,.14,.12],mat("#f1eee1"),[5.2,8.88,-12.56],false);
-  // Kitchen cabinets and countertop.
-  for(const x of [-10,-6.7,-3.4,0,3.4,6.7,10])
-    box(home,[3.0,1.7,.78],cabinet,[x,7.2,-12.35],false);
-  box(home,[15,.18,1.15],counter,[-1.5,5.95,-11.95],false);
-  box(home,[15,.13,1.15],mat("#eee8d9"),[-1.5,6.10,-11.95],false);
-  // Refrigerator covered with collected labels.
-  box(home,[2.6,5.2,2.0],mat("#c8d0cb",.4,.18),[-12.3,1.0,-8.6],false);
-  box(home,[2.42,4.96,.08],mat("#dce2dc",.38,.12),[-12.3,1.02,-7.56],false);
-  box(home,[.055,.90,.045],mat("#858d88"),[-11.35,1.9,-7.48],false);
-  for(let i=0;i<7;i++){
-    const p=plane(home,.58,.72,new THREE.MeshBasicMaterial({map:paperTexture("ETIQUETA "+(i+1),"INGREDIENTES · COMPOSICIÓN")}),[-13.1+(i%3)*.76,2.75-Math.floor(i/3)*1.03,-7.50]);
-    p.rotation.z=(i%2?-.035:.03);
+function createIntroSet(intro:THREE.Group){
+  const concrete=mat("#d4d8d3",.94),dark=mat("#263d48",.88),ivory=mat("#f2f0e5",.9),green=mat("#17613f",.88),gold=mat("#d7b76e",.72);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,58),mat("#aab8b4",.98));ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,0);intro.add(ground);
+  // Exterior y cielo celeste, con el mismo lenguaje visual de la apertura de T3E1.
+  box(intro,[30,17,.9],concrete,[0,6.7,-17],false);box(intro,[32,.85,4.2],dark,[0,15.45,-16.8],false);
+  box(intro,[31,.38,4.0],ivory,[0,-1.45,-16.8],false);
+  for(const x of [-14.2,14.2])box(intro,[.55,17.4,1.15],ivory,[x,6.7,-16.0],false);
+  for(let floor=0;floor<3;floor++){
+    const y=2.8+floor*4.0;
+    for(const x of [-9.0,-4.5,4.5,9.0]){
+      box(intro,[3.6,2.55,.10],dark,[x,y,-16.50],false);
+      box(intro,[3.35,2.30,.06],mat("#9bcbdc",.3,.06),[x,y,-16.40],false);
+      box(intro,[.07,2.32,.08],ivory,[x,y,-16.34],false);
+    }
   }
-  // Table, cards and a Cindor label among the study notes.
-  box(home,[7.6,.18,3.0],mat("#9a704c"),[-2.5,-.72,-4.3],false);
-  for(const x of [-5.9,.9])for(const z of [-5.3,-3.3])box(home,[.14,1.55,.14],cabinet,[x,-1.48,z],false);
-  for(let i=0;i<5;i++){
-    const note=plane(home,1.15,.78,new THREE.MeshBasicMaterial({map:paperTexture("FICHA "+(i+1),"COMPOSICIÓN · ORDEN · NOTAS")}),[-5.2+i*1.32,-.60,-4.0]);
-    note.rotation.x=-Math.PI/2;note.rotation.z=(i%2?-.05:.04);
+  const logo=textTexture(["INGREDORA"],{width:1500,height:260,background:"#17613f",accent:"#d7b76e",fontSize:150});
+  box(intro,[11.8,1.85,.38],green,[0,12.85,-16.15],false);
+  plane(intro,11.1,1.42,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,12.85,-15.94]);
+  const championship=textTexture(["CREATORS CHAMPIONSHIP"],{width:1800,height:240,background:"#243d51",accent:"#d7b76e",fontSize:110});
+  box(intro,[15.5,1.35,.42],dark,[0,10.55,-16.15],false);
+  plane(intro,15.0,1.05,new THREE.MeshBasicMaterial({map:championship,toneMapped:false}),[0,10.55,-15.92]);
+  box(intro,[8.4,6.5,.38],green,[0,1.05,-15.95],false);box(intro,[7.4,5.65,.18],mat("#162d32",.86),[0,1.05,-15.72],false);
+  for(const x of [-5.2,5.2])box(intro,[.42,7.3,.65],ivory,[x,1.7,-15.75],false);
+  box(intro,[12.0,.34,1.0],gold,[0,5.2,-15.6],false);
+  const cloudMat=new THREE.MeshStandardMaterial({color:"#f7fbff",roughness:1,flatShading:true});
+  for(const [x,y,z,scale] of [[-13,15,-28,2.0],[12,18,-31,2.6],[-18,10,-10,1.5],[18,11,-7,1.8]] as [number,number,number,number][]){
+    const cloud=new THREE.Group();cloud.position.set(x,y,z);intro.add(cloud);
+    for(const [dx,dy,dz,r] of [[0,0,0,1],[.9,.15,0,.78],[-.85,-.05,0,.72],[.25,.55,-.05,.67]] as [number,number,number,number][]){
+      const puff=new THREE.Mesh(new THREE.IcosahedronGeometry(r*scale,1),cloudMat);puff.position.set(dx*scale,dy*scale,dz);cloud.add(puff);
+    }
   }
-  const jar=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.62,12),mat("#6f4d31"));jar.position.set(1.2,-.28,-4.45);home.add(jar);
-  const label=plane(home,.48,.34,new THREE.MeshBasicMaterial({map:textTexture(["CINDOR","1 L"],"#6b3026","#d7b76e",44)}),[1.2,-.28,-4.19]);
-  void label;
-  box(home,[1.5,.08,.35],mat("#eee9dd"),[3.5,-.60,-4.0],false);
+}
+function createStudioSet(studio:THREE.Group){
+  const floor=mat("#383c43",.9),wall=mat("#252c36",.94),ceiling=mat("#303841",.96),panel=mat("#111b24",.98),trim=mat("#d3b66e",.55,.18);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(36,32),floor);ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,-1);studio.add(ground);
+  box(studio,[34,13,.55],wall,[0,4.25,-13],false);
+  box(studio,[.55,13,31],wall,[-17,4.25,-1],false);box(studio,[.55,13,31],wall,[17,4.25,-1],false);
+  box(studio,[34,.65,31],ceiling,[0,10.6,-1],false);
+  for(let i=0;i<9;i++){
+    const x=-14+i*3.5;box(studio,[2.25,4.6,.18],panel,[x,5.0,-12.65],false);
+    for(let rib=0;rib<5;rib++)box(studio,[.055,4.25,.035],mat("#46515b",.96),[x-.88+rib*.44,5.0,-12.52],false);
+  }
+  box(studio,[10.6,2.55,.12],mat("#8db6c2",.32,.04),[0,8.75,-12.60],false);
+  const sign=textTexture(["INGREDORA","ESTUDIO DE GRABACIÓN"],{width:1400,height:430,background:"#142d2b",accent:"#d7b76e",fontSize:92});
+  plane(studio,8.8,2.7,new THREE.MeshBasicMaterial({map:sign,toneMapped:false}),[0,4.5,-12.48]);
+  box(studio,[12,.26,2.25],mat("#171d25",.55,.12),[0,-.88,-8.2],false);
+  box(studio,[11.7,.08,2.0],mat("#777d80",.48,.24),[0,-.70,-8.2],false);
+  for(let i=0;i<18;i++){
+    const x=-5.2+i*.61;const knob=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.075,8),trim);
+    knob.position.set(x,-.60,-8.0);studio.add(knob);
+  }
+  for(const x of [-8.8,8.8]){
+    box(studio,[1.5,3.2,.85],mat("#151d26",.72),[x,0,-8.0],false);
+    box(studio,[.95,.95,.07],mat("#0d1117",.42),[x,.35,-7.52],false);
+  }
+  for(const x of [-5.0,-1.7,1.7,5.0]){
+    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.035,.06,1.25,8),mat("#b6bcc0",.35,.55));stand.position.set(x,-.92,-2.0);studio.add(stand);
+    const mic=box(studio,[.42,.18,.20],mat("#20272e",.42,.28),[x,0,-2.0],false);mic.rotation.z=-.12;
+  }
+  for(const x of [-12.5,12.5]){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,5.8,8),mat("#929ba0",.48,.4));pole.position.set(x,.7,-3.0);studio.add(pole);
+    const softbox=box(studio,[2.0,1.15,.25],mat("#fff1cb",.45),[x,3.7,-3.0],false);
+    (softbox.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#ffdf9d");
+    (softbox.material as THREE.MeshStandardMaterial).emissiveIntensity=.28;
+  }
 }
 function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   const floor=mat("#303b3f",.92),concrete=mat("#657276",.92),dark=mat("#1c2b31",.9),gold=mat("#d7b76e",.48,.28);
   const f=new THREE.Mesh(new THREE.PlaneGeometry(38,44),floor);f.rotation.x=-Math.PI/2;f.position.set(0,-2.1,-3);arena.add(f);
   box(arena,[36,15,.7],concrete,[0,5.5,-18],false);
   box(arena,[.7,15,40],dark,[-18,5.5,-3],false);box(arena,[.7,15,40],dark,[18,5.5,-3],false);
-  box(arena,[36,.45,40],dark,[0,13.1,-3],false);
+  box(arena,[52,1.25,66],mat("#354447",.96),[0,13.45,-3],false);
   box(arena,[36,.22,1.0],gold,[0,12.6,-3],false);
   for(const x of [-13,-8,-3,3,8,13])box(arena,[.12,.12,34],gold,[x,12.62,-3],false);
   // Lower bracket title and screen.
@@ -344,37 +376,30 @@ function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   for(let i=0;i<4;i++)box(arena,[.30,.28,.28],i%2?mat("#c76c42"):mat("#e2bd75"),[-15.25+i*.7,-.43,-1.8],false);
   return {mesh:screen,canvas:screenCanvas,context:screenCtx,texture:screenTexture};
 }
-function drawArenaScreen(ctx:CanvasRenderingContext2D,canvas:HTMLCanvasElement,texture:THREE.CanvasTexture,line:string,round:number,score:number){
-  const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);g.addColorStop(0,"#17392f");g.addColorStop(1,"#0b1b25");
-  ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillStyle="#d7b76e";ctx.font="900 48px Arial";ctx.fillText("INGREDORA · LOWER BRACKET",canvas.width/2,90);
-  ctx.fillStyle="#fffaf0";ctx.font="900 76px Arial Black,Arial";ctx.fillText(line.toUpperCase(),canvas.width/2,260,canvas.width*.88);
-  if(round){ctx.fillStyle="#d7b76e";ctx.font="800 43px Arial";ctx.fillText("RONDA "+round+" / 3",canvas.width/2,390);ctx.fillText("PUNTAJE VALIDADO: "+score,canvas.width/2,480);}
+function drawArenaScreen(ctx:CanvasRenderingContext2D,canvas:HTMLCanvasElement,texture:THREE.CanvasTexture,productName:string,round:number,score:number){
+  const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);g.addColorStop(0,"#142d3c");g.addColorStop(.52,"#174e43");g.addColorStop(1,"#101e2b");
+  ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle="#d7b76e";ctx.lineWidth=12;ctx.strokeRect(18,18,canvas.width-36,canvas.height-36);
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle="#d7b76e";ctx.font="900 48px Arial";ctx.fillText("INGREDORA CREATORS CHAMPIONSHIP",canvas.width/2,88,canvas.width*.92);
+  ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(78,145);ctx.lineTo(canvas.width-78,145);ctx.stroke();
+  ctx.fillStyle="#fffaf0";ctx.font="900 66px Arial Black,Arial";ctx.fillText("LOS ETIQUETADORES",canvas.width/2,238,canvas.width*.92);
+  ctx.fillStyle="#e4c77c";ctx.font="900 52px Arial";ctx.fillText("VS",canvas.width/2,326);
+  ctx.fillStyle="#fffaf0";ctx.font="900 72px Arial Black,Arial";ctx.fillText("ENTRE PARTIDAS",canvas.width/2,420,canvas.width*.92);
+  ctx.fillStyle="#172c39";ctx.fillRect(120,486,canvas.width-240,74);
+  ctx.fillStyle="#e8ca7b";ctx.font="900 48px Arial";ctx.fillText("LOWER BRACKET",canvas.width/2,523);
+  ctx.fillStyle="#d5e6e3";ctx.font="700 26px Arial";
+  ctx.fillText(round?"RONDA "+round+"/3 · "+productName.toUpperCase()+" · "+score+" PUNTOS ETIQUETADORES":"PARTIDA OFICIAL",canvas.width/2,606,canvas.width*.92);
   texture.needsUpdate=true;
 }
-function createMemorySet(memory:THREE.Group){
-  const wall=mat("#c7c4b8",.94),shelf=mat("#886343",.76),edge=mat("#d9d1c0",.72);
-  box(memory,[24,12,.6],wall,[0,3.8,-8],false);
-  for(const y of [-.5,2.7,5.9])box(memory,[22,.22,2.0],shelf,[0,y,-6.5],false);
-  for(const y of [-.35,2.85,6.05])box(memory,[22,.08,2.1],edge,[0,y+.18,-6.5],false);
-  const colors=["#e5c14e","#8c3b2f","#a5c4b0","#d4a2b2","#4e7190","#d3a15b"];
-  for(let row=0;row<3;row++)for(let col=0;col<8;col++){
-    const color=mat(colors[(row*3+col)%colors.length],.65);
-    box(memory,[.72,1.45,.65],color,[-9.4+col*2.7,row*3.2+.35,-6.9],false);
-  }
-  const carton=createProduct("cindor");carton.position.set(0,3.1,-4.85);carton.scale.setScalar(1.05);memory.add(carton);
-  // Flashback de supermercado: se reconoce el envase en la góndola, sin mostrar ni leer la lista de ingredientes.
-}
 function createEpisodeSet():EpisodeSet{
-  const scene=new THREE.Scene();scene.background=new THREE.Color("#d8d3c8");
-  scene.fog=new THREE.Fog("#d8d3c8",55,110);
-  scene.add(new THREE.HemisphereLight(0xfff2d8,0x4b5658,2.15));
-  const sun=new THREE.DirectionalLight(0xffe0b0,3.25);sun.position.set(-12,22,16);sun.castShadow=true;scene.add(sun);
-  const fill=new THREE.DirectionalLight(0xc7e7ff,1.15);fill.position.set(14,13,-12);scene.add(fill);
-  const home=new THREE.Group(),arena=new THREE.Group(),memory=new THREE.Group();scene.add(home,arena,memory);
-  createHomeSet(home);const arenaScreen=createArenaSet(arena);createMemorySet(memory);
-  const actors:DinerRig[]=[];
-  const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
+  const scene=new THREE.Scene();scene.background=new THREE.Color("#a5d5ed");scene.fog=new THREE.Fog("#d7edf4",92,190);
+  scene.add(new THREE.HemisphereLight(0xeaf8ff,0x75816b,2.2));
+  const sun=new THREE.DirectionalLight(0xffe5bf,3.1);sun.position.set(-14,24,18);sun.castShadow=true;scene.add(sun);
+  const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
+  const intro=new THREE.Group(),studio=new THREE.Group(),arena=new THREE.Group();scene.add(intro,studio,arena);
+  createIntroSet(intro);createStudioSet(studio);const arenaScreen=createArenaSet(arena);
+  const actors:DinerRig[]=[];const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
   names.forEach(name=>{
     const actor=createDiner(name,0,0,0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.72);if(name==="martina"||name==="valentina")actor.head.scale.setScalar(.92);
@@ -382,24 +407,22 @@ function createEpisodeSet():EpisodeSet{
   });
   const extras:ExtraRig[]=[createExtra("mora",0,0),createExtra("ines",0,0),createExtra("ramiro",0,0)];
   extras.forEach(extra=>{extra.root.scale.setScalar(.72);scene.add(extra.root);});
-  const stations=[createStation("ENTRE PARTIDAS",-8.2),createStation("LOS ETIQUETADORES",7.3)];
-  stations.forEach(station=>arena.add(station.root));
+  const stations=[createStation("ENTRE PARTIDAS",-8.2),createStation("LOS ETIQUETADORES",7.3)];stations.forEach(station=>arena.add(station.root));
   const products=createProducts();arena.add(products);
-  home.visible=true;arena.visible=false;memory.visible=false;
-  return {scene,home,arena,memory,actors,extras,stations,products,arenaScreen};
+  intro.visible=true;studio.visible=false;arena.visible=false;
+  return {scene,intro,studio,arena,actors,extras,stations,products,arenaScreen};
 }
 function placeCast(set:EpisodeSet,zone:Season3Episode2Zone){
-  const homePos:Record<string,[number,number]>={bruno:[-4.4,-2.8],martina:[-.6,-2.8],tomas:[3.4,-2.6],valentina:[-7.0,-3.5],ernesto:[6.7,-3.1],mora:[0,0],ines:[0,0],ramiro:[0,0]};
+  const studioPos:Record<string,[number,number]>={bruno:[-4.4,-2.8],martina:[-.6,-2.8],tomas:[3.4,-2.6],valentina:[-7.0,-3.5],ernesto:[6.7,-3.1],mora:[0,0],ines:[0,0],ramiro:[0,0]};
   const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-8.8,2.9],tomas:[-10.0,4.0],valentina:[-7.0,4.0],ernesto:[-5.5,2.9],mora:[0,4.8],ines:[5.8,2.9],ramiro:[8.3,2.9]};
-  const positions=zone==="home"?homePos:arenaPos;
+  const positions=zone==="arena"?arenaPos:studioPos;
   for(const actor of set.actors){
     const [x,z]=positions[actor.name];actor.x=x;actor.z=z;actor.root.position.set(x,-1.92,z);
-    actor.root.rotation.y=zone==="arena"?Math.PI:0;actor.root.visible=zone!=="memory";
+    actor.root.rotation.y=0;actor.root.visible=zone!=="intro";
   }
   for(const extra of set.extras){
     const [x,z]=positions[extra.name];extra.x=x;extra.z=z;extra.root.position.set(x,-1.92,z);
-    extra.root.rotation.y=zone==="arena"&&extra.name!=="mora"?Math.PI:0;
-    extra.root.visible=zone==="arena"&&(extra.name==="mora"||extra.name==="ines"||extra.name==="ramiro") ;
+    extra.root.rotation.y=0;extra.root.visible=zone==="arena";
   }
 }
 function findActor(set:EpisodeSet,name:Season3Episode2Speaker|undefined):CastRig|undefined{
@@ -418,29 +441,30 @@ function animateActors(set:EpisodeSet,cue:Season3Episode2Cue|undefined,time:numb
     actor.head.rotation.y=THREE.MathUtils.lerp(actor.head.rotation.y,cue?.look===actor.name?-.04:Math.sin(time*.38+phase)*.014,.12);
     actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3+phase)*.018:Math.sin(time*.6+phase)*.008);
     const celebrating=cue?.id==="63-martina-catorce"||cue?.id==="64-mora-final-parcial";
+    const finalApplause=cue?.id==="studio-outro";
     const isTeam=actor.name!=="mora"&&actor.name!=="ines"&&actor.name!=="ramiro";
-    const dance=celebrating&&isTeam;
+    const dance=celebrating&&isTeam,clapping=finalApplause&&isTeam;
     const amp=dance?.82:(talking?.075:.022);
-    actor.leftArm.rotation.z=dance?-1.05-Math.sin(time*8+phase)*.38:-.05-Math.sin(time*1.6+phase)*amp;
-    actor.rightArm.rotation.z=dance?1.05+Math.sin(time*8+phase+.6)*.38:.05+Math.sin(time*1.6+phase+.6)*amp;
-    actor.leftArm.rotation.x=isTypist?-.58+Math.sin(time*14+phase)*.035:-.08;
-    actor.rightArm.rotation.x=isTypist?-.66+Math.sin(time*15+phase+.6)*.035:-.08;
+    actor.leftArm.rotation.z=clapping?-.48+Math.sin(time*12+phase)*.70:(dance?-1.05-Math.sin(time*8+phase)*.38:-.05-Math.sin(time*1.6+phase)*amp);
+    actor.rightArm.rotation.z=clapping?.48-Math.sin(time*12+phase)*.70:(dance?1.05+Math.sin(time*8+phase+.6)*.38:.05+Math.sin(time*1.6+phase+.6)*amp);
+    actor.leftArm.rotation.x=clapping?-.72:(isTypist?-.58+Math.sin(time*14+phase)*.035:-.08);
+    actor.rightArm.rotation.x=clapping?-.72:(isTypist?-.66+Math.sin(time*15+phase+.6)*.035:-.08);
     if(actor.leftLeg&&actor.rightLeg){
       actor.leftLeg.rotation.x=Math.sin(time*.7+phase)*.012;
       actor.rightLeg.rotation.x=Math.sin(time*.7+phase+Math.PI)*.012;
     }
-    actor.root.position.y=-1.92+(dance?Math.abs(Math.sin(time*8+phase))*.30:Math.abs(Math.sin(time*.75+phase))*.006);
+    actor.root.position.y=-1.92+(dance?Math.abs(Math.sin(time*8+phase))*.30:(clapping?Math.abs(Math.sin(time*12+phase))*.055:Math.abs(Math.sin(time*.75+phase))*.006));
     if(dance&&actor.leftLeg&&actor.rightLeg){actor.leftLeg.rotation.x=Math.sin(time*8+phase)*.48;actor.rightLeg.rotation.x=Math.sin(time*8+phase+Math.PI)*.48;}
   });
 }
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
-  if(shot==="home-wide"){camera.position.set(0,7.3,22);camera.lookAt(0,1.6,-5);camera.fov=62;}
-  else if(shot==="home-table"){camera.position.set(-1.5,5.5,13);camera.lookAt(-1.5,.3,-3.8);camera.fov=51;}
+  if(shot==="intro-wide"){camera.position.set(0,8.3,25);camera.lookAt(0,7.0,-15.2);camera.fov=50;}
+  else if(shot==="studio-wide"){camera.position.set(0,7.3,22);camera.lookAt(0,1.6,-5);camera.fov=62;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
   else if(shot==="ep-station"){camera.position.set(-8.3,11.5,16.5);camera.lookAt(-8.3,-.1,.1);camera.fov=50;}
   else if(shot==="rival-station"){camera.position.set(7.2,11.5,16.5);camera.lookAt(7.2,-.1,.1);camera.fov=50;}
   else if(shot==="match-screen"){camera.position.set(0,.1,1.3);camera.lookAt(0,.2,-9.0);camera.fov=39;}
-  else if(shot==="memory-detail"){camera.position.set(3.2,4.1,9.5);camera.lookAt(3.2,3.9,-4.0);camera.fov=37;}
+  else if(shot==="team-overhead"){camera.position.set(0,28,6.0);camera.lookAt(0,-1.75,0);camera.fov=68;}
   else if(shot==="speaker"&&actor){
     const bounds=new THREE.Box3().setFromObject(actor.root);
     const center=bounds.getCenter(new THREE.Vector3());
@@ -482,16 +506,16 @@ function drawCaptions(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package,ti
 }
 function drawEpisodeCard(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package,time:number){
   const cue=pkg.dialogue.find(item=>item.id==="episode-card");
-  if(!cue||time<cue.start||time>cue.end)return;
-  const alpha=Math.max(0,Math.min(1,(time-cue.start)/.25,(cue.end-time)/.25));
-  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle="rgba(6,26,21,.98)";ctx.fillRect(0,0,pkg.width,pkg.height);
-  ctx.strokeStyle="#dfc37e";ctx.lineWidth=2.5;ctx.strokeRect(pkg.width*.10,pkg.height*.25,pkg.width*.80,pkg.height*.50);
+  if(!cue||time<cue.start||time>cue.end||time>=3.6)return;
+  const scale=pkg.width/720,alpha=Math.max(0,Math.min(1,(time-.18)/.25,(3.6-time)/.3));
+  ctx.save();ctx.globalAlpha=alpha;
+  const x=pkg.width*.07,y=pkg.height*.035,w=pkg.width*.86,h=pkg.height*.205;
+  ctx.fillStyle="rgba(5,23,21,.86)";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#dfc37e";ctx.lineWidth=2*scale;ctx.strokeRect(x,y,w,h);
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dfc37e";
-  ctx.font="900 "+Math.round(25*pkg.width/720)+"px Arial";ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.355);
-  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(46*pkg.width/720)+"px Arial Black,Arial";
-  ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.47);
-  ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(25*pkg.width/720)+"px Arial";
-  ctx.fillText("T3E2 · LOS ETIQUETADORES",pkg.width/2,pkg.height*.59);ctx.restore();
+  ctx.font="900 "+Math.round(18*scale)+"px Arial";ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.078);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(42*scale)+"px Arial Black,Arial";ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.145);
+  ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(16*scale)+"px Arial";ctx.fillText("T3E2 · LOS ETIQUETADORES",pkg.width/2,pkg.height*.207);
+  ctx.restore();
 }
 function drawScore(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package,time:number){
   const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
@@ -508,26 +532,6 @@ function drawScore(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package,time:
   ctx.fillText(round.productName,pkg.width/2,y+h*.47);
   ctx.font="900 "+Math.round(14*scale)+"px Arial";ctx.fillStyle="#d7b76e";
   ctx.fillText("ETIQUETADORES "+rival+"     ·     ENTRE PARTIDAS "+team,pkg.width/2,y+h*.80);
-  ctx.restore();
-}
-function drawEndCard(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package,time:number){
-  if(time<pkg.endCardStart)return;
-  const alpha=Math.max(0,Math.min(1,(time-pkg.endCardStart)/.45)),scale=pkg.width/720;
-  ctx.save();ctx.globalAlpha=alpha;
-  const gradient=ctx.createLinearGradient(0,0,0,pkg.height);
-  gradient.addColorStop(0,"rgba(15,46,37,.99)");gradient.addColorStop(.58,"rgba(16,58,40,.99)");gradient.addColorStop(1,"rgba(5,15,13,1)");
-  ctx.fillStyle=gradient;ctx.fillRect(0,0,pkg.width,pkg.height);
-  ctx.strokeStyle="rgba(223,195,126,.85)";ctx.lineWidth=2*scale;ctx.strokeRect(pkg.width*.09,pkg.height*.18,pkg.width*.82,pkg.height*.64);
-  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dfc37e";
-  ctx.font="900 "+Math.round(23*scale)+"px Arial";ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.265);
-  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(50*scale)+"px Arial Black,Arial";
-  ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.39);
-  ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(24*scale)+"px Arial";
-  ctx.fillText("31 — 30",pkg.width/2,pkg.height*.50);
-  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(30*scale)+"px Arial";
-  ctx.fillText("SIGUEN EN CARRERA",pkg.width/2,pkg.height*.61);
-  ctx.fillStyle="#dfc37e";ctx.font="900 "+Math.round(21*scale)+"px Arial";
-  ctx.fillText("T3E2 · LOS ETIQUETADORES",pkg.width/2,pkg.height*.71);
   ctx.restore();
 }
 export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode2Package,onProgress:(progress:Season3Episode2Progress)=>void,signal?:AbortSignal):Promise<Blob>{
@@ -554,9 +558,9 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       if(signal?.aborted)throw new Error("Render cancelado.");
       const time=frame/pkg.fps,cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);
       const held=cue?undefined:pkg.dialogue.reduce<Season3Episode2Cue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
-      const active=cue??held,zone=active?.zone??"home",shot=active?.shot??"home-wide";
-      set.home.visible=zone==="home";set.arena.visible=zone==="arena";set.memory.visible=zone==="memory";
-      placeCast(set,zone==="memory"?"arena":zone);
+      const active=cue??held,zone=active?.zone??"intro",shot=active?.shot??"intro-wide";
+      set.intro.visible=zone==="intro";set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";
+      placeCast(set,zone);
       const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;
@@ -575,7 +579,6 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       }
       animateActors(set,active,time,Boolean(round&&time<=round.end));
       const subject=cue?findActor(set,cue.speaker):undefined;
-      if(zone==="arena"&&shot==="speaker"&&subject)subject.root.rotation.y=0;
       cameraFor(desired,subject,shot);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
       if(shotId!==previousShot||frame===0){
@@ -584,7 +587,7 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       camera.updateProjectionMatrix();renderer.render(set.scene,camera);
       ctx.filter="saturate(1.38) brightness(1.045) contrast(1.055)";
       ctx.drawImage(renderer.domElement,0,0,pkg.width,pkg.height);ctx.filter="none";
-      drawEpisodeCard(ctx,pkg,time);drawScore(ctx,pkg,time);drawCaptions(ctx,pkg,time);drawEndCard(ctx,pkg,time);
+      drawEpisodeCard(ctx,pkg,time);drawScore(ctx,pkg,time);drawCaptions(ctx,pkg,time);
       await video.add(time,1/pkg.fps);
       if(frame%8===0||frame===totalFrames-1)
         onProgress({frame:frame+1,totalFrames,percent:Math.round((frame+1)/totalFrames*100)});

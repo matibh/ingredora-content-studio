@@ -13,7 +13,7 @@ AUDIO_DIR=Path("public/studio/audio/entre-partidas/season3-episode2")
 PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e02-los-etiquetadores.v1.json")
 FPS=30
 START_MS=0
-INTRO_SECONDS=3.15
+INTRO_SECONDS=3.6
 
 CAST={
     "bruno":{"voice":"es-AR-TomasNeural","rate":"+22%","pitch":"+4Hz","volume":"+7%"},
@@ -28,17 +28,17 @@ CAST={
 
 # id, speaker, line, zone, shot, eyeline, pause, laugh_after, round_number
 RAW=[
-("episode-card","mora","","home","episode-card","group",2.6,False,None),
+("episode-card","mora","","intro","episode-card","group",3.6,False,None),
 
 ("11-mora-lower","mora","Bienvenidos a la lower bracket. Una derrota más y quedan eliminados.","arena","arena-wide","group",.12,False,None),
-("12-bruno-recordar","bruno","Gracias por recordarlo.","arena","speaker","mora",.16,True,None),
+("12-bruno-recordar","bruno","Gracias por recordarlo.","arena","speaker","mora",.16,False,None,
 ("13-mora-dupla","mora","Hoy se enfrentan a Los Etiquetadores: Inés y Ramiro.","arena","speaker","group",.14,False,None),
 ("14-ines-letra","ines","No hace falta levantar la voz. Tenemos buena memoria para los ingredientes.","arena","speaker","bruno",.12,False,None),
 ("15-ramiro-orden","ramiro","Siempre que se recuerden completos. Y en orden.","arena","speaker","ines",.17,False,None),
 ("16-tomas-letra","tomas","¿También se acuerdan de todos los ingredientes?","arena","speaker","ines",.12,False,None),
 ("17-ines-unica","ines","Es la única que importa.","arena","speaker","tomas",.14,False,None),
 ("18-ramiro-titulos","ramiro","Lo importante es acordarse hasta del último ingrediente.","arena","speaker","ines",.14,False,None),
-("19-bruno-perdiendo","bruno","Ya empezamos perdiendo.","arena","speaker","ramiro",.20,True,None),
+("19-bruno-perdiendo","bruno","Ya empezamos perdiendo.","arena","speaker","ramiro",.20,False,None,
 ("20-martina-veremos","martina","Veremos cuánto recuerdan cuando aparezca el producto.","arena","speaker","ines",.16,False,None),
 ("21-ines-esperamos","ines","Eso esperamos.","arena","speaker","martina",.18,False,None),
 
@@ -65,7 +65,7 @@ RAW=[
 ("40-ramiro-orden","ramiro","Vamos en orden.","arena","rival-station","ines",.12,False,2),
 ("41-ernesto-discutir","ernesto","¿Ya terminaron de discutir?","arena","ep-station","group",.13,False,2),
 ("42-valentina-pensando","valentina","Estamos pensando.","arena","ep-station","ernesto",.12,False,2),
-("43-ernesto-otra","ernesto","Ah, pensé que era otra cosa.","arena","ep-station","valentina",.18,True,2),
+("43-ernesto-otra","ernesto","Ah, pensé que era otra cosa.","arena","ep-station","valentina",.18,False,2,
 ("44-tomas-idea","tomas","Yo tengo una idea.","arena","ep-station","martina",.12,False,2),
 ("45-martina-guardala","martina","Guardala para cuando te la pida.","arena","ep-station","tomas",.15,False,2),
 ("46-bruno-mejor","bruno","Estamos mejor que la ronda anterior.","arena","ep-station","martina",.12,False,2),
@@ -83,20 +83,20 @@ RAW=[
 ("57-ramiro-apuro","ramiro","No te apures.","arena","rival-station","ines",.12,False,3),
 ("58-bruno-no-interrumpo","bruno","No te voy a interrumpir.","arena","ep-station","martina",.14,False,3),
 ("59-martina-ya-esta","martina","Ya está.","arena","ep-station","bruno",.10,False,3),
-("memory-flash","martina","","memory","memory-detail","group",1.45,False,3),
+("overhead-team-shot","bruno","","arena","team-overhead","group",1.45,False,3),
 ("60-mora-cinco-cindor","mora","¡Últimos cinco segundos!","arena","ep-station","group",.2,False,3),
 ("61-mora-tiempo-cindor","mora","¡Tiempo!","arena","speaker","group",.12,False,None),
 ("62-ramiro-once","ramiro","Once.","arena","rival-station","group",.12,False,None),
 ("63-martina-catorce","martina","Catorce.","arena","speaker","ramiro",.20,False,None),
 ("64-mora-final-parcial","mora","Los Etiquetadores, once. Entre Partidas, catorce.","arena","speaker","group",.18,False,None),
 
-("65-bruno-asi-se-juega","bruno","¡Eso! ¡Así se juega!","arena","speaker","martina",.12,True,None),
-("66-martina-no-grites","martina","No grites. Todavía estamos dentro del lugar.","arena","speaker","bruno",.16,True,None),
+("65-bruno-asi-se-juega","bruno","¡Eso! ¡Así se juega!","arena","speaker","martina",.12,False,None,
+("66-martina-no-grites","martina","No grites. Todavía estamos dentro del lugar.","arena","speaker","bruno",.16,False,None,
 ("67-ines-como","ines","¿Cómo supiste todos los ingredientes?","arena","speaker","martina",.14,False,None),
 ("68-martina-ya-visto","martina","Los había visto en el supermercado, hace meses.","arena","speaker","ines",.18,False,None),
 ("69-ines-una-vez","ines","¿Y te acordaste de todo eso?","arena","speaker","martina",.12,False,None),
 ("70-martina-super","martina","Me quedó la lista en la memoria. No sabía que me iba a servir acá.","arena","speaker","ines",.16,False,None),
-("71-ines-peor","ines","Eso es peor.","arena","speaker","martina",.22,True,None),
+("71-ines-peor","ines","Eso es peor.","arena","speaker","martina",.22,False,None,
 ("72-ramiro-una","ramiro","Perdimos por una respuesta.","arena","speaker","ines",.12,False,None),
 ("73-ines-no-vimos","ines","Una respuesta que no vimos venir.","arena","speaker","ramiro",.16,False,None),
 ("74-mora-sobreviven","mora","Entre Partidas gana treinta y uno a treinta. Sobreviven en la lower bracket.","arena","speaker","group",.18,False,None),
@@ -105,10 +105,10 @@ RAW=[
 ("77-bruno-proxima","bruno","La próxima la ganamos con más diferencia.","arena","speaker","martina",.14,False,None),
 ("78-martina-leemos","martina","La próxima entrenamos la memoria.","arena","speaker","bruno",.20,False,None),
 
-("79-postcredit-bruno","bruno","¿Y ahora qué vas a hacer con esa memoria?","home","home-speaker","martina",.14,False,None),
-("80-postcredit-martina","martina","Buscar dónde dejé el celular.","home","home-speaker","bruno",.14,False,None),
-("81-postcredit-bruno","bruno","Lo tenés en la mano.","home","home-speaker","martina",.14,False,None),
-("82-postcredit-martina","martina","Entonces funciona por productos, no por objetos.","home","home-speaker","bruno",.28,True,None),
+("79-studio-bruno","bruno","Última toma: digan que ganamos con autoridad.","studio","speaker","group",.14,False,None),
+("80-studio-martina","martina","Ganamos con autoridad.","studio","speaker","bruno",.14,False,None),
+("81-studio-tomas","tomas","Por un punto.","studio","speaker","martina",.14,False,None),
+("82-studio-martina","martina","¡Un punto de autoridad!","studio","speaker","tomas",.22,False,None),
 ]
 ROUND_SPEC={
   1:{"productId":"mantecol-clasico-111g","productName":"Mantecol Clásico","rivalPoints":9,"teamPoints":8,"endCue":"32-mora-cinco-mantecol","durationSeconds":30},
@@ -135,12 +135,12 @@ async def ensure_voice(item):
 
 async def main():
     AUDIO_DIR.mkdir(parents=True,exist_ok=True)
-    intro_path=AUDIO_DIR/"chapter-intro.wav";laugh_path=AUDIO_DIR/"risa.mp3";outro_path=AUDIO_DIR/"risa-y-outro.mp3"
-    for required in (intro_path,laugh_path,outro_path):
+    intro_path=AUDIO_DIR/"chapter-intro.wav";outro_path=AUDIO_DIR/"risa-y-outro.mp3"
+    for required in (intro_path,outro_path):
         if not required.is_file() or required.stat().st_size<100:raise FileNotFoundError("Falta recurso original: "+str(required))
-    if duration_ms(laugh_path)<350 or duration_ms(outro_path)<1000:raise RuntimeError("Risa/outro original no válido.")
+    if duration_ms(outro_path)<1000:raise RuntimeError("El archivo original combinado de cierre no es válido.")
     intro=AudioSegment.from_file(intro_path).set_frame_rate(48000).set_channels(2)[:round(INTRO_SECONDS*1000)].fade_in(120).fade_out(260).apply_gain(-2.5)
-    laugh=AudioSegment.from_file(laugh_path).set_frame_rate(48000).set_channels(2).fade_in(35).fade_out(180).apply_gain(-5)
+    # Único audio de risas, aplausos y cierre: se reproduce una sola vez al final.
     outro=AudioSegment.from_file(outro_path).set_frame_rate(48000).set_channels(2).apply_gain(-2)
     buzzer=Sine(180).to_audio_segment(duration=360).set_frame_rate(48000).set_channels(2).apply_gain(-17).fade_in(8).fade_out(160)
     correct=Sine(880).to_audio_segment(duration=120).set_frame_rate(48000).set_channels(2).apply_gain(-22).fade_out(80)
@@ -161,10 +161,10 @@ async def main():
         clip=AudioSegment.from_file(path).set_frame_rate(48000).set_channels(2)
         start=cursor;end=start+len(clip)
         cue={"id":ident,"speaker":speaker,"text":line,"zone":zone,"shot":shot,"look":look,
-             "start":round(start/1000,3),"end":round(end/1000,3),"laugh":bool(laugh_after)}
+             "start":round(start/1000,3),"end":round(end/1000,3),"laugh":False}
         if round_number is not None:cue["round"]=round_number
-        cues.append(cue);clips.append((speaker,clip,start,laugh_after,ident))
-        cursor=end+(45+len(laugh)+55 if laugh_after else 0)+round(min(pause,.07)*1000)
+        cues.append(cue);clips.append((speaker,clip,start,ident))
+        cursor=end+round(min(pause,.07)*1000)
         if round_number is not None and ident==ROUND_SPEC[round_number]["endCue"]:
             cursor=max(cursor,round_deadlines[round_number])
     rounds=[];rival_total=0;team_total=0
@@ -180,21 +180,20 @@ async def main():
             "rivalPoints":spec["rivalPoints"],"teamPoints":spec["teamPoints"],
             "rivalTotal":rival_total,"teamTotal":team_total
         })
-    title_cue=next(c for c in cues if c["id"]=="episode-card")
-    last_voice_end=round(cues[-1]["end"]*1000)
-    last_cue_has_laugh=bool(clips[-1][3])
-    last_laugh_end=last_voice_end+(80+len(laugh) if last_cue_has_laugh else 0)
-    outro_start=last_laugh_end+260
-    end_card_start=outro_start+560
-    total=math.ceil((max(outro_start+len(outro)+600,end_card_start+3000))/(1000/FPS))*(1000/FPS)
+    last_voice_end=max(round(cue["end"]*1000) for cue in cues if cue["text"].strip())
+    outro_start=last_voice_end+260
+    outro_end=outro_start+len(outro)
+    end_card_start=outro_start
+    total=math.ceil((outro_end+250)/(1000/FPS))*(1000/FPS)
     total=round(total)
+    cues.append({
+      "id":"studio-outro","speaker":"bruno","text":"","zone":"studio","shot":"studio-wide","look":"group",
+      "start":round(outro_start/1000,3),"end":round(outro_end/1000,3),"laugh":False
+    })
     master=AudioSegment.silent(duration=total,frame_rate=48000).set_channels(2).overlay(intro,position=0)
-    card_music=intro[:round(2.35*1000)].fade_out(350).apply_gain(-3)
-    master=master.overlay(card_music,position=round(title_cue["start"]*1000))
     stems={name:AudioSegment.silent(duration=total,frame_rate=48000).set_channels(2) for name in CAST}
-    for speaker,clip,start,laugh_after,ident in clips:
+    for speaker,clip,start,ident in clips:
         master=master.overlay(clip,position=start);stems[speaker]=stems[speaker].overlay(clip,position=start)
-        if laugh_after:master=master.overlay(laugh,position=start+len(clip)+80)
     for round_item in rounds:master=master.overlay(buzzer,position=round(round_item["end"]*1000))
     for round_item in rounds:master=master.overlay(correct,position=round(round_item["end"]*1000)+430)
     master=master.overlay(outro,position=outro_start)
@@ -219,11 +218,11 @@ async def main():
       "score":{"losEtiquetadores":30,"entrePartidas":31},
       "productionNotes":{
         "continuity":"Direct continuation of T3E1: 31-7 defeat against Modo Pro; lower bracket.",
-        "venue":"Martina's warm kitchen, a smaller but premium lower-bracket stage, and a brief supermarket memory.",
+        "venue":"Sky-blue exterior opening, premium enclosed lower-bracket stage, and recording studio for the final gag.",
         "match":"Mantecol 9-8, Milka 10-9, Cindor 11-14; final 30-31.",
-        "decisiveMemory":"Martina recognizes carragenina from a Cindor label she read months earlier; no ingredient is shouted during the private round.",
+        "decisiveMemory":"Martina recognizes the Cindor product from a supermarket visit; the beat is an overhead view of both teams, with no shelf or ingredient-list cutaway.",
         "format":"Vertical MP4 720x1280 at 30 fps.",
-        "budget":"USD 0; free Edge TTS and open-source tooling."
+        "audioClosing":"Only the original combined laughter-and-outro audio is used once at the end."
       }
     }
     PACKAGE_PATH.parent.mkdir(parents=True,exist_ok=True)
