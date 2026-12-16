@@ -272,70 +272,145 @@ function createProducts():THREE.Group{
   group.add(mantecol,milka,cindor);return group;
 }
 function createIntroSet(intro:THREE.Group){
-  const concrete=mat("#d4d8d3",.94),dark=mat("#263d48",.88),ivory=mat("#f2f0e5",.9),green=mat("#17613f",.88),gold=mat("#d7b76e",.72);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,58),mat("#aab8b4",.98));ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,0);intro.add(ground);
-  // Exterior y cielo celeste, con el mismo lenguaje visual de la apertura de T3E1.
-  box(intro,[30,17,.9],concrete,[0,6.7,-17],false);box(intro,[32,.85,4.2],dark,[0,15.45,-16.8],false);
-  box(intro,[31,.38,4.0],ivory,[0,-1.45,-16.8],false);
-  for(const x of [-14.2,14.2])box(intro,[.55,17.4,1.15],ivory,[x,6.7,-16.0],false);
-  for(let floor=0;floor<3;floor++){
-    const y=2.8+floor*4.0;
-    for(const x of [-9.0,-4.5,4.5,9.0]){
-      box(intro,[3.6,2.55,.10],dark,[x,y,-16.50],false);
-      box(intro,[3.35,2.30,.06],mat("#9bcbdc",.3,.06),[x,y,-16.40],false);
-      box(intro,[.07,2.32,.08],ivory,[x,y,-16.34],false);
+  const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82);
+  const ivory=mat("#fff5e8"),green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
+  const wood=mat("#a97850",.9);
+  const glass=new THREE.MeshStandardMaterial({color:"#a8d8e8",roughness:.28,metalness:.02,transparent:true,opacity:.72,flatShading:true});
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,56),mat("#c0c9c1",.98));
+  ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,1);ground.receiveShadow=true;intro.add(ground);
+
+  // Exact T3E1 Ingredora headquarters: six floors, horizontal window bands and monumental arched entrance.
+  box(intro,[19.4,27.6,3.2],concrete,[0,12.0,-13.5],false);
+  box(intro,[20.8,.8,4.1],dark,[0,-1.72,-13.25],false);
+  box(intro,[20.6,.62,4.0],white,[0,26.15,-13.35],false);
+  box(intro,[19.8,.42,3.5],gold,[0,26.72,-13.45],false);
+  for(const x of [-9.3,9.3]){
+    box(intro,[.42,26.0,.62],white,[x,11.9,-11.76],false);
+    box(intro,[.62,26.4,.72],concrete,[x*1.035,11.8,-12.35],false);
+  }
+  for(let floor=0;floor<5;floor++){
+    const y=7.0+floor*3.75;
+    box(intro,[19.65,.22,3.45],white,[0,y+1.58,-13.05],false);
+    for(const x of [-6.45,-2.15,2.15,6.45]){
+      box(intro,[3.25,2.35,.10],dark,[x,y,-11.77],false);
+      box(intro,[3.02,2.12,.07],glass,[x,y,-11.69],false);
+      box(intro,[.075,2.14,.08],white,[x,y,-11.62],false);
     }
   }
-  const logo=textTexture(["INGREDORA"],"#17613f","#d7b76e",150);
-  box(intro,[11.8,1.85,.38],green,[0,12.85,-16.15],false);
-  plane(intro,11.1,1.42,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,12.85,-15.94]);
-  const championship=textTexture(["CREATORS CHAMPIONSHIP"],"#243d51","#d7b76e",110);
-  box(intro,[15.5,1.35,.42],dark,[0,10.55,-16.15],false);
-  plane(intro,15.0,1.05,new THREE.MeshBasicMaterial({map:championship,toneMapped:false}),[0,10.55,-15.92]);
-  box(intro,[8.4,6.5,.38],green,[0,1.05,-15.95],false);box(intro,[7.4,5.65,.18],mat("#162d32",.86),[0,1.05,-15.72],false);
-  for(const x of [-5.2,5.2])box(intro,[.42,7.3,.65],ivory,[x,1.7,-15.75],false);
-  box(intro,[12.0,.34,1.0],gold,[0,5.2,-15.6],false);
-  const cloudMat=new THREE.MeshStandardMaterial({color:"#f7fbff",roughness:1,flatShading:true});
-  for(const [x,y,z,scale] of [[-13,15,-28,2.0],[12,18,-31,2.6],[-18,10,-10,1.5],[18,11,-7,1.8]] as [number,number,number,number][]){
-    const cloud=new THREE.Group();cloud.position.set(x,y,z);intro.add(cloud);
-    for(const [dx,dy,dz,r] of [[0,0,0,1],[.9,.15,0,.78],[-.85,-.05,0,.72],[.25,.55,-.05,.67]] as [number,number,number,number][]){
-      const puff=new THREE.Mesh(new THREE.IcosahedronGeometry(r*scale,1),cloudMat);puff.position.set(dx*scale,dy*scale,dz);cloud.add(puff);
-    }
+  const signTexture=makeTexture((ctx,w,h)=>{
+    const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#102d24");grad.addColorStop(.55,"#1d5940");grad.addColorStop(1,"#0d251e");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);ctx.strokeStyle="#d8bd7b";ctx.lineWidth=12;ctx.strokeRect(12,12,w-24,h-24);
+    ctx.fillStyle="#fffaf0";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 160px Arial Black,Arial,sans-serif";ctx.fillText("INGREDORA",w/2,h/2,w*.88);
+  },1000,260);
+  box(intro,[10.2,1.55,.42],green,[0,24.68,-11.00],false);
+  plane(intro,9.25,1.05,new THREE.MeshBasicMaterial({map:signTexture,toneMapped:false}),[0,24.68,-10.76]);
+
+  const portal=new THREE.Shape();
+  portal.moveTo(-3.25,-1.9);portal.lineTo(-3.25,4.45);
+  portal.quadraticCurveTo(-3.25,6.65,0,7.05);portal.quadraticCurveTo(3.25,6.65,3.25,4.45);
+  portal.lineTo(3.25,-1.9);portal.closePath();
+  const portalHole=new THREE.Path();
+  portalHole.moveTo(-2.58,-1.9);portalHole.lineTo(2.58,-1.9);portalHole.lineTo(2.58,4.35);
+  portalHole.quadraticCurveTo(2.58,6.0,0,6.42);portalHole.quadraticCurveTo(-2.58,6.0,-2.58,4.35);portalHole.closePath();
+  portal.holes.push(portalHole);
+  const portalMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(portal,{depth:.58,bevelEnabled:false,steps:1}),white);
+  portalMesh.position.set(0,0,-10.95);portalMesh.castShadow=true;intro.add(portalMesh);
+  box(intro,[5.12,6.10,.16],dark,[0,1.12,-10.68],false);
+  for(const side of [-1,1]){
+    box(intro,[2.50,5.75,.20],green,[side*1.24,1.00,-10.48],false);
+    box(intro,[.10,4.9,.06],gold,[side*1.24,1.00,-10.34],false);
+    box(intro,[.08,.56,.10],gold,[side*.18,1.0,-10.30],false);
+    const column=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,6.2,8),white);
+    column.position.set(side*3.65,1.15,-10.48);intro.add(column);
+    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.55,.58,.42,8),concrete);
+    plinth.position.set(side*3.65,-1.75,-10.48);intro.add(plinth);
+    box(intro,[1.05,.38,1.05],gold,[side*3.65,4.45,-10.48],false);
   }
+  box(intro,[8.7,.48,1.2],white,[0,5.1,-10.48],false);
+  const crest=new THREE.Shape();crest.moveTo(-4.3,0);crest.lineTo(0,2.35);crest.lineTo(4.3,0);crest.closePath();
+  const crestMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(crest,{depth:.42,bevelEnabled:false}),green);
+  crestMesh.position.set(0,5.15,-10.45);intro.add(crestMesh);
+  plane(intro,4.3,.82,new THREE.MeshBasicMaterial({map:signTexture,toneMapped:false}),[0,6.28,-9.98]);
+  box(intro,[13.8,.22,3.1],white,[0,-1.88,-7.95],false);
+  box(intro,[11.8,.22,2.1],concrete,[0,-1.66,-8.72],false);
+  box(intro,[9.8,.20,1.35],white,[0,-1.45,-9.36],false);
+  const shrubMat=new THREE.MeshStandardMaterial({color:"#3d8550",roughness:.98,flatShading:true});
+  for(const x of [-8.0,8.0]){
+    const planter=new THREE.Mesh(new THREE.CylinderGeometry(.82,.72,.72,7),wood);planter.position.set(x,-1.57,-7.0);intro.add(planter);
+    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,0),shrubMat);shrub.scale.set(1,1.1,.92);shrub.position.set(x,-.72,-7.0);intro.add(shrub);
+  }
+  const championship=makeTexture((ctx,w,h)=>{
+    const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#102d24");grad.addColorStop(1,"#172d42");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);ctx.strokeStyle="#d7b76e";ctx.lineWidth=12;ctx.strokeRect(12,12,w-24,h-24);
+    ctx.fillStyle="#fffaf0";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="900 152px Arial Black,Arial,sans-serif";ctx.fillText("INGREDORA CREATORS CHAMPIONSHIP",w/2,h/2,w*.94);
+  },2600,320);
+  box(intro,[17.4,1.45,.48],navy,[0,22.75,-10.72],false);
+  plane(intro,17.0,1.16,new THREE.MeshBasicMaterial({map:championship,toneMapped:false}),[0,22.75,-10.46]);
+
+  const street=new THREE.Mesh(new THREE.PlaneGeometry(62,54),mat("#737b78",.98));
+  street.rotation.x=-Math.PI/2;street.position.set(0,-2.16,1);intro.add(street);
+  box(intro,[42,.16,15],mat("#aaa99f",.96),[0,-2.04,-2.6],false);
+  box(intro,[38,.10,4.8],mat("#c7c4b8",.96),[0,-1.91,-7.3],false);
 }
 function createStudioSet(studio:THREE.Group){
-  const floor=mat("#383c43",.9),wall=mat("#252c36",.94),ceiling=mat("#303841",.96),panel=mat("#111b24",.98),trim=mat("#d3b66e",.55,.18);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(36,32),floor);ground.rotation.x=-Math.PI/2;ground.position.set(0,-2.12,-1);studio.add(ground);
-  box(studio,[34,13,.55],wall,[0,4.25,-13],false);
-  box(studio,[.55,13,31],wall,[-17,4.25,-1],false);box(studio,[.55,13,31],wall,[17,4.25,-1],false);
-  box(studio,[34,.65,31],ceiling,[0,10.6,-1],false);
-  for(let i=0;i<9;i++){
-    const x=-14+i*3.5;box(studio,[2.25,4.6,.18],panel,[x,5.0,-12.65],false);
-    for(let rib=0;rib<5;rib++)box(studio,[.055,4.25,.035],mat("#46515b",.96),[x-.88+rib*.44,5.0,-12.52],false);
+  const concrete=mat("#858c8b",.93),concreteLight=mat("#a0a5a0",.94),concreteDark=mat("#646e70",.9);
+  const charcoal=mat("#20292b",.74),wood=mat("#9a6847",.5);
+  const glass=new THREE.MeshPhysicalMaterial({color:"#b7e5f2",roughness:.16,metalness:.18,transparent:true,opacity:.34,transmission:.12});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,22),mat("#a6a7a0",.66));
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.08,-1);floor.receiveShadow=true;studio.add(floor);
+
+  // Same T2E6 recording room: pale concrete shell, glass front, warm wood desk and one green Ingredora LED.
+  box(studio,[.32,7.3,11.5],concrete,[-4.25,1.7,0],false);
+  box(studio,[.32,7.3,11.5],concrete,[4.25,1.7,0],false);
+  box(studio,[8.5,7.3,.32],concrete,[0,1.7,-5.75],false);
+  for(const x of [-4.25,4.25])box(studio,[.24,7.3,.24],concreteLight,[x,1.7,5.75],false);
+  box(studio,[8.5,.25,.30],concreteLight,[0,-1.78,5.75],false);
+  const frontGlass=new THREE.Mesh(new THREE.BoxGeometry(8.1,6.7,.08),glass);
+  frontGlass.position.set(0,1.78,5.64);studio.add(frontGlass);
+  for(const x of [-3.3,0,3.3])box(studio,[.10,6.7,.15],charcoal,[x,1.78,5.72],false);
+
+  const sky=makeTexture((ctx,w,h)=>{
+    const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,"#4aa9e6");grad.addColorStop(.62,"#79c8f2");grad.addColorStop(1,"#c1eaff");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+    for(const [x,y,r] of [[140,85,48],[460,130,36],[810,75,44]] as [number,number,number][]){
+      ctx.fillStyle="rgba(255,255,255,.88)";ctx.beginPath();ctx.arc(x,y,r,Math.PI,0);ctx.arc(x+r*.9,y-10,r*.78,Math.PI,0);ctx.arc(x+r*1.8,y,r*.82,Math.PI,0);ctx.lineTo(x+r*2.6,y+r*.45);ctx.lineTo(x-r*.1,y+r*.45);ctx.closePath();ctx.fill();
+    }
+  },1200,260);
+  plane(studio,8.1,1.65,new THREE.MeshBasicMaterial({map:sky,side:THREE.DoubleSide,toneMapped:false}),[0,6.18,-5.57]);
+  box(studio,[8.5,.16,.35],concreteLight,[0,5.35,-5.75],false);
+  for(const x of [-3.0,0,3.0])box(studio,[.075,1.65,.12],charcoal,[x,6.18,-5.48],false);
+
+  const screenBody=box(studio,[6.0,2.55,.16],mat("#102e24",.42,.12),[0,3.88,-5.38],false);
+  const display=makeTexture((ctx,w,h)=>{
+    const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#123a2c");grad.addColorStop(.52,"#194b37");grad.addColorStop(1,"#102f25");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);ctx.fillStyle="#f7f5e8";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="900 172px Arial Black,Arial,sans-serif";ctx.fillText("INGREDORA",w/2,h/2,w*.92);
+  },1200,420);
+  plane(studio,5.78,2.38,new THREE.MeshBasicMaterial({map:display,toneMapped:false,transparent:false}),[0,3.88,-5.27]);
+
+  // Recording desk and the same restrained props seen in T2E6.
+  box(studio,[4.5,.22,1.2],wood,[0,-.25,.4],false);
+  for(const x of [-1.8,1.8])box(studio,[.15,2.4,.15],charcoal,[x,-1.27,.4],false);
+  const phone=mat("#172326",.24,.18),paper=mat("#f4f0df",.96);
+  box(studio,[.25,.045,.43],phone,[-1.55,-.105,.48],false);
+  box(studio,[.25,.045,.43],phone,[1.55,-.105,.32],false);
+  box(studio,[.62,.018,.78],paper,[-.78,-.105,.32],false).rotation.y=-.12;
+  box(studio,[.62,.018,.78],paper,[.75,-.105,.50],false).rotation.y=.10;
+
+  // Small warm ceiling practicals; no dark slatted walls, control-room desk or radio-microphone row.
+  for(const x of [-2.5,0,2.5]){
+    const lamp=box(studio,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.08,1.2],false);
+    (lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#b9a77d");
+    (lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.38;
   }
-  box(studio,[10.6,2.55,.12],mat("#8db6c2",.32,.04),[0,8.75,-12.60],false);
-  const sign=textTexture(["INGREDORA","ESTUDIO DE GRABACIÓN"],"#142d2b","#d7b76e",92);
-  plane(studio,8.8,2.7,new THREE.MeshBasicMaterial({map:sign,toneMapped:false}),[0,4.5,-12.48]);
-  box(studio,[12,.26,2.25],mat("#171d25",.55,.12),[0,-.88,-8.2],false);
-  box(studio,[11.7,.08,2.0],mat("#777d80",.48,.24),[0,-.70,-8.2],false);
-  for(let i=0;i<18;i++){
-    const x=-5.2+i*.61;const knob=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.075,8),trim);
-    knob.position.set(x,-.60,-8.0);studio.add(knob);
-  }
-  for(const x of [-8.8,8.8]){
-    box(studio,[1.5,3.2,.85],mat("#151d26",.72),[x,0,-8.0],false);
-    box(studio,[.95,.95,.07],mat("#0d1117",.42),[x,.35,-7.52],false);
-  }
-  for(const x of [-5.0,-1.7,1.7,5.0]){
-    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.035,.06,1.25,8),mat("#b6bcc0",.35,.55));stand.position.set(x,-.92,-2.0);studio.add(stand);
-    const mic=box(studio,[.42,.18,.20],mat("#20272e",.42,.28),[x,0,-2.0],false);mic.rotation.z=-.12;
-  }
-  for(const x of [-12.5,12.5]){
-    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,5.8,8),mat("#929ba0",.48,.4));pole.position.set(x,.7,-3.0);studio.add(pole);
-    const softbox=box(studio,[2.0,1.15,.25],mat("#fff1cb",.45),[x,3.7,-3.0],false);
-    (softbox.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#ffdf9d");
-    (softbox.material as THREE.MeshStandardMaterial).emissiveIntensity=.28;
-  }
+  const base=box(studio,[.55,.10,.55],charcoal,[3.15,-1.94,3.0],false);
+  const column=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,1.9,8),mat("#929ba0",.42,.45));
+  column.position.set(3.15,-.95,3.0);studio.add(column);
+  const cameraBody=box(studio,[.76,.48,.54],mat("#202a2e",.38,.28),[3.15,.12,3.0],false);
+  cameraBody.rotation.y=-.35;
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.36,24),mat("#46545a",.32,.48));
+  lens.rotation.x=Math.PI/2;lens.position.set(3.15,.12,3.34);studio.add(lens);
 }
 function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   const floor=mat("#303b3f",.92),concrete=mat("#657276",.92),dark=mat("#1c2b31",.9),gold=mat("#d7b76e",.48,.28);
@@ -404,16 +479,19 @@ function createEpisodeSet():EpisodeSet{
   return {scene,intro,studio,arena,actors,extras,stations,products,arenaScreen};
 }
 function placeCast(set:EpisodeSet,zone:Season3Episode2Zone){
-  const studioPos:Record<string,[number,number]>={bruno:[-4.4,-2.8],martina:[-.6,-2.8],tomas:[3.4,-2.6],valentina:[-7.0,-3.5],ernesto:[6.7,-3.1],mora:[0,0],ines:[0,0],ramiro:[0,0]};
+  // T2E6 studio blocking: the cast stays behind the same warm wood recording desk.
+  const studioPos:Record<string,[number,number]>={bruno:[0,-.95],martina:[-1.35,-.95],tomas:[2.65,-.95],valentina:[1.4,-.95],ernesto:[-2.7,-.95],mora:[2.75,-.95],ines:[0,0],ramiro:[0,0]};
   const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-8.8,2.9],tomas:[-10.0,4.0],valentina:[-7.0,4.0],ernesto:[-5.5,2.9],mora:[0,4.8],ines:[5.8,2.9],ramiro:[8.3,2.9]};
   const positions=zone==="arena"?arenaPos:studioPos;
   for(const actor of set.actors){
     const [x,z]=positions[actor.name];actor.x=x;actor.z=z;actor.root.position.set(x,-1.92,z);
-    actor.root.rotation.y=0;actor.root.visible=zone!=="intro";
+    // In the arena the team faces forward toward its monitor and keyboard, not the broadcast camera.
+    actor.root.rotation.y=zone==="arena"?Math.PI:0;actor.root.visible=zone!=="intro";
   }
   for(const extra of set.extras){
     const [x,z]=positions[extra.name];extra.x=x;extra.z=z;extra.root.position.set(x,-1.92,z);
-    extra.root.rotation.y=0;extra.root.visible=zone==="arena";
+    extra.root.rotation.y=extra.name==="mora"?0:(zone==="arena"?Math.PI:0);
+    extra.root.visible=zone==="arena";
   }
 }
 function findActor(set:EpisodeSet,name:Season3Episode2Speaker|undefined):CastRig|undefined{
@@ -449,8 +527,8 @@ function animateActors(set:EpisodeSet,cue:Season3Episode2Cue|undefined,time:numb
   });
 }
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
-  if(shot==="intro-wide"){camera.position.set(0,8.3,25);camera.lookAt(0,7.0,-15.2);camera.fov=50;}
-  else if(shot==="studio-wide"){camera.position.set(0,7.3,22);camera.lookAt(0,1.6,-5);camera.fov=62;}
+  if(shot==="intro-wide"){camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;}
+  else if(shot==="studio-wide"){camera.position.set(0,1.22,5.22);camera.lookAt(0,1.12,-.6);camera.fov=70;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
   else if(shot==="ep-station"){camera.position.set(-8.3,11.5,16.5);camera.lookAt(-8.3,-.1,.1);camera.fov=50;}
   else if(shot==="rival-station"){camera.position.set(7.2,11.5,16.5);camera.lookAt(7.2,-.1,.1);camera.fov=50;}
