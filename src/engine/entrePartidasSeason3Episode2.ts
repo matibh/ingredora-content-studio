@@ -529,7 +529,7 @@ function animateActors(set:EpisodeSet,cue:Season3Episode2Cue|undefined,time:numb
   });
 }
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
-  if(shot==="intro-wide"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
+  if(shot==="intro-wide"||shot==="episode-card"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
   else if(shot==="studio-wide"){camera.position.set(0,1.22,5.22);camera.lookAt(0,1.12,-.6);camera.fov=70;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
   else if(shot==="ep-station"){camera.position.set(-8.3,11.5,16.5);camera.lookAt(-8.3,-.1,.1);camera.fov=50;}
@@ -580,12 +580,12 @@ function drawEpisodeCard(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package
   if(!cue||time<cue.start||time>cue.end||time>=3.6)return;
   const scale=pkg.width/720,alpha=Math.max(0,Math.min(1,(time-.18)/.25,(3.6-time)/.3));
   ctx.save();ctx.globalAlpha=alpha;
-  const x=pkg.width*.07,y=pkg.height*.035,w=pkg.width*.86,h=pkg.height*.205;
+  const x=pkg.width*.07,y=pkg.height*.025,w=pkg.width*.86,h=pkg.height*.16;
   ctx.fillStyle="rgba(5,23,21,.86)";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#dfc37e";ctx.lineWidth=2*scale;ctx.strokeRect(x,y,w,h);
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dfc37e";
-  ctx.font="900 "+Math.round(18*scale)+"px Arial";ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.078);
-  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(42*scale)+"px Arial Black,Arial";ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.145);
-  ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(16*scale)+"px Arial";ctx.fillText("T3E2 · LOS ETIQUETADORES",pkg.width/2,pkg.height*.207);
+  ctx.font="900 "+Math.round(16*scale)+"px Arial";ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.055);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(36*scale)+"px Arial Black,Arial";ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.102);
+  ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(14*scale)+"px Arial";ctx.fillText("T3E2 · LOS ETIQUETADORES",pkg.width/2,pkg.height*.145);
   ctx.restore();
 }
 function drawScore(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package,time:number){
