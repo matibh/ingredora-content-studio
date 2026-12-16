@@ -216,8 +216,8 @@ async def main():
     if total/1000>360:raise RuntimeError("T3E3 supera el límite de render de 360 s: "+str(round(total/1000,1))+" s.")
     package={
       "schemaVersion":1,"engineVersion":"entre-partidas-season3-episode3-1.0.0",
-      "id":"ingredora-entre-partidas-t3e03-los-etiquetadores",
-      "title":"Entre Partidas — T3E3: Los Hermanos Flash","chapterNumber":2,"chapterTitle":"Los Hermanos Flash",
+      "id":"ingredora-entre-partidas-t3e03-los-hermanos-flash",
+      "title":"Entre Partidas — T3E3: Los Hermanos Flash","chapterNumber":3,"chapterTitle":"Los Hermanos Flash",
       "outputFileName":"ingredora-entre-partidas-t3e03-los-hermanos-flash.mp4",
       "createdAt":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),
       "fps":FPS,"width":720,"height":1280,"durationSeconds":round(total/1000,3),
