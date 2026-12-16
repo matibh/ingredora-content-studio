@@ -37,6 +37,7 @@ La guía histórica de la sitcom 2D y los documentos de personajes/arte se conse
 
 ## Episodios de la temporada 3
 
-- **[T3E1 — La humillación](./episodes/t3e01-la-humillacion.md)** — guion, storyboard y render de revisión v5 (3:34.967); primera partida contra Modo Pro, marcador 31–7 y caída a lower bracket. [Ver ejecución y artefactos de GitHub Actions](https://github.com/matibh/ingredora-content-studio/actions/runs/49558198161).
+- **[T3E1 — La humillación](./episodes/t3e01-la-humillacion.md)** — derrota 31–7 contra Modo Pro y caída a lower bracket. [Ver render #27](https://github.com/matibh/ingredora-content-studio/actions/runs/49674083315).
+- **[T3E2 — Los Etiquetadores](./episodes/t3e02-los-etiquetadores.md)** — primera victoria de Entre Partidas, 31–30; Martina reconoce carragenina por una etiqueta que había leído meses antes.
 
 Antes de trabajar en cualquier episodio siguiente, consultar la [biblia narrativa de la temporada 3](./temporada-3-biblia-narrativa.md), este índice y el episodio inmediatamente anterior. Mantener resultados, personajes, productos, locaciones y pistas de continuidad.
