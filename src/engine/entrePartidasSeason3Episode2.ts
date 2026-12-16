@@ -273,7 +273,7 @@ function createProducts():THREE.Group{
 }
 function createIntroSet(intro:THREE.Group){
   const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82);
-  const ivory=mat("#fff5e8"),green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
+  const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
   const wood=mat("#a97850",.9);
   const glass=new THREE.MeshStandardMaterial({color:"#a8d8e8",roughness:.28,metalness:.02,transparent:true,opacity:.72,flatShading:true});
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,56),mat("#c0c9c1",.98));
@@ -354,7 +354,7 @@ function createIntroSet(intro:THREE.Group){
   box(intro,[38,.10,4.8],mat("#c7c4b8",.96),[0,-1.91,-7.3],false);
 }
 function createStudioSet(studio:THREE.Group){
-  const concrete=mat("#858c8b",.93),concreteLight=mat("#a0a5a0",.94),concreteDark=mat("#646e70",.9);
+  const concrete=mat("#858c8b",.93),concreteLight=mat("#a0a5a0",.94);
   const charcoal=mat("#20292b",.74),wood=mat("#9a6847",.5);
   const glass=new THREE.MeshPhysicalMaterial({color:"#b7e5f2",roughness:.16,metalness:.18,transparent:true,opacity:.34,transmission:.12});
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,22),mat("#a6a7a0",.66));
