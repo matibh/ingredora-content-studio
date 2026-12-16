@@ -31,14 +31,14 @@ RAW=[
 ("episode-card","mora","","intro","episode-card","group",3.6,False,None),
 
 ("11-mora-lower","mora","Bienvenidos a la lower bracket. Una derrota más y quedan eliminados.","arena","arena-wide","group",.12,False,None),
-("12-bruno-recordar","bruno","Gracias por recordarlo.","arena","speaker","mora",.16,False,None,)
+("12-bruno-recordar","bruno","Gracias por recordarlo.","arena","speaker","mora",.16,False,None),
 ("13-mora-dupla","mora","Hoy se enfrentan a Los Etiquetadores: Inés y Ramiro.","arena","speaker","group",.14,False,None),
 ("14-ines-letra","ines","No hace falta levantar la voz. Tenemos buena memoria para los ingredientes.","arena","speaker","bruno",.12,False,None),
 ("15-ramiro-orden","ramiro","Siempre que se recuerden completos. Y en orden.","arena","speaker","ines",.17,False,None),
 ("16-tomas-letra","tomas","¿También se acuerdan de todos los ingredientes?","arena","speaker","ines",.12,False,None),
 ("17-ines-unica","ines","Es la única que importa.","arena","speaker","tomas",.14,False,None),
 ("18-ramiro-titulos","ramiro","Lo importante es acordarse hasta del último ingrediente.","arena","speaker","ines",.14,False,None),
-("19-bruno-perdiendo","bruno","Ya empezamos perdiendo.","arena","speaker","ramiro",.20,False,None,)
+("19-bruno-perdiendo","bruno","Ya empezamos perdiendo.","arena","speaker","ramiro",.20,False,None),
 ("20-martina-veremos","martina","Veremos cuánto recuerdan cuando aparezca el producto.","arena","speaker","ines",.16,False,None),
 ("21-ines-esperamos","ines","Eso esperamos.","arena","speaker","martina",.18,False,None),
 
@@ -65,7 +65,7 @@ RAW=[
 ("40-ramiro-orden","ramiro","Vamos en orden.","arena","rival-station","ines",.12,False,2),
 ("41-ernesto-discutir","ernesto","¿Ya terminaron de discutir?","arena","ep-station","group",.13,False,2),
 ("42-valentina-pensando","valentina","Estamos pensando.","arena","ep-station","ernesto",.12,False,2),
-("43-ernesto-otra","ernesto","Ah, pensé que era otra cosa.","arena","ep-station","valentina",.18,False,2,)
+("43-ernesto-otra","ernesto","Ah, pensé que era otra cosa.","arena","ep-station","valentina",.18,False,2),
 ("44-tomas-idea","tomas","Yo tengo una idea.","arena","ep-station","martina",.12,False,2),
 ("45-martina-guardala","martina","Guardala para cuando te la pida.","arena","ep-station","tomas",.15,False,2),
 ("46-bruno-mejor","bruno","Estamos mejor que la ronda anterior.","arena","ep-station","martina",.12,False,2),
