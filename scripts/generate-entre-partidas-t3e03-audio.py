@@ -10,7 +10,7 @@ from pydub import AudioSegment
 from pydub.generators import Sine
 
 AUDIO_DIR=Path("public/studio/audio/entre-partidas/season3-episode3")
-PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e03-los-etiquetadores.v1.json")
+PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e03-los-hermanos-flash.v1.json")
 FPS=30
 START_MS=0
 INTRO_SECONDS=3.6
@@ -218,7 +218,7 @@ async def main():
       "schemaVersion":1,"engineVersion":"entre-partidas-season3-episode3-1.0.0",
       "id":"ingredora-entre-partidas-t3e03-los-etiquetadores",
       "title":"Entre Partidas — T3E3: Los Hermanos Flash","chapterNumber":2,"chapterTitle":"Los Hermanos Flash",
-      "outputFileName":"ingredora-entre-partidas-t3e03-los-etiquetadores.mp4",
+      "outputFileName":"ingredora-entre-partidas-t3e03-los-hermanos-flash.mp4",
       "createdAt":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),
       "fps":FPS,"width":720,"height":1280,"durationSeconds":round(total/1000,3),
       "endCardStart":round(end_card_start/1000,3),"revealAt":round(rounds[0]["start"],3),
@@ -228,7 +228,7 @@ async def main():
       "voiceStems":stem_urls,"voiceCast":CAST,
       "score":{"losHermanosFlash":53,"entrePartidas":54},
       "productionNotes":{
-        "continuity":"Direct continuation of T3E3: 31-30 win against Los Hermanos Flash; remains in lower bracket.",
+        "continuity":"Direct continuation of T3E2: 31-30 win against Los Etiquetadores; remains in lower bracket.",
         "venue":"Full Ingredora office exterior, enclosed lower-bracket stage, and the canonical T2E6 recording studio for the final gag.",
         "match":"Pepitos 16-14, Sonrisas 23-21, Tita 14-19; final 53-54.",
         "decisiveMemory":"Tomás recognizes Tita from his school recesses and remembers the lemon aroma; he enters aromatizante natural de limón privately. A brief warm memory insert shows only the wrapper and a school backpack.",
