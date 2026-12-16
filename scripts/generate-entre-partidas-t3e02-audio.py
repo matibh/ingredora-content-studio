@@ -28,16 +28,6 @@ CAST={
 
 # id, speaker, line, zone, shot, eyeline, pause, laugh_after, round_number
 RAW=[
-("01-bruno-que-haces","bruno","¿Qué estás haciendo?","home","home-speaker","martina",.12,False,None),
-("02-martina-estudiando","martina","Estudiando.","home","home-speaker","bruno",.15,False,None),
-("03-bruno-todo-eso","bruno","¿Todo eso?","home","home-speaker","martina",.12,False,None),
-("04-martina-si","martina","Sí.","home","home-speaker","bruno",.16,False,None),
-("05-bruno-comer","bruno","¿Te vas a comer todo?","home","home-speaker","martina",.12,False,None),
-("06-martina-leer","martina","No, Bruno. Lo voy a leer.","home","home-speaker","bruno",.15,True,None),
-("07-tomas-examen","tomas","¿Y después nos tomás examen?","home","home-speaker","martina",.12,False,None),
-("08-martina-tranquila","martina","No. Después me dejan leer tranquila.","home","home-speaker","tomas",.15,True,None),
-("09-bruno-preparados","bruno","Bueno. Esta vez vamos a llegar preparados.","home","home-speaker","martina",.14,False,None),
-("10-martina-atencion","martina","Esta vez vamos a prestar atención.","home","home-speaker","bruno",.18,False,None),
 ("episode-card","mora","","home","episode-card","group",2.6,False,None),
 
 ("11-mora-lower","mora","Bienvenidos a la lower bracket. Una derrota más y quedan eliminados.","arena","arena-wide","group",.12,False,None),
@@ -45,7 +35,7 @@ RAW=[
 ("13-mora-dupla","mora","Hoy se enfrentan a Los Etiquetadores: Inés y Ramiro.","arena","speaker","group",.14,False,None),
 ("14-ines-letra","ines","No hace falta levantar la voz. Tenemos buena memoria para los ingredientes.","arena","speaker","bruno",.12,False,None),
 ("15-ramiro-orden","ramiro","Siempre que se recuerden completos. Y en orden.","arena","speaker","ines",.17,False,None),
-("16-tomas-letra","tomas","¿También leen la letra chica?","arena","speaker","ines",.12,False,None),
+("16-tomas-letra","tomas","¿También se acuerdan de todos los ingredientes?","arena","speaker","ines",.12,False,None),
 ("17-ines-unica","ines","Es la única que importa.","arena","speaker","tomas",.14,False,None),
 ("18-ramiro-titulos","ramiro","Lo importante es acordarse hasta del último ingrediente.","arena","speaker","ines",.14,False,None),
 ("19-bruno-perdiendo","bruno","Ya empezamos perdiendo.","arena","speaker","ramiro",.20,True,None),
@@ -89,7 +79,7 @@ RAW=[
 ("54-martina-no-hablando","martina","Sí. Pero no hablando.","arena","speaker","bruno",.18,False,None),
 
 ("55-mora-cindor","mora","Último producto: Cindor Chocolatada Original.","arena","match-screen","group",.14,False,3),
-("56-ines-clara","ines","La letra está clara.","arena","rival-station","ramiro",.12,False,3),
+("56-ines-clara","ines","La memoria está fresca.","arena","rival-station","ramiro",.12,False,3),
 ("57-ramiro-apuro","ramiro","No te apures.","arena","rival-station","ines",.12,False,3),
 ("58-bruno-no-interrumpo","bruno","No te voy a interrumpir.","arena","ep-station","martina",.14,False,3),
 ("59-martina-ya-esta","martina","Ya está.","arena","ep-station","bruno",.10,False,3),
@@ -104,7 +94,7 @@ RAW=[
 ("66-martina-no-grites","martina","No grites. Todavía estamos dentro del lugar.","arena","speaker","bruno",.16,True,None),
 ("67-ines-como","ines","¿Cómo supiste todos los ingredientes?","arena","speaker","martina",.14,False,None),
 ("68-martina-ya-visto","martina","Los había visto en el supermercado, hace meses.","arena","speaker","ines",.18,False,None),
-("69-ines-una-vez","ines","¿Una vez?","arena","speaker","martina",.12,False,None),
+("69-ines-una-vez","ines","¿Y te acordaste de todo eso?","arena","speaker","martina",.12,False,None),
 ("70-martina-super","martina","Me quedó la lista en la memoria. No sabía que me iba a servir acá.","arena","speaker","ines",.16,False,None),
 ("71-ines-peor","ines","Eso es peor.","arena","speaker","martina",.22,True,None),
 ("72-ramiro-una","ramiro","Perdimos por una respuesta.","arena","speaker","ines",.12,False,None),
