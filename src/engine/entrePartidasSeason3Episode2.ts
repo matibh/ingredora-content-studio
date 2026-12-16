@@ -516,7 +516,7 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;
-      set.products.children.forEach((product,index)=>{product.visible=productRound===index;});
+      set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
       set.stations.forEach(station=>{
         station.root.visible=zone==="arena";
         if(zone==="arena"&&frame%6===0)
