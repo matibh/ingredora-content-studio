@@ -346,6 +346,11 @@ Después de perder:
 - Coordinación extraordinaria: se completan las frases y se anticipan.
 - Nico es acelerado; Fede parece demasiado tranquilo.
 - Chiste: responden juntos aunque nadie les haya preguntado.
+- **Salvador de la partida:** Tomás, gracias a un recuerdo de las meriendas de su infancia.
+- **Productos:** Pepitos 119 g (18 ingredientes), Sonrisas 108 g (25) y Tita Clásica 19 g (24).
+- **Resultado:** Los Hermanos Flash 53 — Entre Partidas 54. Parciales: 16–14, 23–21 y 14–19.
+- En la ronda decisiva, Tomás reconoce Tita por los recreos de la escuela y recuerda el ingrediente «aromatizante natural de limón». No lo dice en voz alta durante los 30 segundos: lo escribe en su lista privada.
+- El equipo logra su segunda victoria consecutiva y sigue en lower bracket.
 
 Remate después de perder:
 
@@ -354,6 +359,8 @@ Remate después de perder:
 **FEDE:** ...apretaras antes.
 
 **NICO:** ¡Eso mismo!
+
+**Guion y storyboard:** [T3E3 — Los Hermanos Flash](./episodes/t3e03-los-hermanos-flash.md).
 
 ## T3E4 — Las Gemelas del Sabor
 
