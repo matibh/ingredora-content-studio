@@ -381,7 +381,7 @@ function createStudioSet(studio:THREE.Group){
   box(studio,[8.5,.16,.35],concreteLight,[0,5.35,-5.75],false);
   for(const x of [-3.0,0,3.0])box(studio,[.075,1.65,.12],charcoal,[x,6.18,-5.48],false);
 
-  const screenBody=box(studio,[6.0,2.55,.16],mat("#102e24",.42,.12),[0,3.88,-5.38],false);
+  box(studio,[6.0,2.55,.16],mat("#102e24",.42,.12),[0,3.88,-5.38],false);
   const display=makeTexture((ctx,w,h)=>{
     const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#123a2c");grad.addColorStop(.52,"#194b37");grad.addColorStop(1,"#102f25");
     ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);ctx.fillStyle="#f7f5e8";ctx.textAlign="center";ctx.textBaseline="middle";
@@ -404,7 +404,7 @@ function createStudioSet(studio:THREE.Group){
     (lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#b9a77d");
     (lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.38;
   }
-  const base=box(studio,[.55,.10,.55],charcoal,[3.15,-1.94,3.0],false);
+  box(studio,[.55,.10,.55],charcoal,[3.15,-1.94,3.0],false);
   const column=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,1.9,8),mat("#929ba0",.42,.45));
   column.position.set(3.15,-.95,3.0);studio.add(column);
   const cameraBody=box(studio,[.76,.48,.54],mat("#202a2e",.38,.28),[3.15,.12,3.0],false);
