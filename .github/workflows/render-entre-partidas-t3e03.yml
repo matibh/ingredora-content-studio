@@ -4,7 +4,7 @@ on:
   push:
     branches: ["feature/entre-partidas-t2e09-season2-finale"]
     paths:
-      - "src/engine/entrePartidasSeason3Episode2.ts"
+      - "src/engine/entrePartidasSeason3Episode3.ts"
       - "src/render-season3-episode3.ts"
       - "render-season3-episode3.html"
       - "scripts/render-season3-episode3.mjs"
