@@ -587,7 +587,7 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       camera.updateProjectionMatrix();renderer.render(set.scene,camera);
       ctx.filter="saturate(1.38) brightness(1.045) contrast(1.055)";
       ctx.drawImage(renderer.domElement,0,0,pkg.width,pkg.height);ctx.filter="none";
-      drawEpisodeCard(ctx,pkg,time);drawScore(ctx,pkg,time);drawCaptions(ctx,pkg,time);
+      drawEpisodeCard(ctx,pkg,time);if(zone==="arena")drawScore(ctx,pkg,time);drawCaptions(ctx,pkg,time);
       await video.add(time,1/pkg.fps);
       if(frame%8===0||frame===totalFrames-1)
         onProgress({frame:frame+1,totalFrames,percent:Math.round((frame+1)/totalFrames*100)});
