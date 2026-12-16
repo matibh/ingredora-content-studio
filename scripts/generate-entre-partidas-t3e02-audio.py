@@ -90,13 +90,13 @@ RAW=[
 ("63-martina-catorce","martina","Catorce.","arena","speaker","ramiro",.20,False,None),
 ("64-mora-final-parcial","mora","Los Etiquetadores, once. Entre Partidas, catorce.","arena","speaker","group",.18,False,None),
 
-("65-bruno-asi-se-juega","bruno","¡Eso! ¡Así se juega!","arena","speaker","martina",.12,False,None,
-("66-martina-no-grites","martina","No grites. Todavía estamos dentro del lugar.","arena","speaker","bruno",.16,False,None,
+("65-bruno-asi-se-juega","bruno","¡Eso! ¡Así se juega!","arena","speaker","martina",.12,False,None),
+("66-martina-no-grites","martina","No grites. Todavía estamos dentro del lugar.","arena","speaker","bruno",.16,False,None),
 ("67-ines-como","ines","¿Cómo supiste todos los ingredientes?","arena","speaker","martina",.14,False,None),
 ("68-martina-ya-visto","martina","Los había visto en el supermercado, hace meses.","arena","speaker","ines",.18,False,None),
 ("69-ines-una-vez","ines","¿Y te acordaste de todo eso?","arena","speaker","martina",.12,False,None),
 ("70-martina-super","martina","Me quedó la lista en la memoria. No sabía que me iba a servir acá.","arena","speaker","ines",.16,False,None),
-("71-ines-peor","ines","Eso es peor.","arena","speaker","martina",.22,False,None,
+("71-ines-peor","ines","Eso es peor.","arena","speaker","martina",.22,False,None),
 ("72-ramiro-una","ramiro","Perdimos por una respuesta.","arena","speaker","ines",.12,False,None),
 ("73-ines-no-vimos","ines","Una respuesta que no vimos venir.","arena","speaker","ramiro",.16,False,None),
 ("74-mora-sobreviven","mora","Entre Partidas gana treinta y uno a treinta. Sobreviven en la lower bracket.","arena","speaker","group",.18,False,None),
@@ -105,10 +105,10 @@ RAW=[
 ("77-bruno-proxima","bruno","La próxima la ganamos con más diferencia.","arena","speaker","martina",.14,False,None),
 ("78-martina-leemos","martina","La próxima entrenamos la memoria.","arena","speaker","bruno",.20,False,None),
 
-("79-studio-bruno","bruno","Última toma: digan que ganamos con autoridad.","studio","speaker","group",.14,False,None),
-("80-studio-martina","martina","Ganamos con autoridad.","studio","speaker","bruno",.14,False,None),
+("79-studio-bruno","bruno","¡Grabando! Martina, vendé esta victoria como histórica.","studio","speaker","group",.14,False,None),
+("80-studio-martina","martina","¡Una victoria histórica!","studio","speaker","bruno",.14,False,None),
 ("81-studio-tomas","tomas","Por un punto.","studio","speaker","martina",.14,False,None),
-("82-studio-martina","martina","¡Un punto de autoridad!","studio","speaker","tomas",.22,False,None),
+("82-studio-martina","martina","Bueno, la historia la escribe el que suma.","studio","speaker","tomas",.22,False,None),
 ]
 ROUND_SPEC={
   1:{"productId":"mantecol-clasico-111g","productName":"Mantecol Clásico","rivalPoints":9,"teamPoints":8,"endCue":"32-mora-cinco-mantecol","durationSeconds":30},
