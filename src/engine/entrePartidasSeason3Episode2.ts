@@ -464,7 +464,7 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   else if(shot==="ep-station"){camera.position.set(-8.3,11.5,16.5);camera.lookAt(-8.3,-.1,.1);camera.fov=50;}
   else if(shot==="rival-station"){camera.position.set(7.2,11.5,16.5);camera.lookAt(7.2,-.1,.1);camera.fov=50;}
   else if(shot==="match-screen"){camera.position.set(0,.1,1.3);camera.lookAt(0,.2,-9.0);camera.fov=39;}
-  else if(shot==="team-overhead"){camera.position.set(0,28,6.0);camera.lookAt(0,-1.75,0);camera.fov=68;}
+  else if(shot==="team-overhead"){camera.position.set(0,12.2,5.8);camera.lookAt(0,-1.75,0);camera.fov=68;}
   else if(shot==="speaker"&&actor){
     const bounds=new THREE.Box3().setFromObject(actor.root);
     const center=bounds.getCenter(new THREE.Vector3());
