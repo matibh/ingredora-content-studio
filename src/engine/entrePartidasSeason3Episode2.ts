@@ -35,10 +35,11 @@ type Station={
   root:THREE.Group;canvas:HTMLCanvasElement;context:CanvasRenderingContext2D;
   texture:THREE.CanvasTexture;team:"ENTRE PARTIDAS"|"LOS ETIQUETADORES";
 };
+type ArenaScreenSurface={mesh:THREE.Mesh;canvas:HTMLCanvasElement;context:CanvasRenderingContext2D;texture:THREE.CanvasTexture};
 type EpisodeSet={
   scene:THREE.Scene;home:THREE.Group;arena:THREE.Group;memory:THREE.Group;
   actors:DinerRig[];extras:ExtraRig[];stations:Station[];products:THREE.Group;
-  arenaScreen:THREE.Mesh;
+  arenaScreen:ArenaScreenSurface;
 };
 
 const mat=(color:string,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -93,7 +94,7 @@ function createExtra(name:ExtraName,x:number,z:number):ExtraRig{
   box(head,[.78,.84,.70],skin,[0,0,0]);
   if(name==="mora"){
     box(head,[.88,.66,.78],hair,[0,.27,-.13]);
-    for(const [cx,cy,cz] of [[-.38,.48,.38],[-.18,.59,.35],[.05,.63,.34],[.27,.54,.35],[.42,.36,.26],[-.43,.17,.25],[.40,.12,.24],[-.22,.76,-.05],[.04,.79,-.08],[.28,.70,-.07]] as number[][])
+    for(const [cx,cy,cz] of [[-.38,.48,.38],[-.18,.59,.35],[.05,.63,.34],[.27,.54,.35],[.42,.36,.26],[-.43,.17,.25],[.40,.12,.24],[-.22,.76,-.05],[.04,.79,-.08],[.28,.70,-.07]] as [number,number,number][])
       box(head,[.22,.22,.22],hair,[cx,cy,cz],false);
   }else if(name==="ines"){
     box(head,[.86,.24,.73],hair,[0,.34,-.03]);
@@ -276,7 +277,7 @@ function createHomeSet(home:THREE.Group){
   void label;
   box(home,[1.5,.08,.35],mat("#eee9dd"),[3.5,-.60,-4.0],false);
 }
-function createArenaSet(arena:THREE.Group){
+function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   const floor=mat("#303b3f",.92),concrete=mat("#657276",.92),dark=mat("#1c2b31",.9),gold=mat("#d7b76e",.48,.28);
   const f=new THREE.Mesh(new THREE.PlaneGeometry(38,44),floor);f.rotation.x=-Math.PI/2;f.position.set(0,-2.1,-3);arena.add(f);
   box(arena,[36,15,.7],concrete,[0,5.5,-18],false);
@@ -304,6 +305,7 @@ function createArenaSet(arena:THREE.Group){
   const buffet=box(arena,[3.3,1.15,1.4],mat("#705039"),[-14.2,-1.25,-1.8],false);
   const tray=box(arena,[2.9,.08,1.2],mat("#d8d2c5"),[-14.2,-.63,-1.8],false);void buffet;void tray;
   for(let i=0;i<4;i++)box(arena,[.30,.28,.28],i%2?mat("#c76c42"):mat("#e2bd75"),[-15.25+i*.7,-.43,-1.8],false);
+  return {mesh:screen,canvas:screenCanvas,context:screenCtx,texture:screenTexture};
 }
 function drawArenaScreen(ctx:CanvasRenderingContext2D,canvas:HTMLCanvasElement,texture:THREE.CanvasTexture,line:string,round:number,score:number){
   const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);g.addColorStop(0,"#17392f");g.addColorStop(1,"#0b1b25");
@@ -336,7 +338,7 @@ function createEpisodeSet():EpisodeSet{
   const sun=new THREE.DirectionalLight(0xffe0b0,3.25);sun.position.set(-12,22,16);sun.castShadow=true;scene.add(sun);
   const fill=new THREE.DirectionalLight(0xc7e7ff,1.15);fill.position.set(14,13,-12);scene.add(fill);
   const home=new THREE.Group(),arena=new THREE.Group(),memory=new THREE.Group();scene.add(home,arena,memory);
-  createHomeSet(home);createArenaSet(arena);createMemorySet(memory);
+  createHomeSet(home);const arenaScreen=createArenaSet(arena);createMemorySet(memory);
   const actors:DinerRig[]=[];
   const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
   names.forEach(name=>{
@@ -350,7 +352,7 @@ function createEpisodeSet():EpisodeSet{
   stations.forEach(station=>arena.add(station.root));
   const products=createProducts();arena.add(products);
   home.visible=true;arena.visible=false;memory.visible=false;
-  return {scene,home,arena,memory,actors,extras,stations,products,arenaScreen:arena.children.find(o=>o instanceof THREE.Mesh&&o.geometry instanceof THREE.PlaneGeometry) as THREE.Mesh};
+  return {scene,home,arena,memory,actors,extras,stations,products,arenaScreen};
 }
 function placeCast(set:EpisodeSet,zone:Season3Episode2Zone){
   const homePos:Record<string,[number,number]>={bruno:[-4.4,-2.8],martina:[-.6,-2.8],tomas:[3.4,-2.6],valentina:[-7.0,-3.5],ernesto:[6.7,-3.1],mora:[0,0],ines:[0,0],ramiro:[0,0]};
@@ -523,11 +525,7 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       if(zone==="arena"&&frame%6===0){
         const rivalTotal=round?(time>=round.end?round.rivalTotal:round.rivalTotal-round.rivalPoints):0;
         drawArenaScreen(
-          set.arenaScreen.material instanceof THREE.MeshBasicMaterial
-            ?(set.arenaScreen.material.map as THREE.CanvasTexture).image.getContext("2d") as CanvasRenderingContext2D
-            :ctx,
-          (set.arenaScreen.material as THREE.MeshBasicMaterial).map!.image as HTMLCanvasElement,
-          (set.arenaScreen.material as THREE.MeshBasicMaterial).map as THREE.CanvasTexture,
+          set.arenaScreen.context,set.arenaScreen.canvas,set.arenaScreen.texture,
           round?round.productName:"Los Etiquetadores",round?.roundIndex??0,rivalTotal
         );
       }
