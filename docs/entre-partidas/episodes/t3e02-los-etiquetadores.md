@@ -80,7 +80,7 @@ Se mantiene el formato de T3E1:
 
 Los Etiquetadores llevan la delantera durante las dos primeras rondas. En la última, Martina reconoce **carragenina**, un ingrediente que había leído en la etiqueta de Cindor en un supermercado meses antes. Ese registro completa los 14 aciertos de Entre Partidas y les da la victoria por un punto.
 
-La escena de reconocimiento es visual: un flash breve al pasillo del supermercado y a la etiqueta que Martina había leído. Durante la partida, Martina escribe en su computadora; no dice el ingrediente en voz alta ni revela la lista privada.
+La escena de reconocimiento es visual: un flash breve a la góndola del supermercado y al envase de Cindor que Martina ya había visto. No se muestra una lista de ingredientes ni se lee texto durante el flashback. Durante la partida, Martina escribe en su computadora; no dice ingredientes en voz alta ni revela la lista privada.
 
 ### Fuente de catálogo
 
@@ -96,40 +96,8 @@ En Cindor el catálogo registra, entre otros, celulosa microcristalina, carragen
 
 # 5. Guion dialogado
 
-## ESCENA 1 — CASA DE MARTINA
-**Tiempo estimado:** 0:00–0:17  
-**Tono:** cotidiano, cálido y gracioso.  
-**Objetivo:** mostrar cómo Martina se prepara después de la derrota.
-
-Cocina luminosa. La mesa está ordenada, pero llena de etiquetas, fichas y papeles. En la heladera ya hay varias etiquetas pegadas. Martina compara una etiqueta con una tarjeta y toma nota.
-
-**BRUNO:** ¿Qué estás haciendo?
-
-**MARTINA:** Estudiando.
-
-**BRUNO:** ¿Todo eso?
-
-**MARTINA:** Sí.
-
-**BRUNO:** ¿Te vas a comer todo?
-
-**MARTINA:** No, Bruno. Lo voy a leer.
-
-Tomás se acerca y mira una de las hojas.
-
-**TOMÁS:** ¿Y después nos tomás examen?
-
-**MARTINA:** No. Después me dejan leer tranquila.
-
-Bruno mira la mesa y se sienta con cuidado para no mover los papeles.
-
-**BRUNO:** Bueno. Esta vez vamos a llegar preparados.
-
-Martina no levanta la vista.
-
-**MARTINA:** Esta vez vamos a prestar atención.
-
-Corte a una única placa legible: **INGREDORA ORIGINALS · ENTRE PARTIDAS · T3E2 — LOS ETIQUETADORES**.
+## PLACA DE TÍTULO
+El capítulo arranca directamente con la placa **INGREDORA ORIGINALS · ENTRE PARTIDAS · T3E2 — LOS ETIQUETADORES**. Se elimina la escena previa de cocina.
 
 ## ESCENA 2 — LOWER BRACKET
 **Tiempo estimado:** 0:17–0:43  
@@ -149,7 +117,7 @@ Inés guarda la lupa y saluda con naturalidad.
 
 **INÉS:** No hace falta levantar la voz. La etiqueta ya está diciendo todo.
 
-**RAMIRO:** Siempre que se la lea completa. Y en orden.
+**RAMIRO:** Siempre que se recuerden completos. Y en orden.
 
 Tomás mira la lupa.
 
@@ -157,7 +125,7 @@ Tomás mira la lupa.
 
 **INÉS:** Es la única que importa.
 
-**RAMIRO:** Los títulos son para orientarse. La información está abajo.
+**RAMIRO:** Lo importante es acordarse hasta del último ingrediente.
 
 **BRUNO:** Ya empezamos perdiendo.
 
@@ -184,9 +152,9 @@ Mora señala las dos estaciones. Martina se sienta frente a la computadora de En
 
 **RAMIRO:** Una regla clara. Así debe ser.
 
-**TOMÁS:** ¿Y si no entendemos una palabra?
+**TOMÁS:** ¿Y si no nos acordamos de un ingrediente?
 
-**INÉS:** Se vuelve a leer.
+**INÉS:** Se piensa. O se adivina con criterio.
 
 **MARTINA:** Empecemos.
 
@@ -324,9 +292,9 @@ El marcador final domina la pantalla. Entre Partidas ganó por un punto.
 
 Inés se acerca a Martina. No parece enojada; realmente quiere entenderlo.
 
-**INÉS:** ¿Cómo lo leíste desde tan lejos?
+**INÉS:** ¿Cómo supiste todos los ingredientes?
 
-**MARTINA:** No lo leí. Ya lo había visto antes.
+**MARTINA:** Los había visto en el supermercado, hace meses.
 
 **INÉS:** ¿Una vez?
 
@@ -354,16 +322,22 @@ Martina guarda sus fichas.
 
 **BRUNO:** La próxima la ganamos con más diferencia.
 
-**MARTINA:** La próxima primero leemos.
+**MARTINA:** La próxima entrenamos la memoria.
 
 El equipo se retira junto, más tranquilo y coordinado que al comienzo del capítulo.
 
-## POSTCRÉDITOS — LA HELADERA DE MARTINA
-**Tiempo estimado:** 3:05–3:13
+## POSTCRÉDITOS — LA MEMORIA SELECTIVA
+**Tiempo estimado:** 3:05–3:15
 
-De vuelta en su cocina, Martina despega una nueva etiqueta y busca un lugar libre en la heladera. No queda ninguno. Prueba en una esquina; varias hojas se deslizan y caen al piso.
+De vuelta en la cocina:
 
-Martina las mira, respira y empieza a ordenarlas otra vez.
+**BRUNO:** ¿Y ahora qué vas a hacer con esa memoria?
+
+**MARTINA:** Buscar dónde dejé el celular.
+
+**BRUNO:** Lo tenés en la mano.
+
+**MARTINA:** Entonces funciona por productos, no por objetos.
 
 Corte a negro.
 
@@ -418,7 +392,7 @@ Mantener el tema original de cierre. Sin una segunda escena postcréditos.
 - Heladera con etiquetas y tarjetas pegadas, sin llenar todo el ambiente de utilería.
 - Mesa amplia con fichas, hojas y etiquetas clasificadas.
 - Luz natural de mañana, tonos cálidos y colores saturados.
-- El postcréditos debe mostrar que la heladera ya no tiene espacio.
+- El postcréditos cierra con el chiste de la memoria selectiva de Martina.
 
 ## Escenario lower bracket
 
@@ -438,9 +412,9 @@ Mantener el tema original de cierre. Sin una segunda escena postcréditos.
 
 ## Productos 3D
 
-Representaciones low-poly reconocibles de las presentaciones argentinas:
+Modelos low-poly de alta calidad, con geometría limpia, materiales y etiquetas frontales basadas en fotografías de las presentaciones argentinas reales:
 
-- Mantecol Clásico 111 g: bloque/envase rectangular, predominio dorado y marrón, marca visible.
+- Mantecol Clásico 111 g: envoltorio horizontal blanco/plata, extremos rojos, curvas rojas y grises, marca MANTEcol roja, variante Clásico, imagen de la barra y sellos negros.
 - Milka Chocolate con Leche 55 g: envoltorio violeta, marca blanca y forma de tableta.
 - Cindor Chocolatada Original 1 L: cartón de chocolatada con marca y volumen claramente reconocibles.
 
