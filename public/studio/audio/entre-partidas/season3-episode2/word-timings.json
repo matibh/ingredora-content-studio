@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 275.667,
-  "endCardStart": 266.066,
+  "durationSeconds": 257.967,
+  "endCardStart": 248.154,
   "rounds": [
     {
       "roundIndex": 1,
       "productId": "mantecol-clasico-111g",
       "productName": "Mantecol Clásico",
-      "start": 64.492,
-      "end": 94.492,
+      "start": 59.128,
+      "end": 89.128,
       "rivalPoints": 9,
       "teamPoints": 8,
       "rivalTotal": 9,
@@ -19,8 +19,8 @@
       "roundIndex": 2,
       "productId": "milka-chocolate-leche-55g-ar",
       "productName": "Chocolate Milka con Leche",
-      "start": 110.272,
-      "end": 140.272,
+      "start": 104.908,
+      "end": 134.908,
       "rivalPoints": 10,
       "teamPoints": 9,
       "rivalTotal": 19,
@@ -30,8 +30,8 @@
       "roundIndex": 3,
       "productId": "cindor-chocolatada-original-1l-ar",
       "productName": "Cindor Chocolatada Original",
-      "start": 158.62,
-      "end": 188.62,
+      "start": 153.256,
+      "end": 183.256,
       "rivalPoints": 11,
       "teamPoints": 14,
       "rivalTotal": 30,
@@ -43,11 +43,11 @@
       "id": "episode-card",
       "speaker": "mora",
       "text": "",
-      "zone": "home",
+      "zone": "intro",
       "shot": "episode-card",
       "look": "group",
       "start": 0.0,
-      "end": 2.6,
+      "end": 3.6,
       "laugh": false
     },
     {
@@ -57,8 +57,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 2.6,
-      "end": 7.424,
+      "start": 3.6,
+      "end": 8.424,
       "laugh": false
     },
     {
@@ -68,9 +68,9 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 7.494,
-      "end": 9.366,
-      "laugh": true
+      "start": 8.494,
+      "end": 10.366,
+      "laugh": false
     },
     {
       "id": "13-mora-dupla",
@@ -79,8 +79,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 12.618,
-      "end": 15.93,
+      "start": 10.436,
+      "end": 13.748,
       "laugh": false
     },
     {
@@ -90,8 +90,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 16.0,
-      "end": 21.616,
+      "start": 13.818,
+      "end": 19.434,
       "laugh": false
     },
     {
@@ -101,8 +101,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 21.686,
-      "end": 25.862,
+      "start": 19.504,
+      "end": 23.68,
       "laugh": false
     },
     {
@@ -112,8 +112,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 25.932,
-      "end": 28.404,
+      "start": 23.75,
+      "end": 26.222,
       "laugh": false
     },
     {
@@ -123,8 +123,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 28.474,
-      "end": 30.682,
+      "start": 26.292,
+      "end": 28.5,
       "laugh": false
     },
     {
@@ -134,8 +134,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 30.752,
-      "end": 34.328,
+      "start": 28.57,
+      "end": 32.146,
       "laugh": false
     },
     {
@@ -145,9 +145,9 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 34.398,
-      "end": 36.27,
-      "laugh": true
+      "start": 32.216,
+      "end": 34.088,
+      "laugh": false
     },
     {
       "id": "20-martina-veremos",
@@ -156,8 +156,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 39.522,
-      "end": 42.786,
+      "start": 34.158,
+      "end": 37.422,
       "laugh": false
     },
     {
@@ -167,8 +167,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 42.856,
-      "end": 44.728,
+      "start": 37.492,
+      "end": 39.364,
       "laugh": false
     },
     {
@@ -178,8 +178,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 44.798,
-      "end": 52.766,
+      "start": 39.434,
+      "end": 47.402,
       "laugh": false
     },
     {
@@ -189,8 +189,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 52.836,
-      "end": 56.316,
+      "start": 47.472,
+      "end": 50.952,
       "laugh": false
     },
     {
@@ -200,8 +200,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 56.386,
-      "end": 58.714,
+      "start": 51.022,
+      "end": 53.35,
       "laugh": false
     },
     {
@@ -211,8 +211,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 58.784,
-      "end": 62.48,
+      "start": 53.42,
+      "end": 57.116,
       "laugh": false
     },
     {
@@ -222,8 +222,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 62.55,
-      "end": 64.422,
+      "start": 57.186,
+      "end": 59.058,
       "laugh": false
     },
     {
@@ -233,8 +233,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 64.492,
-      "end": 67.18,
+      "start": 59.128,
+      "end": 61.816,
       "laugh": false,
       "round": 1
     },
@@ -245,8 +245,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 67.25,
-      "end": 69.242,
+      "start": 61.886,
+      "end": 63.878,
       "laugh": false,
       "round": 1
     },
@@ -257,8 +257,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 69.312,
-      "end": 71.184,
+      "start": 63.948,
+      "end": 65.82,
       "laugh": false,
       "round": 1
     },
@@ -269,8 +269,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 71.254,
-      "end": 73.126,
+      "start": 65.89,
+      "end": 67.762,
       "laugh": false,
       "round": 1
     },
@@ -281,8 +281,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 73.196,
-      "end": 75.068,
+      "start": 67.832,
+      "end": 69.704,
       "laugh": false,
       "round": 1
     },
@@ -293,8 +293,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 89.492,
-      "end": 91.532,
+      "start": 84.128,
+      "end": 86.168,
       "laugh": false,
       "round": 1
     },
@@ -305,8 +305,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 94.492,
-      "end": 96.364,
+      "start": 89.128,
+      "end": 91.0,
       "laugh": false
     },
     {
@@ -316,8 +316,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "group",
-      "start": 96.434,
-      "end": 98.306,
+      "start": 91.07,
+      "end": 92.942,
       "laugh": false
     },
     {
@@ -327,8 +327,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 98.376,
-      "end": 100.248,
+      "start": 93.012,
+      "end": 94.884,
       "laugh": false
     },
     {
@@ -338,8 +338,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 100.318,
-      "end": 103.966,
+      "start": 94.954,
+      "end": 98.602,
       "laugh": false
     },
     {
@@ -349,8 +349,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 104.036,
-      "end": 108.26,
+      "start": 98.672,
+      "end": 102.896,
       "laugh": false
     },
     {
@@ -360,8 +360,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 108.33,
-      "end": 110.202,
+      "start": 102.966,
+      "end": 104.838,
       "laugh": false
     },
     {
@@ -371,8 +371,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 110.272,
-      "end": 113.536,
+      "start": 104.908,
+      "end": 108.172,
       "laugh": false,
       "round": 2
     },
@@ -383,8 +383,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "ines",
-      "start": 113.606,
-      "end": 115.478,
+      "start": 108.242,
+      "end": 110.114,
       "laugh": false,
       "round": 2
     },
@@ -395,8 +395,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 115.548,
-      "end": 117.708,
+      "start": 110.184,
+      "end": 112.344,
       "laugh": false,
       "round": 2
     },
@@ -407,8 +407,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "ernesto",
-      "start": 117.778,
-      "end": 119.65,
+      "start": 112.414,
+      "end": 114.286,
       "laugh": false,
       "round": 2
     },
@@ -419,9 +419,9 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 119.72,
-      "end": 122.288,
-      "laugh": true,
+      "start": 114.356,
+      "end": 116.924,
+      "laugh": false,
       "round": 2
     },
     {
@@ -431,8 +431,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "martina",
-      "start": 125.54,
-      "end": 127.412,
+      "start": 116.994,
+      "end": 118.866,
       "laugh": false,
       "round": 2
     },
@@ -443,8 +443,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 127.482,
-      "end": 129.906,
+      "start": 118.936,
+      "end": 121.36,
       "laugh": false,
       "round": 2
     },
@@ -455,8 +455,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "martina",
-      "start": 129.976,
-      "end": 132.256,
+      "start": 121.43,
+      "end": 123.71,
       "laugh": false,
       "round": 2
     },
@@ -467,8 +467,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 132.326,
-      "end": 134.582,
+      "start": 123.78,
+      "end": 126.036,
       "laugh": false,
       "round": 2
     },
@@ -479,8 +479,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 135.272,
-      "end": 137.312,
+      "start": 129.908,
+      "end": 131.948,
       "laugh": false,
       "round": 2
     },
@@ -491,8 +491,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 140.272,
-      "end": 142.144,
+      "start": 134.908,
+      "end": 136.78,
       "laugh": false
     },
     {
@@ -502,8 +502,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "group",
-      "start": 142.214,
-      "end": 144.086,
+      "start": 136.85,
+      "end": 138.722,
       "laugh": false
     },
     {
@@ -513,8 +513,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 144.156,
-      "end": 146.028,
+      "start": 138.792,
+      "end": 140.664,
       "laugh": false
     },
     {
@@ -524,8 +524,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 146.098,
-      "end": 152.434,
+      "start": 140.734,
+      "end": 147.07,
       "laugh": false
     },
     {
@@ -535,8 +535,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 152.504,
-      "end": 155.6,
+      "start": 147.14,
+      "end": 150.236,
       "laugh": false
     },
     {
@@ -546,8 +546,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 155.67,
-      "end": 158.55,
+      "start": 150.306,
+      "end": 153.186,
       "laugh": false
     },
     {
@@ -557,8 +557,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 158.62,
-      "end": 161.98,
+      "start": 153.256,
+      "end": 156.616,
       "laugh": false,
       "round": 3
     },
@@ -569,8 +569,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "ramiro",
-      "start": 162.05,
-      "end": 164.234,
+      "start": 156.686,
+      "end": 158.87,
       "laugh": false,
       "round": 3
     },
@@ -581,8 +581,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "ines",
-      "start": 164.304,
-      "end": 166.176,
+      "start": 158.94,
+      "end": 160.812,
       "laugh": false,
       "round": 3
     },
@@ -593,8 +593,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "martina",
-      "start": 166.246,
-      "end": 168.118,
+      "start": 160.882,
+      "end": 162.754,
       "laugh": false,
       "round": 3
     },
@@ -605,20 +605,20 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 168.188,
-      "end": 170.06,
+      "start": 162.824,
+      "end": 164.696,
       "laugh": false,
       "round": 3
     },
     {
-      "id": "memory-flash",
-      "speaker": "martina",
+      "id": "overhead-team-shot",
+      "speaker": "bruno",
       "text": "",
-      "zone": "memory",
-      "shot": "memory-detail",
+      "zone": "arena",
+      "shot": "team-overhead",
       "look": "group",
-      "start": 170.13,
-      "end": 171.58,
+      "start": 164.766,
+      "end": 166.216,
       "laugh": false
     },
     {
@@ -628,8 +628,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 183.62,
-      "end": 185.66,
+      "start": 178.256,
+      "end": 180.296,
       "laugh": false,
       "round": 3
     },
@@ -640,8 +640,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 188.62,
-      "end": 190.492,
+      "start": 183.256,
+      "end": 185.128,
       "laugh": false
     },
     {
@@ -651,8 +651,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "group",
-      "start": 190.562,
-      "end": 192.434,
+      "start": 185.198,
+      "end": 187.07,
       "laugh": false
     },
     {
@@ -662,8 +662,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 192.504,
-      "end": 194.376,
+      "start": 187.14,
+      "end": 189.012,
       "laugh": false
     },
     {
@@ -673,8 +673,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 194.446,
-      "end": 198.838,
+      "start": 189.082,
+      "end": 193.474,
       "laugh": false
     },
     {
@@ -684,9 +684,9 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 198.908,
-      "end": 201.476,
-      "laugh": true
+      "start": 193.544,
+      "end": 196.112,
+      "laugh": false
     },
     {
       "id": "66-martina-no-grites",
@@ -695,9 +695,9 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 204.728,
-      "end": 208.688,
-      "laugh": true
+      "start": 196.182,
+      "end": 200.142,
+      "laugh": false
     },
     {
       "id": "67-ines-como",
@@ -706,8 +706,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 211.94,
-      "end": 214.868,
+      "start": 200.212,
+      "end": 203.14,
       "laugh": false
     },
     {
@@ -717,8 +717,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 214.938,
-      "end": 218.442,
+      "start": 203.21,
+      "end": 206.714,
       "laugh": false
     },
     {
@@ -728,8 +728,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 218.512,
-      "end": 220.936,
+      "start": 206.784,
+      "end": 209.208,
       "laugh": false
     },
     {
@@ -739,8 +739,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 221.006,
-      "end": 225.734,
+      "start": 209.278,
+      "end": 214.006,
       "laugh": false
     },
     {
@@ -750,9 +750,9 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 225.804,
-      "end": 227.676,
-      "laugh": true
+      "start": 214.076,
+      "end": 215.948,
+      "laugh": false
     },
     {
       "id": "72-ramiro-una",
@@ -761,8 +761,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 230.928,
-      "end": 233.16,
+      "start": 216.018,
+      "end": 218.25,
       "laugh": false
     },
     {
@@ -772,8 +772,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 233.23,
-      "end": 235.726,
+      "start": 218.32,
+      "end": 220.816,
       "laugh": false
     },
     {
@@ -783,8 +783,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 235.796,
-      "end": 240.764,
+      "start": 220.886,
+      "end": 225.854,
       "laugh": false
     },
     {
@@ -794,8 +794,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 240.834,
-      "end": 242.802,
+      "start": 225.924,
+      "end": 227.892,
       "laugh": false
     },
     {
@@ -805,8 +805,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 242.872,
-      "end": 246.112,
+      "start": 227.962,
+      "end": 231.202,
       "laugh": false
     },
     {
@@ -816,8 +816,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 246.182,
-      "end": 248.774,
+      "start": 231.272,
+      "end": 233.864,
       "laugh": false
     },
     {
@@ -827,53 +827,64 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 248.844,
-      "end": 251.436,
+      "start": 233.934,
+      "end": 236.526,
       "laugh": false
     },
     {
-      "id": "79-postcredit-bruno",
+      "id": "79-studio-bruno",
       "speaker": "bruno",
-      "text": "¿Y ahora qué vas a hacer con esa memoria?",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "martina",
-      "start": 251.506,
-      "end": 253.93,
+      "text": "¡Grabando! Martina, vendé esta victoria como histórica.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "group",
+      "start": 236.596,
+      "end": 240.772,
       "laugh": false
     },
     {
-      "id": "80-postcredit-martina",
+      "id": "80-studio-martina",
       "speaker": "martina",
-      "text": "Buscar dónde dejé el celular.",
-      "zone": "home",
-      "shot": "home-speaker",
+      "text": "¡Una victoria histórica!",
+      "zone": "studio",
+      "shot": "speaker",
       "look": "bruno",
-      "start": 254.0,
-      "end": 256.376,
+      "start": 240.842,
+      "end": 242.882,
       "laugh": false
     },
     {
-      "id": "81-postcredit-bruno",
+      "id": "81-studio-tomas",
+      "speaker": "tomas",
+      "text": "Por un punto.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 242.952,
+      "end": 244.824,
+      "laugh": false
+    },
+    {
+      "id": "82-studio-martina",
+      "speaker": "martina",
+      "text": "Bueno, la historia la escribe el que suma.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 244.894,
+      "end": 247.894,
+      "laugh": false
+    },
+    {
+      "id": "studio-outro",
       "speaker": "bruno",
-      "text": "Lo tenés en la mano.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "martina",
-      "start": 256.446,
-      "end": 258.318,
+      "text": "",
+      "zone": "studio",
+      "shot": "studio-wide",
+      "look": "group",
+      "start": 248.154,
+      "end": 257.706,
       "laugh": false
-    },
-    {
-      "id": "82-postcredit-martina",
-      "speaker": "martina",
-      "text": "Entonces funciona por productos, no por objetos.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "bruno",
-      "start": 258.388,
-      "end": 262.084,
-      "laugh": true
     }
   ]
 }
