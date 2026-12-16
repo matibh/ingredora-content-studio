@@ -420,7 +420,7 @@ function drawCaptions(ctx:CanvasRenderingContext2D,pkg:Season3Episode2Package,ti
     bruno:"BRUNO",martina:"MARTINA",tomas:"TOMÁS",valentina:"VALENTINA",ernesto:"ERNESTO",
     mora:"MORA",ines:"INÉS · LOS ETIQUETADORES",ramiro:"RAMIRO · LOS ETIQUETADORES"
   };
-  const scale=pkg.width/720,maxWidth=pkg.width*.88;let font=27*scale;const lines:string[]=[];
+  const scale=pkg.width/720,maxWidth=pkg.width*.88;let font=27*scale;
   const wrap=()=>{ctx.font="900 "+Math.round(font)+"px Arial";const result:string[]=[];let line="";
     for(const word of cue.text.split(/\s+/)){const next=line?line+" "+word:word;
       if(ctx.measureText(next).width>maxWidth&&line){result.push(line);line=word;}else line=next;}
@@ -543,7 +543,7 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       if(frame%8===0||frame===totalFrames-1)
         onProgress({frame:frame+1,totalFrames,percent:Math.round((frame+1)/totalFrames*100)});
     }
-    await video.close();await output.finalize();return new Blob([target.buffer],{type:"video/mp4"});
+    await video.close();await output.finalize();const encoded=target.buffer;if(!encoded)throw new Error("El encoder finalizó sin entregar el buffer MP4.");return new Blob([encoded],{type:"video/mp4"});
   }catch(error){
     try{await video.close();}catch{}
     if(started){try{await output.cancel();}catch{}}
