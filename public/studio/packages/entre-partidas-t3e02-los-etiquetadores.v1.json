@@ -6,20 +6,20 @@
   "chapterNumber": 2,
   "chapterTitle": "Los Etiquetadores",
   "outputFileName": "ingredora-entre-partidas-t3e02-los-etiquetadores.mp4",
-  "createdAt": "2026-12-16T13:41:48Z",
+  "createdAt": "2026-12-16T15:43:35Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 290.033,
-  "endCardStart": 280.438,
-  "revealAt": 93.78,
+  "durationSeconds": 275.667,
+  "endCardStart": 266.066,
+  "revealAt": 64.492,
   "rounds": [
     {
       "roundIndex": 1,
       "productId": "mantecol-clasico-111g",
       "productName": "Mantecol Clásico",
-      "start": 93.78,
-      "end": 123.78,
+      "start": 64.492,
+      "end": 94.492,
       "rivalPoints": 9,
       "teamPoints": 8,
       "rivalTotal": 9,
@@ -29,8 +29,8 @@
       "roundIndex": 2,
       "productId": "milka-chocolate-leche-55g-ar",
       "productName": "Chocolate Milka con Leche",
-      "start": 139.56,
-      "end": 169.56,
+      "start": 110.272,
+      "end": 140.272,
       "rivalPoints": 10,
       "teamPoints": 9,
       "rivalTotal": 19,
@@ -40,8 +40,8 @@
       "roundIndex": 3,
       "productId": "cindor-chocolatada-original-1l-ar",
       "productName": "Cindor Chocolatada Original",
-      "start": 187.908,
-      "end": 217.908,
+      "start": 158.62,
+      "end": 188.62,
       "rivalPoints": 11,
       "teamPoints": 14,
       "rivalTotal": 30,
@@ -50,124 +50,14 @@
   ],
   "dialogue": [
     {
-      "id": "01-bruno-que-haces",
-      "speaker": "bruno",
-      "text": "¿Qué estás haciendo?",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "martina",
-      "start": 0.0,
-      "end": 1.872,
-      "laugh": false
-    },
-    {
-      "id": "02-martina-estudiando",
-      "speaker": "martina",
-      "text": "Estudiando.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "bruno",
-      "start": 1.942,
-      "end": 3.814,
-      "laugh": false
-    },
-    {
-      "id": "03-bruno-todo-eso",
-      "speaker": "bruno",
-      "text": "¿Todo eso?",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "martina",
-      "start": 3.884,
-      "end": 5.756,
-      "laugh": false
-    },
-    {
-      "id": "04-martina-si",
-      "speaker": "martina",
-      "text": "Sí.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "bruno",
-      "start": 5.826,
-      "end": 7.698,
-      "laugh": false
-    },
-    {
-      "id": "05-bruno-comer",
-      "speaker": "bruno",
-      "text": "¿Te vas a comer todo?",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "martina",
-      "start": 7.768,
-      "end": 9.64,
-      "laugh": false
-    },
-    {
-      "id": "06-martina-leer",
-      "speaker": "martina",
-      "text": "No, Bruno. Lo voy a leer.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "bruno",
-      "start": 9.71,
-      "end": 13.094,
-      "laugh": true
-    },
-    {
-      "id": "07-tomas-examen",
-      "speaker": "tomas",
-      "text": "¿Y después nos tomás examen?",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "martina",
-      "start": 16.346,
-      "end": 18.266,
-      "laugh": false
-    },
-    {
-      "id": "08-martina-tranquila",
-      "speaker": "martina",
-      "text": "No. Después me dejan leer tranquila.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "tomas",
-      "start": 18.336,
-      "end": 21.888,
-      "laugh": true
-    },
-    {
-      "id": "09-bruno-preparados",
-      "speaker": "bruno",
-      "text": "Bueno. Esta vez vamos a llegar preparados.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "martina",
-      "start": 25.14,
-      "end": 28.692,
-      "laugh": false
-    },
-    {
-      "id": "10-martina-atencion",
-      "speaker": "martina",
-      "text": "Esta vez vamos a prestar atención.",
-      "zone": "home",
-      "shot": "home-speaker",
-      "look": "bruno",
-      "start": 28.762,
-      "end": 31.402,
-      "laugh": false
-    },
-    {
       "id": "episode-card",
       "speaker": "mora",
       "text": "",
       "zone": "home",
       "shot": "episode-card",
       "look": "group",
-      "start": 31.472,
-      "end": 34.072,
+      "start": 0.0,
+      "end": 2.6,
       "laugh": false
     },
     {
@@ -177,8 +67,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 34.072,
-      "end": 38.896,
+      "start": 2.6,
+      "end": 7.424,
       "laugh": false
     },
     {
@@ -188,8 +78,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 38.966,
-      "end": 40.838,
+      "start": 7.494,
+      "end": 9.366,
       "laugh": true
     },
     {
@@ -199,41 +89,41 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 44.09,
-      "end": 47.402,
+      "start": 12.618,
+      "end": 15.93,
       "laugh": false
     },
     {
       "id": "14-ines-letra",
       "speaker": "ines",
-      "text": "No hace falta levantar la voz. La etiqueta ya está diciendo todo.",
+      "text": "No hace falta levantar la voz. Tenemos buena memoria para los ingredientes.",
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 47.472,
-      "end": 52.608,
+      "start": 16.0,
+      "end": 21.616,
       "laugh": false
     },
     {
       "id": "15-ramiro-orden",
       "speaker": "ramiro",
-      "text": "Siempre que se la lea completa. Y en orden.",
+      "text": "Siempre que se recuerden completos. Y en orden.",
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 52.678,
-      "end": 56.71,
+      "start": 21.686,
+      "end": 25.862,
       "laugh": false
     },
     {
       "id": "16-tomas-letra",
       "speaker": "tomas",
-      "text": "¿También leen la letra chica?",
+      "text": "¿También se acuerdan de todos los ingredientes?",
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 56.78,
-      "end": 58.7,
+      "start": 25.932,
+      "end": 28.404,
       "laugh": false
     },
     {
@@ -243,19 +133,19 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 58.77,
-      "end": 60.978,
+      "start": 28.474,
+      "end": 30.682,
       "laugh": false
     },
     {
       "id": "18-ramiro-titulos",
       "speaker": "ramiro",
-      "text": "Los títulos son para orientarse. La información está abajo.",
+      "text": "Lo importante es acordarse hasta del último ingrediente.",
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 61.048,
-      "end": 65.704,
+      "start": 30.752,
+      "end": 34.328,
       "laugh": false
     },
     {
@@ -265,8 +155,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 65.774,
-      "end": 67.646,
+      "start": 34.398,
+      "end": 36.27,
       "laugh": true
     },
     {
@@ -276,8 +166,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 70.898,
-      "end": 74.162,
+      "start": 39.522,
+      "end": 42.786,
       "laugh": false
     },
     {
@@ -287,8 +177,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 74.232,
-      "end": 76.104,
+      "start": 42.856,
+      "end": 44.728,
       "laugh": false
     },
     {
@@ -298,8 +188,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 76.174,
-      "end": 84.142,
+      "start": 44.798,
+      "end": 52.766,
       "laugh": false
     },
     {
@@ -309,30 +199,30 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 84.212,
-      "end": 87.692,
+      "start": 52.836,
+      "end": 56.316,
       "laugh": false
     },
     {
       "id": "24-tomas-palabra",
       "speaker": "tomas",
-      "text": "¿Y si no entendemos una palabra?",
+      "text": "¿Y si no nos acordamos de un ingrediente?",
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 87.762,
-      "end": 89.778,
+      "start": 56.386,
+      "end": 58.714,
       "laugh": false
     },
     {
       "id": "25-ines-leer",
       "speaker": "ines",
-      "text": "Se vuelve a leer.",
+      "text": "Se piensa. O se adivina con criterio.",
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 89.848,
-      "end": 91.768,
+      "start": 58.784,
+      "end": 62.48,
       "laugh": false
     },
     {
@@ -342,8 +232,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 91.838,
-      "end": 93.71,
+      "start": 62.55,
+      "end": 64.422,
       "laugh": false
     },
     {
@@ -353,8 +243,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 93.78,
-      "end": 96.468,
+      "start": 64.492,
+      "end": 67.18,
       "laugh": false,
       "round": 1
     },
@@ -365,8 +255,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 96.538,
-      "end": 98.53,
+      "start": 67.25,
+      "end": 69.242,
       "laugh": false,
       "round": 1
     },
@@ -377,8 +267,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 98.6,
-      "end": 100.472,
+      "start": 69.312,
+      "end": 71.184,
       "laugh": false,
       "round": 1
     },
@@ -389,8 +279,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 100.542,
-      "end": 102.414,
+      "start": 71.254,
+      "end": 73.126,
       "laugh": false,
       "round": 1
     },
@@ -401,8 +291,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 102.484,
-      "end": 104.356,
+      "start": 73.196,
+      "end": 75.068,
       "laugh": false,
       "round": 1
     },
@@ -413,8 +303,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 118.78,
-      "end": 120.82,
+      "start": 89.492,
+      "end": 91.532,
       "laugh": false,
       "round": 1
     },
@@ -425,8 +315,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 123.78,
-      "end": 125.652,
+      "start": 94.492,
+      "end": 96.364,
       "laugh": false
     },
     {
@@ -436,8 +326,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "group",
-      "start": 125.722,
-      "end": 127.594,
+      "start": 96.434,
+      "end": 98.306,
       "laugh": false
     },
     {
@@ -447,8 +337,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 127.664,
-      "end": 129.536,
+      "start": 98.376,
+      "end": 100.248,
       "laugh": false
     },
     {
@@ -458,8 +348,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 129.606,
-      "end": 133.254,
+      "start": 100.318,
+      "end": 103.966,
       "laugh": false
     },
     {
@@ -469,8 +359,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 133.324,
-      "end": 137.548,
+      "start": 104.036,
+      "end": 108.26,
       "laugh": false
     },
     {
@@ -480,8 +370,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 137.618,
-      "end": 139.49,
+      "start": 108.33,
+      "end": 110.202,
       "laugh": false
     },
     {
@@ -491,8 +381,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 139.56,
-      "end": 142.824,
+      "start": 110.272,
+      "end": 113.536,
       "laugh": false,
       "round": 2
     },
@@ -503,8 +393,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "ines",
-      "start": 142.894,
-      "end": 144.766,
+      "start": 113.606,
+      "end": 115.478,
       "laugh": false,
       "round": 2
     },
@@ -515,8 +405,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 144.836,
-      "end": 146.996,
+      "start": 115.548,
+      "end": 117.708,
       "laugh": false,
       "round": 2
     },
@@ -527,8 +417,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "ernesto",
-      "start": 147.066,
-      "end": 148.938,
+      "start": 117.778,
+      "end": 119.65,
       "laugh": false,
       "round": 2
     },
@@ -539,8 +429,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 149.008,
-      "end": 151.576,
+      "start": 119.72,
+      "end": 122.288,
       "laugh": true,
       "round": 2
     },
@@ -551,8 +441,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "martina",
-      "start": 154.828,
-      "end": 156.7,
+      "start": 125.54,
+      "end": 127.412,
       "laugh": false,
       "round": 2
     },
@@ -563,8 +453,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 156.77,
-      "end": 159.194,
+      "start": 127.482,
+      "end": 129.906,
       "laugh": false,
       "round": 2
     },
@@ -575,8 +465,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "martina",
-      "start": 159.264,
-      "end": 161.544,
+      "start": 129.976,
+      "end": 132.256,
       "laugh": false,
       "round": 2
     },
@@ -587,8 +477,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 161.614,
-      "end": 163.87,
+      "start": 132.326,
+      "end": 134.582,
       "laugh": false,
       "round": 2
     },
@@ -599,8 +489,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 164.56,
-      "end": 166.6,
+      "start": 135.272,
+      "end": 137.312,
       "laugh": false,
       "round": 2
     },
@@ -611,8 +501,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 169.56,
-      "end": 171.432,
+      "start": 140.272,
+      "end": 142.144,
       "laugh": false
     },
     {
@@ -622,8 +512,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "group",
-      "start": 171.502,
-      "end": 173.374,
+      "start": 142.214,
+      "end": 144.086,
       "laugh": false
     },
     {
@@ -633,8 +523,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 173.444,
-      "end": 175.316,
+      "start": 144.156,
+      "end": 146.028,
       "laugh": false
     },
     {
@@ -644,8 +534,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 175.386,
-      "end": 181.722,
+      "start": 146.098,
+      "end": 152.434,
       "laugh": false
     },
     {
@@ -655,8 +545,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 181.792,
-      "end": 184.888,
+      "start": 152.504,
+      "end": 155.6,
       "laugh": false
     },
     {
@@ -666,8 +556,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 184.958,
-      "end": 187.838,
+      "start": 155.67,
+      "end": 158.55,
       "laugh": false
     },
     {
@@ -677,20 +567,20 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 187.908,
-      "end": 191.268,
+      "start": 158.62,
+      "end": 161.98,
       "laugh": false,
       "round": 3
     },
     {
       "id": "56-ines-clara",
       "speaker": "ines",
-      "text": "La letra está clara.",
+      "text": "La memoria está fresca.",
       "zone": "arena",
       "shot": "rival-station",
       "look": "ramiro",
-      "start": 191.338,
-      "end": 193.306,
+      "start": 162.05,
+      "end": 164.234,
       "laugh": false,
       "round": 3
     },
@@ -701,8 +591,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "ines",
-      "start": 193.376,
-      "end": 195.248,
+      "start": 164.304,
+      "end": 166.176,
       "laugh": false,
       "round": 3
     },
@@ -713,8 +603,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "martina",
-      "start": 195.318,
-      "end": 197.19,
+      "start": 166.246,
+      "end": 168.118,
       "laugh": false,
       "round": 3
     },
@@ -725,8 +615,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 197.26,
-      "end": 199.132,
+      "start": 168.188,
+      "end": 170.06,
       "laugh": false,
       "round": 3
     },
@@ -737,8 +627,8 @@
       "zone": "memory",
       "shot": "memory-detail",
       "look": "group",
-      "start": 199.202,
-      "end": 200.652,
+      "start": 170.13,
+      "end": 171.58,
       "laugh": false
     },
     {
@@ -748,8 +638,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 212.908,
-      "end": 214.948,
+      "start": 183.62,
+      "end": 185.66,
       "laugh": false,
       "round": 3
     },
@@ -760,8 +650,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 217.908,
-      "end": 219.78,
+      "start": 188.62,
+      "end": 190.492,
       "laugh": false
     },
     {
@@ -771,8 +661,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "group",
-      "start": 219.85,
-      "end": 221.722,
+      "start": 190.562,
+      "end": 192.434,
       "laugh": false
     },
     {
@@ -782,8 +672,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 221.792,
-      "end": 223.664,
+      "start": 192.504,
+      "end": 194.376,
       "laugh": false
     },
     {
@@ -793,8 +683,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 223.734,
-      "end": 228.126,
+      "start": 194.446,
+      "end": 198.838,
       "laugh": false
     },
     {
@@ -804,8 +694,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 228.196,
-      "end": 230.764,
+      "start": 198.908,
+      "end": 201.476,
       "laugh": true
     },
     {
@@ -815,52 +705,52 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 234.016,
-      "end": 237.976,
+      "start": 204.728,
+      "end": 208.688,
       "laugh": true
     },
     {
       "id": "67-ines-como",
       "speaker": "ines",
-      "text": "¿Cómo lo leíste desde tan lejos?",
+      "text": "¿Cómo supiste todos los ingredientes?",
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 241.228,
-      "end": 243.796,
+      "start": 211.94,
+      "end": 214.868,
       "laugh": false
     },
     {
       "id": "68-martina-ya-visto",
       "speaker": "martina",
-      "text": "No lo leí. Ya lo había visto antes.",
+      "text": "Los había visto en el supermercado, hace meses.",
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 243.866,
-      "end": 247.49,
+      "start": 214.938,
+      "end": 218.442,
       "laugh": false
     },
     {
       "id": "69-ines-una-vez",
       "speaker": "ines",
-      "text": "¿Una vez?",
+      "text": "¿Y te acordaste de todo eso?",
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 247.56,
-      "end": 249.432,
+      "start": 218.512,
+      "end": 220.936,
       "laugh": false
     },
     {
       "id": "70-martina-super",
       "speaker": "martina",
-      "text": "Hace meses, en el supermercado.",
+      "text": "Me quedó la lista en la memoria. No sabía que me iba a servir acá.",
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 249.502,
-      "end": 252.214,
+      "start": 221.006,
+      "end": 225.734,
       "laugh": false
     },
     {
@@ -870,8 +760,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 252.284,
-      "end": 254.156,
+      "start": 225.804,
+      "end": 227.676,
       "laugh": true
     },
     {
@@ -881,8 +771,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ines",
-      "start": 257.408,
-      "end": 259.64,
+      "start": 230.928,
+      "end": 233.16,
       "laugh": false
     },
     {
@@ -892,8 +782,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ramiro",
-      "start": 259.71,
-      "end": 262.206,
+      "start": 233.23,
+      "end": 235.726,
       "laugh": false
     },
     {
@@ -903,8 +793,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 262.276,
-      "end": 267.244,
+      "start": 235.796,
+      "end": 240.764,
       "laugh": false
     },
     {
@@ -914,8 +804,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 267.314,
-      "end": 269.282,
+      "start": 240.834,
+      "end": 242.802,
       "laugh": false
     },
     {
@@ -925,8 +815,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 269.352,
-      "end": 272.592,
+      "start": 242.872,
+      "end": 246.112,
       "laugh": false
     },
     {
@@ -936,31 +826,64 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 272.662,
-      "end": 275.254,
+      "start": 246.182,
+      "end": 248.774,
       "laugh": false
     },
     {
       "id": "78-martina-leemos",
       "speaker": "martina",
-      "text": "La próxima primero leemos.",
+      "text": "La próxima entrenamos la memoria.",
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 275.324,
-      "end": 277.676,
+      "start": 248.844,
+      "end": 251.436,
       "laugh": false
     },
     {
-      "id": "79-postcredit-no-lugar",
-      "speaker": "martina",
-      "text": "No queda lugar.",
+      "id": "79-postcredit-bruno",
+      "speaker": "bruno",
+      "text": "¿Y ahora qué vas a hacer con esa memoria?",
       "zone": "home",
-      "shot": "home-wide",
-      "look": "group",
-      "start": 277.746,
-      "end": 279.618,
+      "shot": "home-speaker",
+      "look": "martina",
+      "start": 251.506,
+      "end": 253.93,
       "laugh": false
+    },
+    {
+      "id": "80-postcredit-martina",
+      "speaker": "martina",
+      "text": "Buscar dónde dejé el celular.",
+      "zone": "home",
+      "shot": "home-speaker",
+      "look": "bruno",
+      "start": 254.0,
+      "end": 256.376,
+      "laugh": false
+    },
+    {
+      "id": "81-postcredit-bruno",
+      "speaker": "bruno",
+      "text": "Lo tenés en la mano.",
+      "zone": "home",
+      "shot": "home-speaker",
+      "look": "martina",
+      "start": 256.446,
+      "end": 258.318,
+      "laugh": false
+    },
+    {
+      "id": "82-postcredit-martina",
+      "speaker": "martina",
+      "text": "Entonces funciona por productos, no por objetos.",
+      "zone": "home",
+      "shot": "home-speaker",
+      "look": "bruno",
+      "start": 258.388,
+      "end": 262.084,
+      "laugh": true
     }
   ],
   "voiceoverUrl": "studio/audio/entre-partidas/season3-episode2/voice-track.mp3",
