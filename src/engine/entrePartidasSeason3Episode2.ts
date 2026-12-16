@@ -66,15 +66,6 @@ function textTexture(lines:string[],background:string,accent:string,fontSize=72)
     lines.forEach((line,i)=>{ctx.font="900 "+size+"px Arial Black,Arial,sans-serif";ctx.fillText(line,w/2,h*(i+1)/(lines.length+1),w*.88);});
   },1200,500);
 }
-function paperTexture(title:string,body:string){
-  return makeTexture((ctx,w,h)=>{
-    ctx.fillStyle="#f4edda";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#c2a976";ctx.lineWidth=8;ctx.strokeRect(12,12,w-24,h-24);
-    ctx.fillStyle="#1e332e";ctx.font="900 43px Arial";ctx.textAlign="left";ctx.fillText(title,38,62);
-    ctx.strokeStyle="#c8beaa";ctx.lineWidth=2;
-    for(let y=110;y<h-30;y+=42){ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-35,y);ctx.stroke();}
-    ctx.fillStyle="#4d5951";ctx.font="24px Arial";ctx.fillText(body,40,100,w-80);
-  },440,300);
-}
 function createExtra(name:ExtraName,x:number,z:number):ExtraRig{
   const root=new THREE.Group();root.position.set(x,-1.92,z);
   const palette={
@@ -295,10 +286,10 @@ function createIntroSet(intro:THREE.Group){
       box(intro,[.07,2.32,.08],ivory,[x,y,-16.34],false);
     }
   }
-  const logo=textTexture(["INGREDORA"],{width:1500,height:260,background:"#17613f",accent:"#d7b76e",fontSize:150});
+  const logo=textTexture(["INGREDORA"],"#17613f","#d7b76e",150);
   box(intro,[11.8,1.85,.38],green,[0,12.85,-16.15],false);
   plane(intro,11.1,1.42,new THREE.MeshBasicMaterial({map:logo,toneMapped:false}),[0,12.85,-15.94]);
-  const championship=textTexture(["CREATORS CHAMPIONSHIP"],{width:1800,height:240,background:"#243d51",accent:"#d7b76e",fontSize:110});
+  const championship=textTexture(["CREATORS CHAMPIONSHIP"],"#243d51","#d7b76e",110);
   box(intro,[15.5,1.35,.42],dark,[0,10.55,-16.15],false);
   plane(intro,15.0,1.05,new THREE.MeshBasicMaterial({map:championship,toneMapped:false}),[0,10.55,-15.92]);
   box(intro,[8.4,6.5,.38],green,[0,1.05,-15.95],false);box(intro,[7.4,5.65,.18],mat("#162d32",.86),[0,1.05,-15.72],false);
@@ -323,7 +314,7 @@ function createStudioSet(studio:THREE.Group){
     for(let rib=0;rib<5;rib++)box(studio,[.055,4.25,.035],mat("#46515b",.96),[x-.88+rib*.44,5.0,-12.52],false);
   }
   box(studio,[10.6,2.55,.12],mat("#8db6c2",.32,.04),[0,8.75,-12.60],false);
-  const sign=textTexture(["INGREDORA","ESTUDIO DE GRABACIÓN"],{width:1400,height:430,background:"#142d2b",accent:"#d7b76e",fontSize:92});
+  const sign=textTexture(["INGREDORA","ESTUDIO DE GRABACIÓN"],"#142d2b","#d7b76e",92);
   plane(studio,8.8,2.7,new THREE.MeshBasicMaterial({map:sign,toneMapped:false}),[0,4.5,-12.48]);
   box(studio,[12,.26,2.25],mat("#171d25",.55,.12),[0,-.88,-8.2],false);
   box(studio,[11.7,.08,2.0],mat("#777d80",.48,.24),[0,-.70,-8.2],false);
