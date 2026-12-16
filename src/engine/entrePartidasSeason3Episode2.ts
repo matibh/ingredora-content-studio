@@ -180,39 +180,98 @@ function drawStation(station:Station,productName:string,progress:number){
   ctx.fillStyle="#b6c7c7";ctx.font="700 20px Arial";ctx.fillText("ENTER PARA ENVIAR",42,575);
   texture.needsUpdate=true;
 }
-function createProduct(product:"mantecol"|"milka"|"cindor"):THREE.Group{
-  const root=new THREE.Group();const dark=mat("#2b2524",.8);
-  const label=(name:string,subtitle:string,color:string)=>{
-    return makeTexture((ctx,w,h)=>{
-      ctx.fillStyle=color;ctx.fillRect(0,0,w,h);ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.fillStyle="#fff";ctx.font="900 102px Arial Black,Arial";ctx.fillText(name,w/2,h*.42,w*.9);
-      ctx.font="800 36px Arial";ctx.fillText(subtitle,w/2,h*.78,w*.88);
-    },1000,600);
-  };
-  if(product==="mantecol"){
-    const wrapper=mat("#d1a34f",.42,.18);const body=box(root,[1.85,.88,.78],wrapper,[0,0,0],false);
-    box(root,[.08,.94,.80],mat("#8b5425"),[-.92,0,0],false);box(root,[.08,.94,.80],mat("#8b5425"),[.92,0,0],false);
-    const texture=label("MANTEcol","PASTA DE MANÍ · 111 g","#5a3321");
-    plane(root,1.55,.67,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.402]);
-    body.rotation.y=.02;
-  }else if(product==="milka"){
-    box(root,[1.8,.66,.78],mat("#63277f",.4,.12),[0,0,0],false);
-    const texture=label("Milka","CHOCOLATE CON LECHE · 55 g","#6d2b8b");
-    plane(root,1.55,.54,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.402]);
-    for(let row=0;row<2;row++)for(let col=0;col<5;col++){
-      const square=box(root,[.24,.045,.24],mat("#653b33",.65),[-.60+col*.30,.39+row*.02,-.08+row*.27],false);
-      square.rotation.y=.04;
+function productLabelTexture(product:"mantecol"|"milka"|"cindor"){
+  return makeTexture((ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const octagon=(x:number,y:number,size:number)=>{
+      ctx.save();ctx.translate(x,y);ctx.fillStyle="#111";ctx.strokeStyle="#fff";ctx.lineWidth=5;
+      ctx.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;const px=Math.cos(a)*size,py=Math.sin(a)*size;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 17px Arial";
+      ctx.fillText("EXCESO",0,-8);ctx.fillText("AZÚCARES",0,12);ctx.restore();
+    };
+    if(product==="mantecol"){
+      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#f7f7f3");g.addColorStop(.58,"#e7e8e6");g.addColorStop(1,"#cfd1d0");
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle="#aeb1b2";ctx.lineWidth=10;ctx.strokeRect(8,8,w-16,h-16);
+      ctx.fillStyle="#d21f36";ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(250,80,260,160,0,260);ctx.lineTo(0,0);ctx.fill();
+      ctx.beginPath();ctx.moveTo(w,0);ctx.bezierCurveTo(770,120,820,280,w,370);ctx.lineTo(w,0);ctx.fill();
+      ctx.strokeStyle="#d21f36";ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(20,360);ctx.bezierCurveTo(280,280,470,480,760,360);ctx.stroke();
+      ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="italic 900 104px Georgia";ctx.lineWidth=10;ctx.strokeStyle="#fff";
+      ctx.strokeText("MANTEcol",65,158);ctx.fillStyle="#d21f36";ctx.fillText("MANTEcol",65,158);
+      ctx.font="italic 800 66px Georgia";ctx.fillStyle="#c82035";ctx.fillText("Clásico",75,236);
+      ctx.fillStyle="#333";ctx.font="700 23px Arial";ctx.fillText("ELABORADO ARTESANALMENTE DESDE 1940",75,65);
+      ctx.fillStyle="#7d583b";ctx.fillRect(565,270,320,150);
+      ctx.fillStyle="#d8bd91";ctx.beginPath();ctx.moveTo(585,325);ctx.lineTo(690,278);ctx.lineTo(800,310);ctx.lineTo(855,380);ctx.lineTo(730,418);ctx.lineTo(610,388);ctx.closePath();ctx.fill();
+      ctx.strokeStyle="#ad8b61";ctx.lineWidth=7;for(let y=330;y<405;y+=24){ctx.beginPath();ctx.moveTo(610,y);ctx.lineTo(840,y-12);ctx.stroke();}
+      octagon(790,85,48);octagon(895,85,48);
+      ctx.fillStyle="#333";ctx.font="900 34px Arial";ctx.fillText("111 g",75,440);
+      ctx.fillStyle="#d21f36";ctx.font="900 28px Arial";ctx.fillText("SIN TACC · INDUSTRIA ARGENTINA",75,490);
+    }else if(product==="milka"){
+      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#9a5bc0");g.addColorStop(.5,"#63248e");g.addColorStop(1,"#43166f");
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle="#c7a6e4";ctx.lineWidth=9;ctx.strokeRect(9,9,w-18,h-18);
+      ctx.fillStyle="#fff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="italic 900 132px Georgia";
+      ctx.shadowColor="#2e1050";ctx.shadowBlur=7;ctx.fillText("Milka",65,155);ctx.shadowBlur=0;
+      // Small stylized cow mark and alpine motif.
+      ctx.fillStyle="#f7f1e8";ctx.beginPath();ctx.ellipse(210,260,66,35,-.08,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#392448";ctx.beginPath();ctx.ellipse(190,253,18,13,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(240,270,17,12,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#fff";ctx.font="900 42px Arial";ctx.fillText("¡GRACIAS!",65,345);
+      ctx.font="800 30px Arial";ctx.fillText("LECHE",68,395);
+      ctx.fillStyle="#d9a06e";ctx.fillRect(360,290,230,118);
+      for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+        ctx.fillStyle=(row+col)%2?"#75432e":"#986044";ctx.fillRect(365+col*56,295+row*54,50,48);
+      }
+      ctx.fillStyle="#fff";ctx.font="900 26px Arial";ctx.fillText("CHOCOLATE CON LECHE",65,465);
+      ctx.fillText("55 g",65,505);
+      for(let i=0;i<4;i++)octagon(680+i*82,70,36);
+    }else{
+      const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"#e01d25");g.addColorStop(.32,"#f8f5ed");g.addColorStop(1,"#fff");
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      ctx.fillStyle="#d71920";ctx.fillRect(0,0,w,145);
+      ctx.fillStyle="#fff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="900 31px Arial";ctx.fillText("NO ES CHOCOLATADA",35,45);
+      ctx.fillStyle="#ffe34f";ctx.fillRect(34,78,310,48);ctx.fillStyle="#c20d20";ctx.font="900 35px Arial";ctx.fillText("ES CINDOR",45,102);
+      // Chocolate splash behind the wordmark.
+      ctx.fillStyle="#6b2b20";ctx.beginPath();ctx.ellipse(510,300,310,190,-.1,0,Math.PI*2);ctx.fill();
+      for(const [x,y,r] of [[270,190,38],[330,115,24],[720,160,32],[805,250,25],[375,450,26],[770,420,38]] as [number,number,number][]){
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      }
+      ctx.font="italic 900 142px Arial Black,Arial";ctx.lineWidth=18;ctx.strokeStyle="#b40f18";ctx.strokeText("CINDOR",115,310);
+      ctx.fillStyle="#fff";ctx.fillText("CINDOR",115,310);
+      ctx.fillStyle="#fff";ctx.font="900 35px Arial";ctx.fillText("HECHA CON LECHE",130,380);
+      const claims=["PURO CACAO","CALCIO","PROTEÍNAS","VITAMINAS A y D"];
+      claims.forEach((t,i)=>{const x=32+(i%2)*260,y=425+Math.floor(i/2)*52;ctx.fillStyle="#f5d23e";ctx.fillRect(x,y,245,39);ctx.fillStyle="#8f1720";ctx.font="900 21px Arial";ctx.fillText(t,x+9,y+20);});
+      octagon(865,72,48);
+      ctx.fillStyle="#d71920";ctx.font="900 40px Arial";ctx.fillText("1 L",875,492);
+      ctx.fillStyle="#444";ctx.font="700 19px Arial";ctx.fillText("INDUSTRIA ARGENTINA",32,505);
     }
+  },1024,540);
+}
+function createProduct(product:"mantecol"|"milka"|"cindor"):THREE.Group{
+  const root=new THREE.Group();
+  const plastic=mat("#f0f0e9",.36),silver=mat("#b9bec2",.42,.16),red=mat("#d21f36",.42),purple=mat("#69258e",.38),carton=mat("#f2eee4",.72);
+  const texture=productLabelTexture(product);
+  if(product==="mantecol"){
+    box(root,[2.0,.82,.58],plastic,[0,0,0],false);
+    box(root,[.10,.90,.62],red,[-1.02,0,0],false);box(root,[.10,.90,.62],red,[1.02,0,0],false);
+    box(root,[1.82,.84,.025],silver,[0,0,.305],false);
+    plane(root,1.94,.78,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.322]);
+    for(const x of [-1.0,1.0])for(let i=0;i<5;i++)box(root,[.025,.82,.61],silver,[x+(i-2)*.018,0,.01],false);
+  }else if(product==="milka"){
+    box(root,[2.05,.76,.52],purple,[0,0,0],false);
+    box(root,[.10,.78,.55],mat("#a98ac4"),[-1.04,0,0],false);box(root,[.10,.78,.55],mat("#a98ac4"),[1.04,0,0],false);
+    plane(root,2.0,.72,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.273]);
+    for(const x of [-1.0,1.0])for(let i=0;i<6;i++)box(root,[.018,.74,.50],mat("#b88bd2"),[x+(i-2.5)*.014,0,.015],false);
   }else{
-    box(root,[1.28,2.15,.88],mat("#5b3027",.54),[0,.2,0],false);
-    const top=box(root,[1.20,.23,.82],mat("#7c4632"),[0,1.38,0],false);top.rotation.z=.04;
-    box(root,[.18,.22,.18],mat("#d5d0c6"),[.34,1.54,.12],false);
-    const texture=label("CINDOR","CHOCOLATADA ORIGINAL · 1 L","#6b3026");
-    plane(root,1.08,1.38,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,.18,.448]);
-    box(root,[.26,.10,.03],mat("#d5c6a5"),[0,-.65,.46],false);
+    box(root,[1.42,2.20,.92],carton,[0,0,0],false);
+    box(root,[1.44,.28,.94],mat("#d71920"),[0,1.12,0],false);
+    box(root,[1.44,.20,.94],mat("#d71920"),[0,-1.10,0],false);
+    plane(root,1.39,2.08,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.466]);
+    const sideTexture=makeTexture((ctx,w,h)=>{ctx.fillStyle="#d71920";ctx.fillRect(0,0,w,h);ctx.fillStyle="#fff";ctx.font="900 90px Arial";ctx.textAlign="center";ctx.fillText("CINDOR",w/2,h/2);},300,600);
+    plane(root,.88,2.08,new THREE.MeshBasicMaterial({map:sideTexture,toneMapped:false}),[.716,0,0]).rotation.y=Math.PI/2;
+    box(root,[.24,.12,.24],mat("#c8c8c0"),[.36,1.22,.18],false);
   }
   root.traverse(obj=>{if(obj instanceof THREE.Mesh)obj.castShadow=true;});
-  void dark;return root;
+  return root;
 }
 function createProducts():THREE.Group{
   const group=new THREE.Group();group.position.set(0,-1.08,-8.7);
@@ -220,28 +279,6 @@ function createProducts():THREE.Group{
   const milka=createProduct("milka");milka.position.set(0,.72,0);milka.scale.setScalar(.96);
   const cindor=createProduct("cindor");cindor.position.set(0,1.12,0);cindor.scale.setScalar(.82);
   group.add(mantecol,milka,cindor);return group;
-}
-function makeLabelBoard(){
-  return makeTexture((ctx,w,h)=>{
-    ctx.fillStyle="#f4f0e6";ctx.fillRect(0,0,w,h);
-    ctx.fillStyle="#652e25";ctx.font="900 58px Arial";ctx.fillText("CINDOR · INGREDIENTES",48,72);
-    const lines=[
-      "Leche parcialmente descremada pasteurizada",
-      "Azúcar · cacao · almidón",
-      "Vitamina B3 · vitamina A · vitamina D",
-      "Ácido fólico",
-      "Celulosa microcristalina",
-      "Carragenina",
-      "Carboximetilcelulosa",
-      "Aromas · tripolifosfato de sodio",
-      "Citrato de sodio"
-    ];
-    ctx.font="35px Arial";ctx.fillStyle="#333";lines.forEach((line,i)=>{
-      const y=155+i*78;if(line==="Carragenina"){ctx.fillStyle="#9e2c26";ctx.font="900 43px Arial";ctx.fillRect(28,y-42,w-56,58);ctx.fillStyle="#fff";}
-      else ctx.fillStyle="#333";
-      ctx.fillText(line,48,y,w-90);
-    });
-  },1000,900);
 }
 function createHomeSet(home:THREE.Group){
   const floor=mat("#c9bda8",.92),wall=mat("#e5ddcc",.96),cabinet=mat("#a77c58",.84),counter=mat("#484c47",.7);
@@ -325,11 +362,8 @@ function createMemorySet(memory:THREE.Group){
     const color=mat(colors[(row*3+col)%colors.length],.65);
     box(memory,[.72,1.45,.65],color,[-9.4+col*2.7,row*3.2+.35,-6.9],false);
   }
-  const carton=box(memory,[1.8,2.8,1.1],mat("#663328"),[0,3.2,-4.85],false);
-  const brand=textTexture(["CINDOR","CHOCOLATADA"],"#6b3026","#d7b76e",90);
-  plane(memory,1.6,2.3,new THREE.MeshBasicMaterial({map:brand,toneMapped:false}),[0,3.2,-4.27]);void carton;
-  const label=makeLabelBoard();
-  plane(memory,6.6,7.5,new THREE.MeshBasicMaterial({map:label,toneMapped:false}),[6.0,3.7,-4.2]);
+  const carton=createProduct("cindor");carton.position.set(0,3.1,-4.85);carton.scale.setScalar(1.05);memory.add(carton);
+  // Flashback de supermercado: se reconoce el envase en la góndola, sin mostrar ni leer la lista de ingredientes.
 }
 function createEpisodeSet():EpisodeSet{
   const scene=new THREE.Scene();scene.background=new THREE.Color("#d8d3c8");
@@ -383,16 +417,20 @@ function animateActors(set:EpisodeSet,cue:Season3Episode2Cue|undefined,time:numb
     actor.mouth.scale.set(1,open,1);
     actor.head.rotation.y=THREE.MathUtils.lerp(actor.head.rotation.y,cue?.look===actor.name?-.04:Math.sin(time*.38+phase)*.014,.12);
     actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3+phase)*.018:Math.sin(time*.6+phase)*.008);
-    const amp=talking?.075:.022;
-    actor.leftArm.rotation.z=-.05-Math.sin(time*1.6+phase)*amp;
-    actor.rightArm.rotation.z=.05+Math.sin(time*1.6+phase+.6)*amp;
+    const celebrating=cue?.id==="63-martina-catorce"||cue?.id==="64-mora-final-parcial";
+    const isTeam=actor.name!=="mora"&&actor.name!=="ines"&&actor.name!=="ramiro";
+    const dance=celebrating&&isTeam;
+    const amp=dance?.82:(talking?.075:.022);
+    actor.leftArm.rotation.z=dance?-1.05-Math.sin(time*8+phase)*.38:-.05-Math.sin(time*1.6+phase)*amp;
+    actor.rightArm.rotation.z=dance?1.05+Math.sin(time*8+phase+.6)*.38:.05+Math.sin(time*1.6+phase+.6)*amp;
     actor.leftArm.rotation.x=isTypist?-.58+Math.sin(time*14+phase)*.035:-.08;
     actor.rightArm.rotation.x=isTypist?-.66+Math.sin(time*15+phase+.6)*.035:-.08;
     if(actor.leftLeg&&actor.rightLeg){
       actor.leftLeg.rotation.x=Math.sin(time*.7+phase)*.012;
       actor.rightLeg.rotation.x=Math.sin(time*.7+phase+Math.PI)*.012;
     }
-    actor.root.position.y=-1.92+Math.abs(Math.sin(time*.75+phase))*.006;
+    actor.root.position.y=-1.92+(dance?Math.abs(Math.sin(time*8+phase))*.30:Math.abs(Math.sin(time*.75+phase))*.006);
+    if(dance&&actor.leftLeg&&actor.rightLeg){actor.leftLeg.rotation.x=Math.sin(time*8+phase)*.48;actor.rightLeg.rotation.x=Math.sin(time*8+phase+Math.PI)*.48;}
   });
 }
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
@@ -403,6 +441,12 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   else if(shot==="rival-station"){camera.position.set(7.2,11.5,16.5);camera.lookAt(7.2,-.1,.1);camera.fov=50;}
   else if(shot==="match-screen"){camera.position.set(0,.1,1.3);camera.lookAt(0,.2,-9.0);camera.fov=39;}
   else if(shot==="memory-detail"){camera.position.set(3.2,4.1,9.5);camera.lookAt(3.2,3.9,-4.0);camera.fov=37;}
+  else if(shot==="speaker"&&actor){
+    const bounds=new THREE.Box3().setFromObject(actor.root);
+    const center=bounds.getCenter(new THREE.Vector3());
+    camera.position.set(center.x+.28,center.y+1.05,center.z+9.4);
+    camera.lookAt(center.x,center.y+.18,center.z);camera.fov=36;
+  }
   else if(actor){
     const bounds=new THREE.Box3().setFromObject(actor.root);
     if(!bounds.isEmpty()){
@@ -530,7 +574,9 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
         );
       }
       animateActors(set,active,time,Boolean(round&&time<=round.end));
-      const subject=cue?findActor(set,cue.speaker):undefined;cameraFor(desired,subject,shot);
+      const subject=cue?findActor(set,cue.speaker):undefined;
+      if(zone==="arena"&&shot==="speaker"&&subject)subject.root.rotation.y=0;
+      cameraFor(desired,subject,shot);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
       if(shotId!==previousShot||frame===0){
         camera.position.copy(desired.position);camera.quaternion.copy(desired.quaternion);camera.fov=desired.fov;previousShot=shotId;
