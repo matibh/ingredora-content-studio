@@ -415,11 +415,12 @@ function createStudioSet(studio:THREE.Group){
 function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   const floor=mat("#303b3f",.92),concrete=mat("#657276",.92),dark=mat("#1c2b31",.9),gold=mat("#d7b76e",.48,.28);
   const f=new THREE.Mesh(new THREE.PlaneGeometry(38,44),floor);f.rotation.x=-Math.PI/2;f.position.set(0,-2.1,-3);arena.add(f);
-  box(arena,[36,15,.7],concrete,[0,5.5,-18],false);
-  box(arena,[.7,15,40],dark,[-18,5.5,-3],false);box(arena,[.7,15,40],dark,[18,5.5,-3],false);
-  box(arena,[52,1.25,66],mat("#354447",.96),[0,13.45,-3],false);
-  box(arena,[36,.22,1.0],gold,[0,12.6,-3],false);
-  for(const x of [-13,-8,-3,3,8,13])box(arena,[.12,.12,34],gold,[x,12.62,-3],false);
+  // Raise the enclosed arena roof substantially for the Mora welcome wide shot.
+  box(arena,[36,21.5,.7],concrete,[0,8.55,-18],false);
+  box(arena,[.7,21.5,40],dark,[-18,8.55,-3],false);box(arena,[.7,21.5,40],dark,[18,8.55,-3],false);
+  box(arena,[52,1.25,66],mat("#354447",.96),[0,19.8,-3],false);
+  box(arena,[36,.22,1.0],gold,[0,18.95,-3],false);
+  for(const x of [-13,-8,-3,3,8,13])box(arena,[.12,.12,34],gold,[x,18.97,-3],false);
   // Lower bracket title and screen.
   const title=textTexture(["LOWER BRACKET"],"#18372d","#d7b76e",96);
   plane(arena,8.5,1.3,new THREE.MeshBasicMaterial({map:title,toneMapped:false}),[0,9.8,-17.52]);
@@ -478,19 +479,20 @@ function createEpisodeSet():EpisodeSet{
   intro.visible=true;studio.visible=false;arena.visible=false;
   return {scene,intro,studio,arena,actors,extras,stations,products,arenaScreen};
 }
-function placeCast(set:EpisodeSet,zone:Season3Episode2Zone){
+function placeCast(set:EpisodeSet,zone:Season3Episode2Zone,typing=false){
   // T2E6 studio blocking: the cast stays behind the same warm wood recording desk.
   const studioPos:Record<string,[number,number]>={bruno:[0,-.95],martina:[-1.35,-.95],tomas:[2.65,-.95],valentina:[1.4,-.95],ernesto:[-2.7,-.95],mora:[2.75,-.95],ines:[0,0],ramiro:[0,0]};
   const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-8.8,2.9],tomas:[-10.0,4.0],valentina:[-7.0,4.0],ernesto:[-5.5,2.9],mora:[0,4.8],ines:[5.8,2.9],ramiro:[8.3,2.9]};
   const positions=zone==="arena"?arenaPos:studioPos;
   for(const actor of set.actors){
     const [x,z]=positions[actor.name];actor.x=x;actor.z=z;actor.root.position.set(x,-1.92,z);
-    // In the arena the team faces forward toward its monitor and keyboard, not the broadcast camera.
-    actor.root.rotation.y=zone==="arena"?Math.PI:0;actor.root.visible=zone!=="intro";
+    // Dialogue: face the camera. During the timed round, turn to the computer and keyboard.
+    actor.root.rotation.y=zone==="arena"&&typing?Math.PI:0;actor.root.visible=zone!=="intro";
   }
   for(const extra of set.extras){
     const [x,z]=positions[extra.name];extra.x=x;extra.z=z;extra.root.position.set(x,-1.92,z);
-    extra.root.rotation.y=extra.name==="mora"?0:(zone==="arena"?Math.PI:0);
+    // Mora stays presenter-facing; Inés and Ramiro turn to their computer only while competing.
+    extra.root.rotation.y=extra.name!=="mora"&&zone==="arena"&&typing?Math.PI:0;
     extra.root.visible=zone==="arena";
   }
 }
@@ -527,7 +529,7 @@ function animateActors(set:EpisodeSet,cue:Season3Episode2Cue|undefined,time:numb
   });
 }
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
-  if(shot==="intro-wide"){camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;}
+  if(shot==="intro-wide"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
   else if(shot==="studio-wide"){camera.position.set(0,1.22,5.22);camera.lookAt(0,1.12,-.6);camera.fov=70;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
   else if(shot==="ep-station"){camera.position.set(-8.3,11.5,16.5);camera.lookAt(-8.3,-.1,.1);camera.fov=50;}
@@ -629,8 +631,9 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
       const held=cue?undefined:pkg.dialogue.reduce<Season3Episode2Cue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.zone??"intro",shot=active?.shot??"intro-wide";
       set.intro.visible=zone==="intro";set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";
-      placeCast(set,zone);
       const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
+      const typing=Boolean(round&&time<=round.end);
+      placeCast(set,zone,typing);
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;
       set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
@@ -646,7 +649,7 @@ export async function renderEntrePartidasSeason3Episode2ToMP4(pkg:Season3Episode
           round?round.productName:"Los Etiquetadores",round?.roundIndex??0,rivalTotal
         );
       }
-      animateActors(set,active,time,Boolean(round&&time<=round.end));
+      animateActors(set,active,time,typing);
       const subject=cue?findActor(set,cue.speaker):undefined;
       cameraFor(desired,subject,shot);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
