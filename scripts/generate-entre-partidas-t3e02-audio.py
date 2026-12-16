@@ -115,7 +115,7 @@ RAW=[
 ("77-bruno-proxima","bruno","La próxima la ganamos con más diferencia.","arena","speaker","martina",.14,False,None),
 ("78-martina-leemos","martina","La próxima primero leemos.","arena","speaker","bruno",.20,False,None),
 
-("79-postcredit-no-lugar","martina","No queda lugar.","home","home-wide","group",.7,True,None),
+("79-postcredit-no-lugar","martina","No queda lugar.","home","home-wide","group",.7,False,None),
 ]
 ROUND_SPEC={
   1:{"productId":"mantecol-clasico-111g","productName":"Mantecol Clásico","rivalPoints":9,"teamPoints":8,"endCue":"32-mora-cinco-mantecol","durationSeconds":30},
