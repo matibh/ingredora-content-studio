@@ -103,47 +103,43 @@ function createExtra(name:ExtraName,x:number,z:number):ExtraRig{
     piece.rotation.z=side*-.16;return piece;
   };
   if(name==="mora"){
-    // Rounded layered bob. Side locks sit behind the cheek plane, so their faces never coincide with the skin mesh.
-    sideLock(-1,.66);sideLock(1,.66);
-    for(const [cx,cy,cz,scale] of [
-      [-.43,.30,-.02,.15],[-.34,.49,-.04,.14],[-.12,.58,-.06,.13],
-      [.13,.57,-.07,.14],[.35,.43,-.04,.15],[.44,.18,-.08,.14],
-      [-.44,.04,-.10,.13],[.40,-.18,-.10,.13],
+    // Mora keeps her familiar rounded curls, concentrated on the crown and outer silhouette.
+    // No curls or fringe sit in front of her forehead, eyebrows or eyes.
+    sideLock(-1,.70);sideLock(1,.70);
+    for(const [cx,cy,cz,size] of [
+      [-.43,.35,-.05,.15],[-.30,.49,-.10,.14],[-.10,.58,-.12,.14],
+      [.13,.58,-.12,.14],[.34,.45,-.08,.15],[.45,.20,-.10,.14],
+      [-.45,.03,-.12,.13],[.42,-.16,-.13,.13],
+      [-.35,.69,-.13,.14],[-.12,.76,-.15,.15],
+      [.14,.75,-.14,.15],[.36,.64,-.12,.14],
     ] as [number,number,number,number][]){
-      const curl=new THREE.Mesh(new THREE.IcosahedronGeometry(scale,1),hair);
+      const curl=new THREE.Mesh(new THREE.IcosahedronGeometry(size,1),hair);
       curl.position.set(cx,cy,cz);head.add(curl);
     }
-    // Keep the right temple volume behind the face instead of placing a coplanar lock over the cheek.
     box(head,[.13,.48,.40],hair,[.405,-.12,-.14],false);
-  }else if(name==="mili"){
-    // Mili: high, lively ponytail with a lifted fringe and a warmer rose hair clip.
-    sideLock(-1,.72);sideLock(1,.72);
-    fringe(-1,.31,.432);fringe(1,.37,.432);
-    const ponyRoot=new THREE.Mesh(new THREE.SphereGeometry(.23,8,6),hair);
-    ponyRoot.position.set(-.28,.43,-.36);head.add(ponyRoot);
-    const ponyA=new THREE.Mesh(new THREE.SphereGeometry(.18,8,6),hair);
-    ponyA.scale.set(.85,1.35,.9);ponyA.position.set(-.42,.26,-.55);ponyA.rotation.z=-.3;head.add(ponyA);
-    const ponyB=new THREE.Mesh(new THREE.SphereGeometry(.15,8,6),hair);
-    ponyB.scale.set(.78,1.35,.86);ponyB.position.set(-.50,.02,-.68);ponyB.rotation.z=-.35;head.add(ponyB);
-    const tie=new THREE.Mesh(new THREE.IcosahedronGeometry(.095,1),mat("#e7a2b4",.55));
-    tie.position.set(-.35,.30,-.39);head.add(tie);
-    const curl=box(head,[.12,.30,.17],hair,[.36,.06,-.16],false);curl.rotation.z=.18;
-  }else if(name==="meli"){
-    // Meli: smooth side-parted bob with two neat low braids, distinct from Mili's high ponytail.
-    sideLock(-1,.78);sideLock(1,.78);
-    fringe(1,.34,.435);
-    const part=box(head,[.35,.10,.18],hair,[.16,.46,.04],false);part.rotation.z=-.16;
+  }else if(name==="mili"||name==="meli"){
+    // Both twins have long, straight hair with complete crown and rear coverage.
+    // Distinct side partings; nothing crosses the forehead or eyes.
+    head.scale.setScalar(.92);
+    box(head,[.84,.25,.68],hair,[0,.39,-.06],false);
+    box(head,[.83,1.16,.32],hair,[0,-.48,-.28],false);
     for(const side of [-1,1]){
-      const braidA=new THREE.Mesh(new THREE.IcosahedronGeometry(.13,1),hair);
-      braidA.scale.set(.90,1.35,.92);braidA.position.set(side*.43,-.32,-.34);head.add(braidA);
-      const braidB=new THREE.Mesh(new THREE.IcosahedronGeometry(.115,1),hair);
-      braidB.scale.set(.86,1.25,.90);braidB.position.set(side*.46,-.53,-.38);head.add(braidB);
-      const band=box(head,[.13,.045,.13],mat("#7d8fb0",.72),[side*.46,-.64,-.37],false);
-      band.rotation.z=side*.12;
+      const curtain=box(head,[.19,1.22,.38],hair,[side*.37,-.39,-.11],false);
+      curtain.rotation.z=side*(name==="mili"?.025:.06);
+      const outer=box(head,[.14,.92,.30],hair,[side*.43,-.48,-.24],false);
+      outer.rotation.z=side*.04;
+    }
+    if(name==="mili"){
+      const part=box(head,[.38,.09,.20],hair,[-.12,.47,-.015],false);part.rotation.z=-.08;
+      const sweep=box(head,[.40,.13,.18],hair,[-.26,.39,.005],false);sweep.rotation.z=-.16;
+    }else{
+      const part=box(head,[.30,.075,.18],hair,[.16,.48,-.015],false);part.rotation.z=.10;
+      const sweep=box(head,[.36,.12,.18],hair,[.27,.40,.0],false);sweep.rotation.z=.15;
     }
   }else{
-    // Grandma: short silver bob, low back bun and a clean hairline that leaves her face readable.
-    sideLock(-1,.54);sideLock(1,.54);fringe(-1,.34,.43);
+    // Grandma: short silver bob, low back bun and a clear hairline.
+    sideLock(-1,.54);sideLock(1,.54);
+    fringe(-1,.34,.43);
     const bun=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),hair);
     bun.position.set(0,.08,-.43);bun.scale.set(1,1.05,.82);head.add(bun);
     const glasses=mat("#8f7855",.38,.5);
@@ -227,68 +223,74 @@ function productLabelTexture(product:"pritty"|"saladix"|"havanna"){
     const octagon=(cx:number,cy:number,r:number,top:string,bottom:string)=>{
       ctx.save();ctx.beginPath();
       for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-      ctx.closePath();ctx.fillStyle="#090b0d";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=7;ctx.stroke();
-      ctx.fillStyle="#fff";ctx.font="900 24px Arial";ctx.fillText(top,cx,cy-14);
-      ctx.font="900 28px Arial";ctx.fillText(bottom,cx,cy+20);ctx.restore();
+      ctx.closePath();ctx.fillStyle="#090b0d";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=Math.max(4,r*.11);ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="900 "+Math.round(r*.38)+"px Arial";ctx.fillText(top,cx,cy-r*.19);
+      ctx.font="900 "+Math.round(r*.43)+"px Arial";ctx.fillText(bottom,cx,cy+r*.23);ctx.restore();
     };
     if(product==="pritty"){
       const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"#f2dc42");g.addColorStop(.5,"#f6e64c");g.addColorStop(1,"#d8bf27");
-      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-      ctx.fillStyle="#1d7947";ctx.fillRect(0,0,w,32);ctx.fillRect(0,h-34,w,34);
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.fillStyle="#1b7542";ctx.fillRect(0,0,w,32);ctx.fillRect(0,h-34,w,34);
       ctx.fillStyle="#e9f0be";ctx.fillRect(0,36,w,15);ctx.fillRect(0,h-52,w,12);
-      ctx.fillStyle="#267a43";ctx.font="900 italic 172px Arial Black,Arial";ctx.fillText("Pritty",w*.46,h*.48);
-      ctx.strokeStyle="#fff8a3";ctx.lineWidth=5;ctx.strokeText("Pritty",w*.46,h*.48);
+      ctx.fillStyle="#267a43";ctx.font="900 italic 172px Arial Black,Arial";ctx.fillText("Pritty",w*.46,h*.47);
+      ctx.strokeStyle="#fff8a3";ctx.lineWidth=5;ctx.strokeText("Pritty",w*.46,h*.47);
       ctx.fillStyle="#17693c";ctx.font="900 italic 66px Arial";ctx.fillText("limón",w*.46,h*.72);
       ctx.fillStyle="#1e673d";ctx.font="800 25px Arial";ctx.fillText("GASEOSA CON 5% DE JUGO DE LIMÓN",w*.46,h*.89);
-      octagon(w*.83,h*.23,65,"EXCESO EN","AZÚCARES");
-      octagon(w*.83,h*.49,65,"EXCESO EN","CALORÍAS");
+      octagon(w*.83,h*.23,60,"EXCESO EN","AZÚCARES");octagon(w*.83,h*.49,60,"EXCESO EN","CALORÍAS");
       ctx.fillStyle="#fff8c4";ctx.font="900 26px Arial";ctx.fillText("1,5 L",w*.17,h*.88);
       ctx.strokeStyle="#287243";ctx.lineWidth=8;ctx.strokeRect(9,9,w-18,h-18);
     }else if(product==="saladix"){
-      const blue=ctx.createLinearGradient(0,0,0,h*.59);blue.addColorStop(0,"#0872b7");blue.addColorStop(1,"#07529b");
-      ctx.fillStyle=blue;ctx.fillRect(0,0,w,h*.61);
-      const pink=ctx.createLinearGradient(0,h*.56,0,h);pink.addColorStop(0,"#f27b9d");pink.addColorStop(1,"#db436b");
-      ctx.fillStyle=pink;ctx.fillRect(0,h*.56,w,h*.44);
-      ctx.fillStyle="#e72b3e";ctx.beginPath();ctx.ellipse(w*.47,h*.31,w*.39,h*.23,-.04,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle="#fff";ctx.lineWidth=10;ctx.stroke();
-      ctx.fillStyle="#fff";ctx.font="italic 900 152px Arial Black,Arial";ctx.fillText("Saladix",w*.47,h*.32);
-      ctx.fillStyle="#fff";ctx.font="900 30px Arial";ctx.fillText("HORNEADOS",w*.45,h*.49);
-      // Flat stylized ham slices preserve the distinctive pink lower half of the real carton.
-      for(let i=0;i<3;i++){
-        const x=w*(.18+i*.21),y=h*(.68+(i%2)*.06);
-        ctx.fillStyle=i%2?"#f8b3c1":"#f9c1ca";ctx.beginPath();
-        ctx.moveTo(x-105,y-25);ctx.bezierCurveTo(x-160,y-105,x-24,y-115,x+108,y-30);
-        ctx.lineTo(x+73,y+58);ctx.bezierCurveTo(x-16,y+93,x-105,y+56,x-105,y-25);ctx.fill();
-        ctx.strokeStyle="#e991a6";ctx.lineWidth=7;ctx.stroke();
+      const blue=ctx.createLinearGradient(0,0,0,h*.65);blue.addColorStop(0,"#0876bb");blue.addColorStop(.58,"#0562a9");blue.addColorStop(1,"#064b91");
+      ctx.fillStyle=blue;ctx.fillRect(0,0,w,h);
+      const lower=ctx.createLinearGradient(0,h*.52,0,h);lower.addColorStop(0,"#f28aa4");lower.addColorStop(.45,"#ed6689");lower.addColorStop(1,"#d93465");
+      ctx.fillStyle=lower;ctx.fillRect(0,h*.54,w,h*.46);
+      ctx.save();ctx.globalAlpha=.20;ctx.strokeStyle="#b9e5f5";ctx.lineWidth=5;
+      for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(w*.02,h*(.06+i*.045));ctx.lineTo(w*.76,h*(.02+i*.045));ctx.stroke();}ctx.restore();
+      ctx.fillStyle="#f6f7eb";ctx.font="800 26px Arial";ctx.textAlign="left";ctx.fillText("ARCOR",w*.06,h*.09);
+      ctx.font="700 15px Arial";ctx.fillText("GALLETITAS SNACKS SABOR JAMÓN",w*.06,h*.14);
+      ctx.beginPath();ctx.ellipse(w*.40,h*.34,w*.36,h*.205,-.055,0,Math.PI*2);ctx.fillStyle="#e92538";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=7;ctx.stroke();
+      ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="italic 900 "+Math.round(h*.115)+"px Arial Black,Arial";ctx.fillText("Saladix",w*.40,h*.345,w*.66);
+      ctx.font="900 27px Arial";ctx.fillText("HORNEADOS",w*.40,h*.49,w*.55);
+      // Layered ham slices with folded, curved edges reproduce the printed package illustration.
+      for(let i=0;i<4;i++){
+        const x=w*(.15+i*.125),y=h*(.685+(i%2)*.028);ctx.save();ctx.translate(x,y);ctx.rotate((i-1.5)*.045);
+        ctx.beginPath();ctx.moveTo(-w*.10,-h*.055);
+        ctx.bezierCurveTo(-w*.17,-h*.19,-w*.015,-h*.18,w*.12,-h*.06);
+        ctx.bezierCurveTo(w*.18,h*.01,w*.09,h*.10,-w*.015,h*.09);
+        ctx.bezierCurveTo(-w*.10,h*.08,-w*.17,h*.015,-w*.10,-h*.055);
+        ctx.fillStyle=["#f7b4c4","#f9c8d0","#f1a4b7","#ffd0d8"][i];ctx.fill();
+        ctx.strokeStyle="#dc829b";ctx.lineWidth=4;ctx.stroke();
+        ctx.beginPath();ctx.moveTo(-w*.085,-h*.045);ctx.bezierCurveTo(-w*.02,-h*.085,w*.045,-h*.035,w*.095,-h*.055);
+        ctx.strokeStyle="rgba(255,245,240,.62)";ctx.lineWidth=4;ctx.stroke();ctx.restore();
       }
-      octagon(w*.86,h*.15,54,"EXCESO EN","AZÚCARES");
-      octagon(w*.86,h*.35,54,"EXCESO EN","SODIO");
-      octagon(w*.86,h*.55,54,"EXCESO EN","CALORÍAS");
-      ctx.fillStyle="#fff";ctx.textAlign="left";ctx.font="800 25px Arial";ctx.fillText("ARCOR",26,44);
-      ctx.textAlign="center";ctx.font="900 68px Arial Black,Arial";ctx.fillText("sabor JAMÓN",w*.48,h*.91);
-      ctx.textAlign="left";ctx.font="700 23px Arial";ctx.fillText("CONTENIDO NETO 100 g",24,h*.97-8);
+      octagon(w*.855,h*.23,Math.round(h*.067),"EXCESO EN","AZÚCARES");
+      octagon(w*.855,h*.47,Math.round(h*.067),"EXCESO EN","SODIO");
+      octagon(w*.855,h*.71,Math.round(h*.067),"EXCESO EN","CALORÍAS");
+      ctx.fillStyle="#fff";ctx.textAlign="left";ctx.font="700 "+Math.round(h*.027)+"px Arial";ctx.fillText("CONTENIDO NETO 100 g",w*.055,h*.95);
+      ctx.textAlign="right";ctx.font="800 "+Math.round(h*.045)+"px Arial";ctx.fillText("sabor",w*.78,h*.865);
+      ctx.font="900 "+Math.round(h*.075)+"px Arial Black,Arial";ctx.fillText("JAMÓN",w*.78,h*.94);
     }else{
-      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#dce9bd");g.addColorStop(.52,"#bdd49c");g.addColorStop(1,"#9dbb7a");
-      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-      ctx.strokeStyle="#e9efd8";ctx.lineWidth=15;ctx.strokeRect(14,14,w-28,h-28);
-      ctx.fillStyle="#75634c";ctx.font="500 104px Georgia";ctx.fillText("HAVANNA",w*.5,h*.23);
-      ctx.fillStyle="#68774f";ctx.font="500 40px Georgia";ctx.fillText("GALLETITAS DE LIMÓN",w*.5,h*.36);
-      // Printed product illustration: two square lemon-cream sandwich biscuits and a lemon wedge.
-      for(const [x,y,turn] of [[w*.37,h*.64,-.10],[w*.59,h*.68,.08]] as [number,number,number][]){
-        ctx.save();ctx.translate(x,y);ctx.rotate(turn);
-        ctx.fillStyle="#d4ae76";ctx.fillRect(-100,-68,200,136);
-        ctx.strokeStyle="#a57e50";ctx.lineWidth=8;ctx.strokeRect(-100,-68,200,136);
-        ctx.fillStyle="#f7e8c6";ctx.fillRect(-82,-50,164,100);
-        ctx.fillStyle="#e4c184";ctx.fillRect(-72,-41,144,82);
+      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#e7efce");g.addColorStop(.50,"#d2e4b2");g.addColorStop(1,"#b7cf91");
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle="#f7f3df";ctx.lineWidth=17;ctx.strokeRect(16,16,w-32,h-32);
+      ctx.strokeStyle="#91aa70";ctx.lineWidth=3;ctx.strokeRect(31,31,w-62,h-62);
+      ctx.fillStyle="rgba(255,255,255,.22)";ctx.fillRect(w*.035,h*.08,w*.025,h*.84);
+      ctx.fillStyle="#8a9563";ctx.font="500 106px Georgia";ctx.fillText("HAVANNA",w*.36,h*.25);
+      ctx.fillStyle="#5f704d";ctx.font="500 48px Georgia";ctx.fillText("GALLETITAS DE LIMÓN",w*.36,h*.43);
+      ctx.fillStyle="#6e7959";ctx.font="500 22px Georgia";ctx.fillText("Galletitas dulces rellenas con sabor a limón",w*.36,h*.52);
+      for(const [x,y,turn] of [[w*.33,h*.72,-.10],[w*.54,h*.74,.06]] as [number,number,number][]){
+        ctx.save();ctx.translate(x,y);ctx.rotate(turn);ctx.fillStyle="#b98e58";ctx.fillRect(-92,-57,184,114);
+        ctx.fillStyle="#dfbd87";ctx.fillRect(-84,-51,168,102);ctx.fillStyle="#fff0c8";ctx.fillRect(-81,-17,162,34);
+        ctx.strokeStyle="#a77e4f";ctx.lineWidth=6;ctx.strokeRect(-84,-51,168,102);
+        ctx.fillStyle="rgba(255,255,255,.30)";ctx.fillRect(-66,-42,132,8);
+        for(const [dx,dy] of [[-48,-30],[0,-30],[48,-30],[-48,30],[0,30],[48,30]]){ctx.beginPath();ctx.arc(dx,dy,6,0,Math.PI*2);ctx.fillStyle="#9b7549";ctx.fill();}
         ctx.restore();
       }
-      ctx.fillStyle="#e4ca50";ctx.beginPath();ctx.arc(w*.78,h*.70,83,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle="#fff0a7";ctx.beginPath();ctx.arc(w*.78,h*.70,58,0,Math.PI*2);ctx.fill();
-      for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.strokeStyle="#d9b83b";ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(w*.78,h*.70);ctx.lineTo(w*.78+Math.cos(a)*54,h*.70+Math.sin(a)*54);ctx.stroke();}
-      ctx.fillStyle="#6c7952";ctx.font="800 30px Georgia";ctx.fillText("CREMA SABOR LIMÓN",w*.5,h*.91);
-      ctx.fillStyle="#715f47";ctx.font="700 28px Arial";ctx.fillText("6 UNIDADES",w*.5,h*.97-10);
+      ctx.fillStyle="#d0b63b";ctx.beginPath();ctx.ellipse(w*.79,h*.72,78,64,-.28,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#f8e9a0";ctx.beginPath();ctx.arc(w*.80,h*.69,59,0,Math.PI*2);ctx.fill();
+      for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.strokeStyle="#d7b83d";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(w*.80,h*.69);ctx.lineTo(w*.80+Math.cos(a)*53,h*.69+Math.sin(a)*53);ctx.stroke();}
+      ctx.fillStyle="#557c4d";ctx.beginPath();ctx.ellipse(w*.88,h*.85,52,15,-.35,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#756144";ctx.font="700 28px Arial";ctx.fillText("6 UNIDADES · 150 g",w*.36,h*.94);
     }
-  },1200,620);
+  },product==="saladix"?820:1200,product==="saladix"?1100:620);
 }
 
 function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
@@ -319,7 +321,9 @@ function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
     const label=new THREE.Mesh(
       new THREE.CylinderGeometry(.523,.523,.88,12,1,true),
       new THREE.MeshStandardMaterial({map:texture,roughness:.58,metalness:0,side:THREE.DoubleSide})
-    );label.position.y=.98;root.add(label);
+    );label.position.y=.98;label.rotation.y=Math.PI;root.add(label);
+    // A clean frontal print panel keeps the Pritty wordmark readable from the hero camera.
+    plane(root,.82,.84,new THREE.MeshBasicMaterial({map:texture,toneMapped:false,transparent:true}),[0,.98,.529]);
     // Five molded feet make the PET base recognizably different from a smooth soda cylinder.
     for(let i=0;i<5;i++){
       const a=i*Math.PI*2/5;
@@ -328,20 +332,23 @@ function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
     }
   }else if(product==="saladix"){
     const blue=mat("#095caa",.66),red=mat("#d83f60",.72),paper=mat("#f4e8dc",.9);
-    box(root,[2.18,1.42,.20],blue,[0,0,0],false);
-    box(root,[2.16,.55,.215],red,[0,-.43,.01],false);
-    // Side folds and carton top distinguish the small 100 g cardboard estuche from a flexible snack bag.
-    box(root,[.08,1.40,.22],mat("#e1d8d1",.82),[-1.08,0,.01],false);
-    box(root,[.08,1.40,.22],mat("#e1d8d1",.82),[1.08,0,.01],false);
-    box(root,[2.12,.08,.22],paper,[0,.68,.01],false);
-    plane(root,2.12,1.37,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.112]);
-    // A small folded carton side shows the package depth in the 3D close-up.
-    const side=box(root,[.20,1.34,.20],mat("#0a4f96",.65),[1.18,0,-.01],false);side.rotation.y=-.08;
+    const cartonBlue=mat("#0866a8",.66),cartonRed=mat("#d83f60",.72),cartonPaper=mat("#f4e8dc",.9);
+    // Tall rectangular cardboard estuche, matching the portrait retail carton.
+    box(root,[1.55,2.02,.42],cartonBlue,[0,0,0],false);
+    box(root,[1.53,.18,.43],cartonRed,[0,-.91,.012],false);
+    box(root,[1.51,.075,.44],cartonPaper,[0,.985,0],false);
+    box(root,[.045,1.94,.44],mat("#e2d9d3",.80),[-.755,0,0],false);
+    box(root,[.045,1.94,.44],mat("#e2d9d3",.80),[.755,0,0],false);
+    plane(root,1.49,1.96,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.216]);
+    const side=box(root,[.22,1.90,.42],mat("#07508e",.66),[.885,0,-.01],false);side.rotation.y=-.08;
   }else{
     const carton=mat("#b5d08e",.76),edge=mat("#829e68",.78);
     box(root,[2.48,.90,.70],carton,[0,0,0],false);
     box(root,[2.42,.06,.72],edge,[0,.45,0],false);
     box(root,[2.42,.06,.72],edge,[0,-.45,0],false);
+    box(root,[.07,.84,.72],edge,[-1.205,0,0],false);
+    box(root,[.07,.84,.72],edge,[1.205,0,0],false);
+    box(root,[2.30,.035,.66],mat("#e3edcc",.82),[0,.47,-.01],false);
     plane(root,2.42,.84,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.356]);
     // Two real square sandwich cookies are shown beside the box: lemon cream remains visible between biscuits.
     const cookieMat=mat("#d6b57f",.96),creamMat=mat("#fff0cf",.92);
@@ -500,6 +507,35 @@ function createStudioSet(studio:THREE.Group){
   box(studio,[.62,.018,.78],paper,[-.78,-.105,.32],false).rotation.y=-.12;
   box(studio,[.62,.018,.78],paper,[.75,-.105,.50],false).rotation.y=.10;
 
+  // Upright smartphone on the desk for the final video call with Grandma.
+  const callCanvas=document.createElement("canvas");callCanvas.width=512;callCanvas.height=900;
+  const callCtx=callCanvas.getContext("2d");if(!callCtx)throw new Error("No se pudo crear la videollamada de la abuela.");
+  const callGradient=callCtx.createLinearGradient(0,0,0,900);callGradient.addColorStop(0,"#bfd5ca");callGradient.addColorStop(1,"#e6d9c5");
+  callCtx.fillStyle=callGradient;callCtx.fillRect(0,0,512,900);
+  callCtx.fillStyle="#1d292a";callCtx.fillRect(0,0,512,112);
+  callCtx.fillStyle="#fffaf0";callCtx.textAlign="center";callCtx.textBaseline="middle";
+  callCtx.font="900 29px Arial";callCtx.fillText("VIDEOLLAMADA",256,48);
+  callCtx.font="700 22px Arial";callCtx.fillStyle="#a9d9a9";callCtx.fillText("ABUELA · EN LÍNEA",256,82);
+  callCtx.fillStyle="#72836f";callCtx.beginPath();callCtx.ellipse(256,790,205,190,0,Math.PI,Math.PI*2);callCtx.fill();
+  callCtx.fillStyle="#d1a080";callCtx.beginPath();callCtx.ellipse(256,474,158,210,0,0,Math.PI*2);callCtx.fill();
+  callCtx.fillStyle="#a9aaa1";callCtx.beginPath();callCtx.arc(256,372,172,Math.PI,Math.PI*2);callCtx.lineTo(428,498);
+  callCtx.quadraticCurveTo(390,625,350,615);callCtx.lineTo(350,535);callCtx.quadraticCurveTo(256,570,162,535);
+  callCtx.lineTo(162,615);callCtx.quadraticCurveTo(120,625,84,498);callCtx.closePath();callCtx.fill();
+  callCtx.fillStyle="#d1a080";callCtx.fillRect(93,465,44,91);callCtx.fillRect(375,465,44,91);
+  callCtx.strokeStyle="#544d43";callCtx.lineWidth=9;
+  for(const x of [190,322]){callCtx.beginPath();callCtx.arc(x,467,40,0,Math.PI*2);callCtx.stroke();}
+  callCtx.beginPath();callCtx.moveTo(230,467);callCtx.lineTo(282,467);callCtx.stroke();
+  callCtx.fillStyle="#332b27";for(const x of [190,322]){callCtx.beginPath();callCtx.arc(x,469,9,0,Math.PI*2);callCtx.fill();}
+  callCtx.strokeStyle="#8d493f";callCtx.lineWidth=8;callCtx.beginPath();callCtx.moveTo(215,565);callCtx.quadraticCurveTo(256,602,297,565);callCtx.stroke();
+  callCtx.fillStyle="#d7d9d2";callCtx.beginPath();callCtx.ellipse(256,356,165,55,0,Math.PI,Math.PI*2);callCtx.fill();
+  callCtx.fillRect(91,358,52,155);callCtx.fillRect(369,358,52,155);
+  callCtx.fillStyle="#f4f2e9";callCtx.fillRect(0,846,512,54);
+  callCtx.fillStyle="#c54e53";callCtx.beginPath();callCtx.arc(256,873,16,0,Math.PI*2);callCtx.fill();
+  const callTexture=new THREE.CanvasTexture(callCanvas);callTexture.colorSpace=THREE.SRGBColorSpace;callTexture.anisotropy=8;
+  const callPhone=new THREE.Group();callPhone.position.set(-1.15,.31,.48);studio.add(callPhone);
+  box(callPhone,[.54,.90,.07],mat("#172326",.28,.22),[0,0,0],false);
+  plane(callPhone,.47,.82,new THREE.MeshBasicMaterial({map:callTexture,toneMapped:false}),[0,0,.041]);
+
   // Small warm ceiling practicals; no dark slatted walls, control-room desk or radio-microphone row.
   for(const x of [-2.5,0,2.5]){
     const lamp=box(studio,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.08,1.2],false);
@@ -545,22 +581,31 @@ function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   for(let i=0;i<4;i++)box(arena,[.30,.28,.28],i%2?mat("#c76c42"):mat("#e2bd75"),[-15.25+i*.7,-.43,-1.8],false);
   return {mesh:screen,canvas:screenCanvas,context:screenCtx,texture:screenTexture};
 }
-function drawArenaScreen(ctx:CanvasRenderingContext2D,canvas:HTMLCanvasElement,texture:THREE.CanvasTexture,productName:string,round:number,score:number){
-  const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);g.addColorStop(0,"#142d3c");g.addColorStop(.52,"#174e43");g.addColorStop(1,"#101e2b");
+function drawArenaScreen(ctx:CanvasRenderingContext2D,canvas:HTMLCanvasElement,texture:THREE.CanvasTexture,productName:string,round:number,rivalScore:number,teamScore:number,complete:boolean){
+  const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  g.addColorStop(0,"#142d3c");g.addColorStop(.52,"#174e43");g.addColorStop(1,"#101e2b");
   ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.strokeStyle="#d7b76e";ctx.lineWidth=12;ctx.strokeRect(18,18,canvas.width-36,canvas.height-36);
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillStyle="#d7b76e";ctx.font="900 48px Arial";ctx.fillText("INGREDORA CREATORS CHAMPIONSHIP",canvas.width/2,88,canvas.width*.92);
-  ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(78,145);ctx.lineTo(canvas.width-78,145);ctx.stroke();
-  ctx.fillStyle="#fffaf0";ctx.font="900 66px Arial Black,Arial";ctx.fillText("LAS GEMELAS DEL SABOR",canvas.width/2,238,canvas.width*.92);
-  ctx.fillStyle="#e4c77c";ctx.font="900 52px Arial";ctx.fillText("VS",canvas.width/2,326);
-  ctx.fillStyle="#fffaf0";ctx.font="900 72px Arial Black,Arial";ctx.fillText("ENTRE PARTIDAS",canvas.width/2,420,canvas.width*.92);
-  ctx.fillStyle="#172c39";ctx.fillRect(120,486,canvas.width-240,74);
-  ctx.fillStyle="#e8ca7b";ctx.font="900 48px Arial";ctx.fillText("LOWER BRACKET",canvas.width/2,523);
-  ctx.fillStyle="#d5e6e3";ctx.font="700 26px Arial";
-  ctx.fillText(round?"RONDA "+round+"/3 · "+productName.toUpperCase()+" · "+score+" PUNTOS GEMELAS DEL SABOR":"PARTIDA OFICIAL",canvas.width/2,606,canvas.width*.92);
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#d7b76e";ctx.font="900 42px Arial";
+  ctx.fillText("INGREDORA CREATORS CHAMPIONSHIP",canvas.width/2,70,canvas.width*.92);
+  ctx.fillStyle="#fffaf0";ctx.font="900 44px Arial Black,Arial";
+  ctx.fillText(round?"RONDA "+round+"/3 · "+productName.toUpperCase():"MARCADOR GENERAL",canvas.width/2,142,canvas.width*.92);
+  ctx.fillStyle=complete?"#f1d28b":"#a8dfc0";ctx.font="900 34px Arial";
+  ctx.fillText(complete?"RESULTADO DE RONDA":"PUNTAJE PARCIAL",canvas.width/2,218);
+  ctx.fillStyle="#17313b";ctx.fillRect(58,260,430,300);ctx.fillRect(612,260,430,300);
+  ctx.strokeStyle="#d7b76e";ctx.lineWidth=5;ctx.strokeRect(58,260,430,300);ctx.strokeRect(612,260,430,300);
+  ctx.fillStyle="#e6c780";ctx.font="900 32px Arial";ctx.fillText("LAS GEMELAS",273,313);
+  ctx.fillStyle="#fffaf0";ctx.font="900 158px Arial Black,Arial";ctx.fillText(String(rivalScore),273,433);
+  ctx.fillStyle="#d7b76e";ctx.font="900 30px Arial";ctx.fillText("DEL SABOR",273,516);
+  ctx.fillStyle="#e6c780";ctx.font="900 32px Arial";ctx.fillText("ENTRE PARTIDAS",827,313);
+  ctx.fillStyle="#fffaf0";ctx.font="900 158px Arial Black,Arial";ctx.fillText(String(teamScore),827,433);
+  ctx.fillStyle="#d7b76e";ctx.font="900 30px Arial";ctx.fillText("INGREDORA",827,516);
+  ctx.fillStyle="#fffaf0";ctx.font="900 40px Arial";ctx.fillText("VS",canvas.width/2,414);
+  ctx.fillStyle="#d5e6e3";ctx.font="800 30px Arial";
+  ctx.fillText(complete?"ACUMULADO ACTUALIZADO":"PUNTAJE EN VIVO",canvas.width/2,610,canvas.width*.92);
   texture.needsUpdate=true;
 }
+
 function createMemoryProps():{root:THREE.Group;child:DinerRig;grandma:ExtraRig}{
   const props=new THREE.Group();
   const wood=mat("#986744",.9),paleWood=mat("#c49b6c",.86),cream=mat("#f4e5c8",.94);
@@ -639,23 +684,24 @@ function createKitchenSet(kitchen:THREE.Group){
   for(let i=0;i<8;i++)box(kitchen,[.08,1.20,.08],wood,[-10+i*2.85,-.75,-6.7],false);
   for(const x of [-8,-4,4,8])box(kitchen,[3.2,.16,.32],green,[x,1.65,-7.5],false);
   // A visible tasting station anchors the action: numbered jars, a tray, notebook and timer.
-  box(kitchen,[6.1,.18,2.05],wood,[0,-.30,.72],false);
+  // Lower the tasting table so it never rises into faces on vertical close-ups.
+  box(kitchen,[6.1,.18,2.05],wood,[0,-.68,.72],false);
   for(const x of [-2.72,2.72])for(const z of [-.68,.68])
-    box(kitchen,[.14,1.62,.14],wood,[x,-1.12,.72+z],false);
-  box(kitchen,[2.28,.075,.85],mat("#d8d1c2",.82),[0,-.19,.68],false);
+    box(kitchen,[.14,1.22,.14],wood,[x,-1.34,.72+z],false);
+  box(kitchen,[2.28,.075,.85],mat("#d8d1c2",.82),[0,-.57,.68],false);
   const jarColors=["#b77c43","#8eaa67","#e8d04c"];
   for(let i=0;i<3;i++){
     const x=-.78+i*.78;
     const glass=new THREE.MeshPhysicalMaterial({color:"#dcebe2",roughness:.18,transparent:true,opacity:.42,transmission:.20});
-    const jar=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.48,10),glass);jar.position.set(x,.08,.65);kitchen.add(jar);
-    const contents=new THREE.Mesh(new THREE.CylinderGeometry(.145,.16,.25,8),mat(jarColors[i],.92));contents.position.set(x,-.02,.65);kitchen.add(contents);
-    const lid=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.07,10),mat(i===2?"#e6c744":"#8a6b48",.68));lid.position.set(x,.355,.65);kitchen.add(lid);
+    const jar=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.48,10),glass);jar.position.set(x,-.32,.65);kitchen.add(jar);
+    const contents=new THREE.Mesh(new THREE.CylinderGeometry(.145,.16,.25,8),mat(jarColors[i],.92));contents.position.set(x,-.42,.65);kitchen.add(contents);
+    const lid=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.07,10),mat(i===2?"#e6c744":"#8a6b48",.68));lid.position.set(x,-.045,.65);kitchen.add(lid);
     const number=makeTexture((ctx,w,h)=>{ctx.fillStyle="#f5f0df";ctx.fillRect(0,0,w,h);ctx.fillStyle="#425447";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 58px Arial";ctx.fillText("MUESTRA "+(i+1),w/2,h/2);},300,90);
-    plane(kitchen,.45,.13,new THREE.MeshBasicMaterial({map:number,toneMapped:false}),[x,-.19,.90]);
+    plane(kitchen,.45,.13,new THREE.MeshBasicMaterial({map:number,toneMapped:false}),[x,-.60,.90]);
   }
-  // Martina's clipboard and a clear instruction panel tell the audience this is a blind smell test.
-  box(kitchen,[.66,.88,.09],mat("#d8c7a5",.94),[-2.18,-.03,.64],false);
-  for(let i=0;i<5;i++)box(kitchen,[.42,.018,.02],mat("#718071",.9),[-2.18,.26-i*.14,.695],false);
+  // Bruno's paper is flat on the table, not standing upright in anyone's face.
+  box(kitchen,[.66,.025,.88],mat("#d8c7a5",.94),[-2.18,-.535,.64],false);
+  for(let i=0;i<5;i++)box(kitchen,[.44,.012,.035],mat("#718071",.9),[-2.18,-.515,.34+i*.14],false);
   const title=makeTexture((ctx,w,h)=>{
     const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#194d37");g.addColorStop(1,"#102d24");
     ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle="#d7b76e";ctx.lineWidth=9;ctx.strokeRect(10,10,w-20,h-20);
@@ -663,9 +709,7 @@ function createKitchenSet(kitchen:THREE.Group){
     ctx.font="900 62px Arial Black,Arial";ctx.fillText("ENTRENAMIENTO A CIEGAS",w/2,h/2,w*.9);
   },1000,210);
   plane(kitchen,4.8,1.0,new THREE.MeshBasicMaterial({map:title,toneMapped:false}),[0,2.85,-11.68]);
-  // A small timer reinforces the practical exercise without adding clutter.
-  box(kitchen,[.62,.34,.10],mat("#20352d",.4),[2.18,.05,.65],false);
-  box(kitchen,[.42,.10,.04],mat("#e0bd64",.5),[2.18,.05,.71],false);
+  // The table timer is removed because it blocked Tomás in his close-up.
   for(const x of [-9,9]){
     const plant=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,1),mat("#73936c",.96));plant.position.set(x,-.9,-5.0);plant.scale.set(1,1.5,.9);kitchen.add(plant);
   }
@@ -690,7 +734,7 @@ function createEpisodeSet():EpisodeSet{
       const liquid=new THREE.Mesh(new THREE.CylinderGeometry(.065,.077,.11,8),mat("#ad8a58",.9));liquid.position.y=-.035;bottle.add(liquid);
     }
     if(name==="martina"){
-      const clipboard=new THREE.Group();clipboard.position.set(-.05,-.90,.12);actor.leftArm.add(clipboard);
+      const clipboard=new THREE.Group();clipboard.position.set(-.05,-.90,.42);actor.leftArm.add(clipboard);
       box(clipboard,[.36,.48,.045],mat("#a77b4e",.85),[0,0,0],false);
       box(clipboard,[.30,.39,.018],mat("#f0e8d8",.95),[0,0,.03],false);
       for(let i=0;i<4;i++)box(clipboard,[.22,.012,.01],mat("#83907b",.9),[0,.11-i*.075,.043],false);
@@ -747,7 +791,7 @@ function animateActors(set:EpisodeSet,cue:Season3Episode4Cue|undefined,time:numb
     actor.mouth.scale.set(1,open,1);
     actor.head.rotation.y=THREE.MathUtils.lerp(actor.head.rotation.y,cue?.look===actor.name?-.04:Math.sin(time*.38+phase)*.014,.12);
     actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3+phase)*.018:Math.sin(time*.6+phase)*.008);
-    const celebrating=cue?.id==="mora-result-final"||cue?.id==="val-result-final";
+    const celebrating=["82-mora-time-havanna","83-mora-gemelas-score","84-mora-entre-score","mora-result-final-1","mora-result-final-2"].includes(cue?.id??"");
     const finalOutro=cue?.id==="studio-outro";
     const isTeam=actor.name!=="mora"&&actor.name!=="mili"&&actor.name!=="meli"&&actor.name!=="abuela";
     const dance=(celebrating||finalOutro)&&isTeam,clapping=false;
@@ -778,7 +822,18 @@ function animateActors(set:EpisodeSet,cue:Season3Episode4Cue|undefined,time:numb
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
   if(shot==="kitchen-wide"){camera.position.set(0,5.8,13.5);camera.lookAt(0,.55,-1.0);camera.fov=52;}
   else if(shot==="memory-kitchen"){camera.position.set(0,4.5,.65);camera.lookAt(0,.55,-9.15);camera.fov=50;}
+  else if(shot==="building-exterior"){camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;}
   else if(shot==="intro-wide"||shot==="episode-card"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
+  else if(shot==="studio-interior-wide"){camera.position.set(0,2.8,5.25);camera.lookAt(0,.65,-.95);camera.fov=78;}
+  else if(shot==="team-celebration"){camera.position.set(-8.6,4.7,14.0);camera.lookAt(-8.6,.20,-.4);camera.fov=52;}
+  else if(shot==="studio-speaker"&&actor){
+    const bounds=new THREE.Box3().setFromObject(actor.root),center=bounds.getCenter(new THREE.Vector3());
+    // z=4.82 is inside the studio, behind the glass front at z=5.64.
+    camera.position.set(center.x+.18,center.y+.86,4.82);
+    camera.lookAt(center.x,center.y+.18,center.z);camera.fov=51;
+  }else if(shot==="studio-phone-call"){
+    camera.position.set(-1.15,.52,2.72);camera.lookAt(-1.15,.31,.48);camera.fov=30;
+  }
   else if(shot==="studio-wide"){camera.position.set(0,1.22,5.22);camera.lookAt(0,1.12,-.6);camera.fov=70;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
   else if(shot==="ep-station"){camera.position.set(-8.3,11.5,16.5);camera.lookAt(-8.3,-.1,.1);camera.fov=50;}
@@ -888,21 +943,19 @@ function drawOutroCard(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,t
 
 function drawScore(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,time:number){
   const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
-  if(!round||time>=pkg.endCardStart)return;
-  const complete=time>=round.end;
-  const rival=complete?round.rivalTotal:round.rivalTotal-round.rivalPoints;
-  const team=complete?round.teamTotal:round.teamTotal-round.teamPoints;
-  const x=pkg.width*.11,y=pkg.height*.03,w=pkg.width*.78,h=pkg.height*.14,scale=pkg.width/720;
-  ctx.save();ctx.fillStyle="rgba(7,20,28,.96)";ctx.fillRect(x,y,w,h);
-  ctx.strokeStyle="#d7b76e";ctx.lineWidth=1.5*scale;ctx.strokeRect(x,y,w,h);
-  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#e8c97e";
-  ctx.font="900 "+Math.round(12*scale)+"px Arial";ctx.fillText("LOWER BRACKET · RONDA "+round.roundIndex+"/3",pkg.width/2,y+h*.2);
-  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(19*scale)+"px Arial";
-  ctx.fillText(round.productName,pkg.width/2,y+h*.47);
-  ctx.font="900 "+Math.round(14*scale)+"px Arial";ctx.fillStyle="#d7b76e";
-  ctx.fillText("GEMELAS DEL SABOR "+rival+"     ·     ENTRE PARTIDAS "+team,pkg.width/2,y+h*.80);
+  const complete=Boolean(round&&time>=round.end);
+  const rival=round?(complete?round.rivalTotal:round.rivalTotal-round.rivalPoints):0;
+  const team=round?(complete?round.teamTotal:round.teamTotal-round.teamPoints):0;
+  const x=pkg.width*.055,y=pkg.height*.025,w=pkg.width*.89,h=pkg.height*.145,scale=pkg.width/720;
+  ctx.save();ctx.fillStyle="rgba(7,20,28,.96)";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#d7b76e";ctx.lineWidth=2*scale;ctx.strokeRect(x,y,w,h);
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#e8c97e";ctx.font="900 "+Math.round(13*scale)+"px Arial";
+  ctx.fillText(round?"RONDA "+round.roundIndex+"/3 · "+(complete?"PARCIAL ACTUALIZADO":"EN JUEGO"):"MARCADOR",pkg.width/2,y+h*.18);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(25*scale)+"px Arial";
+  ctx.fillText("GEMELAS "+rival+"     —     ENTRE PARTIDAS "+team,pkg.width/2,y+h*.57);
+  ctx.fillStyle="#d7b76e";ctx.font="800 "+Math.round(14*scale)+"px Arial";ctx.fillText("PUNTAJE ACUMULADO",pkg.width/2,y+h*.84);
   ctx.restore();
 }
+
 export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode4Package,onProgress:(progress:Season3Episode4Progress)=>void,signal?:AbortSignal):Promise<Blob>{
   if(pkg.schemaVersion!==1||pkg.engineVersion!=="entre-partidas-season3-episode4-1.0.0"||pkg.chapterNumber!==4||pkg.chapterTitle!=="Las Gemelas del Sabor")
     throw new Error("El paquete T3E4 no es compatible con este renderer.");
@@ -928,7 +981,8 @@ export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode
       const time=frame/pkg.fps,cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);
       const held=cue?undefined:pkg.dialogue.reduce<Season3Episode4Cue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.zone??"intro",shot=active?.shot??"intro-wide";
-      set.intro.visible=zone==="intro";set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";set.kitchen.visible=zone==="kitchen";
+      set.intro.visible=zone==="intro"&&active?.shot==="building-exterior";
+      set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";set.kitchen.visible=zone==="kitchen";
       const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
       const typing=Boolean(round&&time<=round.end);
       placeCast(set,zone,typing);
@@ -944,10 +998,12 @@ export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode
           drawStation(station,round?.productName??"Esperando producto",round?Math.max(0,Math.min(1,(time-round.start)/30)):0);
       });
       if(zone==="arena"&&frame%6===0){
-        const rivalTotal=round?(time>=round.end?round.rivalTotal:round.rivalTotal-round.rivalPoints):0;
+        const completed=Boolean(round&&time>=round.end);
+        const rivalTotal=round?(completed?round.rivalTotal:round.rivalTotal-round.rivalPoints):0;
+        const teamTotal=round?(completed?round.teamTotal:round.teamTotal-round.teamPoints):0;
         drawArenaScreen(
           set.arenaScreen.context,set.arenaScreen.canvas,set.arenaScreen.texture,
-          round?round.productName:"Las Gemelas del Sabor",round?.roundIndex??0,rivalTotal
+          round?.productName??"Las Gemelas del Sabor",round?.roundIndex??0,rivalTotal,teamTotal,completed
         );
       }
       animateActors(set,active,time,typing);
