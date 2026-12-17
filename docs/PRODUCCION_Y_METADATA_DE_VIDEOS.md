@@ -40,7 +40,7 @@ La promo se genera desde código; no es una grabación de pantalla ni un montaje
 9. El workflow comprueba que el MP4 exista y que su duración esté entre 34,5 y 35,5 segundos.
 10. Genera el TXT de publicación y hace commit de MP4, TXT, audio, subtítulos y packshot a la rama.
 
-El workflow que produjo los archivos actuales finalizó correctamente: [Generate Ingredora promo narration — run 50084068563](https://github.com/matibh/ingredora-content-studio/actions/runs/50084068563). Todos sus pasos terminaron con estado `success`, incluidos render Chromium, conversión MP4, escritura de metadatos y commit.
+El primer render fue generado por [run 50084068563](https://github.com/matibh/ingredora-content-studio/actions/runs/50084068563). La revisión corregida quedó generada y subida por [Generate Ingredora promo narration — run 50093971886](https://github.com/matibh/ingredora-content-studio/actions/runs/50093971886): todos los pasos finalizaron con estado `success`, incluidos generación de voz, subtítulos, render Chromium, conversión MP4, escritura de metadatos y commit. La comprobación automática informó una duración final de **35,020 segundos**.
 
 **Un CI exitoso solo confirma que el pipeline terminó y pasó sus verificaciones automáticas. No reemplaza la revisión humana del video completo ni significa que ya esté aprobado para publicar.**
 
@@ -65,7 +65,7 @@ El workflow que produjo los archivos actuales finalizó correctamente: [Generate
 | Packshot | Nutella Argentina, frasco 350 g |
 | Presupuesto de herramientas | USD 0; dependencias abiertas o gratuitas del workflow |
 
-La resolución y duración provienen del paquete de producción y del workflow. El tamaño que GitHub muestra para el MP4 en esta rama es **1.589.895 bytes**. Los parámetros de codec indicados son los configurados por el proceso de exportación; la revisión audiovisual y una lectura independiente con ffprobe del archivo final siguen siendo parte del control de calidad.
+La resolución y duración provienen del paquete de producción y del workflow. El MP4 corregido versionado en esta rama ocupa **1.574.370 bytes**. El workflow verifica existencia y duración (34,5–35,5 s); la revisión perceptual de imagen y audio sigue siendo un control separado.
 
 ### Recursos de la v1
 
@@ -91,8 +91,8 @@ La resolución y duración provienen del paquete de producción y del workflow. 
 - Usar siempre **Modo práctica**, no «Practice».
 - Llamar **desafío diario** al modo compartido; evitar el término «Daily» en la comunicación pública.
 - Explicar que el desafío diario cambia cada día y presenta el mismo producto a todos los usuarios.
-- El desafío diario arranca con 15 segundos; los aciertos pueden agregar tiempo según el tier/nivel configurado para cada ingrediente.
-- El Modo práctica tiene 30 segundos por producto y no recibe segundos extra por tier.
+- El desafío diario arranca con 15 segundos; cada acierto puede agregar tiempo según el nivel configurado para el ingrediente.
+- El Modo práctica tiene 30 segundos por producto y no recibe segundos extra por nivel.
 - Mostrar el ranking como una función distinta.
 - No revelar anticipadamente el producto del desafío diario ni mostrar su gameplay en una promo que solo debe explicarlo.
 - No afirmar que una marca patrocina o colabora con Ingredora por el solo hecho de mostrar un packshot.
@@ -118,22 +118,23 @@ La música de esta promo se sintetiza localmente mediante Web Audio; no depende 
 - Márgenes y ancho máximo definidos por el código.
 - Los tiempos se guardan en `public/studio/audio/ingredora-gameplay-captions.json`.
 
-### Tiempos generados en v1
+### Tiempos generados en la revisión corregida (run 50093971886)
 
 | Inicio | Fin | Locución |
 |---:|---:|---|
 | 0,000 | 2,616 | ¿Creés que sabés qué estás comiendo? |
 | 2,776 | 7,312 | Esto es Ingredora: descubrí los ingredientes de productos reales. |
 | 8,100 | 13,644 | En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto. |
-| 12,800 | 17,360 | Cada acierto suma puntos y combos, y podés competir en el ranking. |
-| 17,000 | 22,448 | El desafío diario es una sorpresa nueva cada día: todos reciben el mismo producto. |
-| 22,300 | 28,036 | Empezás con quince segundos; cada ingrediente correcto suma tiempo extra según su tier. |
-| 27,600 | 31,608 | Tu puntaje también cuenta para el ranking del desafío diario. |
-| 31,768 | 34,600 | Entrá a Ingredora punto com y jugá. |
+| 13,804 | 18,364 | Cada acierto suma puntos y combos, y podés competir en el ranking. |
+| 21,800 | 25,760 | Cada día, el mismo producto sorpresa para todos. |
+| 25,920 | 30,144 | Quince segundos; cada acierto suma tiempo según el nivel. |
+| 30,600 | 33,432 | Entrá a Ingredora punto com y jugá. |
+
+Las frases se generan por separado con Edge TTS `es-AR-ElenaNeural`. El programa mide cada archivo de audio, ubica cada frase dentro de la escena correspondiente y deja 160 ms entre frases consecutivas. Las dos frases del desafío diario terminan antes de que desaparezca su tarjeta; el cierre entra después del cambio a la escena final.
 
 ## 5. Correcciones aplicadas a la revisión regenerada
 
-La auditoría de la primera salida detectó inconsistencias en el puntaje, el tiempo simulado y la locución. Se corrigieron en el código y se inició una nueva ejecución del workflow **Generate Ingredora promo narration — run 50093971886**.
+La auditoría de la primera salida detectó inconsistencias en el puntaje, el tiempo simulado y la locución. Se corrigieron en el código y la nueva ejecución **Generate Ingredora promo narration — run 50093971886** terminó correctamente.
 
 | Hallazgo en el render anterior | Corrección aplicada |
 |---|---|
@@ -157,7 +158,7 @@ Las frases definitivas y sus tiempos exactos se generan desde el audio real y qu
 
 ### Estado de validación
 
-La generación de voz y subtítulos pasó la validación de duración por escena en el run **50093971886**. El render Chromium y la exportación MP4 deben terminar correctamente antes de declarar aprobada esta revisión. Un CI exitoso no reemplaza la reproducción y revisión humana del MP4 completo.
+El run **50093971886** terminó con todos los pasos en `success`. La exportación produjo un MP4 de 35,020 s y 1.574.370 bytes. La voz y los subtítulos fueron generados y validados; las frases no se superponen y están contenidas en sus escenas. El estado de esta entrega es `CI_PASSED_REVIEW_PENDING`: todavía no se declara `APPROVED` hasta revisar perceptualmente el MP4 completo, incluyendo imagen, legibilidad móvil, música y voz.
 
 ## 6. Metadatos de publicación de la v1
 
@@ -169,7 +170,7 @@ Ingredora — ¿Cuántos ingredientes podés descubrir?
 
 **DESCRIPTION**
 
-Conocé Ingredora: el juego para descubrir los ingredientes de productos reales. En el Modo práctica jugás 10 productos aleatorios, con 30 segundos por producto: cada acierto suma puntos y combos. El desafío diario trae una sorpresa nueva cada día y todos reciben el mismo producto. Empezás con 15 segundos y cada ingrediente correcto suma tiempo extra según su tier. Tu puntaje cuenta para el ranking. Entrá a https://ingredora.com y poné a prueba lo que sabés.
+Conocé Ingredora: el juego para descubrir los ingredientes de productos reales. En el Modo práctica jugás 10 productos aleatorios, con 30 segundos por producto: cada acierto suma puntos y combos. El desafío diario trae una sorpresa nueva cada día y todos reciben el mismo producto. Empezás con 15 segundos y cada acierto suma tiempo extra según el nivel del ingrediente. Tu puntaje cuenta para el ranking. Entrá a https://ingredora.com y poné a prueba lo que sabés.
 
 **HASHTAGS**
 
