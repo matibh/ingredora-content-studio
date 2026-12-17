@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.0.0",
+  "id": "ingredora-gameplay-promo-v1",
+  "title": "Ingredora — Así se juega",
+  "description": "Promo vertical narrada: apertura de marca de 15 segundos con el frasco real de Nutella Argentina; demostración animada de una ronda de Practice con ingredientes correctos e incorrectos, puntaje y combo; resultado, explicación de Daily y CTA.",
+  "createdAt": "2026-12-17T14:00:00-03:00",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "visualPreset": "ingredora-gameplay",
+  "productImageUrl": "https://www.nutella.com/ar/sites/nutella20_ar/files/2023-06/350g_ok.jpg?t=1736508122",
+  "voiceoverUrl": "studio/audio/ingredora-gameplay-voice-es-AR.mp3",
+  "wordTimingsUrl": "studio/audio/ingredora-gameplay-captions.json",
+  "voiceoverOffsetSeconds": 0,
+  "scenes": [
+    {
+      "id": "brand-gameplay-daily-cta",
+      "startFrame": 0,
+      "durationFrames": 1800,
+      "background": "#f5f4ec",
+      "camera": {
+        "position": [
+          0,
+          0.4,
+          7
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "fov": 34
+      },
+      "accentColor": "#d9fa68",
+      "objects": []
+    }
+  ]
+}
