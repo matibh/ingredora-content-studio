@@ -132,7 +132,7 @@ La música de esta promo se sintetiza localmente mediante Web Audio; no depende 
 - Márgenes y ancho máximo definidos por el código.
 - Los tiempos se guardan en `public/studio/audio/ingredora-gameplay-captions.json`.
 
-### Tiempos generados en la revisión corregida (run 50095145563)
+### Tiempos generados en la revisión vigente (run 50099724124)
 
 | Inicio | Fin | Locución |
 |---:|---:|---|
@@ -148,13 +148,13 @@ Las frases se generan por separado con Edge TTS `es-AR-ElenaNeural`. El programa
 
 ## 5. Correcciones aplicadas a la revisión regenerada
 
-La auditoría de la primera salida detectó inconsistencias en el puntaje, el tiempo simulado y la locución. Se corrigieron en el código y la ejecución final **Generate Ingredora promo narration — run 50095145563** terminó correctamente.
+La auditoría de la primera salida detectó inconsistencias en el puntaje, el tiempo simulado y la locución. La generación anterior quedó registrada en el run **50095145563**. La revisión vigente que separa Modo Práctica y Desafío Diario fue generada y validada por **Generate Ingredora promo narration — run 50099724124**.
 
 | Hallazgo en el render anterior | Corrección aplicada |
 |---|---|
 | El gameplay y la pantalla de resultado no tenían una única puntuación coherente. | Una única fuente `ROUND_ANSWERS` alimenta la partida y el resultado. En la versión actual, la práctica asigna 100 puntos por cada uno de los cuatro ingredientes correctos simulados: 400 puntos. No hay multiplicador de combo en este modo. |
 | Los dos últimos intentos no aparecían antes de cambiar a resultados. | La escala del temporizador ahora recorre los 30 segundos durante los 11 segundos de la escena de Modo práctica. Los cinco intentos quedan visibles antes del resultado. |
-| La pantalla final tenía valores escritos manualmente y no derivados de la partida. | El resultado obtiene sus 500 puntos y los cuatro ingredientes descubiertos desde los mismos datos del gameplay. |
+| La pantalla final tenía valores escritos manualmente y no derivados de la partida. | El resultado obtiene sus 400 puntos y los cuatro ingredientes descubiertos desde los mismos datos del gameplay. |
 | Varias frases de locución se superponían. | El generador mide la duración real de cada audio con ffprobe y programa las frases secuencialmente, con 160 ms de separación. Falla si detecta una superposición o si una frase excede su escena. |
 | La explicación del desafío diario empezaba antes de aparecer su tarjeta. | La tarjeta y la locución del Desafío Diario ahora comienzan juntas a los 20,3 s. Las dos frases terminan antes de la salida de esa escena a los 30,4 s. |
 | El texto utilizaba «tier». | La explicación pública utiliza «nivel del ingrediente». |
