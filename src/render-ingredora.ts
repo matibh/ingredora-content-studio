@@ -27,7 +27,8 @@ try {
   if (pkg.id !== "ingredora-gameplay-promo-v1") {
     throw new Error("El paquete cargado no corresponde a la promo de jugabilidad.");
   }
-  if (pkg.durationSeconds !== 42 || pkg.width !== 720 || pkg.height !== 1280) {
+  const renderDuration = Math.max(...pkg.scenes.map((scene) => scene.startFrame + scene.durationFrames)) / pkg.fps;
+  if (renderDuration !== 42 || pkg.width !== 720 || pkg.height !== 1280) {
     throw new Error("El paquete no coincide con el formato vertical esperado de 42 segundos.");
   }
 
