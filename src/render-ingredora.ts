@@ -28,8 +28,8 @@ try {
     throw new Error("El paquete cargado no corresponde a la promo de jugabilidad.");
   }
   const renderDuration = Math.max(...pkg.scenes.map((scene) => scene.startFrame + scene.durationFrames)) / pkg.fps;
-  if (renderDuration !== 42 || pkg.width !== 720 || pkg.height !== 1280) {
-    throw new Error("El paquete no coincide con el formato vertical esperado de 42 segundos.");
+  if (renderDuration !== 35 || pkg.width !== 720 || pkg.height !== 1280) {
+    throw new Error("El paquete no coincide con el formato vertical esperado de 35 segundos.");
   }
 
   const started = performance.now();
