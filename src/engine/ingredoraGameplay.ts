@@ -40,43 +40,68 @@ function drawLogo(ctx: CanvasRenderingContext2D, centerX: number, y: number, siz
 function drawCaption(ctx: CanvasRenderingContext2D, time: number, segments: CaptionSegment[]) {
   const cue = segments.find((item) => time >= item.start && time <= item.end);
   if (!cue) return;
+
   ctx.save();
+  const maxWidth = 468;
   let fontSize = 28;
-  const maxWidth = 510;
   let rows: string[] = [];
-  const wrap = () => {
-    rows = [];
+  const words = cue.text.trim().split(/\s+/);
+
+  // Find a balanced one- or two-line layout that stays inside the safe area.
+  while (fontSize >= 18) {
     ctx.font = "900 " + fontSize + "px 'DM Sans', Arial, sans-serif";
-    let line = "";
-    for (const word of cue.text.split(/\\s+/)) {
-      const candidate = line ? line + " " + word : word;
-      if (line && ctx.measureText(candidate).width > maxWidth) {
-        rows.push(line);
-        line = word;
-      } else {
-        line = candidate;
+    const fullWidth = ctx.measureText(cue.text).width;
+    if (fullWidth <= maxWidth) {
+      rows = [cue.text];
+      break;
+    }
+
+    let best: { lines: string[]; width: number; balance: number } | null = null;
+    for (let splitAt = 1; splitAt < words.length; splitAt++) {
+      const first = words.slice(0, splitAt).join(" ");
+      const second = words.slice(splitAt).join(" ");
+      const firstWidth = ctx.measureText(first).width;
+      const secondWidth = ctx.measureText(second).width;
+      const widest = Math.max(firstWidth, secondWidth);
+      if (widest <= maxWidth) {
+        const balance = Math.abs(firstWidth - secondWidth);
+        if (!best || balance < best.balance) {
+          best = { lines: [first, second], width: widest, balance };
+        }
       }
     }
-    if (line) rows.push(line);
-  };
-  wrap();
-  while (rows.length > 2 && fontSize > 23) {
+
+    if (best) {
+      rows = best.lines;
+      break;
+    }
     fontSize -= 1;
-    wrap();
-  }
-  if (rows.length > 2) {
-    const last = rows.slice(1).join(" ");
-    rows = [rows[0], last];
   }
 
-  const lineHeight = fontSize * 1.3;
+  // Very long future copy still remains bounded: choose the least-wide two-line split.
+  if (rows.length === 0) {
+    ctx.font = "900 18px 'DM Sans', Arial, sans-serif";
+    let best: { lines: string[]; width: number } | null = null;
+    for (let splitAt = 1; splitAt < words.length; splitAt++) {
+      const lines = [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
+      const width = Math.max(ctx.measureText(lines[0]).width, ctx.measureText(lines[1]).width);
+      if (!best || width < best.width) best = { lines, width };
+    }
+    rows = best?.lines ?? [cue.text];
+    fontSize = 18;
+  }
+
+  const lineHeight = fontSize * 1.28;
   const centerY = 842;
   const firstY = centerY - ((rows.length - 1) * lineHeight) / 2;
   ctx.font = "900 " + fontSize + "px 'DM Sans', Arial, sans-serif";
-  ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.lineJoin = "round"; ctx.miterLimit = 2;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
   ctx.lineWidth = 8;
-  ctx.strokeStyle = "#080b09"; ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#080b09";
+  ctx.fillStyle = "#ffffff";
   rows.forEach((row, index) => {
     const y = firstY + index * lineHeight;
     ctx.strokeText(row, 270, y);
