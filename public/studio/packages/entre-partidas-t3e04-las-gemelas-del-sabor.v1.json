@@ -6,20 +6,20 @@
   "chapterNumber": 4,
   "chapterTitle": "Las Gemelas del Sabor",
   "outputFileName": "ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4",
-  "createdAt": "2026-12-17T12:56:43Z",
+  "createdAt": "2026-12-17T15:34:49Z",
   "fps": 30,
   "width": 720,
   "height": 1280,
-  "durationSeconds": 342.3,
-  "endCardStart": 339.236,
-  "revealAt": 116.432,
+  "durationSeconds": 334.9,
+  "endCardStart": 331.85,
+  "revealAt": 117.982,
   "rounds": [
     {
       "roundIndex": 1,
       "productId": "pritty-limon-15l-ar",
       "productName": "Pritty Limón · 1,5 L",
-      "start": 116.432,
-      "end": 146.432,
+      "start": 117.982,
+      "end": 147.982,
       "rivalPoints": 13,
       "teamPoints": 11,
       "rivalTotal": 13,
@@ -29,8 +29,8 @@
       "roundIndex": 2,
       "productId": "saladix-jamon-ar-100g",
       "productName": "Saladix Jamón · 100 g",
-      "start": 165.152,
-      "end": 195.152,
+      "start": 166.702,
+      "end": 196.702,
       "rivalPoints": 16,
       "teamPoints": 14,
       "rivalTotal": 29,
@@ -40,8 +40,8 @@
       "roundIndex": 3,
       "productId": "havanna-galletitas-limon-6u-ar",
       "productName": "Galletitas de Limón Havanna · 6 unidades",
-      "start": 214.408,
-      "end": 244.408,
+      "start": 215.958,
+      "end": 245.958,
       "rivalPoints": 13,
       "teamPoints": 18,
       "rivalTotal": 42,
@@ -259,14 +259,25 @@
       "laugh": false
     },
     {
+      "id": "18b-edificio-ingredora",
+      "speaker": "mora",
+      "text": "",
+      "zone": "intro",
+      "shot": "building-exterior",
+      "look": "group",
+      "start": 54.88,
+      "end": 56.43,
+      "laugh": false
+    },
+    {
       "id": "19-mora-welcome-1",
       "speaker": "mora",
       "text": "Bienvenidos a una nueva partida de la lower bracket.",
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 54.88,
-      "end": 58.216,
+      "start": 56.43,
+      "end": 59.766,
       "laugh": false
     },
     {
@@ -276,8 +287,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 58.296,
-      "end": 61.704,
+      "start": 59.846,
+      "end": 63.254,
       "laugh": false
     },
     {
@@ -287,8 +298,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 61.784,
-      "end": 65.12,
+      "start": 63.334,
+      "end": 66.67,
       "laugh": false
     },
     {
@@ -298,8 +309,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 65.2,
-      "end": 68.344,
+      "start": 66.75,
+      "end": 69.894,
       "laugh": false
     },
     {
@@ -309,8 +320,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 68.424,
-      "end": 70.776,
+      "start": 69.974,
+      "end": 72.326,
       "laugh": false
     },
     {
@@ -320,8 +331,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 70.856,
-      "end": 73.28,
+      "start": 72.406,
+      "end": 74.83,
       "laugh": false
     },
     {
@@ -331,8 +342,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 73.36,
-      "end": 75.808,
+      "start": 74.91,
+      "end": 77.358,
       "laugh": false
     },
     {
@@ -342,8 +353,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 75.888,
-      "end": 77.856,
+      "start": 77.438,
+      "end": 79.406,
       "laugh": false
     },
     {
@@ -353,8 +364,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 81.328,
-      "end": 83.512,
+      "start": 82.878,
+      "end": 85.062,
       "laugh": false
     },
     {
@@ -364,8 +375,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 83.592,
-      "end": 85.464,
+      "start": 85.142,
+      "end": 87.014,
       "laugh": false
     },
     {
@@ -375,8 +386,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 85.544,
-      "end": 87.416,
+      "start": 87.094,
+      "end": 88.966,
       "laugh": false
     },
     {
@@ -386,8 +397,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 87.496,
-      "end": 89.464,
+      "start": 89.046,
+      "end": 91.014,
       "laugh": false
     },
     {
@@ -397,8 +408,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 92.936,
-      "end": 96.272,
+      "start": 94.486,
+      "end": 97.822,
       "laugh": false
     },
     {
@@ -408,8 +419,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 96.352,
-      "end": 98.224,
+      "start": 97.902,
+      "end": 99.774,
       "laugh": false
     },
     {
@@ -419,8 +430,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 98.304,
-      "end": 100.176,
+      "start": 99.854,
+      "end": 101.726,
       "laugh": false
     },
     {
@@ -430,8 +441,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 100.256,
-      "end": 102.128,
+      "start": 101.806,
+      "end": 103.678,
       "laugh": false
     },
     {
@@ -441,8 +452,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 105.6,
-      "end": 108.624,
+      "start": 107.15,
+      "end": 110.174,
       "laugh": false
     },
     {
@@ -452,8 +463,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 108.704,
-      "end": 110.768,
+      "start": 110.254,
+      "end": 112.318,
       "laugh": false
     },
     {
@@ -463,8 +474,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 110.848,
-      "end": 113.608,
+      "start": 112.398,
+      "end": 115.158,
       "laugh": false
     },
     {
@@ -474,8 +485,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 113.688,
-      "end": 116.352,
+      "start": 115.238,
+      "end": 117.902,
       "laugh": false
     },
     {
@@ -485,8 +496,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 116.432,
-      "end": 120.008,
+      "start": 117.982,
+      "end": 121.558,
       "laugh": false,
       "round": 1
     },
@@ -497,8 +508,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "meli",
-      "start": 120.088,
-      "end": 122.68,
+      "start": 121.638,
+      "end": 124.23,
       "laugh": false,
       "round": 1
     },
@@ -509,8 +520,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "mili",
-      "start": 122.76,
-      "end": 124.632,
+      "start": 124.31,
+      "end": 126.182,
       "laugh": false,
       "round": 1
     },
@@ -521,8 +532,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 124.712,
-      "end": 126.632,
+      "start": 126.262,
+      "end": 128.182,
       "laugh": false,
       "round": 1
     },
@@ -533,8 +544,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 126.712,
-      "end": 129.52,
+      "start": 128.262,
+      "end": 131.07,
       "laugh": false,
       "round": 1
     },
@@ -545,8 +556,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 132.992,
-      "end": 134.864,
+      "start": 134.542,
+      "end": 136.414,
       "laugh": false,
       "round": 1
     },
@@ -557,8 +568,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 134.944,
-      "end": 137.176,
+      "start": 136.494,
+      "end": 138.726,
       "laugh": false,
       "round": 1
     },
@@ -569,8 +580,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 141.432,
-      "end": 143.472,
+      "start": 142.982,
+      "end": 145.022,
       "laugh": false,
       "round": 1
     },
@@ -581,8 +592,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 146.432,
-      "end": 148.304,
+      "start": 147.982,
+      "end": 149.854,
       "laugh": false
     },
     {
@@ -592,8 +603,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 148.384,
-      "end": 152.944,
+      "start": 149.934,
+      "end": 154.494,
       "laugh": false
     },
     {
@@ -603,8 +614,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 153.024,
-      "end": 155.208,
+      "start": 154.574,
+      "end": 156.758,
       "laugh": false
     },
     {
@@ -614,8 +625,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 155.288,
-      "end": 157.616,
+      "start": 156.838,
+      "end": 159.166,
       "laugh": false
     },
     {
@@ -625,8 +636,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 161.088,
-      "end": 165.072,
+      "start": 162.638,
+      "end": 166.622,
       "laugh": false
     },
     {
@@ -636,8 +647,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 165.152,
-      "end": 168.824,
+      "start": 166.702,
+      "end": 170.374,
       "laugh": false,
       "round": 2
     },
@@ -648,8 +659,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "meli",
-      "start": 168.904,
-      "end": 171.472,
+      "start": 170.454,
+      "end": 173.022,
       "laugh": false,
       "round": 2
     },
@@ -660,8 +671,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "mili",
-      "start": 171.552,
-      "end": 173.424,
+      "start": 173.102,
+      "end": 174.974,
       "laugh": false,
       "round": 2
     },
@@ -672,8 +683,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 173.504,
-      "end": 176.096,
+      "start": 175.054,
+      "end": 177.646,
       "laugh": false,
       "round": 2
     },
@@ -684,8 +695,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 176.176,
-      "end": 178.264,
+      "start": 177.726,
+      "end": 179.814,
       "laugh": false,
       "round": 2
     },
@@ -696,8 +707,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 178.344,
-      "end": 180.216,
+      "start": 179.894,
+      "end": 181.766,
       "laugh": false,
       "round": 2
     },
@@ -708,8 +719,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 180.296,
-      "end": 182.168,
+      "start": 181.846,
+      "end": 183.718,
       "laugh": false,
       "round": 2
     },
@@ -720,8 +731,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 190.152,
-      "end": 192.192,
+      "start": 191.702,
+      "end": 193.742,
       "laugh": false,
       "round": 2
     },
@@ -732,8 +743,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 195.152,
-      "end": 197.024,
+      "start": 196.702,
+      "end": 198.574,
       "laugh": false
     },
     {
@@ -743,8 +754,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 197.104,
-      "end": 201.232,
+      "start": 198.654,
+      "end": 202.782,
       "laugh": false
     },
     {
@@ -754,8 +765,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 201.312,
-      "end": 204.432,
+      "start": 202.862,
+      "end": 205.982,
       "laugh": false
     },
     {
@@ -765,8 +776,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 204.512,
-      "end": 206.672,
+      "start": 206.062,
+      "end": 208.222,
       "laugh": false
     },
     {
@@ -776,8 +787,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 206.752,
-      "end": 208.624,
+      "start": 208.302,
+      "end": 210.174,
       "laugh": false
     },
     {
@@ -787,8 +798,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 208.704,
-      "end": 210.576,
+      "start": 210.254,
+      "end": 212.126,
       "laugh": false
     },
     {
@@ -798,8 +809,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 210.656,
-      "end": 214.328,
+      "start": 212.206,
+      "end": 215.878,
       "laugh": false
     },
     {
@@ -809,8 +820,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 214.408,
-      "end": 218.68,
+      "start": 215.958,
+      "end": 220.23,
       "laugh": false,
       "round": 3
     },
@@ -821,8 +832,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 218.76,
-      "end": 220.728,
+      "start": 220.31,
+      "end": 222.278,
       "laugh": false,
       "round": 3
     },
@@ -833,8 +844,8 @@
       "zone": "kitchen",
       "shot": "memory-kitchen",
       "look": "group",
-      "start": 220.808,
-      "end": 221.458,
+      "start": 222.358,
+      "end": 223.008,
       "laugh": false
     },
     {
@@ -844,8 +855,8 @@
       "zone": "kitchen",
       "shot": "memory-kitchen",
       "look": "abuela",
-      "start": 221.458,
-      "end": 223.33,
+      "start": 223.008,
+      "end": 224.88,
       "laugh": false
     },
     {
@@ -855,19 +866,19 @@
       "zone": "kitchen",
       "shot": "memory-kitchen",
       "look": "valentina",
-      "start": 223.41,
-      "end": 227.946,
+      "start": 224.96,
+      "end": 229.496,
       "laugh": false
     },
     {
       "id": "76b-abuela-esencia",
       "speaker": "abuela",
-      "text": "Esencia y vainilla, apenas un poquito.",
+      "text": "Esencia de vainilla, apenas un poquito.",
       "zone": "kitchen",
       "shot": "memory-kitchen",
       "look": "valentina",
-      "start": 228.026,
-      "end": 231.914,
+      "start": 229.576,
+      "end": 233.488,
       "laugh": false
     },
     {
@@ -877,8 +888,8 @@
       "zone": "kitchen",
       "shot": "memory-kitchen",
       "look": "abuela",
-      "start": 231.994,
-      "end": 233.866,
+      "start": 233.568,
+      "end": 235.44,
       "laugh": false
     },
     {
@@ -888,8 +899,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 233.946,
-      "end": 236.874,
+      "start": 235.52,
+      "end": 238.448,
       "laugh": false,
       "round": 3
     },
@@ -900,8 +911,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 239.408,
-      "end": 241.448,
+      "start": 240.958,
+      "end": 242.998,
       "laugh": false,
       "round": 3
     },
@@ -910,54 +921,10 @@
       "speaker": "mora",
       "text": "¡Tiempo!",
       "zone": "arena",
-      "shot": "speaker",
+      "shot": "team-celebration",
       "look": "group",
-      "start": 244.408,
-      "end": 246.28,
-      "laugh": false
-    },
-    {
-      "id": "77-mili-natural",
-      "speaker": "mili",
-      "text": "¿Natural?",
-      "zone": "arena",
-      "shot": "rival-station",
-      "look": "meli",
-      "start": 246.36,
-      "end": 248.232,
-      "laugh": false
-    },
-    {
-      "id": "78-meli-revisa",
-      "speaker": "meli",
-      "text": "Revisá.",
-      "zone": "arena",
-      "shot": "rival-station",
-      "look": "mili",
-      "start": 248.312,
-      "end": 250.184,
-      "laugh": false
-    },
-    {
-      "id": "79-mili-revisando",
-      "speaker": "mili",
-      "text": "Estoy revisando.",
-      "zone": "arena",
-      "shot": "rival-station",
-      "look": "meli",
-      "start": 250.264,
-      "end": 252.136,
-      "laugh": false
-    },
-    {
-      "id": "80-meli-poesia",
-      "speaker": "meli",
-      "text": "Te estás acordando de la poesía otra vez.",
-      "zone": "arena",
-      "shot": "rival-station",
-      "look": "mili",
-      "start": 252.216,
-      "end": 255.216,
+      "start": 245.958,
+      "end": 247.83,
       "laugh": false
     },
     {
@@ -965,10 +932,10 @@
       "speaker": "mora",
       "text": "Las Gemelas del Sabor: trece.",
       "zone": "arena",
-      "shot": "speaker",
+      "shot": "team-celebration",
       "look": "group",
-      "start": 258.688,
-      "end": 261.064,
+      "start": 247.91,
+      "end": 250.286,
       "laugh": false
     },
     {
@@ -976,10 +943,10 @@
       "speaker": "mora",
       "text": "Entre Partidas: dieciocho.",
       "zone": "arena",
-      "shot": "speaker",
+      "shot": "team-celebration",
       "look": "group",
-      "start": 261.144,
-      "end": 263.52,
+      "start": 250.366,
+      "end": 252.742,
       "laugh": false
     },
     {
@@ -987,10 +954,10 @@
       "speaker": "mora",
       "text": "Entre Partidas gana cuarenta y tres a cuarenta y dos.",
       "zone": "arena",
-      "shot": "speaker",
+      "shot": "team-celebration",
       "look": "group",
-      "start": 263.6,
-      "end": 266.768,
+      "start": 252.822,
+      "end": 255.99,
       "laugh": false
     },
     {
@@ -998,10 +965,10 @@
       "speaker": "mora",
       "text": "Es la tercera victoria consecutiva en la lower bracket.",
       "zone": "arena",
-      "shot": "speaker",
+      "shot": "team-celebration",
       "look": "group",
-      "start": 266.848,
-      "end": 270.16,
+      "start": 256.07,
+      "end": 259.382,
       "laugh": false
     },
     {
@@ -1011,8 +978,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "valentina",
-      "start": 270.24,
-      "end": 273.144,
+      "start": 259.462,
+      "end": 262.366,
       "laugh": false
     },
     {
@@ -1022,8 +989,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 273.224,
-      "end": 275.216,
+      "start": 262.446,
+      "end": 264.438,
       "laugh": false
     },
     {
@@ -1031,10 +998,10 @@
       "speaker": "tomas",
       "text": "¡La cocina ganó el torneo!",
       "zone": "arena",
-      "shot": "speaker",
+      "shot": "team-celebration",
       "look": "valentina",
-      "start": 275.296,
-      "end": 277.216,
+      "start": 264.518,
+      "end": 266.438,
       "laugh": false
     },
     {
@@ -1044,8 +1011,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 277.296,
-      "end": 280.656,
+      "start": 269.91,
+      "end": 273.27,
       "laugh": false
     },
     {
@@ -1055,8 +1022,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 280.736,
-      "end": 282.68,
+      "start": 273.35,
+      "end": 275.294,
       "laugh": false
     },
     {
@@ -1066,8 +1033,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "valentina",
-      "start": 282.76,
-      "end": 284.68,
+      "start": 275.374,
+      "end": 277.294,
       "laugh": false
     },
     {
@@ -1077,8 +1044,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 284.76,
-      "end": 286.776,
+      "start": 277.374,
+      "end": 279.39,
       "laugh": false
     },
     {
@@ -1088,8 +1055,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 286.856,
-      "end": 288.728,
+      "start": 279.47,
+      "end": 281.342,
       "laugh": false
     },
     {
@@ -1099,8 +1066,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 292.2,
-      "end": 294.072,
+      "start": 284.814,
+      "end": 286.686,
       "laugh": false
     },
     {
@@ -1110,8 +1077,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "valentina",
-      "start": 294.152,
-      "end": 297.152,
+      "start": 286.766,
+      "end": 289.766,
       "laugh": false
     },
     {
@@ -1119,10 +1086,10 @@
       "speaker": "valentina",
       "text": "¡Abu! ¡Ganamos! ¡Me acordé de cómo cocinábamos juntas!",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-interior-wide",
       "look": "group",
-      "start": 300.624,
-      "end": 305.784,
+      "start": 293.238,
+      "end": 298.398,
       "laugh": false
     },
     {
@@ -1130,10 +1097,10 @@
       "speaker": "abuela",
       "text": "¡Qué alegría! ¿Y devolviste el tupper?",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-phone-call",
       "look": "valentina",
-      "start": 305.864,
-      "end": 310.184,
+      "start": 298.478,
+      "end": 302.798,
       "laugh": false
     },
     {
@@ -1141,10 +1108,10 @@
       "speaker": "ernesto",
       "text": "Yo traje uno.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "bruno",
-      "start": 310.264,
-      "end": 312.136,
+      "start": 302.878,
+      "end": 304.75,
       "laugh": false
     },
     {
@@ -1152,10 +1119,10 @@
       "speaker": "bruno",
       "text": "¿Por qué tenés un tupper?",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "ernesto",
-      "start": 312.216,
-      "end": 314.088,
+      "start": 304.83,
+      "end": 306.702,
       "laugh": false
     },
     {
@@ -1163,10 +1130,10 @@
       "speaker": "ernesto",
       "text": "Por si había sobras.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "bruno",
-      "start": 314.168,
-      "end": 316.04,
+      "start": 306.782,
+      "end": 308.654,
       "laugh": false
     },
     {
@@ -1174,10 +1141,10 @@
       "speaker": "tomas",
       "text": "¡Todavía no comimos!",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "ernesto",
-      "start": 316.12,
-      "end": 317.992,
+      "start": 308.734,
+      "end": 310.606,
       "laugh": false
     },
     {
@@ -1185,10 +1152,10 @@
       "speaker": "ernesto",
       "text": "Por eso está limpio.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "tomas",
-      "start": 318.072,
-      "end": 319.944,
+      "start": 310.686,
+      "end": 312.558,
       "laugh": false
     },
     {
@@ -1196,10 +1163,10 @@
       "speaker": "valentina",
       "text": "Abu, creo que Ernesto te lo lleva.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "group",
-      "start": 323.416,
-      "end": 326.056,
+      "start": 316.03,
+      "end": 318.67,
       "laugh": false
     },
     {
@@ -1207,10 +1174,10 @@
       "speaker": "ernesto",
       "text": "¿En qué barrio vivís?",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "valentina",
-      "start": 326.136,
-      "end": 328.008,
+      "start": 318.75,
+      "end": 320.622,
       "laugh": false
     },
     {
@@ -1218,10 +1185,10 @@
       "speaker": "bruno",
       "text": "¡No te invitó a comer!",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "ernesto",
-      "start": 328.088,
-      "end": 329.96,
+      "start": 320.702,
+      "end": 322.574,
       "laugh": false
     },
     {
@@ -1229,10 +1196,10 @@
       "speaker": "ernesto",
       "text": "Estoy devolviendo un tupper.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "studio-speaker",
       "look": "bruno",
-      "start": 330.04,
-      "end": 332.224,
+      "start": 322.654,
+      "end": 324.838,
       "laugh": false
     },
     {
@@ -1242,8 +1209,8 @@
       "zone": "studio",
       "shot": "studio-wide",
       "look": "group",
-      "start": 332.384,
-      "end": 341.936,
+      "start": 324.998,
+      "end": 334.55,
       "laugh": false
     }
   ],
@@ -1265,85 +1232,85 @@
     {
       "id": "laugh-23-meli-exageras",
       "asset": "risa.mp3",
-      "start": 78.026,
-      "end": 81.108,
+      "start": 79.576,
+      "end": 82.658,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-27-mili-publico",
       "asset": "risa.mp3",
-      "start": 89.634,
-      "end": 92.716,
+      "start": 91.184,
+      "end": 94.266,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-31-ernesto-ayuda",
       "asset": "risa.mp3",
-      "start": 102.298,
-      "end": 105.38,
+      "start": 103.848,
+      "end": 106.93,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-39-martina-ordenes",
       "asset": "risa.mp3",
-      "start": 129.69,
-      "end": 132.772,
+      "start": 131.24,
+      "end": 134.322,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-43-valentina-producto",
       "asset": "risa.mp3",
-      "start": 137.346,
-      "end": 140.428,
+      "start": 138.896,
+      "end": 141.978,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-48-meli-list",
       "asset": "risa.mp3",
-      "start": 157.786,
-      "end": 160.868,
+      "start": 159.336,
+      "end": 162.418,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-62-valentina-exact",
       "asset": "risa.mp3",
-      "start": 182.338,
-      "end": 185.42,
+      "start": 183.888,
+      "end": 186.97,
       "purpose": "after-joke"
     },
     {
-      "id": "laugh-80-meli-poesia",
+      "id": "laugh-87-tomas-kitchen",
       "asset": "risa.mp3",
-      "start": 255.386,
-      "end": 258.468,
+      "start": 266.608,
+      "end": 269.69,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-92-mili-worse",
       "asset": "risa.mp3",
-      "start": 288.898,
-      "end": 291.98,
+      "start": 281.512,
+      "end": 284.594,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-94-meli-train-memories",
       "asset": "risa.mp3",
-      "start": 297.322,
-      "end": 300.404,
+      "start": 289.936,
+      "end": 293.018,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-101-ernesto-clean",
       "asset": "risa.mp3",
-      "start": 320.114,
-      "end": 323.196,
+      "start": 312.728,
+      "end": 315.81,
       "purpose": "after-joke"
     },
     {
       "id": "final-laugh-outro",
       "asset": "risa-y-outro.mp3",
-      "start": 332.384,
-      "end": 341.936,
+      "start": 324.998,
+      "end": 334.55,
       "purpose": "final-joke-and-outro"
     }
   ],
