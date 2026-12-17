@@ -27,9 +27,10 @@ PHRASES = [
     (0.0, "¿Creés que sabés qué estás comiendo?"),
     (None, "Esto es Ingredora: descubrí los ingredientes de productos reales."),
     (8.1, "En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto."),
-    (12.8, "Cada acierto suma puntos, armás combos y podés subir en el ranking."),
-    (17.0, "Además, hay un desafío diario: una sorpresa nueva cada día, el mismo producto para todos."),
-    (22.3, "Empezás con quince segundos y cada acierto suma tiempo extra según el tier."),
+    (12.8, "Cada acierto suma puntos y combos, y podés competir en el ranking."),
+    (17.0, "El desafío diario es una sorpresa nueva cada día: todos reciben el mismo producto."),
+    (22.3, "Empezás con quince segundos; cada ingrediente correcto suma tiempo extra según su tier."),
+    (27.6, "Tu puntaje también cuenta para el ranking del desafío diario."),
     (None, "Entrá a Ingredora punto com y jugá."),
 ]
 
@@ -96,10 +97,10 @@ def main() -> None:
                 start = first_start
             elif index == 1:
                 start = starts[0] + duration(files[0]) + 0.16
-            elif index in (2, 3, 4, 5):
+            elif index in (2, 3, 4, 5, 6):
                 start = float(fixed_start)
             else:
-                start = max(30.6, starts[5] + duration(files[5]) + 0.16)
+                start = max(30.6, starts[6] + duration(files[6]) + 0.16)
             starts.append(start)
 
         segments = []
