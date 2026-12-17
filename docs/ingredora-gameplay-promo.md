@@ -1,6 +1,6 @@
 # Ingredora — Así se juega
 
-**Estado:** preproducción visual; TTS draft generado localmente; pendiente adjuntar el audio al paquete del Studio y renderizar.  
+**Estado:** render MP4 generado y validado; pendiente revisión visual final antes de aprobar o publicar.  
 **Paquete:** `ingredora-gameplay-promo-v1`  
 **Formato previsto:** vertical 9:16 · 720 × 1280 · 30 FPS · 42 segundos  
 **Motor:** renderer vigente de Three.js + Mediabunny.
