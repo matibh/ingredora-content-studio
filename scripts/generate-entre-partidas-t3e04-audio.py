@@ -72,8 +72,6 @@ RAW=[
 ("37-meli-puse","meli","Ya lo puse.","arena","rival-station","mili",.12,False,1),
 ("38-bruno-uno","bruno","¡Una respuesta por vez!","arena","ep-station","valentina",.12,False,1),
 ("39-martina-ordenes","martina","¡Entonces dejá de dar tres órdenes!","arena","ep-station","bruno",.18,True,1),
-("40-tomas-idea","tomas","Yo tengo una.","arena","ep-station","valentina",.10,False,1),
-("41-valentina-deci","valentina","Decila.","arena","ep-station","tomas",.10,False,1),
 ("42-tomas-gaseosa","tomas","¿La gaseosa?","arena","ep-station","valentina",.10,False,1),
 ("43-valentina-producto","valentina","El producto ya lo sabemos.","arena","ep-station","tomas",.18,True,1),
 ("44-mora-five-pritty","mora","¡Últimos cinco segundos!","arena","ep-station","group",.10,False,1),
@@ -90,8 +88,6 @@ RAW=[
 ("54-meli-cheese","meli","Queso.","arena","rival-station","mili",.10,False,2),
 ("55-mili-toasted","mili","Y al final, tostado.","arena","rival-station","meli",.10,False,2),
 ("56-meli-malt","meli","Malta. Ya está.","arena","rival-station","mili",.12,False,2),
-("57-tomas-speak","tomas","¿Cómo hacen para escribir tan rápido?","arena","ep-station","ernesto",.12,False,2),
-("58-ernesto-habit","ernesto","Práctica.","arena","ep-station","tomas",.12,False,2),
 ("59-martina-look","martina","¡Mirame a mí, no a ellas!","arena","ep-station","tomas",.12,False,2),
 ("60-valentina-silence","valentina","Bruno, silencio.","arena","ep-station","bruno",.12,False,2),
 ("61-bruno-help","bruno","Estoy ayudando.","arena","ep-station","valentina",.10,False,2),
@@ -191,7 +187,7 @@ async def main():
         if round_number is not None and ident==ROUND_SPEC[round_number]["endCue"]:
             scheduled=round_deadlines[round_number]-5000
             if cursor>scheduled+200:
-                raise RuntimeError("Los diálogos de la ronda "+str(round_number)+" se pasan de la marca de últimos cinco segundos.")
+                raise RuntimeError("Los diálogos de la ronda "+str(round_number)+" se pasan de la marca de últimos cinco segundos: cursor="+str(cursor)+" ms, marca="+str(scheduled)+" ms, exceso="+str(cursor-scheduled)+" ms.")
             cursor=max(cursor,scheduled)
 
         if not line.strip():
