@@ -1,0 +1,40 @@
+{
+  "voice": "es-AR-ElenaNeural (Microsoft Edge TTS)",
+  "segments": [
+    {
+      "text": "¿Creés que sabés qué estás comiendo?",
+      "start": 0.0,
+      "end": 2.616
+    },
+    {
+      "text": "Esto es Ingredora: descubrí los ingredientes de productos reales.",
+      "start": 2.776,
+      "end": 7.312
+    },
+    {
+      "text": "El Modo Práctica es para entrenar y descubrir ingredientes.",
+      "start": 8.1,
+      "end": 12.156
+    },
+    {
+      "text": "Así te preparás para los Desafíos Diarios.",
+      "start": 12.316,
+      "end": 15.532
+    },
+    {
+      "text": "Cada día, el mismo producto sorpresa para todos.",
+      "start": 20.3,
+      "end": 24.26
+    },
+    {
+      "text": "En el Desafío Diario hacés combos, ganás segundos y competís por el ranking.",
+      "start": 24.42,
+      "end": 29.484
+    },
+    {
+      "text": "Entrá a Ingredora punto com y jugá.",
+      "start": 30.6,
+      "end": 33.432
+    }
+  ]
+}

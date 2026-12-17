@@ -1,0 +1,169 @@
+name: Generate Ingredora promo narration
+
+on:
+  push:
+    branches:
+      - feature/ingredora-interface-mockup-ci
+    paths:
+      - .github/workflows/generate-ingredora-promo-voice.yml
+      - scripts/generate-ingredora-promo-voice.py
+      - scripts/render-ingredora-promo.mjs
+      - render-ingredora.html
+      - src/render-ingredora.ts
+      - src/engine/ingredoraGameplay.ts
+      - src/engine/renderer.ts
+      - src/engine/types.ts
+      - public/studio/packages/ingredora-gameplay-promo.v1.json
+  workflow_dispatch:
+
+# Keep only the newest render for this branch; older concurrent renders are stale.
+concurrency:
+  group: ingredora-promo-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  generate-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout promo branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free local audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng curl file
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts || true
+
+      - name: Bundle official Nutella Argentina 350 g packshot
+        run: |
+          mkdir -p public/studio/products
+          curl --fail --location --retry 3 --max-time 45 \
+            "https://www.nutella.com/ar/sites/nutella20_ar/files/2023-06/350g_ok.jpg?t=1736508122" \
+            --output public/studio/products/nutella-350g-ar.jpg
+          test -s public/studio/products/nutella-350g-ar.jpg
+          file public/studio/products/nutella-350g-ar.jpg | grep -E "JPEG image data|PNG image data"
+
+      - name: Generate Argentine narration and timed captions
+        run: python scripts/generate-ingredora-promo-voice.py
+
+      - name: Install Content Studio and Playwright dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: TypeScript and Vite production build
+        run: npm run build
+
+      - name: Start the Content Studio render page
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/ingredora-vite.log 2>&1 &
+          echo $! > /tmp/ingredora-vite.pid
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "http://127.0.0.1:5173/ingredora-content-studio/render-ingredora.html" > /dev/null; then
+              echo "Vite render page is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/ingredora-vite.log
+          exit 1
+
+      - name: Render the 35-second promo in Chromium
+        env:
+          RENDER_TIMEOUT_MS: "1500000"
+          RENDER_WEBM_PATH: /tmp/ingredora-gameplay-promo-v1.webm
+        run: node scripts/render-ingredora-promo.mjs
+
+      - name: Convert the rendered WebM into MP4
+        run: |
+          mkdir -p "Contenido a subir"
+          ffmpeg -y -hide_banner -loglevel warning \
+            -i /tmp/ingredora-gameplay-promo-v1.webm \
+            -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p \
+            -c:a aac -b:a 160k -movflags +faststart \
+            "Contenido a subir/ingredora-gameplay-promo-v1.mp4"
+          test -s "Contenido a subir/ingredora-gameplay-promo-v1.mp4"
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "Contenido a subir/ingredora-gameplay-promo-v1.mp4")
+          echo "MP4 duration: ${duration}s"
+          awk -v d="$duration" 'BEGIN { if (d < 34.5 || d > 35.5) exit 1 }'
+
+      - name: Verify MP4 codecs, dimensions, frame rate and full decode
+        run: |
+          output="Contenido a subir/ingredora-gameplay-promo-v1.mp4"
+          video_codec=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$output")
+          video_width=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$output")
+          video_height=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$output")
+          video_fps=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$output")
+          audio_codec=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$output")
+          echo "Video: codec=$video_codec size=${video_width}x${video_height} fps=$video_fps"
+          echo "Audio: codec=$audio_codec"
+          test "$video_codec" = "h264"
+          test "$video_width" = "720"
+          test "$video_height" = "1280"
+          test "$video_fps" = "30/1"
+          test "$audio_codec" = "aac"
+          ffmpeg -v error -i "$output" -map 0:v:0 -map 0:a:0 -f null -
+          echo "MP4 streams decoded successfully."
+
+      - name: Create visual QA contact sheet
+        run: |
+          output="Contenido a subir/ingredora-gameplay-promo-v1.mp4"
+          mkdir -p /tmp/ingredora-qa-frames
+          times=(2 10 16 20 24 28 32)
+          index=1
+          for second in "${times[@]}"; do
+            ffmpeg -y -hide_banner -loglevel error -ss "$second" -i "$output" -frames:v 1 \
+              -vf "scale=240:426:force_original_aspect_ratio=decrease,pad=240:426:(ow-iw)/2:(oh-ih)/2" \
+              "/tmp/ingredora-qa-frames/frame-$(printf '%02d' "$index").jpg"
+            index=$((index + 1))
+          done
+          ffmpeg -y -hide_banner -loglevel error -framerate 1 \
+            -i /tmp/ingredora-qa-frames/frame-%02d.jpg \
+            -vf "tile=4x2:padding=4:margin=4" -frames:v 1 -q:v 4 \
+            /tmp/ingredora-qa-contact-sheet.jpg
+          echo "VISUAL_QA_CONTACT_SHEET_BEGIN"
+          base64 -w0 /tmp/ingredora-qa-contact-sheet.jpg
+          echo
+          echo "VISUAL_QA_CONTACT_SHEET_END"
+
+      - name: Write upload metadata
+        run: |
+          cat > "Contenido a subir/ingredora-gameplay-promo-v1.txt" <<'EOF'
+          TITLE:
+          Ingredora — ¿Cuántos ingredientes podés descubrir?
+
+          DESCRIPTION:
+          Conocé Ingredora: el juego para descubrir los ingredientes de productos reales. El Modo Práctica te permite entrenar con 10 productos aleatorios y 30 segundos por producto para prepararte para los Desafíos Diarios. Cada día aparece un producto sorpresa, el mismo para todos. En el Desafío Diario hacés combos, ganás segundos extra según el nivel del ingrediente y competís por el ranking. Entrá a https://ingredora.com y poné a prueba lo que sabés.
+
+          HASHTAGS:
+          #Ingredora #DesafioDeIngredientes #FoodGame #Argentina
+          EOF
+
+      - name: Commit generated audio to this feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Sync generated assets on the latest branch tip without overwriting newer source changes.
+          git fetch origin "+refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
+          git reset --mixed "origin/${GITHUB_REF_NAME}"
+          git add public/studio/audio/ingredora-gameplay-voice-es-AR.mp3 public/studio/audio/ingredora-gameplay-captions.json public/studio/products/nutella-350g-ar.jpg "Contenido a subir/ingredora-gameplay-promo-v1.mp4" "Contenido a subir/ingredora-gameplay-promo-v1.txt"
+          if git diff --cached --quiet; then
+            echo "Narration assets are already up to date."
+            exit 0
+          fi
+          git commit -m "Generate narrated Ingredora gameplay promo"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

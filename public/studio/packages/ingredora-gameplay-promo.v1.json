@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.0.0",
+  "id": "ingredora-gameplay-promo-v1",
+  "title": "Ingredora — Modo Práctica y Desafío Diario",
+  "description": "Presentación vertical de 35 segundos. El Modo Práctica permite entrenar y descubrir ingredientes en diez productos aleatorios, con 30 segundos por producto; no incluye combos ni ranking. El Desafío Diario presenta el mismo producto sorpresa para todos, con 15 segundos iniciales, combos, segundos extra según el nivel del ingrediente y ranking diario. No se muestra el gameplay del desafío diario.",
+  "createdAt": "2026-12-17T13:15:00-03:00",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "visualPreset": "ingredora-gameplay",
+  "productImageUrl": "studio/products/nutella-350g-ar.jpg",
+  "wordTimingsUrl": "studio/audio/ingredora-gameplay-captions.json",
+  "voiceoverOffsetSeconds": 0,
+  "scenes": [
+    {
+      "id": "brand-gameplay-daily-cta",
+      "startFrame": 0,
+      "durationFrames": 1050,
+      "background": "#f5f4ec",
+      "camera": {
+        "position": [
+          0,
+          0.4,
+          7
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "fov": 34
+      },
+      "accentColor": "#d9fa68",
+      "objects": []
+    }
+  ],
+  "durationSeconds": 35,
+  "voiceoverStatus": "generated-draft",
+  "voiceoverUrl": "studio/audio/ingredora-gameplay-voice-es-AR.mp3"
+}

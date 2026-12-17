@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.0.0",
+  "id": "ingredora-interface-mockup-v1",
+  "title": "Ingredora — Recorrido visual de la interfaz",
+  "description": "Video vertical de presentación de la interfaz real de Ingredora. Primero muestra el menú Practice y luego la pantalla inicial de una ronda. Maqueta visual no interactiva; no reproduce una partida oficial.",
+  "createdAt": "2026-12-17T09:20:00-03:00",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "visualPreset": "ingredora-interface",
+  "scenes": [
+    {
+      "id": "interface-overview",
+      "startFrame": 0,
+      "durationFrames": 300,
+      "background": "#f7f5ef",
+      "camera": {
+        "position": [
+          0,
+          0.4,
+          7
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "fov": 34
+      },
+      "accentColor": "#d7f36a",
+      "objects": []
+    }
+  ]
+}

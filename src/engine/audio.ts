@@ -25,7 +25,7 @@ export async function generateOriginalSoundtrack({
   const master = context.createGain();
   const compressor = context.createDynamicsCompressor();
   master.gain.setValueAtTime(0.0001, 0);
-  const masterLevel = theme === "detective-case" ? 0.94 : 0.72;
+  const masterLevel = theme === "detective-case" ? 0.94 : theme === "game-show" ? 0.82 : 0.72;
   master.gain.linearRampToValueAtTime(masterLevel, Math.min(0.8, durationSeconds * 0.12));
   master.gain.setValueAtTime(masterLevel, Math.max(0.8, durationSeconds - 0.55));
   master.gain.linearRampToValueAtTime(0.0001, durationSeconds);
@@ -266,26 +266,36 @@ export async function generateOriginalSoundtrack({
   }
 
   if (theme === "game-show") {
-    // A completely new high-energy live quiz-show composition: funky brass, syncopated bass,
-    // punchy drums and a memorable call-and-response synth riff. No applause or crowd effects.
+    // Same 140 BPM, chord progression, bass notes, hook notes, drum pattern and
+    // event timing as the previous game-show mix. Only the instrument timbres
+    // are upgraded: punchier brass, warmer electric-piano attack, rounder bass
+    // and a cleaner broadcast-style drum mix. Entirely synthesized; no samples.
     const bpm = 140;
     const q = 60 / bpm;
     const barLength = q * 4;
-    const roots = [73.42, 65.41, 87.31, 82.41]; // D, C, F, E
+    const roots = [73.42, 65.41, 87.31, 82.41];
     const chordSets = [
-      [293.66, 349.23, 440.00], // Dm
-      [261.63, 329.63, 392.00], // C
-      [349.23, 440.00, 523.25], // F
-      [329.63, 392.00, 493.88], // Em
+      [293.66, 349.23, 440.00],
+      [261.63, 329.63, 392.00],
+      [349.23, 440.00, 523.25],
+      [329.63, 392.00, 493.88],
     ];
+    const brass = (hz: number, at: number, length: number, peak: number, pan: number) => {
+      addTone(hz, at, length, "sawtooth", peak, 2_050, pan);
+      addTone(hz, at + 0.004, length * 0.84, "triangle", peak * 0.34, 4_200, pan);
+      addTone(hz, at + 0.008, length * 0.54, "sine", peak * 0.12, 6_200, pan);
+    };
+    const electricKeys = (hz: number, at: number, length: number, peak: number, pan: number) => {
+      addTone(hz, at, length, "triangle", peak, 3_200, pan);
+      addTone(hz, at + 0.006, length * 0.68, "sine", peak * 0.36, 5_800, pan);
+    };
 
-    // A bold opening hit, then an ascending broadcast-style brass fanfare.
+    // The opening fanfare keeps precisely the same six pitches and stagger.
     [146.83, 220.00, 293.66, 349.23, 440.00, 587.33].forEach((hz, i) => {
-      addTone(hz, 0.08 + i * 0.065, 0.48, "sawtooth", 0.105, 2_600 + i * 280, (i - 2.5) * 0.15);
-      addTone(hz * 2, 0.08 + i * 0.065, 0.30, "square", 0.025, 3_600, (2.5 - i) * 0.12);
+      brass(hz, 0.08 + i * 0.065, 0.48, 0.12, (i - 2.5) * 0.15);
     });
 
-    // Funky bass line: syncopated, octave-jumping and deliberately unlike the previous tune.
+    // Same syncopated bass pattern and note sequence, with a rounder electric-bass tone.
     for (let barIndex = 0, at = 0; at < durationSeconds; barIndex += 1, at += barLength) {
       const root = roots[barIndex % roots.length];
       const pattern = [
@@ -293,29 +303,31 @@ export async function generateOriginalSoundtrack({
       ];
       for (const [beatOffset] of pattern) {
         const t = at + beatOffset * q;
-        addTone(root, t, q * 0.30, "square", 0.16, 620, -0.08);
-        addTone(root * 2, t + 0.012, q * 0.24, "sawtooth", 0.055, 1_250, 0.08);
+        addTone(root, t, q * 0.30, "triangle", 0.20, 520, -0.08);
+        addTone(root * 2, t + 0.012, q * 0.24, "sawtooth", 0.065, 1_050, 0.08);
       }
 
-      // Short brass chord punches on offbeats, with alternating stereo placement.
+      // Same chord voicings and offbeat hits, now with a layered brass section.
       const chord = chordSets[barIndex % chordSets.length];
       [0.5, 1.75, 2.5, 3.25].forEach((offset, hit) => {
-        chord.forEach((hz, note) =>
-          addTone(hz * (hit === 2 ? 2 : 1), at + offset * q, 0.19, "sawtooth",
-            hit === 2 ? 0.052 : 0.072, 2_900, (note - 1) * 0.32 + (hit % 2 ? 0.12 : -0.12)),
-        );
+        chord.forEach((hz, note) => {
+          const length = 0.19;
+          const peak = hit === 2 ? 0.064 : 0.088;
+          brass(hz * (hit === 2 ? 2 : 1), at + offset * q, length, peak,
+            (note - 1) * 0.32 + (hit % 2 ? 0.12 : -0.12));
+        });
       });
     }
 
-    // Driving four-on-the-floor kick, crisp snare on 2/4 and busy closed hats.
+    // Same four-on-the-floor kick, snare on beats 2/4 and eighth-note hats.
     const drumNoiseLength = Math.ceil(sampleRate * 0.12);
     const drumNoise = context.createBuffer(1, drumNoiseLength, sampleRate);
     const drumData = drumNoise.getChannelData(0);
-    for (let i = 0; i < drumNoiseLength; i += 1) {
+    for (let i = 0; i < drumNoiseLength; i++) {
       drumData[i] = (random() * 2 - 1) * Math.exp(-(i / sampleRate) * 34);
     }
     for (let beatIndex = 0, at = 0; at < durationSeconds; beatIndex += 1, at += q) {
-      addTone(beatIndex % 4 === 0 ? 58 : 68, at, 0.22, "sine", 0.24, 170, 0);
+      addTone(beatIndex % 4 === 0 ? 58 : 68, at, 0.22, "sine", 0.255, 170, 0);
       if (beatIndex % 4 === 1 || beatIndex % 4 === 3) {
         const snare = context.createBufferSource();
         const snareFilter = context.createBiquadFilter();
@@ -324,7 +336,7 @@ export async function generateOriginalSoundtrack({
         snareFilter.type = "highpass";
         snareFilter.frequency.value = 1_100;
         snareGain.gain.setValueAtTime(0.0001, at);
-        snareGain.gain.linearRampToValueAtTime(0.115, at + 0.004);
+        snareGain.gain.linearRampToValueAtTime(0.145, at + 0.004);
         snareGain.gain.exponentialRampToValueAtTime(0.0001, Math.min(durationSeconds, at + 0.12));
         snare.connect(snareFilter); snareFilter.connect(snareGain); snareGain.connect(master);
         snare.start(at);
@@ -338,40 +350,39 @@ export async function generateOriginalSoundtrack({
         hatFilter.frequency.value = 6_200;
         const hitAt = at + sub * q;
         hatGain.gain.setValueAtTime(0.0001, hitAt);
-        hatGain.gain.linearRampToValueAtTime(sub === 0 ? 0.027 : 0.018, hitAt + 0.002);
+        hatGain.gain.linearRampToValueAtTime(sub === 0 ? 0.031 : 0.022, hitAt + 0.002);
         hatGain.gain.exponentialRampToValueAtTime(0.0001, Math.min(durationSeconds, hitAt + 0.045));
         hat.connect(hatFilter); hatFilter.connect(hatGain); hatGain.connect(master);
         hat.start(hitAt);
       }
     }
 
-    // Signature call-and-response melody: a short brass hook answered by a bright synth.
+    // Identical lead hook, phrasing and half-beat spacing; the new tone is
+    // closer to a bright electric piano layered with a subtle synth-brass edge.
     const hook = [587.33, 698.46, 783.99, 698.46, 587.33, 523.25, 440.00, 523.25,
       587.33, 783.99, 880.00, 783.99, 698.46, 587.33, 523.25, 440.00];
     for (let i = 0, at = 2.8; at < durationSeconds; i += 1, at += q * 0.5) {
       const hz = hook[i % hook.length];
       const accent = i % 8 === 0;
-      addTone(hz, at, accent ? 0.24 : 0.15, accent ? "sawtooth" : "square",
-        accent ? 0.095 : 0.052, accent ? 3_400 : 4_200, i % 2 ? 0.28 : -0.28);
+      electricKeys(hz, at, accent ? 0.24 : 0.15, accent ? 0.115 : 0.072, i % 2 ? 0.28 : -0.28);
       if (i % 4 === 2) addTone(hz * 0.5, at + 0.025, 0.18, "triangle", 0.045, 1_800, 0);
     }
 
-    // Six countdown ticks remain clear above the new instrumental.
+    // Same six countdown ticks over the instrumental.
     for (let second = 10; second < 16; second += 1) {
       addTone(second === 15 ? 1_480 : 1_050, second, 0.075, "square",
         second === 15 ? 0.075 : 0.048, 5_000, 0);
       addTone(82.41, second, 0.10, "sine", 0.085, 260, 0);
     }
 
-    // A new rising reveal sting and a short branded CTA finish. No clapping.
+    // Same reveal sting and branded CTA notes at their original timestamps.
     [587.33, 698.46, 880.00, 1_046.5].forEach((hz, i) =>
-      addTone(hz, 16.05 + i * 0.075, 0.48, "sawtooth", 0.085, 4_400, (i - 1.5) * 0.2),
+      brass(hz, 16.05 + i * 0.075, 0.48, 0.092, (i - 1.5) * 0.2),
     );
     [293.66, 369.99, 440.00].forEach((hz, i) =>
-      addTone(hz, 25.05 + i * 0.09, 0.42, "square", 0.065, 3_600, (i - 1) * 0.25),
+      electricKeys(hz, 25.05 + i * 0.09, 0.42, 0.078, (i - 1) * 0.25),
     );
   }
-
 
   if (theme === "detective-case") {
     // Freshly composed noir suspense score: low strings, dissonant sustained harmony,

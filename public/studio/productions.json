@@ -1,7 +1,53 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T19:00:00.000Z",
+  "updatedAt": "2026-12-17T17:15:00-03:00",
   "productions": [
+    {
+      "id": "ingredora-gameplay-promo-v1",
+      "title": "Ingredora — Modo práctica, desafío diario y ranking",
+      "description": "Presentación de marca con gameplay del Modo práctica, ranking y teaser del desafío diario sorpresa compartido. El desafío diario no muestra gameplay: explica producto nuevo cada día, igual para todos, 15 segundos iniciales y tiempo extra según tier.",
+      "status": "ready",
+      "packageUrl": "studio/packages/ingredora-gameplay-promo.v1.json",
+      "durationSeconds": 35.02,
+      "aspectRatio": "9:16",
+      "language": "Español argentino",
+      "platforms": [
+        "TikTok",
+        "Instagram Reels",
+        "YouTube Shorts",
+        "Facebook Reels"
+      ],
+      "version": "1.2.0",
+      "createdAt": "2026-12-17T15:00:00-03:00",
+      "collection": "advertising",
+      "renderEngine": "three",
+      "caption": "Modo práctica, desafío diario y ranking. Un producto sorpresa nuevo cada día, el mismo para todos. Entrá a Ingredora.com. #Ingredora #ModoPractica #DesafioDeIngredientes",
+      "voiceoverUrl": "studio/audio/ingredora-gameplay-voice-es-AR.mp3",
+      "productImageUrl": "studio/products/nutella-350g-ar.jpg",
+      "finalFileName": "ingredora-gameplay-promo-v1.mp4",
+      "videoUrl": "https://raw.githubusercontent.com/matibh/ingredora-content-studio/main/Contenido%20a%20subir/ingredora-gameplay-promo-v1.mp4",
+      "metadataFileName": "ingredora-gameplay-promo-v1.txt"
+    },
+    {
+      "id": "ingredora-interface-mockup-v1",
+      "title": "Ingredora — Recorrido visual de la interfaz",
+      "description": "Mockup anterior de interfaz, reemplazado por la promo de jugabilidad. Se conserva como referencia; no se considera render final.",
+      "status": "planned",
+      "packageUrl": "studio/packages/ingredora-interface-mockup.v1.json",
+      "durationSeconds": 10,
+      "aspectRatio": "9:16",
+      "language": "Español argentino",
+      "platforms": [
+        "TikTok",
+        "Instagram Reels",
+        "YouTube Shorts"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-17T09:20:00-03:00",
+      "collection": "advertising",
+      "renderEngine": "three",
+      "caption": "¿Creés que sabés qué estás comiendo? Demostralo en Ingredora. #Ingredora #DesafioDeIngredientes"
+    },
     {
       "id": "ingredora-entre-partidas-t2-capitulo-01",
       "title": "Entre Partidas — T2E1: Se cortó todo",
