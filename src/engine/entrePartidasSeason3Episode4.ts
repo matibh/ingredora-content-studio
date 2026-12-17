@@ -323,7 +323,7 @@ function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
     const label=new THREE.Mesh(
       new THREE.CylinderGeometry(.523,.523,.88,12,1,true),
       new THREE.MeshStandardMaterial({map:texture,roughness:.58,metalness:0,side:THREE.DoubleSide})
-    );label.position.y=.98;label.rotation.y=Math.PI;root.add(label);
+    );label.position.y=.98;label.rotation.y=-Math.PI/2;root.add(label);
     // Five molded feet make the PET base recognizably different from a smooth soda cylinder.
     for(let i=0;i<5;i++){
       const a=i*Math.PI*2/5;
