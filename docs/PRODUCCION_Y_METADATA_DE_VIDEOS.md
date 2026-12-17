@@ -18,7 +18,7 @@ La locución vigente es: «El Modo Práctica es para entrenar y descubrir ingred
 
 La tarjeta visual del Desafío Diario también muestra explícitamente combos y ranking. Su inicio visual y de locución se adelantó a **20,3 s** para que la explicación entre completa antes del cierre. Los subtítulos definitivos se generan a partir de la duración real de cada frase.
 
-**Estado de esta revisión:** código y metadatos actualizados en la rama de producción; render automático pendiente de completar. No declarar el MP4 aprobado hasta revisar toda la reproducción, la voz y los subtítulos.
+**Estado de esta revisión:** código, voz, subtítulos, MP4 y metadatos actualizados en la rama de producción; CI completado correctamente. La revisión audiovisual humana completa sigue pendiente antes de aprobar la publicación.
 
 > **Regla:** cada video nuevo debe tener un paquete de producción versionado, un MP4 final y un TXT de metadatos con el mismo nombre base. La documentación de la producción debe actualizarse antes de darlo por terminado.
 
@@ -63,7 +63,7 @@ El primer render fue generado por [run 50084068563](https://github.com/matibh/in
 | Campo | Valor registrado |
 |---|---|
 | ID | `ingredora-gameplay-promo-v1` |
-| Nombre | Ingredora — Modo práctica, desafío diario y ranking |
+| Nombre | Ingredora — Modo Práctica y Desafío Diario |
 | Versión | v1 |
 | Duración objetivo | 35 segundos |
 | Resolución | 720 × 1280 |
@@ -95,9 +95,9 @@ La resolución y duración provienen del paquete de producción y del workflow. 
 | Tiempo | Bloque | Qué se presenta |
 |---|---|---|
 | 0–8,1 s | Apertura | Identidad Ingredora, pregunta inicial y packshot de Nutella 350 g. |
-| 8,1–19,1 s | Modo práctica | Mockup del juego: navegación, producto, temporizador, respuestas, feedback, puntos y combo. |
-| 19,1–21,8 s | Resultado | Pantalla con resumen de una ronda. |
-| 21,8–30,4 s | Desafío diario | Tarjeta de intriga: sorpresa nueva cada día, mismo producto para todos, 15 segundos iniciales y tiempo adicional según el nivel del ingrediente. No se muestra una partida del desafío diario. |
+| 8,1–19,1 s | Modo Práctica | Mockup de entrenamiento: navegación, producto, temporizador, respuestas y puntos; sin combos ni ranking. |
+| 19,1–20,3 s | Resultado | Pantalla breve con el resumen de la ronda de práctica. |
+| 20,3–30,4 s | Desafío Diario | Tarjeta de intriga: mismo producto sorpresa para todos, 15 segundos iniciales, combos, segundos extra por acierto según el nivel y ranking diario. No se muestra una partida del desafío diario. |
 | 30,4–35 s | Cierre | Logo, partículas, destellos y CTA «Jugá en Ingredora.com». |
 
 ### Contenido que debe mantenerse correcto
@@ -106,8 +106,8 @@ La resolución y duración provienen del paquete de producción y del workflow. 
 - Llamar **desafío diario** al modo compartido; evitar el término «Daily» en la comunicación pública.
 - Explicar que el desafío diario cambia cada día y presenta el mismo producto a todos los usuarios.
 - El desafío diario arranca con 15 segundos; cada acierto puede agregar tiempo según el nivel configurado para el ingrediente.
-- El Modo práctica tiene 30 segundos por producto y no recibe segundos extra por nivel.
-- Mostrar el ranking como una función distinta.
+- El Modo Práctica tiene 30 segundos por producto, es para entrenar y no incluye combos, segundos extra ni ranking.
+- El ranking corresponde exclusivamente al Desafío Diario; no presentarlo como una función del Modo Práctica.
 - No revelar anticipadamente el producto del desafío diario ni mostrar su gameplay en una promo que solo debe explicarlo.
 - No afirmar que una marca patrocina o colabora con Ingredora por el solo hecho de mostrar un packshot.
 
@@ -138,10 +138,10 @@ La música de esta promo se sintetiza localmente mediante Web Audio; no depende 
 |---:|---:|---|
 | 0,000 | 2,616 | ¿Creés que sabés qué estás comiendo? |
 | 2,776 | 7,312 | Esto es Ingredora: descubrí los ingredientes de productos reales. |
-| 8,100 | 13,644 | En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto. |
-| 13,804 | 18,364 | Cada acierto suma puntos y combos, y podés competir en el ranking. |
-| 21,800 | 25,760 | Cada día, el mismo producto sorpresa para todos. |
-| 25,920 | 30,144 | Quince segundos; cada acierto suma tiempo según el nivel. |
+| 8,100 | 12,156 | El Modo Práctica es para entrenar y descubrir ingredientes. |
+| 12,316 | 15,532 | Así te preparás para los Desafíos Diarios. |
+| 20,300 | 24,260 | Cada día, el mismo producto sorpresa para todos. |
+| 24,420 | 29,484 | En el Desafío Diario hacés combos, ganás segundos y competís por el ranking. |
 | 30,600 | 33,432 | Entrá a Ingredora punto com y jugá. |
 
 Las frases se generan por separado con Edge TTS `es-AR-ElenaNeural`. El programa mide cada archivo de audio, ubica cada frase dentro de la escena correspondiente y deja 160 ms entre frases consecutivas. Las dos frases del desafío diario terminan antes de que desaparezca su tarjeta; el cierre entra después del cambio a la escena final.
@@ -152,27 +152,27 @@ La auditoría de la primera salida detectó inconsistencias en el puntaje, el ti
 
 | Hallazgo en el render anterior | Corrección aplicada |
 |---|---|
-| El gameplay mostraba 350 puntos, mientras el resultado anunciaba 500. | Una única fuente `ROUND_ANSWERS` alimenta la partida y el resultado. El total, el combo, la cantidad de ingredientes descubiertos y sus nombres se calculan con la misma función. |
+| El gameplay y la pantalla de resultado no tenían una única puntuación coherente. | Una única fuente `ROUND_ANSWERS` alimenta la partida y el resultado. En la versión actual, la práctica asigna 100 puntos por cada uno de los cuatro ingredientes correctos simulados: 400 puntos. No hay multiplicador de combo en este modo. |
 | Los dos últimos intentos no aparecían antes de cambiar a resultados. | La escala del temporizador ahora recorre los 30 segundos durante los 11 segundos de la escena de Modo práctica. Los cinco intentos quedan visibles antes del resultado. |
 | La pantalla final tenía valores escritos manualmente y no derivados de la partida. | El resultado obtiene sus 500 puntos y los cuatro ingredientes descubiertos desde los mismos datos del gameplay. |
 | Varias frases de locución se superponían. | El generador mide la duración real de cada audio con ffprobe y programa las frases secuencialmente, con 160 ms de separación. Falla si detecta una superposición o si una frase excede su escena. |
-| La explicación del desafío diario empezaba antes de aparecer su tarjeta. | La locución del desafío diario se programa dentro de la ventana visual 21,8–30,4 s. La llamada a la acción queda dentro del cierre, desde 30,6 s. |
+| La explicación del desafío diario empezaba antes de aparecer su tarjeta. | La tarjeta y la locución del Desafío Diario ahora comienzan juntas a los 20,3 s. Las dos frases terminan antes de la salida de esa escena a los 30,4 s. |
 | El texto utilizaba «tier». | La explicación pública utiliza «nivel del ingrediente». |
 | El paquete guardaba una hora de creación incorrecta. | Se corrigió `createdAt` a `2026-12-17T12:45:00-03:00` para esta revisión del paquete. |
 
-### Nuevo guion de voz
+### Guion vigente de voz
 
 - **Apertura (0–8,1 s):** pregunta inicial e identidad de Ingredora.
-- **Modo práctica (8,1–19,1 s):** diez productos aleatorios, treinta segundos por producto, puntos, combos y ranking.
-- **Resultados (19,1–21,8 s):** resumen visual de la ronda; sin una frase nueva de locución.
-- **Desafío diario (21,8–30,4 s):** mismo producto sorpresa para todos, quince segundos iniciales y tiempo extra según el nivel del ingrediente. La tarjeta también informa del ranking.
+- **Modo Práctica (8,1–19,1 s):** preparación y entrenamiento para los Desafíos Diarios; no se atribuyen combos ni ranking a este modo.
+- **Resultados (19,1–20,3 s):** resumen visual breve de la ronda de práctica.
+- **Desafío Diario (20,3–30,4 s):** mismo producto sorpresa para todos; combos, segundos extra y ranking diario.
 - **Cierre (30,4–35 s):** logo y llamada a jugar en Ingredora.com.
 
 Las frases definitivas y sus tiempos exactos se generan desde el audio real y quedan guardados en `public/studio/audio/ingredora-gameplay-captions.json`. Ese archivo es la fuente de verdad para los subtítulos; no estimar los tiempos a mano.
 
 ### Estado de validación
 
-El run **50095145563** terminó con todos los pasos en `success`. El build TypeScript/Vite pasó. La exportación produjo un MP4 de 35,020 s. La comprobación con ffprobe confirmó H.264, 720 × 1280, 30 FPS y AAC; FFmpeg decodificó completas ambas pistas sin errores fatales. La voz y los subtítulos fueron generados y validados; las frases no se superponen y están contenidas en sus escenas. El estado de esta entrega es `CI_PASSED_REVIEW_PENDING`: todavía no se declara `APPROVED` hasta revisar perceptualmente el MP4 completo, incluyendo imagen, legibilidad móvil, música y voz.
+El run **50099724124** terminó con `success`. El build TypeScript/Vite pasó; Chromium produjo el WebM y FFmpeg exportó el MP4. La ejecución validó duración de 35 segundos, H.264, 720 × 1280, 30 FPS, AAC y decodificación completa. La generación de voz y subtítulos pasó, con frases secuenciales sin superposición y dentro de sus escenas. Se creó la hoja de control visual. El estado sigue siendo `CI_PASSED_REVIEW_PENDING`: no se declara `APPROVED` hasta una revisión perceptual humana completa del MP4, incluyendo imagen, legibilidad móvil, música y voz.
 
 ## 6. Metadatos de publicación de la v1
 
@@ -184,7 +184,7 @@ Ingredora — ¿Cuántos ingredientes podés descubrir?
 
 **DESCRIPTION**
 
-Conocé Ingredora: el juego para descubrir los ingredientes de productos reales. En el Modo práctica jugás 10 productos aleatorios, con 30 segundos por producto: cada acierto suma puntos y combos. El desafío diario trae una sorpresa nueva cada día y todos reciben el mismo producto. Empezás con 15 segundos y cada acierto suma tiempo extra según el nivel del ingrediente. Tu puntaje cuenta para el ranking. Entrá a https://ingredora.com y poné a prueba lo que sabés.
+Conocé Ingredora: el juego para descubrir los ingredientes de productos reales. El Modo Práctica te permite entrenar con 10 productos aleatorios y 30 segundos por producto para prepararte para los Desafíos Diarios. Cada día aparece un producto sorpresa, el mismo para todos. En el Desafío Diario hacés combos, ganás segundos extra según el nivel del ingrediente y competís por el ranking. Entrá a https://ingredora.com y poné a prueba lo que sabés.
 
 **HASHTAGS**
 
