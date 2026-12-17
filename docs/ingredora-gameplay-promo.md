@@ -42,18 +42,27 @@ El producto histórico está reservado para Practice; no se debe convertir en un
 
 ## Locución y subtítulos
 
-La locución de prueba se generó localmente con eSpeak NG, variante femenina latinoamericana `es-la+f3`. Es un borrador sintético, no la voz neural final. El MP3 de prueba dura 42 segundos y se conserva fuera del repositorio hasta decidir la voz final. El manifiesto mantiene esta producción en estado `planned` y el paquete no declara todavía `voiceoverUrl`; por eso no debe anunciarse como un render final con TTS integrado.
+La locución argentina femenina utiliza `es-AR-ElenaNeural` mediante Edge TTS; el generador conserva eSpeak NG como alternativa local sin costo. La pista y los tiempos de cada frase están versionados en `public/studio/audio/ingredora-gameplay-voice-es-AR.mp3` y `public/studio/audio/ingredora-gameplay-captions.json`.
 
-Las frases y sus intervalos se encuentran en `public/studio/audio/ingredora-gameplay-captions.json`. Cuando se incorpore la locución aprobada, alinear el audio y esos subtítulos a la misma pista y habilitar el render.
+Los subtítulos ahora son grandes, blancos, en negrita y con contorno negro grueso; no llevan caja, banda ni fondo de color. Se limitan a dos líneas y se ubican en la zona inferior, con una estética similar a los subtítulos de TikTok.
+
+## Ajustes visuales y musicales
+
+- El mockup de la página usa tipografía ampliada en toda la composición; también aumentaron la marca, `INVITADO`, `INGRESAR`, `ES` y el título `EL JUEGO DE LOS INGREDIENTES`.
+- El encabezado de la promo tiene más presencia y el wordmark es más grande.
+- El CTA final tiene brillo pulsante y una ráfaga de partículas y destellos alrededor de `JUGÁ EN INGREDORA.COM`.
+- La música game-show sube ligeramente de volumen. Conserva 140 BPM, progresión, notas de bajo, acordes, melodía, patrón de batería y ubicaciones rítmicas; cambian los timbres a metales sintetizados más cálidos, teclas eléctricas, bajo más redondo y batería más definida.
+- El contador visual del montaje se redondea a segundos enteros y nunca sale del rango 00–30.
 
 ## Implementación
 
-- `src/engine/ingredoraGameplay.ts`: wordmark centrado, packshot, composición de Practice, respuestas, feedback, score/combo, resultado y pantallas Daily/CTA.
-- `src/engine/renderer.ts`: selección del preset, carga del packshot y de los cues de subtítulos, mezcla de audio cuando el paquete tenga `voiceoverUrl`.
-- `src/engine/types.ts`: preset `ingredora-gameplay` y URL opcional de imagen de producto.
+- `src/engine/ingredoraGameplay.ts`: wordmark, packshot, contador protegido, composición de Practice, respuestas, feedback, score/combo, resultado, subtítulos y CTA animado.
+- `src/engine/ingredoraInterface.ts`: mockup de la página con todos los textos más grandes.
+- `src/engine/audio.ts`: instrumentos sintetizados renovados sin cambiar la melodía o el ritmo.
+- `src/engine/renderer.ts`: selección del preset, carga del packshot y de los cues de subtítulos, mezcla de audio y locución.
 - `public/studio/packages/ingredora-gameplay-promo.v1.json`: paquete vertical de 42 segundos.
-- `public/studio/productions.json`: registro en estado `planned` mientras falta la locución aprobada y el render.
+- `public/studio/productions.json`: pieza registrada como `ready` para revisión.
 
-## Validación pendiente
+## Estado y validación
 
-El PR sigue en borrador y no se fusionó ni desplegó. El build global continúa bloqueado por una referencia heredada en `src/render-event.ts` a `./engine/entrePartidasEvent`, módulo que no existe en el árbol de `main`. No se creó un reemplazo ficticio para ese renderer. Hasta resolver ese bloqueo, no se puede declarar validado el build completo ni el render del Studio.
+El render anterior fue generado y validado en MP4 (42,020 segundos, 720 × 1280, 30 FPS). Los cambios de esta iteración se están regenerando en GitHub Actions. El PR continúa en borrador, sin merge ni despliegue; queda pendiente revisar visual y auditivamente el nuevo MP4.
