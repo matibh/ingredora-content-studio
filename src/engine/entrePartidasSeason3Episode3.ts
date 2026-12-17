@@ -467,7 +467,7 @@ function createEpisodeSet():EpisodeSet{
 function placeCast(set:EpisodeSet,zone:Season3Episode3Zone,typing=false){
   // T2E6 studio blocking: the cast stays behind the same warm wood recording desk.
   const studioPos:Record<string,[number,number]>={bruno:[0,-.95],martina:[-1.35,-.95],tomas:[2.65,-.95],valentina:[1.4,-.95],ernesto:[-2.7,-.95],mora:[2.75,-.95],nico:[0,0],fede:[0,0]};
-  const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-8.8,2.9],tomas:[-10.0,4.0],valentina:[-7.0,4.0],ernesto:[-5.5,2.9],mora:[0,4.8],nico:[5.8,2.9],fede:[8.3,2.9]};
+  const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-10.0,4.0],tomas:[-8.8,2.9],valentina:[-7.0,4.0],ernesto:[-5.5,2.9],mora:[0,4.8],nico:[5.8,2.9],fede:[8.3,2.9]};
   const positions=zone==="arena"?arenaPos:studioPos;
   for(const actor of set.actors){
     const [x,z]=positions[actor.name];actor.x=x;actor.z=z;actor.root.position.set(x,-1.92,z);
