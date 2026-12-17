@@ -5,8 +5,8 @@
     {
       "id": "ingredora-gameplay-promo-v1",
       "title": "Ingredora — Así se juega (promo 35 s)",
-      "description": "Promo vertical de 35 segundos: intro de marca compacta; Practice con 30 segundos fijos por producto; cierre Daily con los bonos de tiempo por tier T1 +3 s, T2 +5 s, T3 +6 s, T4 +8 s y T5 +10 s (solo en Daily con bonus habilitado). Locución femenina argentina y subtítulos grandes blancos con contorno negro.",
-      "status": "ready",
+      "description": "Revisión 1.1.0 de 35 segundos en regeneración: intro compacta, Practice de 30 segundos por producto, resultado, Daily con bonus por tier (T1 +3 s, T2 +5 s, T3 +6 s, T4 +8 s, T5 +10 s en desafíos habilitados) y CTA con partículas. Pendiente de terminar el MP4 y revisar la sincronización audiovisual.",
+      "status": "rendering",
       "packageUrl": "studio/packages/ingredora-gameplay-promo.v1.json",
       "durationSeconds": 35,
       "aspectRatio": "9:16",
