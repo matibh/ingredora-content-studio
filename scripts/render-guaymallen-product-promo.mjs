@@ -11,12 +11,23 @@ try {
   page.on("pageerror", error => process.stderr.write("[pageerror] " + error.stack + "\n"));
   await page.goto(baseUrl + "render-guaymallen.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.documentElement.dataset.renderStatus === "done" || document.documentElement.dataset.renderStatus === "error", null, { timeout: timeoutMs });
-  const state = await page.evaluate(() => ({ error: window.__renderError, id: window.__renderedPackageId, blob: window.__renderedWebM, status: document.querySelector("#status")?.textContent }));
-  if (state.error || !state.blob || !state.blob.size || !state.blob.type.toLowerCase().startsWith("video/webm")) throw new Error("Render fallido: " + (state.error || state.status || "WebM ausente"));
+  const state = await page.evaluate(() => {
+    const blob = window.__renderedWebM;
+    return {
+      error: window.__renderError,
+      id: window.__renderedPackageId,
+      size: blob?.size ?? 0,
+      type: blob?.type ?? "",
+      status: document.querySelector("#status")?.textContent
+    };
+  });
+  if (state.error || !state.size || !state.type.toLowerCase().startsWith("video/webm")) {
+    throw new Error("Render fallido: " + (state.error || state.status || "WebM ausente") + " · MIME=" + state.type + " · bytes=" + state.size);
+  }
   await mkdir(path.dirname(outputPath), { recursive: true });
   const downloadPromise = page.waitForEvent("download");
   await page.evaluate(() => { const blob = window.__renderedWebM; if (!blob) throw new Error("No hay WebM."); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "ingredora-guaymallen-product-promo.webm"; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); });
   const download = await downloadPromise;
   await download.saveAs(outputPath);
-  console.log(JSON.stringify({ packageId: state.id, size: state.blob.size, outputPath }));
+  console.log(JSON.stringify({ packageId: state.id, size: state.size, mimeType: state.type, outputPath }));
 } finally { await browser.close(); }
