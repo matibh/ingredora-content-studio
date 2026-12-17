@@ -41,26 +41,47 @@ function drawCaption(ctx: CanvasRenderingContext2D, time: number, segments: Capt
   const cue = segments.find((item) => time >= item.start && time <= item.end);
   if (!cue) return;
   ctx.save();
-  ctx.font = "900 22px 'DM Sans', Arial, sans-serif";
-  ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  const maxWidth = 500, rows: string[] = [];
-  let line = "";
-  for (const word of cue.text.split(/\s+/)) {
-    const candidate = line ? line + " " + word : word;
-    if (line && ctx.measureText(candidate).width > maxWidth) { rows.push(line); line = word; }
-    else line = candidate;
+  let fontSize = 28;
+  const maxWidth = 510;
+  let rows: string[] = [];
+  const wrap = () => {
+    rows = [];
+    ctx.font = "900 " + fontSize + "px 'DM Sans', Arial, sans-serif";
+    let line = "";
+    for (const word of cue.text.split(/\\s+/)) {
+      const candidate = line ? line + " " + word : word;
+      if (line && ctx.measureText(candidate).width > maxWidth) {
+        rows.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line) rows.push(line);
+  };
+  wrap();
+  while (rows.length > 2 && fontSize > 23) {
+    fontSize -= 1;
+    wrap();
   }
-  if (line) rows.push(line);
   if (rows.length > 2) {
-    const kept = rows.slice(0, 2); let finalLine = kept[1];
-    while (ctx.measureText(finalLine + "…").width > maxWidth && finalLine.includes(" ")) finalLine = finalLine.slice(0, finalLine.lastIndexOf(" "));
-    rows.splice(0, rows.length, kept[0], finalLine.replace(/[.,;:]?$/, "") + "…");
+    const last = rows.slice(1).join(" ");
+    rows = [rows[0], last];
   }
-  const lineHeight = 31, centerY = 846;
+
+  const lineHeight = fontSize * 1.3;
+  const centerY = 842;
   const firstY = centerY - ((rows.length - 1) * lineHeight) / 2;
-  ctx.lineJoin = "round"; ctx.miterLimit = 2; ctx.lineWidth = 6;
+  ctx.font = "900 " + fontSize + "px 'DM Sans', Arial, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.lineJoin = "round"; ctx.miterLimit = 2;
+  ctx.lineWidth = 8;
   ctx.strokeStyle = "#080b09"; ctx.fillStyle = "#ffffff";
-  rows.forEach((row, index) => { const y = firstY + index * lineHeight; ctx.strokeText(row, 270, y); ctx.fillText(row, 270, y); });
+  rows.forEach((row, index) => {
+    const y = firstY + index * lineHeight;
+    ctx.strokeText(row, 270, y);
+    ctx.fillText(row, 270, y);
+  });
   ctx.restore();
 }
 
@@ -173,7 +194,7 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx); drawTabs(ctx, "PRACTICE");
   const safeTime = Number.isFinite(time) ? time : 15;
-  const elapsed = Math.max(0, Math.min(30, (safeTime - 15) * (30 / 14)));
+  const elapsed = Math.max(0, Math.min(30, (safeTime - 8.1) * (30 / 14)));
   label(ctx, "PRODUCTO 1/10", 270, 151, 8, C.muted, 700, "center", true);
   drawProductCard(ctx, productImage, 166, 145);
   label(ctx, "Nombrá un ingrediente", 15, 419, 17, C.ink, 900);
@@ -242,7 +263,7 @@ function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
   rounded(ctx, 82, 551, 376, 70, 12, "#e7f0dd");
   label(ctx, "azúcar  ·  avellanas  ·  cacao  ·  leche", 270, 586, 11, C.green, 900, "center");
   label(ctx, "La próxima ronda te espera.", 270, 674, 11, C.muted, 600, "center");
-  if (time > 30) {
+  if (time > 24) {
     rounded(ctx, 93, 759, 354, 44, 10, C.lime);
     label(ctx, "SEGUÍ DESCUBRIENDO INGREDIENTES", 270, 781, 8.5, C.ink, 900, "center");
   }
@@ -251,14 +272,33 @@ function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
 function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx);
-  drawLogo(ctx, 270, 208, 60);
-  label(ctx, "Y CADA DÍA HAY UN NUEVO DESAFÍO", 270, 286, 11, C.muted, 800, "center");
-  rounded(ctx, 54, 355, 432, 272, 22, C.card, C.line);
-  rounded(ctx, 98, 402, 344, 62, 13, "#e5f0d9");
-  label(ctx, "DAILY CHALLENGE", 270, 433, 17, C.green, 900, "center");
-  label(ctx, "15 SEGUNDOS", 270, 516, 24, C.ink, 900, "center");
-  label(ctx, "UN MISMO PRODUCTO · UN INTENTO OFICIAL", 270, 568, 9, C.muted, 800, "center", true);
-  label(ctx, "El mismo desafío para todos.", 270, 676, 12, C.muted, 600, "center");
+  drawLogo(ctx, 270, 145, 52);
+  label(ctx, "EL MISMO DESAFÍO PARA TODOS", 270, 203, 11, C.muted, 900, "center");
+  rounded(ctx, 28, 232, 484, 472, 23, C.card, C.line);
+
+  rounded(ctx, 93, 253, 354, 58, 14, "#e5f0d9");
+  label(ctx, "DAILY CHALLENGE", 270, 282, 19, C.green, 900, "center");
+  label(ctx, "15", 270, 365, 48, C.ink, 900, "center");
+  label(ctx, "SEGUNDOS DE BASE", 270, 405, 12, C.muted, 900, "center", true);
+
+  label(ctx, "BONO POR INGREDIENTE CORRECTO", 270, 455, 11, C.muted, 900, "center");
+  const tiers = [
+    {tier:"T1",seconds:"+3 s"},
+    {tier:"T2",seconds:"+5 s"},
+    {tier:"T3",seconds:"+6 s"},
+    {tier:"T4",seconds:"+8 s"},
+    {tier:"T5",seconds:"+10 s"},
+  ];
+  tiers.forEach((item, index) => {
+    const x = 36 + index * 94;
+    rounded(ctx, x, 478, 86, 92, 12, "#eaf1e3", "#d7e4d2");
+    label(ctx, item.tier, x + 43, 505, 13, C.green, 900, "center", true);
+    label(ctx, item.seconds, x + 43, 541, 18, C.ink, 900, "center");
+  });
+  label(ctx, "Una recompensa por cada ingrediente canónico.", 270, 605, 10, C.muted, 700, "center");
+  rounded(ctx, 82, 635, 376, 42, 10, C.lime);
+  label(ctx, "UN SOLO INTENTO OFICIAL", 270, 656, 12, C.ink, 900, "center");
+  label(ctx, "En los Daily con bonus de tiempo habilitado.", 270, 739, 10, C.muted, 700, "center");
 }
 
 function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
@@ -269,7 +309,7 @@ function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
     ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2);
     ctx.fillStyle = "rgba(217,250,104," + twinkle.toFixed(3) + ")"; ctx.fill();
   }
-  const elapsed = Math.max(0, time - 37);
+  const elapsed = Math.max(0, time - 31.1);
   for (let i = 0; i < 52; i++) {
     const angle = i * 2.399963 + elapsed * .12, progress = (elapsed * .72 + i * .031) % 1;
     const radius = 86 + progress * 178, x = 270 + Math.cos(angle) * radius;
@@ -305,10 +345,10 @@ export function drawIngredoraGameplayOverlay(
 ) {
   ctx.save();
   ctx.scale(width / 540, height / 960);
-  if (time < 15) drawIntro(ctx, time, productImage);
-  else if (time < 29) drawGameplay(ctx, time, productImage);
-  else if (time < 33) drawRoundResult(ctx, time);
-  else if (time < 37) drawDailyInfo(ctx);
+  if (time < 8.1) drawIntro(ctx, time, productImage);
+  else if (time < 22.1) drawGameplay(ctx, time, productImage);
+  else if (time < 26.1) drawRoundResult(ctx, time);
+  else if (time < 31.1) drawDailyInfo(ctx);
   else drawOutro(ctx, time);
   drawCaption(ctx, time, captions);
   ctx.restore();
