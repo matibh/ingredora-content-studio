@@ -676,29 +676,43 @@ function createEpisodeSet():EpisodeSet{
   scene.add(new THREE.HemisphereLight(0xf6fbef,0x75816b,2.25));
   const sun=new THREE.DirectionalLight(0xffe5bf,3.15);sun.position.set(-14,24,18);sun.castShadow=true;scene.add(sun);
   const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
+  const memoryWarm=new THREE.PointLight("#ffc47e",1.45,10,1.7);memoryWarm.position.set(0,3.0,-9.3);scene.add(memoryWarm);
   const intro=new THREE.Group(),studio=new THREE.Group(),arena=new THREE.Group(),kitchen=new THREE.Group();scene.add(intro,studio,arena,kitchen);
   createIntroSet(intro);createStudioSet(studio);const arenaScreen=createArenaSet(arena);createKitchenSet(kitchen);
   const actors:DinerRig[]=[];const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
   names.forEach(name=>{
     const actor=createDiner(name,0,0,0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.72);if(name==="martina"||name==="valentina")actor.head.scale.setScalar(.92);
+    if(name==="bruno"){
+      const bottle=new THREE.Group();bottle.position.set(.05,-.93,.13);actor.rightArm.add(bottle);
+      const glass=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.23,8),new THREE.MeshPhysicalMaterial({color:"#d9e9df",roughness:.2,transparent:true,opacity:.48}));
+      bottle.add(glass);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.045,8),mat("#9d8052",.65));lid.position.y=.137;bottle.add(lid);
+      const liquid=new THREE.Mesh(new THREE.CylinderGeometry(.065,.077,.11,8),mat("#ad8a58",.9));liquid.position.y=-.035;bottle.add(liquid);
+    }
+    if(name==="martina"){
+      const clipboard=new THREE.Group();clipboard.position.set(-.05,-.90,.12);actor.leftArm.add(clipboard);
+      box(clipboard,[.36,.48,.045],mat("#a77b4e",.85),[0,0,0],false);
+      box(clipboard,[.30,.39,.018],mat("#f0e8d8",.95),[0,0,.03],false);
+      for(let i=0;i<4;i++)box(clipboard,[.22,.012,.01],mat("#83907b",.9),[0,.11-i*.075,.043],false);
+    }
     scene.add(actor.root);actors.push(actor);
   });
   const extras:ExtraRig[]=[createExtra("mora",0,0),createExtra("mili",0,0),createExtra("meli",0,0)];
   extras.forEach(extra=>{extra.root.scale.setScalar(.72);scene.add(extra.root);});
   const stations=[createStation("ENTRE PARTIDAS",-8.2),createStation("LAS GEMELAS DEL SABOR",7.3)];stations.forEach(station=>arena.add(station.root));
   const products=createProducts();arena.add(products);
-  const memoryProps=createMemoryProps();kitchen.add(memoryProps);
+  const memory=createMemoryProps();kitchen.add(memory.root);
   const valentina=actors.find(a=>a.name==="valentina");
   const blindfold=box(valentina!.head,[.92,.19,.82],mat("#b84e43",.88),[0,.08,.43],false);blindfold.visible=false;
   intro.visible=true;studio.visible=false;arena.visible=false;kitchen.visible=false;
-  return {scene,intro,studio,arena,kitchen,actors,extras,stations,products,memoryProps,arenaScreen,trainingBlindfold:blindfold};
+  return {scene,intro,studio,arena,kitchen,actors,extras,stations,products,memoryProps:memory.root,
+    arenaScreen,trainingBlindfold:blindfold,memoryChild:memory.child,memoryGrandma:memory.grandma};
 }
 
 function placeCast(set:EpisodeSet,zone:Season3Episode4Zone,typing=false){
-  const studioPos:Record<string,[number,number]>={bruno:[0,-.95],martina:[-1.35,-.95],tomas:[2.65,-.95],valentina:[1.4,-.95],ernesto:[-2.7,-.95],mora:[2.75,-.95],mili:[0,0],meli:[0,0]};
-  const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-10.0,4.0],tomas:[-7.0,4.0],valentina:[-8.8,2.9],ernesto:[-5.5,2.9],mora:[0,4.8],mili:[5.8,2.9],meli:[8.3,2.9]};
-  const kitchenPos:Record<string,[number,number]>={bruno:[-3.8,2.7],martina:[-2.1,4.2],tomas:[2.3,3.5],valentina:[0,2.0],ernesto:[3.9,2.7],mora:[0,0],mili:[0,0],meli:[0,0]};
+  const studioPos:Record<string,[number,number]>={bruno:[0,-.95],martina:[-1.35,-.95],tomas:[2.65,-.95],valentina:[1.4,-.95],ernesto:[-2.7,-.95],mora:[2.75,-.95],mili:[0,0],meli:[0,0],abuela:[0,0]};
+  const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-10.0,4.0],tomas:[-7.0,4.0],valentina:[-8.8,2.9],ernesto:[-5.5,2.9],mora:[0,4.8],mili:[5.8,2.9],meli:[8.3,2.9],abuela:[0,0]};
+  const kitchenPos:Record<string,[number,number]>={bruno:[-2.2,-1.15],martina:[-3.15,-.15],tomas:[2.2,-1.15],valentina:[0,-.65],ernesto:[3.15,-.15],mora:[0,0],mili:[0,0],meli:[0,0],abuela:[0,0]};
   const positions=zone==="arena"?arenaPos:zone==="kitchen"?kitchenPos:studioPos;
   for(const actor of set.actors){
     const [x,z]=positions[actor.name];actor.x=x;actor.z=z;actor.root.position.set(x,-1.92,z);
@@ -712,12 +726,18 @@ function placeCast(set:EpisodeSet,zone:Season3Episode4Zone,typing=false){
   set.trainingBlindfold.visible=zone==="kitchen"&&Boolean(typing);
 }
 
-function findActor(set:EpisodeSet,name:Season3Episode4Speaker|undefined):CastRig|undefined{
+function findActor(set:EpisodeSet,name:Season3Episode4Speaker|undefined,memory=false):CastRig|undefined{
   if(!name)return undefined;
+  if(memory){
+    if(name==="valentina")return set.memoryChild;
+    if(name==="abuela")return set.memoryGrandma;
+  }
   return set.actors.find(a=>a.name===name)??set.extras.find(a=>a.name===name);
 }
+
 function animateActors(set:EpisodeSet,cue:Season3Episode4Cue|undefined,time:number,typing:boolean){
-  const all:CastRig[]=[...set.actors,...set.extras];
+  const memoryScene=cue?.shot==="memory-kitchen";
+  const all:CastRig[]=memoryScene?[set.memoryChild,set.memoryGrandma]:[...set.actors,...set.extras];
   all.forEach((actor,index)=>{
     const talking=actor.name===cue?.speaker,phase=index*.77;
     const isTypist=typing&&(actor.name==="valentina"||actor.name==="meli");
@@ -729,7 +749,7 @@ function animateActors(set:EpisodeSet,cue:Season3Episode4Cue|undefined,time:numb
     actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3+phase)*.018:Math.sin(time*.6+phase)*.008);
     const celebrating=cue?.id==="mora-result-final"||cue?.id==="val-result-final";
     const finalOutro=cue?.id==="studio-outro";
-    const isTeam=actor.name!=="mora"&&actor.name!=="mili"&&actor.name!=="meli";
+    const isTeam=actor.name!=="mora"&&actor.name!=="mili"&&actor.name!=="meli"&&actor.name!=="abuela";
     const dance=(celebrating||finalOutro)&&isTeam,clapping=false;
     const amp=dance?.82:(talking?.075:.022);
     actor.leftArm.rotation.z=clapping?-.48+Math.sin(time*12+phase)*.70:(dance?-1.05-Math.sin(time*8+phase)*.38:-.05-Math.sin(time*1.6+phase)*amp);
@@ -743,7 +763,18 @@ function animateActors(set:EpisodeSet,cue:Season3Episode4Cue|undefined,time:numb
     actor.root.position.y=-1.92+(dance?Math.abs(Math.sin(time*8+phase))*.30:(clapping?Math.abs(Math.sin(time*12+phase))*.055:Math.abs(Math.sin(time*.75+phase))*.006));
     if(dance&&actor.leftLeg&&actor.rightLeg){actor.leftLeg.rotation.x=Math.sin(time*8+phase)*.48;actor.rightLeg.rotation.x=Math.sin(time*8+phase+Math.PI)*.48;}
   });
+  if(memoryScene){
+    // Grandma demonstrates the grater while little Valentina follows her hand.
+    set.memoryGrandma.rightArm.rotation.z=-.58+Math.sin(time*2.6)*.08;
+    set.memoryGrandma.rightArm.rotation.x=-.54;
+    set.memoryGrandma.leftArm.rotation.z=.34;
+    set.memoryChild.rightArm.rotation.z=.42+Math.sin(time*2.6+.5)*.08;
+    set.memoryChild.rightArm.rotation.x=-.48;
+    set.memoryChild.leftArm.rotation.z=-.30;
+    set.memoryChild.head.rotation.y=.18;
+  }
 }
+
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
   if(shot==="kitchen-wide"){camera.position.set(0,7.5,21);camera.lookAt(0,1.1,-3);camera.fov=56;}
   else if(shot==="memory-kitchen"){camera.position.set(0,2.5,10.5);camera.lookAt(0,-.2,-8.8);camera.fov=45;}
