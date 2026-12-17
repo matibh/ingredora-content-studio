@@ -36,9 +36,9 @@ Los puntos, ingredientes y estados de esta pieza son **una simulación de demost
 
 La imagen de producto apunta al packshot oficial argentino de Nutella 350 g:
 
-`https://www.nutella.com/ar/sites/nutella20_ar/files/2023-06/350g_ok.jpg?t=1736508122`
+`public/studio/products/nutella-350g-ar.jpg`, descargado del sitio oficial argentino de Nutella por el flujo de generación.
 
-El producto histórico está reservado para Practice; no se debe convertir en un Daily competitivo. El renderer intenta cargar la imagen con CORS y tiene un envase ilustrado de respaldo si el host no permite cargarla.
+El producto histórico está reservado para Practice; no se debe convertir en un Daily competitivo. El flujo descarga el packshot al repositorio para que el renderer lo sirva desde el mismo origen de GitHub Pages. Si el archivo no está disponible, el overlay conserva un envase ilustrado de respaldo.
 
 ## Locución y subtítulos
 
