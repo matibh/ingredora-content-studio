@@ -1,0 +1,139 @@
+name: Render Ingredora Guaymallén product promo
+
+on:
+  push:
+    branches:
+      - feature/ingredora-guaymallen-product-promo
+    paths:
+      - .github/workflows/render-guaymallen-product-promo.yml
+      - scripts/generate-guaymallen-product-promo-voice.py
+      - scripts/render-guaymallen-product-promo.mjs
+      - render-guaymallen.html
+      - src/render-guaymallen.ts
+      - src/engine/guaymallenPromo.ts
+      - src/engine/renderer.ts
+      - src/engine/types.ts
+      - public/studio/packages/ingredora-guaymallen-product-promo.v1.json
+  workflow_dispatch:
+
+concurrency:
+  group: ingredora-guaymallen-product-promo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/ingredora-guaymallen-product-promo
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng curl file
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+      - name: Download reference packshot
+        run: |
+          mkdir -p public/studio/products
+          curl --fail --location --retry 3 --max-time 60 \
+            "https://upload.wikimedia.org/wikipedia/commons/e/e3/Alfajor_Guaymallen_de_Dulce_de_Leche_-_Envoltorio_-_2025_%281%29.jpg" \
+            --output public/studio/products/guaymallen-38g-ar.jpg
+          test -s public/studio/products/guaymallen-38g-ar.jpg
+          file public/studio/products/guaymallen-38g-ar.jpg | grep -E "JPEG image data|PNG image data"
+      - name: Generate Argentine voice and timed captions
+        run: python scripts/generate-guaymallen-product-promo-voice.py
+      - name: Install Studio and Playwright
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: TypeScript and Vite build
+        run: npm run build
+      - name: Start render page
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/ingredora-vite-guaymallen.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "http://127.0.0.1:5173/ingredora-content-studio/render-guaymallen.html" > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/ingredora-vite-guaymallen.log
+          exit 1
+      - name: Render 22-second promo in Chromium
+        env:
+          RENDER_TIMEOUT_MS: "900000"
+          RENDER_WEBM_PATH: /tmp/ingredora-guaymallen-product-promo.webm
+        run: node scripts/render-guaymallen-product-promo.mjs
+      - name: Convert to MP4 and validate codecs and full decode
+        run: |
+          mkdir -p "Contenido a subir/Publicidad"
+          output="Contenido a subir/Publicidad/ingredora-guaymallen-que-tiene-001.mp4"
+          ffmpeg -y -hide_banner -loglevel warning -i /tmp/ingredora-guaymallen-product-promo.webm \
+            -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$output"
+          test -s "$output"
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$output")
+          awk -v d="$duration" 'BEGIN { if (d < 21.5 || d > 22.5) exit 1 }'
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$output")" = "h264"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$output")" = "720"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$output")" = "1280"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$output")" = "30/1"
+          test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$output")" = "aac"
+          ffmpeg -v error -i "$output" -map 0:v:0 -map 0:a:0 -f null -
+          echo "MP4 validated: $duration seconds, H.264/AAC, 720x1280, 30 FPS."
+      - name: Write publishing metadata
+        run: |
+          cat > "Contenido a subir/Publicidad/ingredora-guaymallen-que-tiene-001.txt" <<'EOF'
+          TITLE:
+          ¿Sabés qué tiene el alfajor Guaymallén? 👀
+
+          DESCRIPTION:
+          Lo conocés de toda la vida, pero ¿sabés qué ingredientes tiene realmente? Descubrilos jugando en Ingredora. Entrená en el Modo Práctica y preparate para los Desafíos Diarios: cada día hay un producto sorpresa, el mismo para todos. Entrá a https://ingredora.com y poné a prueba lo que sabés.
+
+          HASHTAGS:
+          #Ingredora #Guaymallen #Alfajor #Ingredientes #DesafioDiario #Argentina
+          EOF
+          grep -q "^TITLE:" "Contenido a subir/Publicidad/ingredora-guaymallen-que-tiene-001.txt"
+          grep -q "^DESCRIPTION:" "Contenido a subir/Publicidad/ingredora-guaymallen-que-tiene-001.txt"
+          grep -q "^HASHTAGS:" "Contenido a subir/Publicidad/ingredora-guaymallen-que-tiene-001.txt"
+      - name: Mark final file ready in the Studio manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = Path("public/studio/productions.json")
+          data = json.loads(manifest.read_text(encoding="utf-8"))
+          item = next((p for p in data["productions"] if p["id"] == "ingredora-guaymallen-product-promo-001"), None)
+          if item is None: raise SystemExit("No se encontró la ficha de producción.")
+          item["status"] = "ready"
+          item["durationSeconds"] = 22
+          item["finalFileName"] = "ingredora-guaymallen-que-tiene-001.mp4"
+          item["videoUrl"] = "https://raw.githubusercontent.com/matibh/ingredora-content-studio/feature/ingredora-guaymallen-product-promo/Contenido%20a%20subir/Publicidad/ingredora-guaymallen-que-tiene-001.mp4"
+          item["caption"] = "Lo conocés de toda la vida, pero ¿sabés qué ingredientes tiene? Descubrilos jugando en Ingredora. #Ingredora #Guaymallen #Ingredientes"
+          data["updatedAt"] = "2026-12-17T00:00:00.000Z"
+          manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Commit generated audio, video, metadata and package
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/engine/guaymallenPromo.ts src/engine/renderer.ts src/engine/types.ts \
+            public/studio/packages/ingredora-guaymallen-product-promo.v1.json \
+            public/studio/audio/guaymallen-product-promo-voice-es-AR.mp3 \
+            public/studio/audio/guaymallen-product-promo-captions.json \
+            public/studio/products/guaymallen-38g-ar.jpg public/studio/productions.json \
+            "Contenido a subir/Publicidad/ingredora-guaymallen-que-tiene-001.mp4" \
+            "Contenido a subir/Publicidad/ingredora-guaymallen-que-tiene-001.txt" \
+            docs/guaymallen-product-promo.md scripts/generate-guaymallen-product-promo-voice.py \
+            scripts/render-guaymallen-product-promo.mjs src/render-guaymallen.ts render-guaymallen.html \
+            .github/workflows/render-guaymallen-product-promo.yml
+          git diff --cached --check
+          git commit -m "Add Guaymallén curiosity promo and rendered MP4"
+          git push origin HEAD:feature/ingredora-guaymallen-product-promo

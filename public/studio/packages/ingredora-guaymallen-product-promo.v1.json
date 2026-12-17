@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.0.0",
+  "id": "ingredora-guaymallen-product-promo-v1",
+  "title": "Ingredora — ¿Qué tiene el alfajor Guaymallén?",
+  "description": "Publicidad vertical de 22 segundos: alfajor Guaymallén de dulce de leche, pregunta de curiosidad, Modo Práctica y sorpresa compartida de los Desafíos Diarios. No revela ni inventa ingredientes.",
+  "createdAt": "2026-12-17T13:30:00-03:00",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "visualPreset": "guaymallen-product-promo",
+  "productImageUrl": "studio/products/guaymallen-38g-ar.jpg",
+  "wordTimingsUrl": "studio/audio/guaymallen-product-promo-captions.json",
+  "voiceoverOffsetSeconds": 0,
+  "scenes": [
+    {
+      "id": "guaymallen-product-curiosity",
+      "startFrame": 0,
+      "durationFrames": 660,
+      "background": "#f5f4ec",
+      "camera": {
+        "position": [
+          0,
+          0.4,
+          7
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "fov": 34
+      },
+      "accentColor": "#d9fa68",
+      "objects": []
+    }
+  ],
+  "durationSeconds": 22,
+  "voiceoverStatus": "generated-by-workflow",
+  "voiceoverUrl": "studio/audio/guaymallen-product-promo-voice-es-AR.mp3"
+}

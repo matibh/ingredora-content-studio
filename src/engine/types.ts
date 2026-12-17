@@ -40,7 +40,7 @@ export type ProductionPackage = {
   scenes: ProductionScene[];
   /** Remote packshot used by the Ingredora gameplay promo overlay; loaded with CORS and never copied into answer data. */
   productImageUrl?: string;
-  visualPreset?: "nutella-supermarket" | "coca-cola-poolside" | "oreo-family-table" | "operation-label-detective" | "ingredora-interface" | "ingredora-gameplay";
+  visualPreset?: "nutella-supermarket" | "coca-cola-poolside" | "oreo-family-table" | "operation-label-detective" | "ingredora-interface" | "ingredora-gameplay" | "guaymallen-product-promo";
   /** Public, pre-generated narration asset; never store provider credentials in the client. */
   voiceoverUrl?: string;
   /** Public JSON containing Edge TTS word-level boundaries for burned-in captions. */

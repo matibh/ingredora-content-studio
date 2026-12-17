@@ -16,6 +16,7 @@ import { createOreoFamilySet, drawOreoFamilyOverlay } from "./oreoFamily";
 import { createOperationLabelSet, drawOperationLabelOverlay, type OperationWord } from "./operationLabel";
 import { drawIngredoraInterfaceOverlay } from "./ingredoraInterface";
 import { drawIngredoraGameplayOverlay } from "./ingredoraGameplay";
+import { drawGuaymallenProductPromoOverlay } from "./guaymallenPromo";
 
 export type RenderProgress = { frame: number; totalFrames: number; percent: number };
 
@@ -1071,7 +1072,7 @@ export async function renderPackageToWebM(
 
   // Original music is synthesized offline. Narration, when configured, is fetched as a
   // pre-generated asset so provider credentials never enter the public browser bundle.
-  const soundtrack = await generateOriginalSoundtrack({ durationSeconds, sampleRate: 48_000, theme: pkg.id.startsWith("ingredora-cindor-game-show-") || pkg.visualPreset === "ingredora-gameplay" ? "game-show" : pkg.visualPreset === "operation-label-detective" ? "detective-case" : pkg.visualPreset === "coca-cola-poolside" ? "summer-poolside" : pkg.visualPreset === "oreo-family-table" ? "family-merienda" : undefined });
+  const soundtrack = await generateOriginalSoundtrack({ durationSeconds, sampleRate: 48_000, theme: pkg.id.startsWith("ingredora-cindor-game-show-") || pkg.visualPreset === "ingredora-gameplay" || pkg.visualPreset === "guaymallen-product-promo" ? "game-show" : pkg.visualPreset === "operation-label-detective" ? "detective-case" : pkg.visualPreset === "coca-cola-poolside" ? "summer-poolside" : pkg.visualPreset === "oreo-family-table" ? "family-merienda" : undefined });
   let mixedSoundtrack = soundtrack;
   if (pkg.voiceoverUrl) {
     const voiceUrl = import.meta.env.BASE_URL + pkg.voiceoverUrl
@@ -1311,11 +1312,37 @@ export async function renderPackageToWebM(
     if (!Array.isArray(timingData.words) || timingData.words.length < 10) throw new Error("El archivo de sincronización de voz está vacío o incompleto.");
     nutellaVoiceWords = timingData.words;
   }
+  let guaymallenProductImage: HTMLImageElement | null = null;
+  let guaymallenCaptionSegments: Array<{ text: string; start: number; end: number }> = [];
+  if (pkg.visualPreset === "guaymallen-product-promo") {
+    if (!pkg.productImageUrl || !pkg.wordTimingsUrl) throw new Error("La promo necesita packshot y subtítulos temporizados.");
+    guaymallenProductImage = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const image = new Image();
+      const timeout = window.setTimeout(() => reject(new Error("Tiempo agotado al cargar el packshot de Guaymallén.")), 12000);
+      image.crossOrigin = "anonymous";
+      image.onload = () => { clearTimeout(timeout); if (image.naturalWidth > 0) resolve(image); else reject(new Error("El packshot de Guaymallén está vacío.")); };
+      image.onerror = () => { clearTimeout(timeout); reject(new Error("No se pudo cargar el packshot local de Guaymallén.")); };
+      image.src = import.meta.env.BASE_URL + pkg.productImageUrl!.replace(/^\/+/, "");
+    });
+    const response = await fetch(import.meta.env.BASE_URL + pkg.wordTimingsUrl, { cache: "no-store" });
+    if (!response.ok) throw new Error("No se pudieron cargar los subtítulos de Guaymallén (" + response.status + ").");
+    const data = await response.json() as { segments?: Array<{ text?: string; start?: number; end?: number }> };
+    if (!Array.isArray(data.segments) || data.segments.length !== 6 || data.segments.some(s =>
+      typeof s.text !== "string" || !Number.isFinite(s.start) || !Number.isFinite(s.end) || s.end! <= s.start!)) {
+      throw new Error("Los subtítulos de Guaymallén están vacíos o contienen tiempos inválidos.");
+    }
+    guaymallenCaptionSegments = data.segments as Array<{ text: string; start: number; end: number }>;
+  }
+
   const sceneObjects = new Map<string, THREE.Mesh>();
   const materialObjects = new Map<string, SceneObject>();
   let lastSceneId = "";
 
   const drawFrame = (frame: number) => {
+    if (pkg.visualPreset === "guaymallen-product-promo") {
+      drawGuaymallenProductPromoOverlay(ctx, frame / fps, pkg.width, pkg.height, guaymallenProductImage, guaymallenCaptionSegments);
+      return;
+    }
     if (pkg.visualPreset === "ingredora-gameplay") {
       drawIngredoraGameplayOverlay(ctx, frame / fps, pkg.width, pkg.height, ingredoraProductImage, ingredoraCaptionSegments);
       return;
