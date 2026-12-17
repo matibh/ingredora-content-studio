@@ -40,7 +40,7 @@ La promo se genera desde código; no es una grabación de pantalla ni un montaje
 9. El workflow comprueba que el MP4 exista y que su duración esté entre 34,5 y 35,5 segundos.
 10. Genera el TXT de publicación y hace commit de MP4, TXT, audio, subtítulos y packshot a la rama.
 
-El primer render fue generado por [run 50084068563](https://github.com/matibh/ingredora-content-studio/actions/runs/50084068563). La revisión corregida quedó generada y subida por [Generate Ingredora promo narration — run 50093971886](https://github.com/matibh/ingredora-content-studio/actions/runs/50093971886): todos los pasos finalizaron con estado `success`, incluidos generación de voz, subtítulos, render Chromium, conversión MP4, escritura de metadatos y commit. La comprobación automática informó una duración final de **35,020 segundos**.
+El primer render fue generado por [run 50084068563](https://github.com/matibh/ingredora-content-studio/actions/runs/50084068563). La revisión corregida quedó generada por [run 50093971886](https://github.com/matibh/ingredora-content-studio/actions/runs/50093971886). Después se reforzó el workflow y la validación final quedó confirmada por [Generate Ingredora promo narration — run 50095145563](https://github.com/matibh/ingredora-content-studio/actions/runs/50095145563): todos los pasos terminaron con estado `success`, incluidos generación de voz, subtítulos, build de TypeScript/Vite, render Chromium, conversión MP4, verificación técnica, escritura de metadatos y commit. La comprobación automática informó una duración final de **35,020 segundos**.
 
 **Un CI exitoso solo confirma que el pipeline terminó y pasó sus verificaciones automáticas. No reemplaza la revisión humana del video completo ni significa que ya esté aprobado para publicar.**
 
@@ -65,7 +65,7 @@ El primer render fue generado por [run 50084068563](https://github.com/matibh/in
 | Packshot | Nutella Argentina, frasco 350 g |
 | Presupuesto de herramientas | USD 0; dependencias abiertas o gratuitas del workflow |
 
-La resolución y duración provienen del paquete de producción y del workflow. El MP4 corregido versionado en esta rama ocupa **1.574.370 bytes**. El workflow verifica existencia y duración (34,5–35,5 s); la revisión perceptual de imagen y audio sigue siendo un control separado.
+La resolución y duración provienen del paquete de producción y del workflow. El MP4 corregido versionado en esta rama ocupa **1.576.005 bytes**. El workflow verifica existencia y duración (34,5–35,5 s); la revisión perceptual de imagen y audio sigue siendo un control separado.
 
 ### Recursos de la v1
 
@@ -118,7 +118,7 @@ La música de esta promo se sintetiza localmente mediante Web Audio; no depende 
 - Márgenes y ancho máximo definidos por el código.
 - Los tiempos se guardan en `public/studio/audio/ingredora-gameplay-captions.json`.
 
-### Tiempos generados en la revisión corregida (run 50093971886)
+### Tiempos generados en la revisión corregida (run 50095145563)
 
 | Inicio | Fin | Locución |
 |---:|---:|---|
@@ -134,7 +134,7 @@ Las frases se generan por separado con Edge TTS `es-AR-ElenaNeural`. El programa
 
 ## 5. Correcciones aplicadas a la revisión regenerada
 
-La auditoría de la primera salida detectó inconsistencias en el puntaje, el tiempo simulado y la locución. Se corrigieron en el código y la nueva ejecución **Generate Ingredora promo narration — run 50093971886** terminó correctamente.
+La auditoría de la primera salida detectó inconsistencias en el puntaje, el tiempo simulado y la locución. Se corrigieron en el código y la ejecución final **Generate Ingredora promo narration — run 50095145563** terminó correctamente.
 
 | Hallazgo en el render anterior | Corrección aplicada |
 |---|---|
@@ -158,7 +158,7 @@ Las frases definitivas y sus tiempos exactos se generan desde el audio real y qu
 
 ### Estado de validación
 
-El run **50093971886** terminó con todos los pasos en `success`. La exportación produjo un MP4 de 35,020 s y 1.574.370 bytes. La voz y los subtítulos fueron generados y validados; las frases no se superponen y están contenidas en sus escenas. El estado de esta entrega es `CI_PASSED_REVIEW_PENDING`: todavía no se declara `APPROVED` hasta revisar perceptualmente el MP4 completo, incluyendo imagen, legibilidad móvil, música y voz.
+El run **50095145563** terminó con todos los pasos en `success`. El build TypeScript/Vite pasó. La exportación produjo un MP4 de 35,020 s y 1.576.005 bytes. La comprobación con ffprobe confirmó H.264, 720 × 1280, 30 FPS y AAC; FFmpeg decodificó completas ambas pistas sin errores fatales. La voz y los subtítulos fueron generados y validados; las frases no se superponen y están contenidas en sus escenas. El estado de esta entrega es `CI_PASSED_REVIEW_PENDING`: todavía no se declara `APPROVED` hasta revisar perceptualmente el MP4 completo, incluyendo imagen, legibilidad móvil, música y voz.
 
 ## 6. Metadatos de publicación de la v1
 
