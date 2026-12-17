@@ -1189,7 +1189,10 @@ export async function renderPackageToWebM(
         image.crossOrigin = "anonymous";
         image.onload = () => finish(image.naturalWidth > 0 ? image : null);
         image.onerror = () => finish(null);
-        image.src = pkg.productImageUrl!;
+        const imagePath = pkg.productImageUrl!;
+        image.src = imagePath.startsWith("http://") || imagePath.startsWith("https://")
+          ? imagePath
+          : import.meta.env.BASE_URL + imagePath.replace(/^\/+/, "");
         if (image.complete) finish(image.naturalWidth > 0 ? image : null);
       });
     }
