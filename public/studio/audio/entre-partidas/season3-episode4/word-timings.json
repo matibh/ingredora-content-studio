@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 337.333,
-  "endCardStart": 334.276,
+  "durationSeconds": 342.3,
+  "endCardStart": 339.236,
   "rounds": [
     {
       "roundIndex": 1,
       "productId": "pritty-limon-15l-ar",
       "productName": "Pritty Limón · 1,5 L",
-      "start": 113.032,
-      "end": 143.032,
+      "start": 116.432,
+      "end": 146.432,
       "rivalPoints": 13,
       "teamPoints": 11,
       "rivalTotal": 13,
@@ -19,8 +19,8 @@
       "roundIndex": 2,
       "productId": "saladix-jamon-ar-100g",
       "productName": "Saladix Jamón · 100 g",
-      "start": 161.752,
-      "end": 191.752,
+      "start": 165.152,
+      "end": 195.152,
       "rivalPoints": 16,
       "teamPoints": 14,
       "rivalTotal": 29,
@@ -30,8 +30,8 @@
       "roundIndex": 3,
       "productId": "havanna-galletitas-limon-6u-ar",
       "productName": "Galletitas de Limón Havanna · 6 unidades",
-      "start": 209.84,
-      "end": 239.84,
+      "start": 214.408,
+      "end": 244.408,
       "rivalPoints": 13,
       "teamPoints": 18,
       "rivalTotal": 42,
@@ -40,223 +40,256 @@
   ],
   "dialogue": [
     {
-      "id": "01-bruno-prueba",
-      "speaker": "bruno",
-      "text": "Primera prueba. ¿Qué es?",
-      "zone": "kitchen",
-      "shot": "kitchen-wide",
-      "look": "valentina",
-      "start": 0.0,
-      "end": 2.712,
-      "laugh": false
-    },
-    {
-      "id": "02-valentina-canela",
-      "speaker": "valentina",
-      "text": "Canela.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 2.792,
-      "end": 4.664,
-      "laugh": false
-    },
-    {
-      "id": "03-bruno-no",
-      "speaker": "bruno",
-      "text": "No.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "valentina",
-      "start": 4.744,
-      "end": 6.616,
-      "laugh": false
-    },
-    {
-      "id": "04-valentina-pimenton",
-      "speaker": "valentina",
-      "text": "¿Pimentón?",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 6.696,
-      "end": 8.568,
-      "laugh": false
-    },
-    {
-      "id": "05-bruno-tampoco",
-      "speaker": "bruno",
-      "text": "Tampoco.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "valentina",
-      "start": 8.648,
-      "end": 10.52,
-      "laugh": false
-    },
-    {
-      "id": "06-tomas-asado",
-      "speaker": "tomas",
-      "text": "¿Asado?",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "martina",
-      "start": 10.6,
-      "end": 12.472,
-      "laugh": false
-    },
-    {
-      "id": "07-martina-asado",
-      "speaker": "martina",
-      "text": "¡Tomás, todo no puede ser asado!",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "tomas",
-      "start": 12.552,
-      "end": 15.36,
-      "laugh": false
-    },
-    {
-      "id": "08-ernesto-oregano",
-      "speaker": "ernesto",
-      "text": "Orégano.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 18.832,
-      "end": 20.704,
-      "laugh": false
-    },
-    {
-      "id": "09-bruno-como",
-      "speaker": "bruno",
-      "text": "¿Cómo supiste?",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "ernesto",
-      "start": 20.784,
-      "end": 22.656,
-      "laugh": false
-    },
-    {
-      "id": "10-ernesto-cocina",
-      "speaker": "ernesto",
-      "text": "Lo tengo en la cocina.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 22.736,
-      "end": 24.632,
-      "laugh": false
-    },
-    {
-      "id": "11-martina-antes",
-      "speaker": "martina",
-      "text": "¿Y por qué no lo dijiste antes?",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "ernesto",
-      "start": 24.712,
-      "end": 27.136,
-      "laugh": false
-    },
-    {
-      "id": "12-ernesto-entrenando",
-      "speaker": "ernesto",
-      "text": "Estaban entrenando.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "martina",
-      "start": 27.216,
-      "end": 29.088,
-      "laugh": false
-    },
-    {
-      "id": "13-valentina-limon",
-      "speaker": "valentina",
-      "text": "Limón.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 29.168,
-      "end": 31.04,
-      "laugh": false
-    },
-    {
-      "id": "14-bruno-bien",
-      "speaker": "bruno",
-      "text": "¡Bien!",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "valentina",
-      "start": 31.12,
-      "end": 32.992,
-      "laugh": false
-    },
-    {
-      "id": "15-valentina-abuela",
-      "speaker": "valentina",
-      "text": "Mi abuela decía que el limón se reconoce antes de probarlo.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 33.072,
-      "end": 36.624,
-      "laugh": false
-    },
-    {
-      "id": "16-ernesto-parecido",
-      "speaker": "ernesto",
-      "text": "Y que no todo lo que huele parecido es lo mismo.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "valentina",
-      "start": 36.704,
-      "end": 39.632,
-      "laugh": false
-    },
-    {
-      "id": "17-ernesto-lo-oi",
-      "speaker": "ernesto",
-      "text": "Lo escuché en algún lado.",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "group",
-      "start": 39.712,
-      "end": 41.752,
-      "laugh": false
-    },
-    {
-      "id": "18-tomas-ingrediente",
-      "speaker": "tomas",
-      "text": "¡Este tiene demasiado ingrediente!",
-      "zone": "kitchen",
-      "shot": "speaker",
-      "look": "group",
-      "start": 45.224,
-      "end": 47.384,
-      "laugh": false
-    },
-    {
       "id": "episode-card",
       "speaker": "mora",
       "text": "",
       "zone": "intro",
       "shot": "episode-card",
       "look": "group",
-      "start": 50.856,
-      "end": 54.456,
+      "start": 0.0,
+      "end": 3.6,
       "laugh": false
     },
     {
-      "id": "19-mora-welcome",
+      "id": "01-bruno-entrenamiento",
+      "speaker": "bruno",
+      "text": "Entrenamiento a ciegas: Valentina tiene que reconocer los aromas sin mirar.",
+      "zone": "kitchen",
+      "shot": "kitchen-wide",
+      "look": "valentina",
+      "start": 3.6,
+      "end": 7.8,
+      "laugh": false
+    },
+    {
+      "id": "02-valentina-lista",
+      "speaker": "valentina",
+      "text": "Lista. Pasame el primer frasco.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 7.88,
+      "end": 11.072,
+      "laugh": false
+    },
+    {
+      "id": "03-bruno-primer-frasco",
+      "speaker": "bruno",
+      "text": "¿Qué es?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 11.152,
+      "end": 13.024,
+      "laugh": false
+    },
+    {
+      "id": "04-valentina-canela",
+      "speaker": "valentina",
+      "text": "Canela.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 13.104,
+      "end": 14.976,
+      "laugh": false
+    },
+    {
+      "id": "05-bruno-no",
+      "speaker": "bruno",
+      "text": "No. Olé otra vez.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 15.056,
+      "end": 17.528,
+      "laugh": false
+    },
+    {
+      "id": "06-valentina-pimenton",
+      "speaker": "valentina",
+      "text": "¿Pimentón?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 17.608,
+      "end": 19.48,
+      "laugh": false
+    },
+    {
+      "id": "07-tomas-asado",
+      "speaker": "tomas",
+      "text": "¿Asado?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 19.56,
+      "end": 21.432,
+      "laugh": false
+    },
+    {
+      "id": "08-martina-asado",
+      "speaker": "martina",
+      "text": "¡Tomás, no le soples las respuestas!",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 21.512,
+      "end": 24.536,
+      "laugh": false
+    },
+    {
+      "id": "09-ernesto-oregano",
+      "speaker": "ernesto",
+      "text": "Orégano.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 28.008,
+      "end": 29.88,
+      "laugh": false
+    },
+    {
+      "id": "10-bruno-como",
+      "speaker": "bruno",
+      "text": "¿Cómo lo supiste?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 29.96,
+      "end": 31.832,
+      "laugh": false
+    },
+    {
+      "id": "11-ernesto-cocina",
+      "speaker": "ernesto",
+      "text": "Lo guardo en mi cocina.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 31.912,
+      "end": 33.832,
+      "laugh": false
+    },
+    {
+      "id": "12-martina-antes",
+      "speaker": "martina",
+      "text": "¿Y por qué no lo dijiste antes?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 33.912,
+      "end": 36.336,
+      "laugh": false
+    },
+    {
+      "id": "13-ernesto-entrenando",
+      "speaker": "ernesto",
+      "text": "Porque están entrenando.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 36.416,
+      "end": 38.384,
+      "laugh": false
+    },
+    {
+      "id": "14-valentina-limon",
+      "speaker": "valentina",
+      "text": "Limón.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 38.464,
+      "end": 40.336,
+      "laugh": false
+    },
+    {
+      "id": "15-bruno-bien",
+      "speaker": "bruno",
+      "text": "¡Bien! Ya reconoce los aromas.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 40.416,
+      "end": 43.44,
+      "laugh": false
+    },
+    {
+      "id": "16-valentina-abuela",
+      "speaker": "valentina",
+      "text": "Mi abuela me enseñó a distinguirlos.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 43.52,
+      "end": 46.16,
+      "laugh": false
+    },
+    {
+      "id": "17-ernesto-parecido",
+      "speaker": "ernesto",
+      "text": "No todo lo que huele parecido es lo mismo.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 46.24,
+      "end": 48.976,
+      "laugh": false
+    },
+    {
+      "id": "18-tomas-ingrediente",
+      "speaker": "tomas",
+      "text": "¡Este tiene demasiados ingredientes!",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "group",
+      "start": 49.056,
+      "end": 51.408,
+      "laugh": false
+    },
+    {
+      "id": "19-mora-welcome-1",
       "speaker": "mora",
-      "text": "Bienvenidos a una nueva partida de la lower bracket. Entre Partidas llega con dos victorias consecutivas. Hoy se enfrenta a dos especialistas en aromas y sabores: Mili y Meli, Las Gemelas del Sabor.",
+      "text": "Bienvenidos a una nueva partida de la lower bracket.",
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 54.456,
-      "end": 66.36,
+      "start": 54.88,
+      "end": 58.216,
+      "laugh": false
+    },
+    {
+      "id": "19-mora-welcome-2",
+      "speaker": "mora",
+      "text": "Entre Partidas llega con dos victorias consecutivas.",
+      "zone": "arena",
+      "shot": "arena-wide",
+      "look": "group",
+      "start": 58.296,
+      "end": 61.704,
+      "laugh": false
+    },
+    {
+      "id": "19-mora-welcome-3",
+      "speaker": "mora",
+      "text": "Hoy se enfrenta a dos especialistas en aromas y sabores.",
+      "zone": "arena",
+      "shot": "arena-wide",
+      "look": "group",
+      "start": 61.784,
+      "end": 65.12,
+      "laugh": false
+    },
+    {
+      "id": "19-mora-welcome-4",
+      "speaker": "mora",
+      "text": "Ellas son Mili y Meli, Las Gemelas del Sabor.",
+      "zone": "arena",
+      "shot": "arena-wide",
+      "look": "group",
+      "start": 65.2,
+      "end": 68.344,
       "laugh": false
     },
     {
@@ -266,8 +299,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 66.44,
-      "end": 68.792,
+      "start": 68.424,
+      "end": 70.776,
       "laugh": false
     },
     {
@@ -277,8 +310,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 68.872,
-      "end": 71.296,
+      "start": 70.856,
+      "end": 73.28,
       "laugh": false
     },
     {
@@ -288,8 +321,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 71.376,
-      "end": 73.824,
+      "start": 73.36,
+      "end": 75.808,
       "laugh": false
     },
     {
@@ -299,8 +332,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 73.904,
-      "end": 75.872,
+      "start": 75.888,
+      "end": 77.856,
       "laugh": false
     },
     {
@@ -310,8 +343,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 79.344,
-      "end": 81.528,
+      "start": 81.328,
+      "end": 83.512,
       "laugh": false
     },
     {
@@ -321,8 +354,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 81.608,
-      "end": 83.48,
+      "start": 83.592,
+      "end": 85.464,
       "laugh": false
     },
     {
@@ -332,8 +365,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 83.56,
-      "end": 85.432,
+      "start": 85.544,
+      "end": 87.416,
       "laugh": false
     },
     {
@@ -343,8 +376,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 85.512,
-      "end": 87.48,
+      "start": 87.496,
+      "end": 89.464,
       "laugh": false
     },
     {
@@ -354,8 +387,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 90.952,
-      "end": 94.288,
+      "start": 92.936,
+      "end": 96.272,
       "laugh": false
     },
     {
@@ -365,8 +398,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 94.368,
-      "end": 96.24,
+      "start": 96.352,
+      "end": 98.224,
       "laugh": false
     },
     {
@@ -376,8 +409,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 96.32,
-      "end": 98.192,
+      "start": 98.304,
+      "end": 100.176,
       "laugh": false
     },
     {
@@ -387,19 +420,52 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 98.272,
-      "end": 100.144,
+      "start": 100.256,
+      "end": 102.128,
       "laugh": false
     },
     {
-      "id": "32-mora-reglas",
+      "id": "32-mora-reglas-1",
       "speaker": "mora",
-      "text": "Tres productos, treinta segundos por ronda. Las listas son privadas. Un punto por cada ingrediente correcto. Gana quien sume más.",
+      "text": "Tres productos, treinta segundos por ronda.",
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 103.616,
-      "end": 112.952,
+      "start": 105.6,
+      "end": 108.624,
+      "laugh": false
+    },
+    {
+      "id": "32-mora-reglas-2",
+      "speaker": "mora",
+      "text": "Las listas son privadas.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 108.704,
+      "end": 110.768,
+      "laugh": false
+    },
+    {
+      "id": "32-mora-reglas-3",
+      "speaker": "mora",
+      "text": "Cada ingrediente correcto suma un punto.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 110.848,
+      "end": 113.608,
+      "laugh": false
+    },
+    {
+      "id": "32-mora-reglas-4",
+      "speaker": "mora",
+      "text": "Gana el equipo que sume más puntos.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 113.688,
+      "end": 116.352,
       "laugh": false
     },
     {
@@ -409,8 +475,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 113.032,
-      "end": 116.608,
+      "start": 116.432,
+      "end": 120.008,
       "laugh": false,
       "round": 1
     },
@@ -421,8 +487,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "meli",
-      "start": 116.688,
-      "end": 119.28,
+      "start": 120.088,
+      "end": 122.68,
       "laugh": false,
       "round": 1
     },
@@ -433,8 +499,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "mili",
-      "start": 119.36,
-      "end": 121.232,
+      "start": 122.76,
+      "end": 124.632,
       "laugh": false,
       "round": 1
     },
@@ -445,8 +511,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 121.312,
-      "end": 123.232,
+      "start": 124.712,
+      "end": 126.632,
       "laugh": false,
       "round": 1
     },
@@ -457,8 +523,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 123.312,
-      "end": 126.12,
+      "start": 126.712,
+      "end": 129.52,
       "laugh": false,
       "round": 1
     },
@@ -469,8 +535,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 129.592,
-      "end": 131.464,
+      "start": 132.992,
+      "end": 134.864,
       "laugh": false,
       "round": 1
     },
@@ -481,8 +547,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 131.544,
-      "end": 133.776,
+      "start": 134.944,
+      "end": 137.176,
       "laugh": false,
       "round": 1
     },
@@ -493,8 +559,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 138.032,
-      "end": 140.072,
+      "start": 141.432,
+      "end": 143.472,
       "laugh": false,
       "round": 1
     },
@@ -505,8 +571,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 143.032,
-      "end": 144.904,
+      "start": 146.432,
+      "end": 148.304,
       "laugh": false
     },
     {
@@ -516,8 +582,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 144.984,
-      "end": 149.544,
+      "start": 148.384,
+      "end": 152.944,
       "laugh": false
     },
     {
@@ -527,8 +593,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 149.624,
-      "end": 151.808,
+      "start": 153.024,
+      "end": 155.208,
       "laugh": false
     },
     {
@@ -538,8 +604,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 151.888,
-      "end": 154.216,
+      "start": 155.288,
+      "end": 157.616,
       "laugh": false
     },
     {
@@ -549,8 +615,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 157.688,
-      "end": 161.672,
+      "start": 161.088,
+      "end": 165.072,
       "laugh": false
     },
     {
@@ -560,8 +626,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 161.752,
-      "end": 165.424,
+      "start": 165.152,
+      "end": 168.824,
       "laugh": false,
       "round": 2
     },
@@ -572,8 +638,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "meli",
-      "start": 165.504,
-      "end": 168.072,
+      "start": 168.904,
+      "end": 171.472,
       "laugh": false,
       "round": 2
     },
@@ -584,8 +650,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "mili",
-      "start": 168.152,
-      "end": 170.024,
+      "start": 171.552,
+      "end": 173.424,
       "laugh": false,
       "round": 2
     },
@@ -596,8 +662,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 170.104,
-      "end": 172.696,
+      "start": 173.504,
+      "end": 176.096,
       "laugh": false,
       "round": 2
     },
@@ -608,8 +674,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 172.776,
-      "end": 174.864,
+      "start": 176.176,
+      "end": 178.264,
       "laugh": false,
       "round": 2
     },
@@ -620,8 +686,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "valentina",
-      "start": 174.944,
-      "end": 176.816,
+      "start": 178.344,
+      "end": 180.216,
       "laugh": false,
       "round": 2
     },
@@ -632,8 +698,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 176.896,
-      "end": 178.768,
+      "start": 180.296,
+      "end": 182.168,
       "laugh": false,
       "round": 2
     },
@@ -644,8 +710,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 186.752,
-      "end": 188.792,
+      "start": 190.152,
+      "end": 192.192,
       "laugh": false,
       "round": 2
     },
@@ -656,30 +722,52 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 191.752,
-      "end": 193.624,
+      "start": 195.152,
+      "end": 197.024,
       "laugh": false
     },
     {
-      "id": "65-mora-score-saladix",
+      "id": "65-mora-score-saladix-1",
       "speaker": "mora",
-      "text": "Dieciséis para Las Gemelas del Sabor y catorce para Entre Partidas.",
+      "text": "Las Gemelas del Sabor suman dieciséis; Entre Partidas, catorce.",
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 193.704,
-      "end": 197.64,
+      "start": 197.104,
+      "end": 201.232,
       "laugh": false
     },
     {
-      "id": "66-mora-accumulated",
+      "id": "66-mora-accumulated-1",
       "speaker": "mora",
-      "text": "El acumulado es veintinueve a veinticinco. Cuatro puntos de diferencia. Última ronda.",
+      "text": "En el acumulado, veintinueve a veinticinco.",
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 197.72,
-      "end": 204.056,
+      "start": 201.312,
+      "end": 204.432,
+      "laugh": false
+    },
+    {
+      "id": "66-mora-accumulated-2",
+      "speaker": "mora",
+      "text": "Cuatro puntos de diferencia.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 204.512,
+      "end": 206.672,
+      "laugh": false
+    },
+    {
+      "id": "66-mora-accumulated-3",
+      "speaker": "mora",
+      "text": "Última ronda.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 206.752,
+      "end": 208.624,
       "laugh": false
     },
     {
@@ -689,8 +777,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "martina",
-      "start": 204.136,
-      "end": 206.008,
+      "start": 208.704,
+      "end": 210.576,
       "laugh": false
     },
     {
@@ -700,8 +788,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 206.088,
-      "end": 209.76,
+      "start": 210.656,
+      "end": 214.328,
       "laugh": false
     },
     {
@@ -711,44 +799,20 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 209.84,
-      "end": 214.112,
-      "laugh": false,
-      "round": 3
-    },
-    {
-      "id": "70-mili-again-lemon",
-      "speaker": "mili",
-      "text": "Limón otra vez.",
-      "zone": "arena",
-      "shot": "rival-station",
-      "look": "meli",
-      "start": 214.192,
-      "end": 216.064,
-      "laugh": false,
-      "round": 3
-    },
-    {
-      "id": "71-meli-not-same",
-      "speaker": "meli",
-      "text": "Pero no es la misma historia.",
-      "zone": "arena",
-      "shot": "rival-station",
-      "look": "mili",
-      "start": 216.144,
-      "end": 218.352,
+      "start": 214.408,
+      "end": 218.68,
       "laugh": false,
       "round": 3
     },
     {
       "id": "72-valentina-memory",
       "speaker": "valentina",
-      "text": "Mi abuela me enseñó a distinguir estos aromas.",
+      "text": "¡La cocina de mi abuela!",
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 218.432,
-      "end": 221.456,
+      "start": 218.76,
+      "end": 220.728,
       "laugh": false,
       "round": 3
     },
@@ -759,30 +823,63 @@
       "zone": "kitchen",
       "shot": "memory-kitchen",
       "look": "group",
-      "start": 221.536,
-      "end": 223.736,
+      "start": 220.808,
+      "end": 221.458,
+      "laugh": false
+    },
+    {
+      "id": "75-valentina-nina",
+      "speaker": "valentina",
+      "text": "¿Así, abu?",
+      "zone": "kitchen",
+      "shot": "memory-kitchen",
+      "look": "abuela",
+      "start": 221.458,
+      "end": 223.33,
       "laugh": false
     },
     {
       "id": "76-abuela-ralladura",
       "speaker": "abuela",
-      "text": "Ralladura, esencia y vainilla no son lo mismo. Primero olé, después probá.",
+      "text": "Solo la parte amarilla. No lo blanco.",
       "zone": "kitchen",
       "shot": "memory-kitchen",
-      "look": "group",
-      "start": 223.736,
-      "end": 231.248,
+      "look": "valentina",
+      "start": 223.41,
+      "end": 227.946,
+      "laugh": false
+    },
+    {
+      "id": "76b-abuela-esencia",
+      "speaker": "abuela",
+      "text": "Esencia y vainilla, apenas un poquito.",
+      "zone": "kitchen",
+      "shot": "memory-kitchen",
+      "look": "valentina",
+      "start": 228.026,
+      "end": 231.914,
+      "laugh": false
+    },
+    {
+      "id": "76c-valentina-nina",
+      "speaker": "valentina",
+      "text": "¡Ya lo reconozco!",
+      "zone": "kitchen",
+      "shot": "memory-kitchen",
+      "look": "abuela",
+      "start": 231.994,
+      "end": 233.866,
       "laugh": false
     },
     {
       "id": "73-valentina-start",
       "speaker": "valentina",
-      "text": "Ya sé por dónde empezar. Déjenme escribir.",
+      "text": "Ya sé. Déjenme escribir.",
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 231.328,
-      "end": 234.928,
+      "start": 233.946,
+      "end": 236.874,
       "laugh": false,
       "round": 3
     },
@@ -793,8 +890,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 235.008,
-      "end": 237.048,
+      "start": 239.408,
+      "end": 241.448,
       "laugh": false,
       "round": 3
     },
@@ -805,8 +902,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 239.84,
-      "end": 241.712,
+      "start": 244.408,
+      "end": 246.28,
       "laugh": false
     },
     {
@@ -816,8 +913,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "meli",
-      "start": 241.792,
-      "end": 243.664,
+      "start": 246.36,
+      "end": 248.232,
       "laugh": false
     },
     {
@@ -827,8 +924,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "mili",
-      "start": 243.744,
-      "end": 245.616,
+      "start": 248.312,
+      "end": 250.184,
       "laugh": false
     },
     {
@@ -838,8 +935,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "meli",
-      "start": 245.696,
-      "end": 247.568,
+      "start": 250.264,
+      "end": 252.136,
       "laugh": false
     },
     {
@@ -849,8 +946,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "mili",
-      "start": 247.648,
-      "end": 250.648,
+      "start": 252.216,
+      "end": 255.216,
       "laugh": false
     },
     {
@@ -860,8 +957,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 254.12,
-      "end": 256.496,
+      "start": 258.688,
+      "end": 261.064,
       "laugh": false
     },
     {
@@ -871,19 +968,30 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 256.576,
-      "end": 258.952,
+      "start": 261.144,
+      "end": 263.52,
       "laugh": false
     },
     {
-      "id": "mora-result-final",
+      "id": "mora-result-final-1",
       "speaker": "mora",
-      "text": "Entre Partidas gana cuarenta y tres a cuarenta y dos. Tercera victoria consecutiva en la lower bracket.",
+      "text": "Entre Partidas gana cuarenta y tres a cuarenta y dos.",
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 259.032,
-      "end": 265.2,
+      "start": 263.6,
+      "end": 266.768,
+      "laugh": false
+    },
+    {
+      "id": "mora-result-final-2",
+      "speaker": "mora",
+      "text": "Es la tercera victoria consecutiva en la lower bracket.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 266.848,
+      "end": 270.16,
       "laugh": false
     },
     {
@@ -893,8 +1001,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "valentina",
-      "start": 265.28,
-      "end": 268.184,
+      "start": 270.24,
+      "end": 273.144,
       "laugh": false
     },
     {
@@ -904,8 +1012,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 268.264,
-      "end": 270.256,
+      "start": 273.224,
+      "end": 275.216,
       "laugh": false
     },
     {
@@ -915,8 +1023,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "valentina",
-      "start": 270.336,
-      "end": 272.256,
+      "start": 275.296,
+      "end": 277.216,
       "laugh": false
     },
     {
@@ -926,8 +1034,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 272.336,
-      "end": 275.696,
+      "start": 277.296,
+      "end": 280.656,
       "laugh": false
     },
     {
@@ -937,8 +1045,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 275.776,
-      "end": 277.72,
+      "start": 280.736,
+      "end": 282.68,
       "laugh": false
     },
     {
@@ -948,8 +1056,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "valentina",
-      "start": 277.8,
-      "end": 279.72,
+      "start": 282.76,
+      "end": 284.68,
       "laugh": false
     },
     {
@@ -959,8 +1067,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 279.8,
-      "end": 281.816,
+      "start": 284.76,
+      "end": 286.776,
       "laugh": false
     },
     {
@@ -970,8 +1078,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "meli",
-      "start": 281.896,
-      "end": 283.768,
+      "start": 286.856,
+      "end": 288.728,
       "laugh": false
     },
     {
@@ -981,8 +1089,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mili",
-      "start": 287.24,
-      "end": 289.112,
+      "start": 292.2,
+      "end": 294.072,
       "laugh": false
     },
     {
@@ -992,8 +1100,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "valentina",
-      "start": 289.192,
-      "end": 292.192,
+      "start": 294.152,
+      "end": 297.152,
       "laugh": false
     },
     {
@@ -1003,8 +1111,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "group",
-      "start": 295.664,
-      "end": 300.824,
+      "start": 300.624,
+      "end": 305.784,
       "laugh": false
     },
     {
@@ -1014,8 +1122,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "valentina",
-      "start": 300.904,
-      "end": 305.224,
+      "start": 305.864,
+      "end": 310.184,
       "laugh": false
     },
     {
@@ -1025,8 +1133,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "bruno",
-      "start": 305.304,
-      "end": 307.176,
+      "start": 310.264,
+      "end": 312.136,
       "laugh": false
     },
     {
@@ -1036,8 +1144,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 307.256,
-      "end": 309.128,
+      "start": 312.216,
+      "end": 314.088,
       "laugh": false
     },
     {
@@ -1047,8 +1155,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "bruno",
-      "start": 309.208,
-      "end": 311.08,
+      "start": 314.168,
+      "end": 316.04,
       "laugh": false
     },
     {
@@ -1058,8 +1166,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 311.16,
-      "end": 313.032,
+      "start": 316.12,
+      "end": 317.992,
       "laugh": false
     },
     {
@@ -1069,8 +1177,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "tomas",
-      "start": 313.112,
-      "end": 314.984,
+      "start": 318.072,
+      "end": 319.944,
       "laugh": false
     },
     {
@@ -1080,8 +1188,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "group",
-      "start": 318.456,
-      "end": 321.096,
+      "start": 323.416,
+      "end": 326.056,
       "laugh": false
     },
     {
@@ -1091,8 +1199,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "valentina",
-      "start": 321.176,
-      "end": 323.048,
+      "start": 326.136,
+      "end": 328.008,
       "laugh": false
     },
     {
@@ -1102,8 +1210,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "ernesto",
-      "start": 323.128,
-      "end": 325.0,
+      "start": 328.088,
+      "end": 329.96,
       "laugh": false
     },
     {
@@ -1113,8 +1221,8 @@
       "zone": "studio",
       "shot": "speaker",
       "look": "bruno",
-      "start": 325.08,
-      "end": 327.264,
+      "start": 330.04,
+      "end": 332.224,
       "laugh": false
     },
     {
@@ -1124,115 +1232,108 @@
       "zone": "studio",
       "shot": "studio-wide",
       "look": "group",
-      "start": 327.424,
-      "end": 336.976,
+      "start": 332.384,
+      "end": 341.936,
       "laugh": false
     }
   ],
   "soundEffects": [
     {
-      "id": "laugh-07-martina-asado",
+      "id": "laugh-08-martina-asado",
       "asset": "risa.mp3",
-      "start": 15.53,
-      "end": 18.612,
-      "purpose": "after-joke"
-    },
-    {
-      "id": "laugh-17-ernesto-lo-oi",
-      "asset": "risa.mp3",
-      "start": 41.922,
-      "end": 45.004,
+      "start": 24.706,
+      "end": 27.788,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-18-tomas-ingrediente",
       "asset": "risa.mp3",
-      "start": 47.554,
-      "end": 50.636,
+      "start": 51.578,
+      "end": 54.66,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-23-meli-exageras",
       "asset": "risa.mp3",
-      "start": 76.042,
-      "end": 79.124,
+      "start": 78.026,
+      "end": 81.108,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-27-mili-publico",
       "asset": "risa.mp3",
-      "start": 87.65,
-      "end": 90.732,
+      "start": 89.634,
+      "end": 92.716,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-31-ernesto-ayuda",
       "asset": "risa.mp3",
-      "start": 100.314,
-      "end": 103.396,
+      "start": 102.298,
+      "end": 105.38,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-39-martina-ordenes",
       "asset": "risa.mp3",
-      "start": 126.29,
-      "end": 129.372,
+      "start": 129.69,
+      "end": 132.772,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-43-valentina-producto",
       "asset": "risa.mp3",
-      "start": 133.946,
-      "end": 137.028,
+      "start": 137.346,
+      "end": 140.428,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-48-meli-list",
       "asset": "risa.mp3",
-      "start": 154.386,
-      "end": 157.468,
+      "start": 157.786,
+      "end": 160.868,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-62-valentina-exact",
       "asset": "risa.mp3",
-      "start": 178.938,
-      "end": 182.02,
+      "start": 182.338,
+      "end": 185.42,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-80-meli-poesia",
       "asset": "risa.mp3",
-      "start": 250.818,
-      "end": 253.9,
+      "start": 255.386,
+      "end": 258.468,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-92-mili-worse",
       "asset": "risa.mp3",
-      "start": 283.938,
-      "end": 287.02,
+      "start": 288.898,
+      "end": 291.98,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-94-meli-train-memories",
       "asset": "risa.mp3",
-      "start": 292.362,
-      "end": 295.444,
+      "start": 297.322,
+      "end": 300.404,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-101-ernesto-clean",
       "asset": "risa.mp3",
-      "start": 315.154,
-      "end": 318.236,
+      "start": 320.114,
+      "end": 323.196,
       "purpose": "after-joke"
     },
     {
       "id": "final-laugh-outro",
       "asset": "risa-y-outro.mp3",
-      "start": 327.424,
-      "end": 336.976,
+      "start": 332.384,
+      "end": 341.936,
       "purpose": "final-joke-and-outro"
     }
   ]
