@@ -72,6 +72,8 @@ Son gemelas, pero no duplicados visuales.
 **MELI:** Ganaron por memoria.  
 **MILI:** Peor todavía.
 
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
+
 ## 4. Formato de la partida
 
 Se mantienen las reglas oficiales de T3:
@@ -147,6 +149,8 @@ Valentina huele el frasco.
 
 **MARTINA:** ¡Tomás, todo no puede ser asado!
 
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
+
 Ernesto mira el frasco.
 
 **ERNESTO:** Orégano.
@@ -160,6 +164,8 @@ Bruno lo acerca a cámara. Es orégano.
 **MARTINA:** ¿Y por qué no lo dijiste antes?
 
 **ERNESTO:** Estaban entrenando.
+
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
 
 Valentina recibe otro frasco. Lo huele y sonríe.
 
@@ -175,9 +181,13 @@ Todos miran a Ernesto.
 
 **ERNESTO:** ¿Qué? Lo escuché en algún lado.
 
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
+
 Tomás se pone la venda, huele un frasco y estornuda.
 
 **TOMÁS:** ¡Este tiene demasiado ingrediente!
+
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
 
 Corte directo a la apertura.
 
@@ -215,6 +225,8 @@ Mora está en el centro. Entre Partidas ocupa su estación. Del otro lado, Mili 
 
 **MILI:** Solo cuando hay público.
 
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
+
 **BRUNO:** Bueno. Nosotros también tenemos olfato.
 
 **MARTINA:** Y memoria.
@@ -243,6 +255,8 @@ En la pantalla aparece:
 
 **MELI:** Se nota.
 
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
+
 ## ESCENA 4 — RONDA 1: PRITTY LIMÓN
 **Tiempo de juego:** 30 segundos.  
 **Resultado:** Gemelas del Sabor 13/15 — Entre Partidas 11/15.
@@ -265,6 +279,8 @@ Entre Partidas trabaja. Valentina escribe; Martina y Ernesto aportan ideas sin g
 
 **MARTINA:** ¡Entonces dejá de dar tres órdenes!
 
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
+
 **TOMÁS:** Yo tengo una.
 
 **VALENTINA:** Decila.
@@ -272,6 +288,8 @@ Entre Partidas trabaja. Valentina escribe; Martina y Ernesto aportan ideas sin g
 **TOMÁS:** ¿La gaseosa?
 
 **VALENTINA:** El producto ya lo sabemos.
+
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
 
 **MORA:** ¡Últimos cinco segundos!
 
@@ -286,6 +304,8 @@ Marcador: **GEMELAS DEL SABOR 13 — ENTRE PARTIDAS 11**.
 **MILI:** El limón nunca está solo.
 
 **MELI:** En la lista, tampoco.
+
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
 
 **BRUNO:** Bueno. Dos puntos. Estamos cerca.
 
@@ -324,6 +344,8 @@ Valentina se concentra en el teclado. Bruno intenta decir cuatro cosas a la vez.
 **BRUNO:** Estoy ayudando.
 
 **VALENTINA:** Exactamente.
+
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
 
 **MORA:** ¡Últimos cinco segundos!
 
@@ -380,6 +402,8 @@ Valentina comienza a tipear. El resto del equipo deja de hablar. Las gemelas sig
 **MILI:** Estoy revisando.
 
 **MELI:** Te estás acordando de la poesía otra vez.
+
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
 
 **MORA:** ¡Últimos cinco segundos!
 
@@ -455,6 +479,8 @@ Ernesto levanta lentamente un recipiente limpio que estaba debajo de la mesa.
 
 **ERNESTO:** Por eso está limpio.
 
+**[SFX: reproducir `risa.mp3` después del remate; dejar que termine antes de la siguiente línea.]**
+
 Valentina se ríe y acerca el recipiente a la cámara.
 
 **VALENTINA:** Abu, creo que Ernesto te lo lleva.
@@ -465,18 +491,20 @@ Valentina se ríe y acerca el recipiente a la cámara.
 
 **ERNESTO:** Estoy devolviendo un tupper.
 
-Risas del grupo. Ernesto se queda mirando el recipiente, como calculando qué podría entrar ahí.
+**[SFX FINAL: iniciar aquí `risa-y-outro.mp3`. Este archivo combinado contiene la risa del remate y el outro. No disparar además `risa.mp3`. La risa debe caer inmediatamente después de «Estoy devolviendo un tupper».]**
+
+Mientras suena el archivo combinado, el equipo arranca el baile de celebración en el estudio. La risa no se corta ni se adelanta al remate.
 
 ## OUTRO
 
-- Primero baile y celebración del equipo en el estudio, con movimientos coordinados y alegres.
-- Después aparece la placa final durante **2–3 segundos**:
+- Reproducir `risa-y-outro.mp3` una sola vez desde el remate final hasta terminar el outro.
+- Durante el tramo de outro aparece la placa final durante **2–3 segundos**:
 
 **ENTRE PARTIDAS**  
 **T3E4 · LAS GEMELAS DEL SABOR**  
 **CONTINUARÁ…**
 
-- Usar una sola vez el archivo original combinado de risas y outro. No sumar una segunda pista de risas.
+- No sumar una segunda pista de risas ni otro archivo de outro.
 - No cambiar de locación durante el cierre.
 
 ---
@@ -564,10 +592,14 @@ Risas del grupo. Ernesto se queda mirando el recipiente, como calculando qué po
 - Música de apertura con energía de entrenamiento deportivo, sin tapar diálogos.
 - En el recuerdo, bajar la música y dejar respirar la voz de la abuela.
 - Tres beeps o buzzer de fin de ronda, sincronizados con los 30 segundos.
-- Risas naturales en actuación y el archivo original combinado de risas y outro una sola vez al final.
+- **Cada chiste debe terminar con el efecto original `risa.mp3`**: reproducirlo inmediatamente después de la última línea del remate, con una pausa para que se escuche completo antes de la siguiente intervención. Nunca ponerlo debajo del diálogo ni antes del remate.
+- Reutilizar el archivo original `public/studio/audio/entre-partidas/season2-finale-09/risa.mp3`.
+- **En el remate final del tupper**, inmediatamente después de «ERNESTO: Estoy devolviendo un tupper», reproducir una sola vez `risa-y-outro.mp3`, reutilizando `public/studio/audio/entre-partidas/season2-finale-09/risa-y-outro.mp3`. Este archivo combinado aporta la risa final y el outro; no disparar también `risa.mp3` en ese último chiste porque duplicaría la risa.
+- La secuencia visual final es: último remate → risa del archivo combinado → baile del equipo → placa final de 2–3 segundos durante el tramo de outro. No adelantar el baile ni la placa sobre el diálogo.
 - Subtítulos centrados, grandes y legibles, máximo dos líneas.
 - Exportar MP4 720×1280, 30 FPS, 9:16.
-- Antes de aprobar el render, revisar cuadros de: entrenamiento a ciegas, fachada completa, presentación de las gemelas, botella Pritty, envase Saladix, caja Havanna, recuerdo de la abuela, marcador 43–42, llamada del tupper, baile y placa final.
+- Antes de aprobar el render, revisar que cada risa caiga después de su remate, que se escuche completa y que el archivo combinado comience exactamente después del último chiste.
+- Revisar cuadros de: entrenamiento a ciegas, fachada completa, presentación de las gemelas, botella Pritty, envase Saladix, caja Havanna, recuerdo de la abuela, marcador 43–42, llamada del tupper, baile y placa final.
 - Presupuesto: USD 0.
 
 ---
@@ -586,5 +618,7 @@ Risas del grupo. Ernesto se queda mirando el recipiente, como calculando qué po
 - [ ] Ernesto deja otra pista sutil de su conocimiento, sin revelar su pasado.
 - [ ] La última broma del tupper se entiende visualmente y tiene remate.
 - [ ] El baile ocurre antes de la placa final de 2–3 segundos.
-- [ ] Risas y outro se usan una sola vez, sin pista de risas duplicada.
+- [ ] Cada chiste termina con `risa.mp3` después del remate.
+- [ ] El remate final del tupper dispara `risa-y-outro.mp3` una sola vez.
+- [ ] No se duplica la risa final con una segunda reproducción de `risa.mp3`.
 - [ ] Se verifica el MP4 final completo antes de considerarlo aprobado.
