@@ -224,7 +224,6 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   drawProductCard(ctx, productImage, 166, 145);
   label(ctx, "Nombrá un ingrediente", 15, 419, 19, C.ink, 900);
   rounded(ctx, 15, 436, 510, 75, 12, C.card, C.ink);
-  if (visible.length === 0) label(ctx, "azúcar, avellanas, cacao...", 28, 474, 14, "#a4a49a", 500);
 
   const answers = [
     {at:4.4,text:"azúcar",good:true},
@@ -234,6 +233,7 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
     {at:24.2,text:"leche",good:true},
   ];
   const visible = answers.filter((item) => elapsed >= item.at);
+  if (visible.length === 0) label(ctx, "azúcar, avellanas, cacao...", 28, 474, 14, "#a4a49a", 500);
   let comboCount = 0, score = 0;
   visible.forEach((item) => {
     if (item.good) { comboCount += 1; score += 100 + (comboCount > 1 ? 50 : 0); }
