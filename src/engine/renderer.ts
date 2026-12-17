@@ -15,6 +15,7 @@ import { createCocaColaPoolsideSet, drawCocaColaPoolsideOverlay } from "./cocaCo
 import { createOreoFamilySet, drawOreoFamilyOverlay } from "./oreoFamily";
 import { createOperationLabelSet, drawOperationLabelOverlay, type OperationWord } from "./operationLabel";
 import { drawIngredoraInterfaceOverlay } from "./ingredoraInterface";
+import { drawIngredoraGameplayOverlay } from "./ingredoraGameplay";
 
 export type RenderProgress = { frame: number; totalFrames: number; percent: number };
 
@@ -1070,7 +1071,7 @@ export async function renderPackageToWebM(
 
   // Original music is synthesized offline. Narration, when configured, is fetched as a
   // pre-generated asset so provider credentials never enter the public browser bundle.
-  const soundtrack = await generateOriginalSoundtrack({ durationSeconds, sampleRate: 48_000, theme: pkg.id.startsWith("ingredora-cindor-game-show-") ? "game-show" : pkg.visualPreset === "operation-label-detective" ? "detective-case" : pkg.visualPreset === "coca-cola-poolside" ? "summer-poolside" : pkg.visualPreset === "oreo-family-table" ? "family-merienda" : undefined });
+  const soundtrack = await generateOriginalSoundtrack({ durationSeconds, sampleRate: 48_000, theme: pkg.id.startsWith("ingredora-cindor-game-show-") || pkg.visualPreset === "ingredora-gameplay" ? "game-show" : pkg.visualPreset === "operation-label-detective" ? "detective-case" : pkg.visualPreset === "coca-cola-poolside" ? "summer-poolside" : pkg.visualPreset === "oreo-family-table" ? "family-merienda" : undefined });
   let mixedSoundtrack = soundtrack;
   if (pkg.voiceoverUrl) {
     const voiceUrl = import.meta.env.BASE_URL + pkg.voiceoverUrl
@@ -1167,6 +1168,41 @@ export async function renderPackageToWebM(
   if (!ctx) {
     renderer.dispose();
     throw new Error("No se pudo preparar el lienzo de composición.");
+  }
+
+  let ingredoraProductImage: HTMLImageElement | null = null;
+  let ingredoraCaptionSegments: Array<{ text: string; start: number; end: number }> = [];
+  if (pkg.visualPreset === "ingredora-gameplay") {
+    if (pkg.productImageUrl) {
+      ingredoraProductImage = await new Promise<HTMLImageElement | null>((resolve) => {
+        const image = new Image();
+        let settled = false;
+        const finish = (value: HTMLImageElement | null) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          image.onload = null;
+          image.onerror = null;
+          resolve(value);
+        };
+        const timeout = window.setTimeout(() => finish(null), 12_000);
+        image.crossOrigin = "anonymous";
+        image.onload = () => finish(image.naturalWidth > 0 ? image : null);
+        image.onerror = () => finish(null);
+        image.src = pkg.productImageUrl!;
+        if (image.complete) finish(image.naturalWidth > 0 ? image : null);
+      });
+    }
+    if (pkg.wordTimingsUrl) {
+      const captionsResponse = await fetch(import.meta.env.BASE_URL + pkg.wordTimingsUrl, { cache: "no-store" });
+      if (!captionsResponse.ok) throw new Error("No se pudo cargar la sincronización de la locución de Ingredora.");
+      const captionsData = await captionsResponse.json() as { segments?: Array<{ text?: string; start?: number; end?: number }> };
+      if (!Array.isArray(captionsData.segments) || captionsData.segments.length < 5
+        || captionsData.segments.some((item) => typeof item.text !== "string" || !Number.isFinite(item.start) || !Number.isFinite(item.end) || item.end! <= item.start!)) {
+        throw new Error("Los subtítulos de la promo de Ingredora están vacíos o contienen tiempos inválidos.");
+      }
+      ingredoraCaptionSegments = captionsData.segments as Array<{ text: string; start: number; end: number }>;
+    }
   }
 
   const target = new BufferTarget();
@@ -1277,6 +1313,10 @@ export async function renderPackageToWebM(
   let lastSceneId = "";
 
   const drawFrame = (frame: number) => {
+    if (pkg.visualPreset === "ingredora-gameplay") {
+      drawIngredoraGameplayOverlay(ctx, frame / fps, pkg.width, pkg.height, ingredoraProductImage, ingredoraCaptionSegments);
+      return;
+    }
     if (pkg.visualPreset === "ingredora-interface") {
       drawIngredoraInterfaceOverlay(ctx, frame / fps, pkg.width, pkg.height);
       return;
