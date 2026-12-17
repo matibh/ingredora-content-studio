@@ -561,33 +561,76 @@ function drawArenaScreen(ctx:CanvasRenderingContext2D,canvas:HTMLCanvasElement,t
   ctx.fillText(round?"RONDA "+round+"/3 · "+productName.toUpperCase()+" · "+score+" PUNTOS GEMELAS DEL SABOR":"PARTIDA OFICIAL",canvas.width/2,606,canvas.width*.92);
   texture.needsUpdate=true;
 }
-function createMemoryProps():THREE.Group{
+function createMemoryProps():{root:THREE.Group;child:DinerRig;grandma:ExtraRig}{
   const props=new THREE.Group();
-  const wood=mat("#a97850",.9),lemon=mat("#e6c936",.55),cream=mat("#f5e8c6",.92),sleeve=mat("#b8a18a",.96),skin=mat("#d6a889",.9);
-  box(props,[3.8,.16,1.8],wood,[0,-.86,-8.9],false);
-  box(props,[1.35,.08,.98],mat("#d7c7a5",.92),[-.35,-.73,-8.78],false);
-  const fruit=new THREE.Mesh(new THREE.IcosahedronGeometry(.25,1),lemon);fruit.scale.set(1.25,.78,.82);fruit.position.set(-1.1,-.44,-8.8);props.add(fruit);
-  const half=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.08,12),lemon);half.rotation.x=Math.PI/2;half.position.set(-.62,-.52,-8.45);props.add(half);
-  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.43,16,8,0,Math.PI*2,0,Math.PI/2),cream);bowl.position.set(.25,-.66,-8.9);props.add(bowl);
-  for(const [x,z,color] of [[.98,-8.75,"#f4e9cc"],[1.48,-8.75,"#efe0b5"]] as [number,number,string][]){
-    const jar=new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.36,10),mat(color,.55));jar.position.set(x,-.48,z);props.add(jar);
-    const lid=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.05,10),mat("#aa8859",.7));lid.position.set(x,-.275,z);props.add(lid);
+  const wood=mat("#986744",.9),paleWood=mat("#c49b6c",.86),cream=mat("#f4e5c8",.94);
+  const lemon=mat("#e9d044",.62),zest=mat("#e8c52d",.64),metal=mat("#b3b7ad",.38,.28);
+  const cupboard=mat("#8d684c",.84),tile=mat("#f0dfc7",.9);
+  // Warm, modest family kitchen: tiled wall, wooden cupboards and a small stove.
+  box(props,[8.8,6.2,.26],tile,[0,1.0,-12.25],false);
+  for(let row=0;row<3;row++)for(let col=0;col<7;col++){
+    box(props,[1.22,.035,.025],mat("#d2bfa2",.9),[-3.66+col*1.22,-.85+row*.88,-12.08],false);
+    box(props,[.035,.85,.025],mat("#d2bfa2",.9),[-3.05+col*1.22,-.41+row*.88,-12.08],false);
   }
-  // Grandma's forearms and hands enter the memory frame from the far side of the table.
-  for(const side of [-1,1]){
-    const arm=new THREE.Group();arm.position.set(side*.84,-.45,-9.45);arm.rotation.z=side*.18;props.add(arm);
-    box(arm,[.30,.68,.28],sleeve,[0,-.05,0],false);
-    box(arm,[.25,.30,.25],skin,[0,-.48,.05],false);
-    box(arm,[.16,.24,.16],skin,[side*.12,-.57,.08],false);
+  box(props,[7.2,.22,.50],wood,[0,2.88,-11.90],false);
+  for(const x of [-2.45,-.85,.85,2.45]){
+    box(props,[1.35,.9,.34],cupboard,[x,3.42,-11.75],false);
+    box(props,[.08,.08,.08],metal,[x,3.4,-11.54],false);
   }
-  props.visible=false;return props;
+  box(props,[1.45,1.12,.74],mat("#e7e2d5",.72),[-2.55,-.92,-11.70],false);
+  box(props,[1.20,.12,.66],metal,[-2.55,-.33,-11.30],false);
+  // Grandma and child stand on the far side of the table, facing each other.
+  const child=createDiner("valentina",-.98,-10.28,0,false,true,false,false,false,true,true,true,false);
+  child.root.scale.setScalar(.54);
+  box(child.root,[.48,.68,.075],mat("#f4e8cf",.94),[0,2.10,.315],false);
+  box(child.root,[.18,.12,.10],mat("#d9bf87",.82),[0,2.47,.37],false);
+  props.add(child.root);
+  const grandma=createExtra("abuela",1.06,-10.28);
+  grandma.root.scale.setScalar(.60);
+  props.add(grandma.root);
+  // Large wooden work table, scaled to a child and an adult standing side by side.
+  box(props,[4.35,.16,1.48],paleWood,[0,-.58,-8.98],false);
+  for(const x of [-1.94,1.94])for(const z of [-.55,.55])
+    box(props,[.15,1.12,.15],wood,[x,-1.19,-8.98+z],false);
+  box(props,[.78,.10,.72],cream,[-.55,-.445,-8.95],false);
+  // Whole lemon, fresh zest, hand grater and a little dough bowl make the recipe lesson explicit.
+  const whole=new THREE.Mesh(new THREE.IcosahedronGeometry(.27,1),lemon);
+  whole.scale.set(1.28,.78,.80);whole.position.set(-1.35,-.24,-8.95);props.add(whole);
+  const half=new THREE.Mesh(new THREE.CylinderGeometry(.20,.20,.075,10),zest);
+  half.rotation.x=Math.PI/2;half.position.set(-.86,-.33,-8.55);props.add(half);
+  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.38,10,6,0,Math.PI*2,0,Math.PI/2),cream);
+  bowl.position.set(.22,-.43,-8.97);props.add(bowl);
+  const dough=new THREE.Mesh(new THREE.IcosahedronGeometry(.23,1),mat("#e8d6b8",.94));
+  dough.scale.set(1.25,.48,.85);dough.position.set(.20,-.22,-8.96);props.add(dough);
+  const grater=new THREE.Group();grater.position.set(.98,-.27,-8.77);grater.rotation.z=-.22;props.add(grater);
+  box(grater,[.18,.54,.10],metal,[0,0,0],false);
+  box(grater,[.22,.08,.13],mat("#8b6447",.8),[0,-.30,0],false);
+  for(let i=0;i<5;i++)for(let j=0;j<2;j++){
+    const hole=new THREE.Mesh(new THREE.SphereGeometry(.018,5,4),mat("#e5e8df",.45,.22));
+    hole.position.set((j-.5)*.07,(i-2)*.075,.055);grater.add(hole);
+  }
+  // Clearly separated jars for lemon essence and vanilla; no unreadable pseudo-labels.
+  for(const [x,color] of [[1.55,"#e4d7b5"],[1.98,"#b88d53"]] as [number,string][]){
+    const jar=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.32,8),mat(color,.55));
+    jar.position.set(x,-.26,-8.98);props.add(jar);
+    const lid=new THREE.Mesh(new THREE.CylinderGeometry(.10,.10,.045,8),metal);
+    lid.position.set(x,-.07,-8.98);props.add(lid);
+  }
+  // Grandma guides Valentina's hand toward the grater; a small lemon stays in the child's hand.
+  const childLemon=new THREE.Mesh(new THREE.IcosahedronGeometry(.14,1),lemon);
+  childLemon.scale.set(1.2,.76,.78);childLemon.position.set(-.10,-.66,.10);child.leftArm.add(childLemon);
+  const spoon=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.34,7),metal);
+  spoon.position.set(.07,-.91,.12);spoon.rotation.z=.48;grandma.rightArm.add(spoon);
+  props.visible=false;
+  return {root:props,child,grandma};
 }
+
 function createKitchenSet(kitchen:THREE.Group){
   const wall=mat("#e4d9c6",.94),concrete=mat("#aab4ac",.94),wood=mat("#b17b50",.86),green=mat("#738e65",.92);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(28,24),mat("#c5b79e",.95));floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.10,-2);kitchen.add(floor);
   box(kitchen,[24,12,.45],wall,[0,4,-12],false);
   box(kitchen,[.35,11,22],concrete,[-12,3.5,-2],false);box(kitchen,[.35,11,22],concrete,[12,3.5,-2],false);
-  // High bright window and an open view to the sunny garden.
+  // Tall daylight window and a clean, sunny brutalist loft kitchen.
   box(kitchen,[10,5.6,.18],mat("#78c1df",.3),[0,5.3,-11.72],false);
   for(const x of [-5,0,5])box(kitchen,[.12,5.65,.18],mat("#f5eee0",.6),[x,5.3,-11.58],false);
   box(kitchen,[10,.12,.25],mat("#f5eee0",.6),[0,5.3,-11.55],false);
@@ -595,20 +638,34 @@ function createKitchenSet(kitchen:THREE.Group){
   box(kitchen,[23,.12,.95],concrete,[0,.02,-7.0],false);
   for(let i=0;i<8;i++)box(kitchen,[.08,1.20,.08],wood,[-10+i*2.85,-.75,-6.7],false);
   for(const x of [-8,-4,4,8])box(kitchen,[3.2,.16,.32],green,[x,1.65,-7.5],false);
-  // Work table: enough open space for the group, not cluttered with props.
-  box(kitchen,[5.6,.18,2.1],wood,[0,-.28,-1.65],false);
-  for(const x of [-2.5,2.5])for(const z of [-.72,.72])box(kitchen,[.14,1.65,.14],wood,[x,-1.12,-1.65+z],false);
-  box(kitchen,[1.0,.12,.75],mat("#f4efe4",.9),[-1.25,-.12,-1.55],false);
-  const jars=[["#e4d8bd",-0.25],["#e7c936",.55],["#91a56d",1.32]] as [string,number][];
-  for(const [color,x] of jars){
-    const jar=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.46,10),mat(color,.55));jar.position.set(x,-.02,-1.55);kitchen.add(jar);
-    const lid=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.06,10),mat("#9b8059",.65));lid.position.set(x,.24,-1.55);kitchen.add(lid);
+  // A visible tasting station anchors the action: numbered jars, a tray, notebook and timer.
+  box(kitchen,[6.1,.18,2.05],wood,[0,-.30,.72],false);
+  for(const x of [-2.72,2.72])for(const z of [-.68,.68])
+    box(kitchen,[.14,1.62,.14],wood,[x,-1.12,.72+z],false);
+  box(kitchen,[2.28,.075,.85],mat("#d8d1c2",.82),[0,-.19,.68],false);
+  const jarColors=["#b77c43","#8eaa67","#e8d04c"];
+  for(let i=0;i<3;i++){
+    const x=-.78+i*.78;
+    const glass=new THREE.MeshPhysicalMaterial({color:"#dcebe2",roughness:.18,transparent:true,opacity:.42,transmission:.20});
+    const jar=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.48,10),glass);jar.position.set(x,.08,.65);kitchen.add(jar);
+    const contents=new THREE.Mesh(new THREE.CylinderGeometry(.145,.16,.25,8),mat(jarColors[i],.92));contents.position.set(x,-.02,.65);kitchen.add(contents);
+    const lid=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.07,10),mat(i===2?"#e6c744":"#8a6b48",.68));lid.position.set(x,.355,.65);kitchen.add(lid);
+    const number=makeTexture((ctx,w,h)=>{ctx.fillStyle="#f5f0df";ctx.fillRect(0,0,w,h);ctx.fillStyle="#425447";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 58px Arial";ctx.fillText("MUESTRA "+(i+1),w/2,h/2);},300,90);
+    const tag=plane(kitchen,.45,.13,new THREE.MeshBasicMaterial({map:number,toneMapped:false}),[x,-.19,.90]);
   }
-  // Citrus basket and a few bowls as training props.
-  const basket=new THREE.Mesh(new THREE.CylinderGeometry(.42,.5,.26,10),wood);basket.position.set(2.0,-.1,-1.7);kitchen.add(basket);
-  for(const x of [1.75,2.1,2.4]){
-    const lemon=new THREE.Mesh(new THREE.IcosahedronGeometry(.17,1),mat("#e8d03a",.75));lemon.scale.set(1.25,.75,.8);lemon.position.set(x,.10,-1.7);kitchen.add(lemon);
-  }
+  // Martina's clipboard and a clear instruction panel tell the audience this is a blind smell test.
+  box(kitchen,[.66,.88,.09],mat("#d8c7a5",.94),[-2.18,-.03,.64],false);
+  for(let i=0;i<5;i++)box(kitchen,[.42,.018,.02],mat("#718071",.9),[-2.18,.26-i*.14,.695],false);
+  const title=makeTexture((ctx,w,h)=>{
+    const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#194d37");g.addColorStop(1,"#102d24");
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle="#d7b76e";ctx.lineWidth=9;ctx.strokeRect(10,10,w-20,h-20);
+    ctx.fillStyle="#fff8e9";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="900 62px Arial Black,Arial";ctx.fillText("ENTRENAMIENTO A CIEGAS",w/2,h/2,w*.9);
+  },1000,210);
+  plane(kitchen,4.8,1.0,new THREE.MeshBasicMaterial({map:title,toneMapped:false}),[0,2.85,-11.68]);
+  // A small timer reinforces the practical exercise without adding clutter.
+  box(kitchen,[.62,.34,.10],mat("#20352d",.4),[2.18,.05,.65],false);
+  box(kitchen,[.42,.10,.04],mat("#e0bd64",.5),[2.18,.05,.71],false);
   for(const x of [-9,9]){
     const plant=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,1),mat("#73936c",.96));plant.position.set(x,-.9,-5.0);plant.scale.set(1,1.5,.9);kitchen.add(plant);
   }
