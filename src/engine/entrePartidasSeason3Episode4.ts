@@ -248,38 +248,6 @@ function createProducts():THREE.Group{
   group.add(pritty,saladix,havanna);return group;
 }
 
-function createProduct(product:"pepitos"|"sonrisas"|"tita"):THREE.Group{
-  const root=new THREE.Group();const texture=productLabelTexture(product);
-  const front=(w:number,h:number)=>plane(root,w,h,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.255]);
-  if(product==="pepitos"){
-    const blue=mat("#0755ae",.42),seal=mat("#0b3e8c",.5);
-    box(root,[2.08,.90,.48],blue,[0,0,0],false);
-    for(const x of [-1.10,1.10]){
-      box(root,[.18,.90,.48],seal,[x,0,0],false);
-      for(let i=0;i<5;i++)box(root,[.025,.84,.44],mat("#2b72bd",.45),[x+(i-2)*.03,0,0],false);
-    }
-    front(2.02,.84);
-  }else if(product==="sonrisas"){
-    const white=mat("#fffaf8",.45),pink=mat("#ed79ae",.42);
-    box(root,[2.16,.88,.48],white,[0,0,0],false);
-    box(root,[.22,.90,.50],pink,[-1.10,0,0],false);box(root,[.22,.90,.50],pink,[1.10,0,0],false);
-    front(2.08,.83);
-  }else{
-    const yellow=mat("#ffd62f",.42),red=mat("#c91c2c",.48);
-    box(root,[1.82,.72,.40],yellow,[0,0,0],false);
-    box(root,[.16,.76,.42],red,[-.96,0,0],false);box(root,[.16,.76,.42],red,[.96,0,0],false);
-    plane(root,1.78,.70,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.214]);
-  }
-  root.traverse(obj=>{if(obj instanceof THREE.Mesh)obj.castShadow=true;});
-  return root;
-}
-function createProducts():THREE.Group{
-  const group=new THREE.Group();group.position.set(0,-1.08,-8.7);
-  const pepitos=createProduct("pepitos");pepitos.position.set(0,.76,0);pepitos.scale.setScalar(.95);
-  const sonrisas=createProduct("sonrisas");sonrisas.position.set(0,.76,0);sonrisas.scale.setScalar(.95);
-  const tita=createProduct("tita");tita.position.set(0,.68,0);tita.scale.setScalar(.90);
-  group.add(pepitos,sonrisas,tita);return group;
-}
 function createIntroSet(intro:THREE.Group){
   const concrete=mat("#d6d8cf",.95),white=mat("#f0eee3",.9),dark=mat("#263b3c",.82);
   const green=mat("#17613f",.88),gold=mat("#d7b76e",.78),navy=mat("#213b51",.82);
