@@ -47,8 +47,8 @@ try {
     status: document.querySelector("#status")?.textContent,
   }));
 
-  if (state.error || !state.hasBlob || state.mime !== "video/webm" || !state.size) {
-    throw new Error("Render del navegador fallido: " + (state.error || state.status || "sin WebM"));
+  if (state.error || !state.hasBlob || !String(state.mime || "").toLowerCase().startsWith("video/webm") || !state.size) {
+    throw new Error("Render del navegador fallido: " + (state.error || state.status || ("sin WebM · MIME " + state.mime + " · bytes " + state.size)));
   }
 
   await mkdir(path.dirname(outputPath), { recursive: true });
