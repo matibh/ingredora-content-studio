@@ -20,18 +20,23 @@ CAPTION_PATH = AUDIO_DIR / "ingredora-gameplay-captions.json"
 VIDEO_DURATION = 35.0
 RATE = "+8%"
 PITCH = "+0Hz"
+SCENE_WINDOWS = {
+    "intro": (0.0, 8.1),
+    "practice": (8.1, 19.1),
+    "daily": (21.8, 30.4),
+    "outro": (30.6, 35.0),
+}
 
-# Cue positions match the 35 s brand promo: intro, Modo práctica with ranking,
-# a visual result, a non-gameplay Desafío diario explainer, then the final CTA.
+# Every phrase is scheduled sequentially inside the scene where its visuals appear.
+# Durations are measured from the generated audio, never guessed from character counts.
 PHRASES = [
-    (0.0, "¿Creés que sabés qué estás comiendo?"),
-    (None, "Esto es Ingredora: descubrí los ingredientes de productos reales."),
-    (8.1, "En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto."),
-    (12.8, "Cada acierto suma puntos y combos, y podés competir en el ranking."),
-    (17.0, "El desafío diario es una sorpresa nueva cada día: todos reciben el mismo producto."),
-    (22.3, "Empezás con quince segundos; cada ingrediente correcto suma tiempo extra según su tier."),
-    (27.6, "Tu puntaje también cuenta para el ranking del desafío diario."),
-    (None, "Entrá a Ingredora punto com y jugá."),
+    ("intro", "¿Creés que sabés qué estás comiendo?"),
+    ("intro", "Esto es Ingredora: descubrí los ingredientes de productos reales."),
+    ("practice", "En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto."),
+    ("practice", "Cada acierto suma puntos y combos, y podés competir en el ranking."),
+    ("daily", "Cada día, el mismo producto sorpresa para todos."),
+    ("daily", "Quince segundos; cada acierto suma tiempo según el nivel."),
+    ("outro", "Entrá a Ingredora punto com y jugá."),
 ]
 
 
@@ -88,29 +93,28 @@ def main() -> None:
         workdir = Path(temp)
         files, voice_name = generate_phrase_files(workdir)
 
-        # Place the two opening lines sequentially, then align Modo práctica,
-        # ranking, Desafío diario, tier-time explanation and CTA to their scenes.
+        # Schedule each cue from the measured end of the previous phrase in that scene.
         starts: list[float] = []
-        first_start = 0.0
-        for index, ((fixed_start, _), path) in enumerate(zip(PHRASES, files)):
-            if index == 0:
-                start = first_start
-            elif index == 1:
-                start = starts[0] + duration(files[0]) + 0.16
-            elif index in (2, 3, 4, 5, 6):
-                start = float(fixed_start)
-            else:
-                start = max(30.6, starts[6] + duration(files[6]) + 0.16)
-            starts.append(start)
-
         segments = []
-        for (fixed_start, text), path, start in zip(PHRASES, files, starts):
+        scene_last_end: dict[str, float] = {}
+        previous_global_end = 0.0
+        for (scene, text), path in zip(PHRASES, files):
+            if scene not in SCENE_WINDOWS:
+                raise RuntimeError(f"Escena de locución desconocida: {scene}")
+            scene_start, scene_end = SCENE_WINDOWS[scene]
+            start = max(scene_start, scene_last_end.get(scene, scene_start) + (0.16 if scene in scene_last_end else 0.0))
             end = start + duration(path)
-            if end > VIDEO_DURATION:
+            if start < previous_global_end:
+                raise RuntimeError(f"Las frases se superponen antes de «{text}».")
+            if end > scene_end:
                 raise RuntimeError(
-                    f"Locución demasiado larga para el video: «{text}» termina en {end:.2f}s."
+                    f"Locución fuera de su escena «{scene}»: «{text}» termina en {end:.2f}s; "
+                    f"la escena termina en {scene_end:.2f}s."
                 )
+            starts.append(start)
             segments.append({"text": text, "start": round(start, 3), "end": round(end, 3)})
+            scene_last_end[scene] = end
+            previous_global_end = end
 
         # Mix each phrase at its actual visual cue; preserve silence between scenes.
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
