@@ -378,6 +378,8 @@ Remate:
 
 **MILI:** Peor todavía.
 
+**Guion y storyboard:** [T3E4 — Las Gemelas del Sabor](./episodes/t3e04-las-gemelas-del-sabor.md).
+
 ## T3E5 — Los del Depósito
 
 **Integrantes:** Cata y Pipo.
