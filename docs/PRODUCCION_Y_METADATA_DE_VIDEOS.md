@@ -66,7 +66,7 @@ El primer render fue generado por [run 50084068563](https://github.com/matibh/in
 | Packshot | Nutella Argentina, frasco 350 g |
 | Presupuesto de herramientas | USD 0; dependencias abiertas o gratuitas del workflow |
 
-La resolución y duración provienen del paquete de producción y del workflow. El MP4 corregido versionado en esta rama ocupa **1.576.005 bytes**. El workflow verifica existencia y duración (34,5–35,5 s); la revisión perceptual de imagen y audio sigue siendo un control separado.
+La resolución y duración provienen del paquete de producción y del workflow. El MP4 corregido está versionado en esta rama. El workflow verifica existencia, duración (34,5–35,5 s), códecs, dimensiones, FPS y decodificación completa; la revisión perceptual de imagen y audio sigue siendo un control separado.
 
 ### Recursos de la v1
 
@@ -159,7 +159,7 @@ Las frases definitivas y sus tiempos exactos se generan desde el audio real y qu
 
 ### Estado de validación
 
-El run **50095145563** terminó con todos los pasos en `success`. El build TypeScript/Vite pasó. La exportación produjo un MP4 de 35,020 s y 1.576.005 bytes. La comprobación con ffprobe confirmó H.264, 720 × 1280, 30 FPS y AAC; FFmpeg decodificó completas ambas pistas sin errores fatales. La voz y los subtítulos fueron generados y validados; las frases no se superponen y están contenidas en sus escenas. El estado de esta entrega es `CI_PASSED_REVIEW_PENDING`: todavía no se declara `APPROVED` hasta revisar perceptualmente el MP4 completo, incluyendo imagen, legibilidad móvil, música y voz.
+El run **50095145563** terminó con todos los pasos en `success`. El build TypeScript/Vite pasó. La exportación produjo un MP4 de 35,020 s. La comprobación con ffprobe confirmó H.264, 720 × 1280, 30 FPS y AAC; FFmpeg decodificó completas ambas pistas sin errores fatales. La voz y los subtítulos fueron generados y validados; las frases no se superponen y están contenidas en sus escenas. El estado de esta entrega es `CI_PASSED_REVIEW_PENDING`: todavía no se declara `APPROVED` hasta revisar perceptualmente el MP4 completo, incluyendo imagen, legibilidad móvil, música y voz.
 
 ## 6. Metadatos de publicación de la v1
 
