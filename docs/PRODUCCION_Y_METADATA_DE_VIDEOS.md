@@ -131,25 +131,33 @@ La música de esta promo se sintetiza localmente mediante Web Audio; no depende 
 | 27,600 | 31,608 | Tu puntaje también cuenta para el ranking del desafío diario. |
 | 31,768 | 34,600 | Entrá a Ingredora punto com y jugá. |
 
-## 5. Hallazgos de auditoría que deben resolverse
+## 5. Correcciones aplicadas a la revisión regenerada
 
-Estos puntos se detectaron leyendo el paquete, el código de dibujo, el generador de voz y el workflow. No se consideran aprobados por el solo hecho de que el CI haya terminado correctamente.
+La auditoría de la primera salida detectó inconsistencias en el puntaje, el tiempo simulado y la locución. Se corrigieron en el código y se inició una nueva ejecución del workflow **Generate Ingredora promo narration — run 50093971886**.
 
-### Bloqueantes para reutilizar esta v1 como plantilla sin cambios
+| Hallazgo en el render anterior | Corrección aplicada |
+|---|---|
+| El gameplay mostraba 350 puntos, mientras el resultado anunciaba 500. | Una única fuente `ROUND_ANSWERS` alimenta la partida y el resultado. El total, el combo, la cantidad de ingredientes descubiertos y sus nombres se calculan con la misma función. |
+| Los dos últimos intentos no aparecían antes de cambiar a resultados. | La escala del temporizador ahora recorre los 30 segundos durante los 11 segundos de la escena de Modo práctica. Los cinco intentos quedan visibles antes del resultado. |
+| La pantalla final tenía valores escritos manualmente y no derivados de la partida. | El resultado obtiene sus 500 puntos y los cuatro ingredientes descubiertos desde los mismos datos del gameplay. |
+| Varias frases de locución se superponían. | El generador mide la duración real de cada audio con ffprobe y programa las frases secuencialmente, con 160 ms de separación. Falla si detecta una superposición o si una frase excede su escena. |
+| La explicación del desafío diario empezaba antes de aparecer su tarjeta. | La locución del desafío diario se programa dentro de la ventana visual 21,8–30,4 s. La llamada a la acción queda dentro del cierre, desde 30,6 s. |
+| El texto utilizaba «tier». | La explicación pública utiliza «nivel del ingrediente». |
+| El paquete guardaba una hora de creación incorrecta. | Se corrigió `createdAt` a `2026-12-17T12:45:00-03:00` para esta revisión del paquete. |
 
-1. **La duración de la página de render estaba desactualizada.** `render-ingredora.html` mostraba 42 segundos, mientras que el paquete y el render real están configurados en 35 segundos. Se corrigió el texto de la página a 35 segundos en esta actualización documental.
+### Nuevo guion de voz
 
-2. **El resultado de puntos no coincide con la secuencia visible del gameplay.** La lista simulada presenta azúcar en 4,4 s (+100), avellanas en 9,5 s (+150), sal en 14,3 s (incorrecto), cacao en 20 s (+100) y leche en 24,2 s (+150). El gameplay ocupa 8,1–19,1 s. La fórmula de tiempo de esa sección solo llega aproximadamente a 23,57 segundos simulados al cambiar de escena; por eso «leche» todavía no aparece. La secuencia visible suma 350 puntos, pero la pantalla de resultado muestra 500. Hay que adelantar el último acierto o rediseñar la escala temporal y hacer coincidir el total del resultado con lo que realmente se vio.
+- **Apertura (0–8,1 s):** pregunta inicial e identidad de Ingredora.
+- **Modo práctica (8,1–19,1 s):** diez productos aleatorios, treinta segundos por producto, puntos, combos y ranking.
+- **Resultados (19,1–21,8 s):** resumen visual de la ronda; sin una frase nueva de locución.
+- **Desafío diario (21,8–30,4 s):** mismo producto sorpresa para todos, quince segundos iniciales y tiempo extra según el nivel del ingrediente. La tarjeta también informa del ranking.
+- **Cierre (30,4–35 s):** logo y llamada a jugar en Ingredora.com.
 
-3. **Las frases de voz tienen solapamientos.** El generador retrasa frases a tiempos fijos y las mezcla con FFmpeg `amix`. Según los tiempos guardados, se pisan: frase 3/4 durante 0,844 s; 4/5 durante 0,360 s; 5/6 durante 0,148 s; 6/7 durante 0,436 s. Esto puede superponer dos locuciones. Los subtítulos también usan el primer segmento coincidente, por lo que pueden no reflejar la frase que acaba de empezar. Para la próxima versión, el guion debe medirse con la duración real de cada frase y cada segmento debe empezar después del anterior, salvo que exista una superposición deliberada y revisada.
+Las frases definitivas y sus tiempos exactos se generan desde el audio real y quedan guardados en `public/studio/audio/ingredora-gameplay-captions.json`. Ese archivo es la fuente de verdad para los subtítulos; no estimar los tiempos a mano.
 
-4. **La explicación del desafío diario empieza antes de su tarjeta visual.** La frase correspondiente empieza a los 17,0 s, pero la tarjeta aparece a los 21,8 s. Durante parte de esa locución todavía se ve el Modo práctica y luego el resultado. Reubicar la frase o rediseñar el montaje para que voz, subtítulo y escena comuniquen la misma idea al mismo tiempo.
+### Estado de validación
 
-5. **El timestamp del paquete merece corrección.** El JSON registra `createdAt: 2026-12-17T15:30:00-03:00`, que no coincide con la ejecución que generó esta entrega (workflow iniciado aproximadamente a las 12:07 ART del mismo día). Como ese dato también se utiliza para los tags de fecha del MP4 y para versionar la URL de la voz, debe establecerse una fecha real de creación antes de regenerar el paquete.
-
-### Revisión que todavía requiere reproducir el MP4
-
-Esta auditoría cubrió código, configuración, metadatos y resultado del workflow. No certifica la calidad perceptual del MP4: antes de aprobarlo hay que reproducir el archivo completo y escuchar voz/música. Verificar legibilidad real en un teléfono, cortes de subtítulos, volumen, sincronización, transiciones, packshot y CTA. No marcar el video como aprobado hasta completar esa revisión.
+La generación de voz y subtítulos pasó la validación de duración por escena en el run **50093971886**. El render Chromium y la exportación MP4 deben terminar correctamente antes de declarar aprobada esta revisión. Un CI exitoso no reemplaza la reproducción y revisión humana del MP4 completo.
 
 ## 6. Metadatos de publicación de la v1
 
