@@ -223,82 +223,153 @@ function drawStation(station:Station,productName:string,progress:number){
 }
 function productLabelTexture(product:"pritty"|"saladix"|"havanna"){
   return makeTexture((ctx,w,h)=>{
-    ctx.clearRect(0,0,w,h);
+    ctx.clearRect(0,0,w,h);ctx.textAlign="center";ctx.textBaseline="middle";
+    const octagon=(cx:number,cy:number,r:number,top:string,bottom:string)=>{
+      ctx.save();ctx.beginPath();
+      for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+      ctx.closePath();ctx.fillStyle="#090b0d";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=7;ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="900 24px Arial";ctx.fillText(top,cx,cy-14);
+      ctx.font="900 28px Arial";ctx.fillText(bottom,cx,cy+20);ctx.restore();
+    };
     if(product==="pritty"){
-      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#ffe94f");g.addColorStop(1,"#e6bc16");
+      const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"#f2dc42");g.addColorStop(.5,"#f6e64c");g.addColorStop(1,"#d8bf27");
       ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-      ctx.fillStyle="#1b6b39";ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.font="900 150px Arial Black,Arial";ctx.fillText("PRITTY",w/2,210);
-      ctx.fillStyle="#145b31";ctx.font="900 64px Arial";ctx.fillText("LIMÓN",w/2,310);
-      ctx.fillStyle="#fff8d4";ctx.font="700 32px Arial";ctx.fillText("GASEOSA · 1,5 L",w/2,430);
-      ctx.strokeStyle="#1b6b39";ctx.lineWidth=12;ctx.strokeRect(18,18,w-36,h-36);
+      ctx.fillStyle="#1d7947";ctx.fillRect(0,0,w,32);ctx.fillRect(0,h-34,w,34);
+      ctx.fillStyle="#e9f0be";ctx.fillRect(0,36,w,15);ctx.fillRect(0,h-52,w,12);
+      ctx.fillStyle="#267a43";ctx.font="900 italic 172px Arial Black,Arial";ctx.fillText("Pritty",w*.46,h*.48);
+      ctx.strokeStyle="#fff8a3";ctx.lineWidth=5;ctx.strokeText("Pritty",w*.46,h*.48);
+      ctx.fillStyle="#17693c";ctx.font="900 italic 66px Arial";ctx.fillText("limón",w*.46,h*.72);
+      ctx.fillStyle="#1e673d";ctx.font="800 25px Arial";ctx.fillText("GASEOSA CON 5% DE JUGO DE LIMÓN",w*.46,h*.89);
+      octagon(w*.83,h*.23,65,"EXCESO EN","AZÚCARES");
+      octagon(w*.83,h*.49,65,"EXCESO EN","CALORÍAS");
+      ctx.fillStyle="#fff8c4";ctx.font="900 26px Arial";ctx.fillText("1,5 L",w*.17,h*.88);
+      ctx.strokeStyle="#287243";ctx.lineWidth=8;ctx.strokeRect(9,9,w-18,h-18);
     }else if(product==="saladix"){
-      ctx.fillStyle="#1261a2";ctx.fillRect(0,0,w,h);
-      ctx.fillStyle="#e34863";ctx.fillRect(0,h*.56,w,h*.44);
-      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.font="900 136px Arial Black,Arial";ctx.fillText("SALADIX",w/2,190);
-      ctx.fillStyle="#fff7ea";ctx.font="900 90px Arial";ctx.fillText("JAMÓN",w/2,350);
-      ctx.font="800 34px Arial";ctx.fillText("100 g",w/2,465);
-      for(const x of [w*.82,w*.92]){
-        ctx.fillStyle="#111";ctx.beginPath();ctx.arc(x,85,42,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="#fff";ctx.font="900 18px Arial";ctx.fillText("EXCESO",x,80);ctx.fillText("SODIO",x,100);
+      const blue=ctx.createLinearGradient(0,0,0,h*.59);blue.addColorStop(0,"#0872b7");blue.addColorStop(1,"#07529b");
+      ctx.fillStyle=blue;ctx.fillRect(0,0,w,h*.61);
+      const pink=ctx.createLinearGradient(0,h*.56,0,h);pink.addColorStop(0,"#f27b9d");pink.addColorStop(1,"#db436b");
+      ctx.fillStyle=pink;ctx.fillRect(0,h*.56,w,h*.44);
+      ctx.fillStyle="#e72b3e";ctx.beginPath();ctx.ellipse(w*.47,h*.31,w*.39,h*.23,-.04,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle="#fff";ctx.lineWidth=10;ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="italic 900 152px Arial Black,Arial";ctx.fillText("Saladix",w*.47,h*.32);
+      ctx.fillStyle="#fff";ctx.font="900 30px Arial";ctx.fillText("HORNEADOS",w*.45,h*.49);
+      // Flat stylized ham slices preserve the distinctive pink lower half of the real carton.
+      for(let i=0;i<3;i++){
+        const x=w*(.18+i*.21),y=h*(.68+(i%2)*.06);
+        ctx.fillStyle=i%2?"#f8b3c1":"#f9c1ca";ctx.beginPath();
+        ctx.moveTo(x-105,y-25);ctx.bezierCurveTo(x-160,y-105,x-24,y-115,x+108,y-30);
+        ctx.lineTo(x+73,y+58);ctx.bezierCurveTo(x-16,y+93,x-105,y+56,x-105,y-25);ctx.fill();
+        ctx.strokeStyle="#e991a6";ctx.lineWidth=7;ctx.stroke();
       }
+      octagon(w*.86,h*.15,54,"EXCESO EN","AZÚCARES");
+      octagon(w*.86,h*.35,54,"EXCESO EN","SODIO");
+      octagon(w*.86,h*.55,54,"EXCESO EN","CALORÍAS");
+      ctx.fillStyle="#fff";ctx.textAlign="left";ctx.font="800 25px Arial";ctx.fillText("ARCOR",26,44);
+      ctx.textAlign="center";ctx.font="900 68px Arial Black,Arial";ctx.fillText("sabor JAMÓN",w*.48,h*.91);
+      ctx.textAlign="left";ctx.font="700 23px Arial";ctx.fillText("CONTENIDO NETO 100 g",24,h*.97-8);
     }else{
-      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#d7e7b8");g.addColorStop(1,"#9ebd83");
+      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#dce9bd");g.addColorStop(.52,"#bdd49c");g.addColorStop(1,"#9dbb7a");
       ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.font="italic 700 92px Georgia";ctx.fillText("HAVANNA",w/2,115);
-      ctx.fillStyle="#3e6b4b";ctx.font="900 58px Arial";ctx.fillText("GALLETITAS DE LIMÓN",w/2,235);
-      ctx.fillStyle="#f4dfb2";ctx.beginPath();ctx.roundRect(240,300,300,115,24);ctx.fill();
-      ctx.fillStyle="#f7f1df";ctx.beginPath();ctx.roundRect(250,307,280,88,18);ctx.fill();
-      ctx.fillStyle="#d9b77e";ctx.beginPath();ctx.arc(600,355,73,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle="#fff7df";ctx.beginPath();ctx.arc(600,355,47,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle="#e8d24f";ctx.beginPath();ctx.arc(790,355,66,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle="#fff";ctx.font="700 30px Arial";ctx.fillText("6 UNIDADES",w/2,480);
+      ctx.strokeStyle="#e9efd8";ctx.lineWidth=15;ctx.strokeRect(14,14,w-28,h-28);
+      ctx.fillStyle="#75634c";ctx.font="500 104px Georgia";ctx.fillText("HAVANNA",w*.5,h*.23);
+      ctx.fillStyle="#68774f";ctx.font="500 40px Georgia";ctx.fillText("GALLETITAS DE LIMÓN",w*.5,h*.36);
+      // Printed product illustration: two square lemon-cream sandwich biscuits and a lemon wedge.
+      for(const [x,y,turn] of [[w*.37,h*.64,-.10],[w*.59,h*.68,.08]] as [number,number,number][]){
+        ctx.save();ctx.translate(x,y);ctx.rotate(turn);
+        ctx.fillStyle="#d4ae76";ctx.fillRect(-100,-68,200,136);
+        ctx.strokeStyle="#a57e50";ctx.lineWidth=8;ctx.strokeRect(-100,-68,200,136);
+        ctx.fillStyle="#f7e8c6";ctx.fillRect(-82,-50,164,100);
+        ctx.fillStyle="#e4c184";ctx.fillRect(-72,-41,144,82);
+        ctx.restore();
+      }
+      ctx.fillStyle="#e4ca50";ctx.beginPath();ctx.arc(w*.78,h*.70,83,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#fff0a7";ctx.beginPath();ctx.arc(w*.78,h*.70,58,0,Math.PI*2);ctx.fill();
+      for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.strokeStyle="#d9b83b";ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(w*.78,h*.70);ctx.lineTo(w*.78+Math.cos(a)*54,h*.70+Math.sin(a)*54);ctx.stroke();}
+      ctx.fillStyle="#6c7952";ctx.font="800 30px Georgia";ctx.fillText("CREMA SABOR LIMÓN",w*.5,h*.91);
+      ctx.fillStyle="#715f47";ctx.font="700 28px Arial";ctx.fillText("6 UNIDADES",w*.5,h*.97-10);
     }
-  },1024,540);
+  },1200,620);
 }
+
 function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
-  const root=new THREE.Group();
-  const texture=productLabelTexture(product);
+  const root=new THREE.Group(),texture=productLabelTexture(product);
   if(product==="pritty"){
-    const pet=new THREE.MeshPhysicalMaterial({color:"#e4f8f4",roughness:.16,metalness:.04,transparent:true,opacity:.34,transmission:.3});
-    const liquid=mat("#e8c91e",.28);
-    const body=new THREE.Mesh(new THREE.CylinderGeometry(.48,.60,2.12,12,1,true),pet);body.position.y=.18;root.add(body);
-    const drink=new THREE.Mesh(new THREE.CylinderGeometry(.44,.54,1.68,12),liquid);drink.position.y=.05;root.add(drink);
-    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.22,.27,.34,10),pet);neck.position.y=1.43;root.add(neck);
-    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.22,10),mat("#f0d52d",.35));cap.position.y=1.72;root.add(cap);
-    const label=new THREE.Mesh(new THREE.CylinderGeometry(.492,.54,.82,12,1,true),new THREE.MeshStandardMaterial({map:texture,roughness:.55}));label.position.y=.32;root.add(label);
-    for(let i=0;i<6;i++){const rib=box(root,[.025,.12,.035],pet,[Math.cos(i*Math.PI/3)*.51,-.78,Math.sin(i*Math.PI/3)*.51],false);rib.rotation.y=i*Math.PI/3;}
-  }else if(product==="saladix"){
-    const blue=mat("#145d9a",.55),red=mat("#dd425e",.55);
-    box(root,[2.12,1.20,.34],blue,[0,0,0],false);
-    box(root,[2.14,.50,.36],red,[0,-.36,.02],false);
-    for(const x of [-1.06,1.06]){
-      box(root,[.09,1.24,.36],mat("#8db3ce",.6),[x,0,0],false);
-      for(let i=0;i<8;i++)box(root,[.025,.018,.34],mat("#a8bfd0",.6),[x,((i-3.5)*.14),0],false);
+    const pet=new THREE.MeshPhysicalMaterial({color:"#dff6ed",roughness:.14,metalness:.02,transparent:true,opacity:.32,transmission:.32,flatShading:true});
+    const soda=new THREE.MeshPhysicalMaterial({color:"#ead23a",roughness:.30,transparent:true,opacity:.92,flatShading:true});
+    const profile=[
+      new THREE.Vector2(0,.02),new THREE.Vector2(.30,.02),new THREE.Vector2(.45,.08),
+      new THREE.Vector2(.50,.22),new THREE.Vector2(.52,.42),new THREE.Vector2(.52,1.48),
+      new THREE.Vector2(.49,1.78),new THREE.Vector2(.43,1.94),new THREE.Vector2(.28,2.10),
+      new THREE.Vector2(.19,2.20),new THREE.Vector2(.18,2.46),new THREE.Vector2(.21,2.50),
+      new THREE.Vector2(.21,2.56),new THREE.Vector2(.17,2.59),new THREE.Vector2(0,2.59)
+    ];
+    const bottle=new THREE.Mesh(new THREE.LatheGeometry(profile,12),pet);root.add(bottle);
+    const drinkProfile=[
+      new THREE.Vector2(0,.12),new THREE.Vector2(.29,.12),new THREE.Vector2(.45,.17),
+      new THREE.Vector2(.47,.35),new THREE.Vector2(.47,1.46),new THREE.Vector2(.44,1.76),
+      new THREE.Vector2(.39,1.88),new THREE.Vector2(.22,2.04),new THREE.Vector2(0,2.04)
+    ];
+    root.add(new THREE.Mesh(new THREE.LatheGeometry(drinkProfile,12),soda));
+    const neckRing=new THREE.Mesh(new THREE.TorusGeometry(.19,.035,6,12),pet);neckRing.rotation.x=Math.PI/2;neckRing.position.y=2.48;root.add(neckRing);
+    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.205,.205,.19,12),mat("#f2d32f",.48));cap.position.y=2.64;root.add(cap);
+    for(let i=0;i<12;i++){
+      const rib=box(root,[.018,.11,.018],mat("#d8e9df",.38),[Math.cos(i*Math.PI/6)*.207,2.64,Math.sin(i*Math.PI/6)*.207],false);
+      rib.rotation.y=i*Math.PI/6;
     }
-    plane(root,2.08,1.15,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.185]);
-    root.rotation.z=-.035;
+    const label=new THREE.Mesh(
+      new THREE.CylinderGeometry(.523,.523,.88,12,1,true),
+      new THREE.MeshStandardMaterial({map:texture,roughness:.58,metalness:0,side:THREE.DoubleSide})
+    );label.position.y=.98;root.add(label);
+    // Five molded feet make the PET base recognizably different from a smooth soda cylinder.
+    for(let i=0;i<5;i++){
+      const a=i*Math.PI*2/5;
+      const foot=new THREE.Mesh(new THREE.SphereGeometry(.15,6,4),pet);
+      foot.scale.set(1,.55,.88);foot.position.set(Math.cos(a)*.34,.10,Math.sin(a)*.34);root.add(foot);
+    }
+  }else if(product==="saladix"){
+    const blue=mat("#095caa",.66),red=mat("#d83f60",.72),paper=mat("#f4e8dc",.9);
+    box(root,[2.18,1.42,.20],blue,[0,0,0],false);
+    box(root,[2.16,.55,.215],red,[0,-.43,.01],false);
+    // Side folds and carton top distinguish the small 100 g cardboard estuche from a flexible snack bag.
+    box(root,[.08,1.40,.22],mat("#e1d8d1",.82),[-1.08,0,.01],false);
+    box(root,[.08,1.40,.22],mat("#e1d8d1",.82),[1.08,0,.01],false);
+    box(root,[2.12,.08,.22],paper,[0,.68,.01],false);
+    plane(root,2.12,1.37,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.112]);
+    // A small folded carton side shows the package depth in the 3D close-up.
+    const side=box(root,[.20,1.34,.20],mat("#0a4f96",.65),[1.18,0,-.01],false);side.rotation.y=-.08;
   }else{
-    const green=mat("#b8d19a",.68);
-    box(root,[2.02,1.18,.42],green,[0,0,0],false);
-    box(root,[1.94,.055,.44],mat("#d8e8bd",.55),[0,.57,0],false);
-    plane(root,1.96,1.10,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.222]);
-    // One open square biscuit with pale lemon cream, plus a second closed biscuit.
-    const cookie=mat("#d5b782",.95),cream=mat("#f8edc8",.9);
-    const c1=new THREE.Mesh(new THREE.BoxGeometry(.68,.12,.68),cookie);c1.position.set(.30,-.88,.05);root.add(c1);
-    const c2=new THREE.Mesh(new THREE.BoxGeometry(.54,.07,.54),cream);c2.position.set(.30,-.78,.05);root.add(c2);
-    const c3=new THREE.Mesh(new THREE.BoxGeometry(.68,.12,.68),cookie);c3.position.set(.30,-.68,.05);root.add(c3);
+    const carton=mat("#b5d08e",.76),edge=mat("#829e68",.78);
+    box(root,[2.48,.90,.70],carton,[0,0,0],false);
+    box(root,[2.42,.06,.72],edge,[0,.45,0],false);
+    box(root,[2.42,.06,.72],edge,[0,-.45,0],false);
+    plane(root,2.42,.84,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.356]);
+    // Two real square sandwich cookies are shown beside the box: lemon cream remains visible between biscuits.
+    const cookieMat=mat("#d6b57f",.96),creamMat=mat("#fff0cf",.92);
+    const cookie=(x:number,z:number,open:boolean)=>{
+      const sandwich=new THREE.Group();sandwich.position.set(x,-.47,z);root.add(sandwich);
+      box(sandwich,[.46,.075,.42],cookieMat,[0,0,0],false);
+      box(sandwich,[.40,.055,.36],creamMat,[0,.055,0],false);
+      box(sandwich,[.46,.075,.42],cookieMat,[0,.11,0],false);
+      for(const xx of [-.15,.15])for(const zz of [-.12,.12]){
+        const dot=new THREE.Mesh(new THREE.SphereGeometry(.025,5,4),mat("#a98454",.9));dot.position.set(xx,.15,zz);sandwich.add(dot);
+      }
+      if(open){
+        sandwich.children[2].visible=false;
+        box(sandwich,[.40,.025,.36],creamMat,[0,.11,0],false);
+      }
+    };
+    cookie(-.70,.63,false);cookie(-.12,.68,true);
+    const lemon=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,1),mat("#e7ce42",.7));lemon.scale.set(1.3,.66,.86);lemon.position.set(.75,-.39,.66);root.add(lemon);
   }
   root.traverse(obj=>{if(obj instanceof THREE.Mesh)obj.castShadow=true;});
   return root;
 }
+
 function createProducts():THREE.Group{
-  const group=new THREE.Group();group.position.set(0,-1.08,-8.7);
-  const pritty=createProduct("pritty");pritty.position.set(0,1.03,0);pritty.scale.setScalar(.92);
-  const saladix=createProduct("saladix");saladix.position.set(0,.84,0);saladix.scale.setScalar(.96);
-  const havanna=createProduct("havanna");havanna.position.set(0,.82,0);havanna.scale.setScalar(.92);
+  const group=new THREE.Group();group.position.set(0,-1.55,-8.7);
+  const pritty=createProduct("pritty");pritty.position.set(0,0,0);pritty.scale.setScalar(.86);
+  const saladix=createProduct("saladix");saladix.position.set(0,.70,0);saladix.scale.setScalar(.98);
+  const havanna=createProduct("havanna");havanna.position.set(0,.46,0);havanna.scale.setScalar(.98);
   group.add(pritty,saladix,havanna);return group;
 }
 
