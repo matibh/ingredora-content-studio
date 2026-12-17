@@ -42,8 +42,8 @@ try {
     );
   });
 
-  if (!webm.size || webm.type !== "video/webm") {
-    throw new Error("El motor no devolvió un WebM válido.");
+  if (!webm.size || !webm.type.toLowerCase().startsWith("video/webm")) {
+    throw new Error("El motor no devolvió un WebM válido (MIME: " + webm.type + ", tamaño: " + webm.size + ").");
   }
   window.__renderedWebM = webm;
   window.__renderedPackageId = pkg.id;
