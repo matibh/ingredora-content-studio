@@ -164,9 +164,9 @@ function drawHeader(ctx: CanvasRenderingContext2D) {
   ctx.beginPath(); ctx.moveTo(15, 69); ctx.lineTo(525, 69); ctx.strokeStyle = C.line; ctx.stroke();
 }
 
-function drawTabs(ctx: CanvasRenderingContext2D, active: "PRACTICE" | "DAILY") {
+function drawTabs(ctx: CanvasRenderingContext2D, active: "MODO PRÁCTICA" | "DESAFÍO DIARIO") {
   rounded(ctx, 15, 83, 510, 47, 12, "#e8ecdf", "#dfe5d7");
-  const tabs = [{x:20,w:165,t:"DAILY CHALLENGE"},{x:190,w:160,t:"PRACTICE"},{x:355,w:165,t:"RANKINGS"}];
+  const tabs = [{x:20,w:165,t:"DESAFÍO DIARIO"},{x:190,w:160,t:"MODO PRÁCTICA"},{x:355,w:165,t:"RANKING"}];
   for (const tab of tabs) {
     if (tab.t === active) rounded(ctx, tab.x, 88, tab.w, 37, 9, C.card);
     ctx.save(); ctx.globalAlpha = tab.t !== active ? .34 : 1;
@@ -217,7 +217,7 @@ function drawChip(ctx: CanvasRenderingContext2D, x: number, y: number, w: number
 
 function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage: HTMLImageElement | null) {
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
-  drawHeader(ctx); drawTabs(ctx, "PRACTICE");
+  drawHeader(ctx); drawTabs(ctx, "MODO PRÁCTICA");
   const safeTime = Number.isFinite(time) ? time : 15;
   const elapsed = Math.max(0, Math.min(30, (safeTime - 8.1) * (30 / 14)));
   label(ctx, "PRODUCTO 1/10", 270, 151, 8, C.muted, 700, "center", true);
@@ -298,32 +298,30 @@ function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx);
   drawLogo(ctx, 270, 145, 52);
-  label(ctx, "EL MISMO DESAFÍO PARA TODOS", 270, 203, 11, C.muted, 900, "center");
+  label(ctx, "UNA SORPRESA NUEVA CADA DÍA", 270, 203, 11, C.muted, 900, "center");
   rounded(ctx, 28, 232, 484, 472, 23, C.card, C.line);
 
-  rounded(ctx, 93, 253, 354, 58, 14, "#e5f0d9");
-  label(ctx, "DAILY CHALLENGE", 270, 282, 19, C.green, 900, "center");
-  label(ctx, "15", 270, 365, 48, C.ink, 900, "center");
-  label(ctx, "SEGUNDOS DE BASE", 270, 405, 12, C.muted, 900, "center", true);
+  rounded(ctx, 76, 253, 388, 58, 14, "#e5f0d9");
+  label(ctx, "DESAFÍO DIARIO", 270, 282, 21, C.green, 900, "center");
 
-  label(ctx, "BONO POR INGREDIENTE CORRECTO", 270, 455, 11, C.muted, 900, "center");
-  const tiers = [
-    {tier:"T1",seconds:"+3 s"},
-    {tier:"T2",seconds:"+5 s"},
-    {tier:"T3",seconds:"+6 s"},
-    {tier:"T4",seconds:"+8 s"},
-    {tier:"T5",seconds:"+10 s"},
-  ];
-  tiers.forEach((item, index) => {
-    const x = 36 + index * 94;
-    rounded(ctx, x, 478, 86, 92, 12, "#eaf1e3", "#d7e4d2");
-    label(ctx, item.tier, x + 43, 505, 13, C.green, 900, "center", true);
-    label(ctx, item.seconds, x + 43, 541, 18, C.ink, 900, "center");
-  });
-  label(ctx, "Una recompensa por cada ingrediente canónico.", 270, 605, 10, C.muted, 700, "center");
-  rounded(ctx, 82, 635, 376, 42, 10, C.lime);
-  label(ctx, "UN SOLO INTENTO OFICIAL", 270, 656, 12, C.ink, 900, "center");
-  label(ctx, "En los Daily con bonus de tiempo habilitado.", 270, 739, 10, C.muted, 700, "center");
+  // A mystery product symbol teases the shared daily challenge without showing gameplay.
+  ctx.save();
+  ctx.shadowColor = "rgba(39,107,69,.12)";
+  ctx.shadowBlur = 18;
+  rounded(ctx, 205, 341, 130, 132, 20, "#f0f4e9", "#d7e4d2");
+  ctx.restore();
+  rounded(ctx, 225, 330, 90, 20, 7, "#dce8d5", "#d7e4d2");
+  ctx.beginPath();
+  ctx.moveTo(270, 341); ctx.lineTo(270, 473);
+  ctx.strokeStyle = "#c9d8c5"; ctx.lineWidth = 5; ctx.stroke();
+  label(ctx, "?", 270, 411, 68, C.green, 900, "center");
+
+  label(ctx, "EL MISMO PRODUCTO PARA TODOS", 270, 523, 12, C.ink, 900, "center");
+  label(ctx, "15", 270, 594, 40, C.ink, 900, "center");
+  label(ctx, "SEGUNDOS INICIALES", 270, 629, 10, C.muted, 900, "center", true);
+  rounded(ctx, 60, 665, 420, 54, 12, "#eaf1e3", "#d7e4d2");
+  label(ctx, "Cada acierto suma tiempo extra según el tier", 270, 692, 10, C.green, 900, "center");
+  label(ctx, "Una nueva oportunidad para todos, cada día.", 270, 755, 10, C.muted, 700, "center");
 }
 
 function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
@@ -334,7 +332,7 @@ function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
     ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2);
     ctx.fillStyle = "rgba(217,250,104," + twinkle.toFixed(3) + ")"; ctx.fill();
   }
-  const elapsed = Math.max(0, time - 31.1);
+  const elapsed = Math.max(0, time - 30.4);
   for (let i = 0; i < 52; i++) {
     const angle = i * 2.399963 + elapsed * .12, progress = (elapsed * .72 + i * .031) % 1;
     const radius = 86 + progress * 178, x = 270 + Math.cos(angle) * radius;
@@ -371,9 +369,9 @@ export function drawIngredoraGameplayOverlay(
   ctx.save();
   ctx.scale(width / 540, height / 960);
   if (time < 8.1) drawIntro(ctx, time, productImage);
-  else if (time < 22.1) drawGameplay(ctx, time, productImage);
-  else if (time < 26.1) drawRoundResult(ctx, time);
-  else if (time < 31.1) drawDailyInfo(ctx);
+  else if (time < 19.1) drawGameplay(ctx, time, productImage);
+  else if (time < 21.8) drawRoundResult(ctx, time);
+  else if (time < 30.4) drawDailyInfo(ctx);
   else drawOutro(ctx, time);
   drawCaption(ctx, time, captions);
   ctx.restore();
