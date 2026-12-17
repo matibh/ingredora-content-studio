@@ -23,18 +23,6 @@ function label(ctx: CanvasRenderingContext2D, value: string, x: number, y: numbe
   ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(value, x, y);
 }
 
-function fitText(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, maxWidth: number, size: number, color: string, weight = 700) {
-  let current = size;
-  while (current > 8) {
-    ctx.font = `${weight} ${current}px 'DM Sans', Arial, sans-serif`;
-    if (ctx.measureText(value).width <= maxWidth) break;
-    current -= 1;
-  }
-  label(ctx, value, x, y, current, color, weight);
-}
-
-function ease(v: number) { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); }
-
 function drawLogo(ctx: CanvasRenderingContext2D, centerX: number, y: number, size: number, color = C.ink) {
   ctx.save();
   ctx.font = `900 ${size}px 'DM Sans', Arial, sans-serif`;
@@ -73,7 +61,6 @@ function drawCaption(ctx: CanvasRenderingContext2D, time: number, segments: Capt
 }
 
 function drawIntro(ctx: CanvasRenderingContext2D, time: number, productImage: HTMLImageElement | null) {
-  const p = Math.min(1, time / 15);
   const pulse = 1 + Math.sin(time * 1.5) * .012;
   const bg = ctx.createLinearGradient(0, 0, 540, 960);
   bg.addColorStop(0, "#f8f7f0"); bg.addColorStop(1, "#edf2e5");
@@ -254,7 +241,7 @@ function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
   }
 }
 
-function drawDailyInfo(ctx: CanvasRenderingContext2D, time: number) {
+function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx);
   drawLogo(ctx, 270, 208, 52);
@@ -267,7 +254,7 @@ function drawDailyInfo(ctx: CanvasRenderingContext2D, time: number) {
   label(ctx, "El mismo desafío para todos.", 270, 676, 12, C.muted, 600, "center");
 }
 
-function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
+function drawOutro(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = C.dark; ctx.fillRect(0, 0, 540, 960);
   for (let i = 0; i < 24; i++) {
     const x = (i * 71 + 23) % 540, y = (i * 113 + 47) % 960;
@@ -294,8 +281,8 @@ export function drawIngredoraGameplayOverlay(
   if (time < 15) drawIntro(ctx, time, productImage);
   else if (time < 29) drawGameplay(ctx, time, productImage);
   else if (time < 33) drawRoundResult(ctx, time);
-  else if (time < 37) drawDailyInfo(ctx, time);
-  else drawOutro(ctx, time);
+  else if (time < 37) drawDailyInfo(ctx);
+  else drawOutro(ctx);
   drawCaption(ctx, time, captions);
   ctx.restore();
 }
