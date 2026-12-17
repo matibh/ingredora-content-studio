@@ -157,7 +157,7 @@ function drawProductCard(ctx: CanvasRenderingContext2D, productImage: HTMLImageE
   label(ctx, "ARGENTINA", 211, top + height - 23, 7, C.green, 800, "left", true);
 }
 
-function drawTimer(ctx: CanvasRenderingContext2D, elapsed: number) {
+function drawTimer(ctx: CanvasRenderingContext2D, elapsed: number, score: number) {
   const remaining = Math.max(0, 30 - elapsed);
   ctx.beginPath(); ctx.arc(45, 365, 28, 0, Math.PI * 2); ctx.fillStyle = "#e4eadf"; ctx.fill();
   ctx.beginPath(); ctx.arc(45, 365, 25, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * remaining / 30);
@@ -166,7 +166,7 @@ function drawTimer(ctx: CanvasRenderingContext2D, elapsed: number) {
   label(ctx, String(remaining).padStart(2, "0"), 45, 365, 16, C.ink, 700, "center", true);
   label(ctx, "Tiempo restante", 91, 352, 12, C.ink, 800);
   label(ctx, "Escribí un ingrediente y después una coma", 91, 374, 7.2, C.muted, 500);
-  label(ctx, String(Math.max(0, Math.min(500, Math.round(elapsed * 16.67)))).padStart(3, "0"), 521, 352, 18, C.ink, 700, "right", true);
+  label(ctx, String(score).padStart(3, "0"), 521, 352, 18, C.ink, 700, "right", true);
   label(ctx, "PUNTOS", 521, 374, 6.5, C.muted, 700, "right", true);
 }
 
@@ -182,8 +182,6 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   const elapsed = Math.max(0, Math.min(30, time - 15));
   label(ctx, "PRODUCTO 1/10", 270, 151, 8, C.muted, 700, "center", true);
   drawProductCard(ctx, productImage, 166, 145);
-  drawTimer(ctx, elapsed);
-
   label(ctx, "Nombrá un ingrediente", 15, 419, 17, C.ink, 900);
   rounded(ctx, 15, 436, 510, 75, 12, C.card, C.ink);
   label(ctx, "azúcar, avellanas, cacao...", 28, 474, 10, "#a4a49a", 500);
@@ -196,6 +194,12 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
     {at:24.2,text:"leche",good:true},
   ];
   const visible = answers.filter((item) => elapsed >= item.at);
+  let comboCount = 0, score = 0;
+  visible.forEach((item) => {
+    if (item.good) { comboCount += 1; score += 100 + (comboCount > 1 ? 50 : 0); }
+    else comboCount = 0;
+  });
+  drawTimer(ctx, elapsed, score);
   let x = 27, y = 447;
   visible.forEach((item) => {
     const width = item.text.length * 7.2 + 37;
@@ -218,8 +222,7 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
     foundLabels.forEach((item) => { rounded(ctx, xx, 594, 66, 27, 7, "#e5f0d9"); label(ctx, item, xx + 33, 607.5, 8.5, C.green, 800, "center"); xx += 72; });
   }
 
-  const score = visible.reduce((sum, item, index) => item.good ? sum + (item.text === "avellanas" || item.text === "leche" ? 150 : 100) : sum, 0);
-  const combo = visible.length ? (last?.good ? (visible.length === 5 ? 2 : visible.length === 4 ? 1 : Math.min(2, visible.filter((a) => a.good).length)) : 0) : 0;
+  const combo = comboCount;
   rounded(ctx, 350, 674, 175, 50, 12, C.card, C.line);
   label(ctx, "COMBO", 370, 690, 7, C.muted, 700, "left", true);
   label(ctx, "×" + combo, 370, 708, 18, C.green, 900);
@@ -290,7 +293,7 @@ export function drawIngredoraGameplayOverlay(
   ctx.scale(width / 540, height / 960);
   if (time < 15) drawIntro(ctx, time, productImage);
   else if (time < 45) drawGameplay(ctx, time, productImage);
-  else if (time < 51) drawRoundResult(ctx, time);
+  else if (time < 47) drawRoundResult(ctx, time);
   else if (time < 55) drawDailyInfo(ctx, time);
   else drawOutro(ctx, time);
   drawCaption(ctx, time, captions);
