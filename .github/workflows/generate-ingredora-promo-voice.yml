@@ -119,6 +119,27 @@ jobs:
           ffmpeg -v error -i "$output" -map 0:v:0 -map 0:a:0 -f null -
           echo "MP4 streams decoded successfully."
 
+      - name: Create visual QA contact sheet
+        run: |
+          output="Contenido a subir/ingredora-gameplay-promo-v1.mp4"
+          mkdir -p /tmp/ingredora-qa-frames
+          times=(2 10 16 20 24 28 32)
+          index=1
+          for second in "${times[@]}"; do
+            ffmpeg -y -hide_banner -loglevel error -ss "$second" -i "$output" -frames:v 1 \
+              -vf "scale=240:426:force_original_aspect_ratio=decrease,pad=240:426:(ow-iw)/2:(oh-ih)/2" \
+              "/tmp/ingredora-qa-frames/frame-$(printf '%02d' "$index").jpg"
+            index=$((index + 1))
+          done
+          ffmpeg -y -hide_banner -loglevel error -framerate 1 \
+            -i /tmp/ingredora-qa-frames/frame-%02d.jpg \
+            -vf "tile=4x2:padding=4:margin=4" -frames:v 1 -q:v 4 \
+            /tmp/ingredora-qa-contact-sheet.jpg
+          echo "VISUAL_QA_CONTACT_SHEET_BEGIN"
+          base64 -w0 /tmp/ingredora-qa-contact-sheet.jpg
+          echo
+          echo "VISUAL_QA_CONTACT_SHEET_END"
+
       - name: Write upload metadata
         run: |
           cat > "Contenido a subir/ingredora-gameplay-promo-v1.txt" <<'EOF'
