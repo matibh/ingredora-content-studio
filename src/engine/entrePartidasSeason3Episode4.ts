@@ -290,7 +290,8 @@ function productLabelTexture(product:"pritty"|"saladix"|"havanna"){
       ctx.fillStyle="#557c4d";ctx.beginPath();ctx.ellipse(w*.88,h*.85,52,15,-.35,0,Math.PI*2);ctx.fill();
       ctx.fillStyle="#756144";ctx.font="700 28px Arial";ctx.fillText("6 UNIDADES · 150 g",w*.36,h*.94);
     }
-  },product==="saladix"?820:1200,product==="saladix"?1100:620);
+  },product==="saladix"?820:product==="pritty"?2200:1200,
+    product==="saladix"?1100:product==="pritty"?620:420);
 }
 
 function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
