@@ -6,6 +6,10 @@
 
 Incluye el flujo completo desde la idea hasta el MP4 aprobado, storyboard, paquetes versionados, Three.js para publicidad 3D y para la continuidad 3D de Entre Partidas, más una ruta PixiJS 2D experimental e independiente, audio/subtítulos, control de calidad, metadatos y aprobación.
 
+**[Estándar de producción y registro de promos de Ingredora](docs/PRODUCCION_Y_METADATA_DE_VIDEOS.md)**
+
+Documento operativo para replicar las promos, con la auditoría de la primera promo de gameplay, pipeline real, tiempos, metadatos, hallazgos y plantilla obligatoria para los próximos videos. Cada nuevo MP4 debe acompañarse de su TXT de metadatos y de su ficha en ese registro.
+
 ---
 
 ## Series originales
@@ -35,7 +39,6 @@ Ingredora Content Studio combina la preparación creativa desde ChatGPT con la e
 El manifiesto `public/studio/productions.json` conecta las producciones preparadas con la aplicación de exhibición. El esquema inicial es `schemaVersion: 1`. Cada elemento incluye `id`, `title` y `status` (`planned`, `rendering` o `ready`). Para que aparezca como video listo debe tener `status: "ready"` y una URL `videoUrl` reproducible. Los campos opcionales incluyen `description`, `posterUrl`, `durationSeconds`, `aspectRatio`, `language`, `platforms`, `version`, `createdAt` y `caption`.
 
 Si la documentación y el comportamiento del código difieren, manda el código vigente: actualizar la guía en el mismo cambio.
-
 
 ## Biblioteca de videos y publicación
 
