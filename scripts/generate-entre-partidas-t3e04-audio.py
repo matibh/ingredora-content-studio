@@ -66,6 +66,8 @@ RAW=[
 ("32-mora-reglas","mora","Tres productos, treinta segundos por ronda. Las listas son privadas. Un punto por cada ingrediente correcto. Gana quien sume más.","arena","speaker","group",.14,False,None),
 
 ("33-mora-pritty","mora","Primer producto: Pritty Limón, un litro y medio.","arena","match-screen","group",.12,False,1),
+("34-mili-citrica","mili","Una nota cítrica, brillante...","arena","rival-station","meli",.10,False,1),
+("35-meli-limon","meli","Limón.","arena","rival-station","mili",.10,False,1),
 ("38-bruno-uno","bruno","¡Una respuesta por vez!","arena","ep-station","valentina",.12,False,1),
 ("39-martina-ordenes","martina","¡Entonces dejá de dar tres órdenes!","arena","ep-station","bruno",.18,True,1),
 ("42-tomas-gaseosa","tomas","¿La gaseosa?","arena","ep-station","valentina",.10,False,1),
@@ -78,6 +80,8 @@ RAW=[
 ("49-bruno-near","bruno","Bueno. Dos puntos. Estamos cerca.","arena","speaker","group",.14,False,None),
 
 ("50-mora-saladix","mora","Segundo producto: Saladix Jamón, cien gramos.","arena","match-screen","group",.12,False,2),
+("51-mili-salty","mili","Una nota salada, intensa...","arena","rival-station","meli",.10,False,2),
+("52-meli-ham","meli","Jamón.","arena","rival-station","mili",.10,False,2),
 ("59-martina-look","martina","¡Mirame a mí, no a ellas!","arena","ep-station","tomas",.12,False,2),
 ("60-valentina-silence","valentina","Bruno, silencio.","arena","ep-station","bruno",.12,False,2),
 ("61-bruno-help","bruno","Estoy ayudando.","arena","ep-station","valentina",.10,False,2),
