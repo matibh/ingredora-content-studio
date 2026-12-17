@@ -1,0 +1,302 @@
+type CaptionSegment = { text: string; start: number; end: number };
+
+const C = {
+  paper: "#f5f4ec",
+  ink: "#18251d",
+  muted: "#718075",
+  line: "#e1e6d9",
+  lime: "#d9fa68",
+  green: "#276b45",
+  red: "#b94d43",
+  card: "#fffefa",
+  soft: "#eef0e7",
+  dark: "#15251b",
+};
+
+function rounded(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string) {
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+}
+
+function label(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, size: number, color = C.ink, weight = 500, align: CanvasTextAlign = "left", mono = false) {
+  ctx.font = `${weight} ${size}px ${mono ? "'DM Mono', monospace" : "'DM Sans', Arial, sans-serif"}`;
+  ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(value, x, y);
+}
+
+function fitText(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, maxWidth: number, size: number, color: string, weight = 700) {
+  let current = size;
+  while (current > 8) {
+    ctx.font = `${weight} ${current}px 'DM Sans', Arial, sans-serif`;
+    if (ctx.measureText(value).width <= maxWidth) break;
+    current -= 1;
+  }
+  label(ctx, value, x, y, current, color, weight);
+}
+
+function ease(v: number) { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); }
+
+function drawLogo(ctx: CanvasRenderingContext2D, centerX: number, y: number, size: number, color = C.ink) {
+  ctx.save();
+  ctx.font = `900 ${size}px 'DM Sans', Arial, sans-serif`;
+  const word = "Ingredora";
+  const wordWidth = ctx.measureText(word).width;
+  const checkSize = size * .42;
+  const totalWidth = wordWidth + size * .2 + checkSize;
+  const x = centerX - totalWidth / 2;
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillStyle = color; ctx.fillText(word, x, y);
+  label(ctx, "✓", x + wordWidth + size * .2, y + size * .05, checkSize, C.green, 900);
+  ctx.restore();
+}
+
+function drawCaption(ctx: CanvasRenderingContext2D, time: number, segments: CaptionSegment[]) {
+  const cue = segments.find((item) => time >= item.start && time <= item.end);
+  if (!cue) return;
+  ctx.save();
+  const x = 18, y = 820, w = 504, h = 112;
+  rounded(ctx, x, y, w, h, 14, "rgba(12,27,18,.94)", "rgba(217,250,104,.6)");
+  rounded(ctx, x + 18, y + 15, 52, 4, 2, C.lime);
+  const words = cue.text.split(/\s+/);
+  ctx.font = "800 17px 'DM Sans', Arial, sans-serif";
+  const rows: string[][] = [];
+  let line: string[] = [], lineWidth = 0;
+  for (const word of words) {
+    const wordWidth = ctx.measureText(word + " ").width;
+    if (line.length && lineWidth + wordWidth > w - 46) { rows.push(line); line = []; lineWidth = 0; }
+    line.push(word); lineWidth += wordWidth;
+  }
+  if (line.length) rows.push(line);
+  const lineHeight = 23;
+  const firstY = y + h / 2 + 8 - ((rows.length - 1) * lineHeight) / 2;
+  rows.forEach((row, index) => label(ctx, row.join(" "), 270, firstY + index * lineHeight, 17, "#fff", 800, "center"));
+  ctx.restore();
+}
+
+function drawIntro(ctx: CanvasRenderingContext2D, time: number, productImage: HTMLImageElement | null) {
+  const p = Math.min(1, time / 15);
+  const pulse = 1 + Math.sin(time * 1.5) * .012;
+  const bg = ctx.createLinearGradient(0, 0, 540, 960);
+  bg.addColorStop(0, "#f8f7f0"); bg.addColorStop(1, "#edf2e5");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 540, 960);
+
+  // Soft decorative food-tech shapes stay behind the centered wordmark and product.
+  for (let i = 0; i < 12; i++) {
+    const angle = i * Math.PI / 6 + time * .035;
+    const radius = 225 + Math.sin(time * .8 + i) * 8;
+    ctx.beginPath();
+    ctx.arc(270 + Math.cos(angle) * radius, 490 + Math.sin(angle) * radius, 3 + (i % 3), 0, Math.PI * 2);
+    ctx.fillStyle = i % 2 ? "rgba(217,250,104,.55)" : "rgba(39,107,69,.13)";
+    ctx.fill();
+  }
+
+  rounded(ctx, 173, 118, 194, 29, 14, "#e7efd9");
+  label(ctx, "EL JUEGO DE LOS INGREDIENTES", 270, 132.5, 8.1, "#3f7049", 800, "center", true);
+
+  ctx.save(); ctx.translate(270, 226); ctx.scale(pulse, pulse); ctx.translate(-270, -226);
+  drawLogo(ctx, 270, 226, 66);
+  ctx.restore();
+
+  label(ctx, "¿QUÉ ESTÁS COMIENDO REALMENTE?", 270, 292, 12, C.muted, 800, "center");
+  // White product stage gives the actual packshot a clean, legible home.
+  rounded(ctx, 126, 344, 288, 356, 24, "rgba(255,255,255,.78)", "#e1e6d9");
+  ctx.beginPath(); ctx.ellipse(270, 672, 86, 11, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(24,37,29,.09)"; ctx.fill();
+  if (productImage && productImage.complete && productImage.naturalWidth > 0) {
+    const ratio = Math.min(238 / productImage.naturalWidth, 310 / productImage.naturalHeight);
+    const w = productImage.naturalWidth * ratio, h = productImage.naturalHeight * ratio;
+    ctx.drawImage(productImage, 270 - w / 2, 510 - h / 2, w, h);
+  } else {
+    // Safe visual fallback in case a source host blocks CORS; never presented as the source photograph.
+    rounded(ctx, 194, 398, 152, 245, 32, "#6a351d", "#482313");
+    rounded(ctx, 190, 390, 160, 38, 11, "#f4f2ea", "#d8d5ca");
+    rounded(ctx, 205, 466, 130, 112, 7, "#fff", "#ddd");
+    label(ctx, "nutella", 270, 505, 34, "#d9252b", 900, "center");
+    label(ctx, "350 g", 270, 552, 11, C.ink, 900, "center");
+  }
+
+  label(ctx, "NUTELLA · FRASCO DE 350 g", 270, 731, 11, C.ink, 900, "center", true);
+  label(ctx, "UN PRODUCTO REAL. ¿CUÁNTOS INGREDIENTES RECORDÁS?", 270, 770, 9.5, C.muted, 700, "center");
+  drawCaption(ctx, time, currentCaptions);
+}
+
+let currentCaptions: CaptionSegment[] = [];
+
+function drawHeader(ctx: CanvasRenderingContext2D) {
+  drawLogo(ctx, 80, 38, 19);
+  label(ctx, "INVITADO", 350, 38, 8, C.muted, 700, "center", true);
+  rounded(ctx, 389, 26, 68, 24, 12, C.card, C.line);
+  label(ctx, "INGRESAR", 423, 38, 7, C.ink, 900, "center");
+  rounded(ctx, 465, 26, 27, 24, 12, C.card, C.line);
+  label(ctx, "ES", 478.5, 38, 8, C.ink, 900, "center");
+  ctx.beginPath(); ctx.moveTo(15, 69); ctx.lineTo(525, 69); ctx.strokeStyle = C.line; ctx.stroke();
+}
+
+function drawTabs(ctx: CanvasRenderingContext2D, active: "PRACTICE" | "DAILY") {
+  rounded(ctx, 15, 83, 510, 47, 12, "#e8ecdf", "#dfe5d7");
+  const tabs = [{x:20,w:165,t:"DAILY CHALLENGE"},{x:190,w:160,t:"PRACTICE"},{x:355,w:165,t:"RANKINGS"}];
+  for (const tab of tabs) {
+    if (tab.t === active) rounded(ctx, tab.x, 88, tab.w, 37, 9, C.card);
+    ctx.save(); ctx.globalAlpha = tab.t !== active ? .34 : 1;
+    label(ctx, tab.t, tab.x + tab.w / 2, 106.5, 9.2, tab.t === active ? "#1c3524" : "#53665a", 900, "center");
+    ctx.restore();
+  }
+}
+
+function drawProductCard(ctx: CanvasRenderingContext2D, productImage: HTMLImageElement | null, top: number, height: number) {
+  rounded(ctx, 15, top, 510, height, 15, C.card, C.line);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(15, top, 178, height, 15); ctx.clip();
+  ctx.fillStyle = C.soft; ctx.fillRect(15, top, 178, height); ctx.restore();
+  if (productImage && productImage.complete && productImage.naturalWidth > 0) {
+    const ratio = Math.min(155 / productImage.naturalWidth, (height - 16) / productImage.naturalHeight);
+    const w = productImage.naturalWidth * ratio, h = productImage.naturalHeight * ratio;
+    ctx.drawImage(productImage, 104 - w / 2, top + height / 2 - h / 2, w, h);
+  } else {
+    rounded(ctx, 55, top + 13, 98, height - 25, 20, "#703a20", "#512818");
+    rounded(ctx, 51, top + 7, 106, 20, 6, "#f3f1e8", "#d6d1c4");
+    label(ctx, "nutella", 104, top + height / 2, 24, "#d9252b", 900, "center");
+  }
+  label(ctx, "PRODUCTO REAL", 211, top + 37, 7, C.muted, 700, "left", true);
+  label(ctx, "Nutella", 211, top + 66, 24, C.ink, 900);
+  label(ctx, "Crema de cacao y avellanas · 350 g", 211, top + 91, 8.6, C.muted, 500);
+  label(ctx, "ARGENTINA", 211, top + height - 23, 7, C.green, 800, "left", true);
+}
+
+function drawTimer(ctx: CanvasRenderingContext2D, elapsed: number) {
+  const remaining = Math.max(0, 30 - elapsed);
+  ctx.beginPath(); ctx.arc(45, 365, 28, 0, Math.PI * 2); ctx.fillStyle = "#e4eadf"; ctx.fill();
+  ctx.beginPath(); ctx.arc(45, 365, 25, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * remaining / 30);
+  ctx.strokeStyle = remaining <= 7 ? C.red : C.green; ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(45, 365, 20, 0, Math.PI * 2); ctx.fillStyle = C.paper; ctx.fill();
+  label(ctx, String(remaining).padStart(2, "0"), 45, 365, 16, C.ink, 700, "center", true);
+  label(ctx, "Tiempo restante", 91, 352, 12, C.ink, 800);
+  label(ctx, "Escribí un ingrediente y después una coma", 91, 374, 7.2, C.muted, 500);
+  label(ctx, String(Math.max(0, Math.min(500, Math.round(elapsed * 16.67)))).padStart(3, "0"), 521, 352, 18, C.ink, 700, "right", true);
+  label(ctx, "PUNTOS", 521, 374, 6.5, C.muted, 700, "right", true);
+}
+
+function drawChip(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, text: string, good: boolean) {
+  rounded(ctx, x, y, w, 30, 8, good ? "#e5f0d9" : "#f7e5e2", good ? "#9ac7a0" : "#dfa8a1");
+  label(ctx, text, x + 10, y + 15, 10, good ? C.green : "#9b3028", 800);
+  label(ctx, good ? "✓" : "×", x + w - 12, y + 15, 11, good ? C.green : "#9b3028", 900, "center");
+}
+
+function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage: HTMLImageElement | null) {
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
+  drawHeader(ctx); drawTabs(ctx, "PRACTICE");
+  const elapsed = Math.max(0, Math.min(30, time - 15));
+  label(ctx, "PRODUCTO 1/10", 270, 151, 8, C.muted, 700, "center", true);
+  drawProductCard(ctx, productImage, 166, 145);
+  drawTimer(ctx, elapsed);
+
+  label(ctx, "Nombrá un ingrediente", 15, 419, 17, C.ink, 900);
+  rounded(ctx, 15, 436, 510, 75, 12, C.card, C.ink);
+  label(ctx, "azúcar, avellanas, cacao...", 28, 474, 10, "#a4a49a", 500);
+
+  const answers = [
+    {at:4.4,text:"azúcar",good:true},
+    {at:9.5,text:"avellanas",good:true},
+    {at:14.3,text:"sal",good:false},
+    {at:20.0,text:"cacao",good:true},
+    {at:24.2,text:"leche",good:true},
+  ];
+  const visible = answers.filter((item) => elapsed >= item.at);
+  let x = 27, y = 447;
+  visible.forEach((item) => {
+    const width = item.text.length * 7.2 + 37;
+    if (x + width > 513) { x = 27; y += 34; }
+    drawChip(ctx, x, y, width, item.text, item.good); x += width + 7;
+  });
+
+  const last = visible[visible.length - 1];
+  if (last) {
+    const feedback = last.good ? (last.text === "azúcar" ? "¡Correcto! +100 puntos" : last.text === "avellanas" ? "¡Correcto! +150 puntos" : last.text === "cacao" ? "¡Correcto! +100 puntos" : "¡Correcto! +150 puntos") : "No es un ingrediente. Probá otra vez.";
+    label(ctx, feedback, 270, 536, 11, last.good ? C.green : C.red, 900, "center");
+  }
+
+  label(ctx, "TUS RESPUESTAS", 270, 578, 8, C.muted, 800, "center", true);
+  const found = visible.filter((item) => item.good);
+  const foundLabels = found.map((item) => item.text);
+  if (foundLabels.length === 0) label(ctx, "Todavía no encontraste ingredientes", 270, 611, 9, "#a3a398", 500, "center");
+  else {
+    let xx = 270 - (foundLabels.length * 72) / 2;
+    foundLabels.forEach((item) => { rounded(ctx, xx, 594, 66, 27, 7, "#e5f0d9"); label(ctx, item, xx + 33, 607.5, 8.5, C.green, 800, "center"); xx += 72; });
+  }
+
+  const score = visible.reduce((sum, item, index) => item.good ? sum + (item.text === "avellanas" || item.text === "leche" ? 150 : 100) : sum, 0);
+  const combo = visible.length ? (last?.good ? (visible.length === 5 ? 2 : visible.length === 4 ? 1 : Math.min(2, visible.filter((a) => a.good).length)) : 0) : 0;
+  rounded(ctx, 350, 674, 175, 50, 12, C.card, C.line);
+  label(ctx, "COMBO", 370, 690, 7, C.muted, 700, "left", true);
+  label(ctx, "×" + combo, 370, 708, 18, C.green, 900);
+  label(ctx, score + " PTS", 505, 700, 12, C.ink, 900, "right");
+  rounded(ctx, 15, 674, 322, 50, 12, C.card, C.line);
+  label(ctx, "10 PRODUCTOS ALEATORIOS", 176, 699, 9, C.muted, 800, "center", true);
+
+  rounded(ctx, 15, 748, 246, 43, 9, C.card, C.line);
+  label(ctx, "SALTAR PRODUCTO →", 138, 769.5, 8, C.muted, 900, "center");
+  rounded(ctx, 276, 748, 249, 43, 9, C.card, C.line);
+  label(ctx, "DETENER PRÁCTICA", 400.5, 769.5, 8, C.muted, 900, "center");
+}
+
+function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
+  drawHeader(ctx);
+  rounded(ctx, 34, 150, 472, 580, 24, C.card, C.line);
+  label(ctx, "RESULTADO DE LA RONDA", 270, 207, 9, C.muted, 800, "center", true);
+  label(ctx, "¡Buen trabajo!", 270, 270, 32, C.ink, 900, "center");
+  label(ctx, "4 DE 7 INGREDIENTES ENCONTRADOS", 270, 340, 11, C.green, 900, "center", true);
+  label(ctx, "500", 270, 440, 82, C.ink, 900, "center");
+  label(ctx, "PUNTOS", 270, 493, 10, C.muted, 800, "center", true);
+  rounded(ctx, 82, 551, 376, 70, 12, "#e7f0dd");
+  label(ctx, "azúcar  ·  avellanas  ·  cacao  ·  leche", 270, 586, 11, C.green, 900, "center");
+  label(ctx, "La próxima ronda te espera.", 270, 674, 11, C.muted, 600, "center");
+  if (time > 48) {
+    rounded(ctx, 93, 759, 354, 44, 10, C.lime);
+    label(ctx, "SEGUÍ DESCUBRIENDO INGREDIENTES", 270, 781, 8.5, C.ink, 900, "center");
+  }
+}
+
+function drawDailyInfo(ctx: CanvasRenderingContext2D, time: number) {
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
+  drawHeader(ctx);
+  drawLogo(ctx, 270, 208, 52);
+  label(ctx, "Y CADA DÍA HAY UN NUEVO DESAFÍO", 270, 286, 11, C.muted, 800, "center");
+  rounded(ctx, 54, 355, 432, 272, 22, C.card, C.line);
+  rounded(ctx, 98, 402, 344, 62, 13, "#e5f0d9");
+  label(ctx, "DAILY CHALLENGE", 270, 433, 17, C.green, 900, "center");
+  label(ctx, "15 SEGUNDOS", 270, 516, 24, C.ink, 900, "center");
+  label(ctx, "UN MISMO PRODUCTO · UN INTENTO OFICIAL", 270, 568, 9, C.muted, 800, "center", true);
+  label(ctx, "El mismo desafío para todos.", 270, 676, 12, C.muted, 600, "center");
+}
+
+function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
+  ctx.fillStyle = C.dark; ctx.fillRect(0, 0, 540, 960);
+  for (let i = 0; i < 24; i++) {
+    const x = (i * 71 + 23) % 540, y = (i * 113 + 47) % 960;
+    ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(217,250,104,.32)"; ctx.fill();
+  }
+  drawLogo(ctx, 270, 350, 70, "#f5f4ec");
+  label(ctx, "¿CREÉS QUE SABÉS LO QUE COMÉS?", 270, 453, 14, "#c6d1c6", 800, "center");
+  rounded(ctx, 95, 540, 350, 74, 18, C.lime);
+  label(ctx, "JUGÁ EN INGREDORA.COM", 270, 577, 18, C.ink, 900, "center");
+  label(ctx, "DESCUBRÍ LOS INGREDIENTES.", 270, 682, 11, "#b3c2b6", 800, "center", true);
+}
+
+export function drawIngredoraGameplayOverlay(
+  ctx: CanvasRenderingContext2D,
+  time: number,
+  width: number,
+  height: number,
+  productImage: HTMLImageElement | null,
+  captions: CaptionSegment[] = [],
+) {
+  currentCaptions = captions;
+  ctx.save();
+  ctx.scale(width / 540, height / 960);
+  if (time < 15) drawIntro(ctx, time, productImage);
+  else if (time < 45) drawGameplay(ctx, time, productImage);
+  else if (time < 51) drawRoundResult(ctx, time);
+  else if (time < 55) drawDailyInfo(ctx, time);
+  else drawOutro(ctx, time);
+  drawCaption(ctx, time, captions);
+  ctx.restore();
+}
