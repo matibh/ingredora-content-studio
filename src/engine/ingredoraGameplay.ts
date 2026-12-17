@@ -115,10 +115,7 @@ function drawIntro(ctx: CanvasRenderingContext2D, time: number, productImage: HT
 
   label(ctx, "NUTELLA · FRASCO DE 350 g", 270, 731, 11, C.ink, 900, "center", true);
   label(ctx, "UN PRODUCTO REAL. ¿CUÁNTOS INGREDIENTES RECORDÁS?", 270, 770, 9.5, C.muted, 700, "center");
-  drawCaption(ctx, time, currentCaptions);
 }
-
-let currentCaptions: CaptionSegment[] = [];
 
 function drawHeader(ctx: CanvasRenderingContext2D) {
   drawLogo(ctx, 80, 38, 19);
@@ -289,7 +286,6 @@ export function drawIngredoraGameplayOverlay(
   productImage: HTMLImageElement | null,
   captions: CaptionSegment[] = [],
 ) {
-  currentCaptions = captions;
   ctx.save();
   ctx.scale(width / 540, height / 960);
   if (time < 15) drawIntro(ctx, time, productImage);
