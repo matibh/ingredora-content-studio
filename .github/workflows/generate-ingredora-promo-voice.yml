@@ -15,7 +15,7 @@ permissions:
 jobs:
   generate-voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - name: Checkout promo branch
         uses: actions/checkout@v4
@@ -47,11 +47,62 @@ jobs:
       - name: Generate Argentine narration and timed captions
         run: python scripts/generate-ingredora-promo-voice.py
 
+      - name: Install Playwright Chromium for the headless render
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start the Content Studio render page
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/ingredora-vite.log 2>&1 &
+          echo $! > /tmp/ingredora-vite.pid
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "http://127.0.0.1:5173/ingredora-content-studio/render-ingredora.html" > /dev/null; then
+              echo "Vite render page is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/ingredora-vite.log
+          exit 1
+
+      - name: Render the 42-second promo in Chromium
+        env:
+          RENDER_TIMEOUT_MS: "1500000"
+          RENDER_WEBM_PATH: /tmp/ingredora-gameplay-promo-v1.webm
+        run: node scripts/render-ingredora-promo.mjs
+
+      - name: Convert the rendered WebM into MP4
+        run: |
+          mkdir -p "Contenido a subir"
+          ffmpeg -y -hide_banner -loglevel warning \
+            -i /tmp/ingredora-gameplay-promo-v1.webm \
+            -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p \
+            -c:a aac -b:a 160k -movflags +faststart \
+            "Contenido a subir/ingredora-gameplay-promo-v1.mp4"
+          test -s "Contenido a subir/ingredora-gameplay-promo-v1.mp4"
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "Contenido a subir/ingredora-gameplay-promo-v1.mp4")
+          echo "MP4 duration: ${duration}s"
+          awk -v d="$duration" 'BEGIN { if (d < 41.5 || d > 42.5) exit 1 }'
+
+      - name: Write upload metadata
+        run: |
+          cat > "Contenido a subir/ingredora-gameplay-promo-v1.txt" <<'EOF'
+          TITLE:
+          Ingredora — ¿Cuántos ingredientes podés descubrir?
+
+          DESCRIPTION:
+          Conocé Ingredora: el juego para descubrir los ingredientes de productos reales. En Practice tenés 10 productos aleatorios y 30 segundos por producto. Cada acierto suma puntos y mejora tu combo. Además, cada día hay un desafío Daily compartido de 15 segundos. Entrá a https://ingredora.com y poné a prueba lo que sabés.
+
+          HASHTAGS:
+          #Ingredora #DesafioDeIngredientes #FoodGame #Argentina
+          EOF
+
       - name: Commit generated audio to this feature branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/studio/audio/ingredora-gameplay-voice-es-AR.mp3 public/studio/audio/ingredora-gameplay-captions.json public/studio/products/nutella-350g-ar.jpg
+          git add public/studio/audio/ingredora-gameplay-voice-es-AR.mp3 public/studio/audio/ingredora-gameplay-captions.json public/studio/products/nutella-350g-ar.jpg "Contenido a subir/ingredora-gameplay-promo-v1.mp4" "Contenido a subir/ingredora-gameplay-promo-v1.txt"
           if git diff --cached --quiet; then
             echo "Narration assets are already up to date."
             exit 0
