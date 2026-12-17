@@ -7,34 +7,34 @@
       "end": 2.616
     },
     {
-      "text": "Esto es Ingredora: el juego para descubrir los ingredientes de productos reales.",
+      "text": "Esto es Ingredora: descubrí los ingredientes de productos reales.",
       "start": 2.776,
-      "end": 8.008
+      "end": 7.312
     },
     {
-      "text": "En Practice jugás diez productos aleatorios, con treinta segundos para cada uno.",
-      "start": 15.0,
-      "end": 20.16
+      "text": "En Practice jugás diez productos aleatorios, con treinta segundos por producto.",
+      "start": 8.1,
+      "end": 13.14
     },
     {
-      "text": "Escribí ingredientes separados por comas. Cada acierto suma cien puntos y aumenta tu combo.",
-      "start": 21.0,
-      "end": 27.696
+      "text": "Escribí ingredientes: cada acierto suma puntos y hace crecer tu combo.",
+      "start": 14.1,
+      "end": 19.188
     },
     {
-      "text": "Podés saltar un producto o detener la práctica.",
-      "start": 29.0,
-      "end": 32.288
+      "text": "Podés saltar el producto o detener tu práctica.",
+      "start": 22.1,
+      "end": 25.412
     },
     {
-      "text": "Y cada día tenés un Daily nuevo: quince segundos, un intento oficial.",
-      "start": 33.1,
-      "end": 38.308
+      "text": "En Daily habilitado, cada acierto suma de tres a diez segundos según su tier.",
+      "start": 26.1,
+      "end": 31.308
     },
     {
       "text": "Entrá a Ingredora punto com y jugá.",
-      "start": 38.468,
-      "end": 41.3
+      "start": 31.468,
+      "end": 34.3
     }
   ]
 }
