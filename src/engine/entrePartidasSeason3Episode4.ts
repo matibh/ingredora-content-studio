@@ -24,7 +24,7 @@ export type Season3Episode4Package = {
 };
 export type Season3Episode4Progress={frame:number;totalFrames:number;percent:number};
 
-type ExtraName="mora"|"mili"|"meli";
+type ExtraName="mora"|"mili"|"meli"|"abuela";
 type ExtraRig={
   name:ExtraName;root:THREE.Group;head:THREE.Group;mouth:THREE.Mesh;
   leftArm:THREE.Group;rightArm:THREE.Group;leftLeg:THREE.Group;rightLeg:THREE.Group;
@@ -40,6 +40,7 @@ type EpisodeSet={
   scene:THREE.Scene;intro:THREE.Group;studio:THREE.Group;arena:THREE.Group;kitchen:THREE.Group;
   actors:DinerRig[];extras:ExtraRig[];stations:Station[];products:THREE.Group;memoryProps:THREE.Group;
   arenaScreen:ArenaScreenSurface;trainingBlindfold:THREE.Mesh;
+  memoryChild:DinerRig;memoryGrandma:ExtraRig;
 };
 
 const mat=(color:string,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -70,12 +71,18 @@ function createExtra(name:ExtraName,x:number,z:number):ExtraRig{
   const root=new THREE.Group();root.position.set(x,-1.92,z);
   const palette={
     mora:{skin:"#925d47",hair:"#211915",shirt:"#783f98",pants:"#423449"},
-    mili:{skin:"#d49a79",hair:"#211916",shirt:"#d35b83",pants:"#3d4651"},
+    mili:{skin:"#d49a79",hair:"#241b18",shirt:"#d35b83",pants:"#3d4651"},
     meli:{skin:"#e1b28f",hair:"#30241f",shirt:"#586fa7",pants:"#303e50"},
+    abuela:{skin:"#c99070",hair:"#a7aaa5",shirt:"#819079",pants:"#66574c"},
   }[name];
-  const skin=mat(palette.skin),hair=mat(palette.hair,.96),shirt=mat(palette.shirt),pants=mat(palette.pants),shoe=mat("#252b30");
+  const skin=mat(palette.skin),hair=new THREE.MeshStandardMaterial({color:palette.hair,roughness:.98,flatShading:true});
+  const shirt=mat(palette.shirt),pants=mat(palette.pants),shoe=mat("#252b30");
   box(root,[.92,1.28,.58],shirt,[0,2.08,-.04]);
   box(root,[.92,.43,.62],pants,[0,1.34,.02]);
+  if(name==="abuela"){
+    box(root,[.54,.88,.075],mat("#f1e4cb",.96),[0,2.02,.285],false);
+    box(root,[.30,.22,.085],mat("#d1c3a8",.94),[0,1.53,.33],false);
+  }
   const makeLeg=(side:number)=>{
     const leg=new THREE.Group();leg.position.set(side*.24,.82,.025);root.add(leg);
     box(leg,[.45,.75,.40],pants,[0,0,0]);box(leg,[.43,.56,.35],pants,[0,-.42,.03]);box(leg,[.47,.17,.48],shoe,[0,-.91,.13]);return leg;
@@ -83,22 +90,68 @@ function createExtra(name:ExtraName,x:number,z:number):ExtraRig{
   const leftLeg=makeLeg(-1),rightLeg=makeLeg(1);
   const head=new THREE.Group();head.position.set(0,3.02,.02);root.add(head);
   box(head,[.78,.84,.70],skin,[0,0,0]);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(.49,10,7,0,Math.PI*2,0,Math.PI*.66),hair);
+  cap.scale.set(1,.84,.94);cap.position.set(0,.20,-.025);head.add(cap);
+  const backHair=box(head,[.80,.56,.30],hair,[0,-.06,-.285],false);
+  backHair.rotation.x=-.04;
+  const sideLock=(side:number,length=.62)=>{
+    const lock=box(head,[.16,length,.46],hair,[side*.395,-.06,-.055],false);
+    lock.rotation.z=side*.035;return lock;
+  };
+  const fringe=(side:number,y:number,z=.425)=>{
+    const piece=box(head,[.22,.13,.13],hair,[side*.15,y,z],false);
+    piece.rotation.z=side*-.16;return piece;
+  };
   if(name==="mora"){
-    box(head,[.88,.66,.78],hair,[0,.27,-.13]);
-    for(const [cx,cy,cz] of [[-.38,.48,.38],[-.18,.59,.35],[.05,.63,.34],[.27,.54,.35],[.42,.36,.26],[-.43,.17,.25],[.40,.12,.24],[-.22,.76,-.05],[.04,.79,-.08],[.28,.70,-.07]] as [number,number,number][])
-      box(head,[.22,.22,.22],hair,[cx,cy,cz],false);
-  }else if(name==="mili"){
-    // Nico's hair is messier and lifted at the front, reinforcing his restless energy.
-    box(head,[.86,.22,.72],hair,[0,.34,-.02]);
-    for(const [cx,cy,cz,rot] of [[-.30,.53,.24,-.25],[-.08,.65,.22,-.12],[.17,.58,.23,.18],[.38,.48,.16,.35]] as [number,number,number,number][]){
-      const spike=box(head,[.17,.35,.18],hair,[cx,cy,cz],false);spike.rotation.z=rot;
+    // Rounded layered bob. Side locks sit behind the cheek plane, so their faces never coincide with the skin mesh.
+    sideLock(-1,.66);sideLock(1,.66);
+    for(const [cx,cy,cz,scale] of [
+      [-.43,.30,-.02,.15],[-.34,.49,-.04,.14],[-.12,.58,-.06,.13],
+      [.13,.57,-.07,.14],[.35,.43,-.04,.15],[.44,.18,-.08,.14],
+      [-.44,.04,-.10,.13],[.40,-.18,-.10,.13],
+    ] as [number,number,number,number][]){
+      const curl=new THREE.Mesh(new THREE.IcosahedronGeometry(scale,1),hair);
+      curl.position.set(cx,cy,cz);head.add(curl);
     }
-    box(head,[.15,.42,.54],hair,[-.39,-.03,-.10]);
+    // Keep the right temple volume behind the face instead of placing a coplanar lock over the cheek.
+    box(head,[.13,.48,.40],hair,[.405,-.12,-.14],false);
+  }else if(name==="mili"){
+    // Mili: high, lively ponytail with a lifted fringe and a warmer rose hair clip.
+    sideLock(-1,.72);sideLock(1,.72);
+    fringe(-1,.31,.432);fringe(1,.37,.432);
+    const ponyRoot=new THREE.Mesh(new THREE.SphereGeometry(.23,8,6),hair);
+    ponyRoot.position.set(-.28,.43,-.36);head.add(ponyRoot);
+    const ponyA=new THREE.Mesh(new THREE.SphereGeometry(.18,8,6),hair);
+    ponyA.scale.set(.85,1.35,.9);ponyA.position.set(-.42,.26,-.55);ponyA.rotation.z=-.3;head.add(ponyA);
+    const ponyB=new THREE.Mesh(new THREE.SphereGeometry(.15,8,6),hair);
+    ponyB.scale.set(.78,1.35,.86);ponyB.position.set(-.50,.02,-.68);ponyB.rotation.z=-.35;head.add(ponyB);
+    const tie=new THREE.Mesh(new THREE.IcosahedronGeometry(.095,1),mat("#e7a2b4",.55));
+    tie.position.set(-.35,.30,-.39);head.add(tie);
+    const curl=box(head,[.12,.30,.17],hair,[.36,.06,-.16],false);curl.rotation.z=.18;
+  }else if(name==="meli"){
+    // Meli: smooth side-parted bob with two neat low braids, distinct from Mili's high ponytail.
+    sideLock(-1,.78);sideLock(1,.78);
+    fringe(1,.34,.435);
+    const part=box(head,[.35,.10,.18],hair,[.16,.46,.04],false);part.rotation.z=-.16;
+    for(const side of [-1,1]){
+      const braidA=new THREE.Mesh(new THREE.IcosahedronGeometry(.13,1),hair);
+      braidA.scale.set(.90,1.35,.92);braidA.position.set(side*.43,-.32,-.34);head.add(braidA);
+      const braidB=new THREE.Mesh(new THREE.IcosahedronGeometry(.115,1),hair);
+      braidB.scale.set(.86,1.25,.90);braidB.position.set(side*.46,-.53,-.38);head.add(braidB);
+      const band=box(head,[.13,.045,.13],mat("#7d8fb0",.72),[side*.46,-.64,-.37],false);
+      band.rotation.z=side*.12;
+    }
   }else{
-    // Fede's hair is neat, side-parted and lower than Nico's.
-    box(head,[.84,.22,.72],hair,[0,.34,-.035]);
-    box(head,[.36,.12,.31],hair,[-.12,.47,.09]);box(head,[.16,.14,.26],hair,[.20,.40,.08]);
-    box(head,[.13,.38,.24],hair,[-.36,-.02,-.20]);box(head,[.13,.38,.24],hair,[.36,-.02,-.20]);
+    // Grandma: short silver bob, low back bun and a clean hairline that leaves her face readable.
+    sideLock(-1,.54);sideLock(1,.54);fringe(-1,.34,.43);
+    const bun=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),hair);
+    bun.position.set(0,.08,-.43);bun.scale.set(1,1.05,.82);head.add(bun);
+    const glasses=mat("#8f7855",.38,.5);
+    for(const side of [-1,1]){
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(.105,.012,6,16),glasses);
+      rim.position.set(side*.18,.035,.38);head.add(rim);
+    }
+    box(head,[.13,.025,.025],glasses,[0,.035,.38],false);
   }
   const ivory=mat("#fff8ec"),pupil=mat("#221c19");
   for(const side of [-1,1]){
@@ -114,6 +167,7 @@ function createExtra(name:ExtraName,x:number,z:number):ExtraRig{
   };
   return {name,root,head,mouth,leftArm:arm(-1),rightArm:arm(1),leftLeg,rightLeg,x,z};
 }
+
 function createStation(team:"ENTRE PARTIDAS"|"LAS GEMELAS DEL SABOR",x:number):Station{
   const root=new THREE.Group();root.position.set(x,0,.65);
   const rival=team==="LAS GEMELAS DEL SABOR";
