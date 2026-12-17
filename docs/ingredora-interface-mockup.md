@@ -46,3 +46,14 @@ No se introduce PixiJS ni se reemplaza el motor. La salida conserva el flujo Web
 ## Próxima etapa
 
 Primero revisar la fidelidad visual de esta pieza dentro del Studio. Después de aprobar el aspecto general, producir los estados de jugabilidad: ingreso de ingredientes, chips correctos e incorrectos, feedback, actualización del puntaje y pantalla de resultados. Esos estados serán una producción separada y seguirán usando datos de demostración sin conexión al servidor.
+
+## Estado de validación técnica
+
+El PR de integración permanece en borrador. La ejecución de CI llegó al paso `tsc -b` y reportó un bloqueo heredado del estado actual de `main`:
+
+- `src/render-event.ts` importa `./engine/entrePartidasEvent`.
+- Ese archivo no existe en `src/engine/` de `main` (ni en la rama del mockup); el listado actual contiene `audio.ts`, `cocaColaPoolside.ts`, `mp4Converter.ts`, `operationLabel.ts`, `oreoFamily.ts`, `renderer.ts`, `storage.ts` y `types.ts`.
+- La referencia y el contenido de `src/render-event.ts` tienen el mismo SHA en `main` y en esta rama; no fueron introducidos por el mockup.
+- El mismo build detectó inicialmente una secuencia literal `\\n` en `src/App.tsx`, presente también en `main`. Esta rama corrige ese salto de línea para que el compilador pueda avanzar.
+
+No se debe fusionar ni desplegar el mockup hasta resolver la referencia heredada de Entre Partidas y conseguir un build completo. El mockup no modifica `src/render-event.ts` ni crea un reemplazo ficticio para ese módulo.
