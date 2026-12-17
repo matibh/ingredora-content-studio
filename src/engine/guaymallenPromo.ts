@@ -45,6 +45,7 @@ function hero(ctx: CanvasRenderingContext2D, t: number, image: HTMLImageElement 
   label(ctx, "ALFAJOR GUAYMALLÉN", 270, 698, 13, paper, 900, "center");
   label(ctx, "DULCE DE LECHE · 38 g", 270, 750, 10, muted, 800, "center");
   label(ctx, "¿CUÁNTOS INGREDIENTES PODÉS DESCUBRIR?", 270, 791, 10, green, 900, "center", 500);
+  label(ctx, "Imagen: Mbulig · Wikimedia Commons · CC BY-SA 4.0", 270, 820, 7.5, muted, 700, "center", 500);
 }
 function header(ctx: CanvasRenderingContext2D) {
   label(ctx, "Ingredora ✓", 86, 40, 22, ink, 900, "center");
@@ -70,7 +71,7 @@ function gameplay(ctx: CanvasRenderingContext2D, t: number, image: HTMLImageElem
   panel(ctx, 16, 428, 508, 82, 12, card, "#82927f");
   label(ctx, "Escribí un ingrediente...", 34, 468, 14, "#9aa195", 600);
   if (Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = green; ctx.fillRect(242, 451, 2, 30); }
-  const elapsed = Math.max(0, Math.min(30, (t - 6.4) * 7.5));
+  const elapsed = Math.max(0, Math.min(30, (t - 7.0) * (30 / 3.5)));
   const remaining = Math.max(0, Math.ceil(30 - elapsed));
   ctx.beginPath(); ctx.arc(64, 583, 31, 0, Math.PI * 2); ctx.fillStyle = "#e2eade"; ctx.fill();
   ctx.beginPath(); ctx.arc(64, 583, 26, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * remaining / 30);
@@ -154,8 +155,8 @@ function captions(ctx: CanvasRenderingContext2D, t: number, items: Caption[]) {
 }
 export function drawGuaymallenProductPromoOverlay(ctx: CanvasRenderingContext2D, time: number, width: number, height: number, image: HTMLImageElement | null, words: Caption[] = []) {
   ctx.save(); ctx.scale(width / 540, height / 960);
-  if (time < 6.4) hero(ctx, time, image);
-  else if (time < 10.3) gameplay(ctx, time, image);
+  if (time < 7.0) hero(ctx, time, image);
+  else if (time < 10.5) gameplay(ctx, time, image);
   else if (time < 16.4) practiceBridge(ctx, time);
   else daily(ctx, time);
   captions(ctx, time, words);

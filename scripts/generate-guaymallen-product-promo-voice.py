@@ -10,7 +10,7 @@ VOICE_PATH = AUDIO / "guaymallen-product-promo-voice-es-AR.mp3"
 CAPTION_PATH = AUDIO / "guaymallen-product-promo-captions.json"
 VOICE = "es-AR-ElenaNeural"
 DURATION = 22.0
-WINDOWS = {"intro": (0.0, 6.4), "gameplay": (6.4, 10.3), "practice": (10.3, 16.4), "daily": (16.4, 22.0)}
+WINDOWS = {"intro": (0.0, 7.0), "gameplay": (7.0, 10.5), "practice": (10.5, 16.4), "daily": (16.4, 22.0)}
 PHRASES = [
     ("intro", "Lo conocés de toda la vida: un alfajor Guaymallén."),
     ("intro", "Pero, ¿sabés qué ingredientes tiene?"),

@@ -24,9 +24,9 @@ Voz argentina femenina: `es-AR-ElenaNeural` (Edge TTS gratuito, sin clave), con 
 
 | Tiempo | Imagen |
 |---|---|
-| 0–6,4 s | Producto en primer plano. «Lo conocés de toda la vida» cambia a «Pero… ¿sabés qué tiene?». |
-| 6,4–10,3 s | Vistazo al Modo Práctica: producto, campo para escribir y temporizador de 30 segundos. No se muestran respuestas ni se inventan ingredientes. |
-| 10,3–16,4 s | Mensaje: Modo Práctica para entrenar y descubrir ingredientes antes de los Desafíos Diarios. |
+| 0–7 s | Producto en primer plano. «Lo conocés de toda la vida» cambia a «Pero… ¿sabés qué tiene?». |
+| 7–10,5 s | Vistazo al Modo Práctica: producto, campo para escribir y temporizador de 30 segundos. No se muestran respuestas ni se inventan ingredientes. |
+| 10,5–16,4 s | Mensaje: Modo Práctica para entrenar y descubrir ingredientes antes de los Desafíos Diarios. |
 | 16,4–22 s | Tarjeta de Desafío Diario: una sorpresa nueva cada día, el mismo producto para todos. Cierre con Ingredora.com. |
 
 ## Precisión del producto y del juego
