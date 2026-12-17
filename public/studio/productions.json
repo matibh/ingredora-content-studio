@@ -1,12 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T09:20:00-03:00",
+  "updatedAt": "2026-12-17T15:10:00-03:00",
   "productions": [
+    {
+      "id": "ingredora-gameplay-promo-v1",
+      "title": "Ingredora — Así se juega",
+      "description": "Promo vertical de 42 segundos: logo centrado y frasco real durante 15 segundos; Practice animado con ingredientes correctos e incorrectos, combo y puntos; resultado, Daily y CTA. TTS final pendiente de incorporar al repositorio.",
+      "status": "planned",
+      "packageUrl": "studio/packages/ingredora-gameplay-promo.v1.json",
+      "durationSeconds": 42,
+      "aspectRatio": "9:16",
+      "language": "Español argentino",
+      "platforms": [
+        "TikTok",
+        "Instagram Reels",
+        "YouTube Shorts",
+        "Facebook Reels"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-17T15:00:00-03:00",
+      "collection": "advertising",
+      "renderEngine": "three",
+      "caption": "¿Creés que sabés qué estás comiendo? Descubrí los ingredientes con Ingredora. Entrá a Ingredora.com y jugá. #Ingredora #DesafioDeIngredientes"
+    },
     {
       "id": "ingredora-interface-mockup-v1",
       "title": "Ingredora — Recorrido visual de la interfaz",
-      "description": "Primera pieza visual del juego: selector de Practice y pantalla inicial de una ronda. Mockup no interactivo con producto ficticio. Sin Supabase, respuestas, Daily real ni puntajes oficiales.",
-      "status": "rendering",
+      "description": "Mockup anterior de interfaz, reemplazado por la promo de jugabilidad. Se conserva como referencia; no se considera render final.",
+      "status": "planned",
       "packageUrl": "studio/packages/ingredora-interface-mockup.v1.json",
       "durationSeconds": 10,
       "aspectRatio": "9:16",
