@@ -331,7 +331,6 @@ function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
       foot.scale.set(1,.55,.88);foot.position.set(Math.cos(a)*.34,.10,Math.sin(a)*.34);root.add(foot);
     }
   }else if(product==="saladix"){
-    const blue=mat("#095caa",.66),red=mat("#d83f60",.72),paper=mat("#f4e8dc",.9);
     const cartonBlue=mat("#0866a8",.66),cartonRed=mat("#d83f60",.72),cartonPaper=mat("#f4e8dc",.9);
     // Tall rectangular cardboard estuche, matching the portrait retail carton.
     box(root,[1.55,2.02,.42],cartonBlue,[0,0,0],false);
@@ -568,7 +567,7 @@ function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   const screenCtx=screenCanvas.getContext("2d");if(!screenCtx)throw new Error("No se pudo crear la pantalla de lower bracket.");
   const screenTexture=new THREE.CanvasTexture(screenCanvas);screenTexture.colorSpace=THREE.SRGBColorSpace;
   const screen=plane(arena,19.8,8.4,new THREE.MeshBasicMaterial({map:screenTexture,toneMapped:false}),[0,6.7,-16.70]);
-  drawArenaScreen(screenCtx,screenCanvas,screenTexture,"Esperando partida",0,0);void screen;
+  drawArenaScreen(screenCtx,screenCanvas,screenTexture,"Esperando partida",0,0,0,false);void screen;
   // Side light towers; no seating or dominant bleachers.
   for(const x of [-16.5,16.5]){
     box(arena,[.55,7.5,.7],gold,[x,2.0,-8],false);
