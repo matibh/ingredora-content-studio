@@ -31,9 +31,18 @@ jobs:
       - name: Install free local audio tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng
+          sudo apt-get install -y ffmpeg espeak-ng curl file
           python -m pip install --upgrade pip
           python -m pip install edge-tts || true
+
+      - name: Bundle official Nutella Argentina 350 g packshot
+        run: |
+          mkdir -p public/studio/products
+          curl --fail --location --retry 3 --max-time 45 \
+            "https://www.nutella.com/ar/sites/nutella20_ar/files/2023-06/350g_ok.jpg?t=1736508122" \
+            --output public/studio/products/nutella-350g-ar.jpg
+          test -s public/studio/products/nutella-350g-ar.jpg
+          file public/studio/products/nutella-350g-ar.jpg | grep -E "JPEG image data|PNG image data"
 
       - name: Generate Argentine narration and timed captions
         run: python scripts/generate-ingredora-promo-voice.py
@@ -42,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/studio/audio/ingredora-gameplay-voice-es-AR.mp3 public/studio/audio/ingredora-gameplay-captions.json
+          git add public/studio/audio/ingredora-gameplay-voice-es-AR.mp3 public/studio/audio/ingredora-gameplay-captions.json public/studio/products/nutella-350g-ar.jpg
           if git diff --cached --quiet; then
             echo "Narration assets are already up to date."
             exit 0
