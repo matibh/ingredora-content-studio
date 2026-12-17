@@ -13,6 +13,30 @@ const C = {
   dark: "#15251b",
 };
 
+const ROUND_ANSWERS = [
+  { at: 4.4, text: "azúcar", good: true },
+  { at: 9.5, text: "avellanas", good: true },
+  { at: 14.3, text: "sal", good: false },
+  { at: 20.0, text: "cacao", good: true },
+  { at: 24.2, text: "leche", good: true },
+] as const;
+
+function summarizeRound(answers: readonly { at: number; text: string; good: boolean }[]) {
+  let comboCount = 0;
+  let score = 0;
+  const found: string[] = [];
+  answers.forEach((item) => {
+    if (item.good) {
+      comboCount += 1;
+      score += 100 + (comboCount > 1 ? 50 : 0);
+      found.push(item.text);
+    } else {
+      comboCount = 0;
+    }
+  });
+  return { comboCount, score, found };
+}
+
 function rounded(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string) {
   ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
@@ -219,26 +243,16 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx); drawTabs(ctx, "MODO PRÁCTICA");
   const safeTime = Number.isFinite(time) ? time : 15;
-  const elapsed = Math.max(0, Math.min(30, (safeTime - 8.1) * (30 / 14)));
+  const elapsed = Math.max(0, Math.min(30, (safeTime - 8.1) * (30 / 11)));
   label(ctx, "PRODUCTO 1/10", 270, 151, 10, C.muted, 800, "center", true);
   drawProductCard(ctx, productImage, 166, 145);
   label(ctx, "Nombrá un ingrediente", 15, 419, 19, C.ink, 900);
   rounded(ctx, 15, 436, 510, 75, 12, C.card, C.ink);
 
-  const answers = [
-    {at:4.4,text:"azúcar",good:true},
-    {at:9.5,text:"avellanas",good:true},
-    {at:14.3,text:"sal",good:false},
-    {at:20.0,text:"cacao",good:true},
-    {at:24.2,text:"leche",good:true},
-  ];
-  const visible = answers.filter((item) => elapsed >= item.at);
+  const visible = ROUND_ANSWERS.filter((item) => elapsed >= item.at);
+  const summary = summarizeRound(visible);
+  const score = summary.score;
   if (visible.length === 0) label(ctx, "azúcar, avellanas, cacao...", 28, 474, 14, "#a4a49a", 500);
-  let comboCount = 0, score = 0;
-  visible.forEach((item) => {
-    if (item.good) { comboCount += 1; score += 100 + (comboCount > 1 ? 50 : 0); }
-    else comboCount = 0;
-  });
   drawTimer(ctx, elapsed, score);
   let x = 27, y = 447;
   visible.forEach((item) => {
@@ -254,15 +268,14 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   }
 
   label(ctx, "TUS RESPUESTAS", 270, 578, 13, C.muted, 900, "center", true);
-  const found = visible.filter((item) => item.good);
-  const foundLabels = found.map((item) => item.text);
+  const foundLabels = summary.found;
   if (foundLabels.length === 0) label(ctx, "Todavía no encontraste ingredientes", 270, 611, 12, "#a3a398", 500, "center");
   else {
     let xx = 270 - (foundLabels.length * 88) / 2;
     foundLabels.forEach((item) => { rounded(ctx, xx, 594, 80, 30, 8, "#e5f0d9"); label(ctx, item, xx + 40, 609, 11.5, C.green, 800, "center"); xx += 88; });
   }
 
-  const combo = comboCount;
+  const combo = summary.comboCount;
   rounded(ctx, 350, 674, 175, 50, 12, C.card, C.line);
   label(ctx, "COMBO", 370, 690, 9, C.muted, 800, "left", true);
   label(ctx, "×" + combo, 370, 708, 18, C.green, 900);
@@ -282,11 +295,12 @@ function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
   rounded(ctx, 34, 150, 472, 580, 24, C.card, C.line);
   label(ctx, "RESULTADO DE LA RONDA", 270, 207, 9, C.muted, 800, "center", true);
   label(ctx, "¡Buen trabajo!", 270, 270, 32, C.ink, 900, "center");
-  label(ctx, "4 DE 7 INGREDIENTES ENCONTRADOS", 270, 340, 11, C.green, 900, "center", true);
-  label(ctx, "500", 270, 440, 82, C.ink, 900, "center");
+  const summary = summarizeRound(ROUND_ANSWERS);
+  label(ctx, summary.found.length + " INGREDIENTES DESCUBIERTOS", 270, 340, 11, C.green, 900, "center", true);
+  label(ctx, String(summary.score), 270, 440, 82, C.ink, 900, "center");
   label(ctx, "PUNTOS", 270, 493, 10, C.muted, 800, "center", true);
   rounded(ctx, 82, 551, 376, 70, 12, "#e7f0dd");
-  label(ctx, "azúcar  ·  avellanas  ·  cacao  ·  leche", 270, 586, 11, C.green, 900, "center");
+  label(ctx, summary.found.join("  ·  "), 270, 586, 11, C.green, 900, "center");
   label(ctx, "La próxima ronda te espera.", 270, 674, 11, C.muted, 600, "center");
   if (time > 24) {
     rounded(ctx, 93, 759, 354, 44, 10, C.lime);
@@ -320,7 +334,7 @@ function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   label(ctx, "15", 270, 594, 40, C.ink, 900, "center");
   label(ctx, "SEGUNDOS INICIALES", 270, 629, 10, C.muted, 900, "center", true);
   rounded(ctx, 60, 665, 420, 54, 12, "#eaf1e3", "#d7e4d2");
-  label(ctx, "Cada acierto suma tiempo extra según el tier", 270, 692, 10, C.green, 900, "center");
+  label(ctx, "Cada acierto suma tiempo extra según el nivel", 270, 692, 10, C.green, 900, "center");
   label(ctx, "Tu puntaje también cuenta para el ranking diario.", 270, 755, 10, C.muted, 700, "center");
 }
 
