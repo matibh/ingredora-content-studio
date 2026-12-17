@@ -322,8 +322,6 @@ function createProduct(product:"pritty"|"saladix"|"havanna"):THREE.Group{
       new THREE.CylinderGeometry(.523,.523,.88,12,1,true),
       new THREE.MeshStandardMaterial({map:texture,roughness:.58,metalness:0,side:THREE.DoubleSide})
     );label.position.y=.98;label.rotation.y=Math.PI;root.add(label);
-    // A clean frontal print panel keeps the Pritty wordmark readable from the hero camera.
-    plane(root,.82,.84,new THREE.MeshBasicMaterial({map:texture,toneMapped:false,transparent:true}),[0,.98,.529]);
     // Five molded feet make the PET base recognizably different from a smooth soda cylinder.
     for(let i=0;i<5;i++){
       const a=i*Math.PI*2/5;
@@ -824,7 +822,7 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   else if(shot==="building-exterior"){camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;}
   else if(shot==="intro-wide"||shot==="episode-card"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
   else if(shot==="studio-interior-wide"){camera.position.set(0,2.8,5.25);camera.lookAt(0,.65,-.95);camera.fov=78;}
-  else if(shot==="team-celebration"){camera.position.set(-8.6,4.7,14.0);camera.lookAt(-8.6,.20,-.4);camera.fov=52;}
+  else if(shot==="team-celebration"){camera.position.set(-8.35,3.6,10.8);camera.lookAt(-8.35,.15,-.4);camera.fov=56;}
   else if(shot==="studio-speaker"&&actor){
     const bounds=new THREE.Box3().setFromObject(actor.root),center=bounds.getCenter(new THREE.Vector3());
     // z=4.82 is inside the studio, behind the glass front at z=5.64.
