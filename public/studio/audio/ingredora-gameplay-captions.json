@@ -1,0 +1,40 @@
+{
+  "voice": "eSpeak NG es-la+f3 · Spanish Latin American female voice variant",
+  "segments": [
+    {
+      "text": "¿Creés que sabés qué estás comiendo? Esto es Ingredora: el juego que te desafía a descubrir los ingredientes de los productos que ya conocés.",
+      "start": 0,
+      "end": 10.09
+    },
+    {
+      "text": "En Practice jugás una sesión de diez productos aleatorios. Cada producto te da treinta segundos.",
+      "start": 15,
+      "end": 22.39
+    },
+    {
+      "text": "Escribí los ingredientes separados por comas. Cada acierto suma cien puntos y aumenta tu combo.",
+      "start": 23,
+      "end": 30.17
+    },
+    {
+      "text": "¿Te equivocaste? No pasa nada. Seguí intentando, saltá el producto o detené la práctica.",
+      "start": 33,
+      "end": 40.02
+    },
+    {
+      "text": "Al final vas a ver cuántos ingredientes descubriste.",
+      "start": 42,
+      "end": 45.77
+    },
+    {
+      "text": "Y cada día te espera un desafío Daily, igual para todos: quince segundos y un solo intento oficial.",
+      "start": 47,
+      "end": 54.74
+    },
+    {
+      "text": "Entrá a Ingredora punto com y poné a prueba lo que sabés.",
+      "start": 55,
+      "end": 58.88
+    }
+  ]
+}
