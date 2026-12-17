@@ -1,0 +1,172 @@
+name: Render Entre Partidas T3E4 — Las Gemelas del Sabor
+
+on:
+  push:
+    branches: ["feature/entre-partidas-t2e09-season2-finale"]
+    paths:
+      - "src/engine/entrePartidasSeason3Episode4.ts"
+      - "src/render-season3-episode4.ts"
+      - "render-season3-episode4.html"
+      - "scripts/render-season3-episode4.mjs"
+      - "scripts/generate-entre-partidas-t3e04-audio.py"
+      - "docs/entre-partidas/episodes/t3e04-las-gemelas-del-sabor.md"
+      - ".github/workflows/render-entre-partidas-t3e04.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: entre-partidas-t3e04-las-gemelas-del-sabor
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install project and browser renderer
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create free audio environment
+        run: |
+          python -m venv /tmp/entre-partidas-t3e04
+          /tmp/entre-partidas-t3e04/bin/python -m pip install --disable-pip-version-check --no-cache-dir edge-tts pydub
+
+      - name: Validate original audio assets and generator syntax
+        run: |
+          test -s public/studio/audio/entre-partidas/season2-finale-09/risa.mp3
+          test -s public/studio/audio/entre-partidas/season2-finale-09/risa-y-outro.mp3
+          test -s public/studio/audio/entre-partidas/season3-episode3/chapter-intro.wav
+          python -m py_compile scripts/generate-entre-partidas-t3e04-audio.py
+
+      - name: Reuse original chapter opening music
+        run: |
+          mkdir -p public/studio/audio/entre-partidas/season3-episode4
+          cp public/studio/audio/entre-partidas/season3-episode3/chapter-intro.wav public/studio/audio/entre-partidas/season3-episode4/chapter-intro.wav
+          test -s public/studio/audio/entre-partidas/season3-episode4/chapter-intro.wav
+
+      - name: Generate free dialogue, laughter, voice stems and timing package
+        run: /tmp/entre-partidas-t3e04/bin/python scripts/generate-entre-partidas-t3e04-audio.py
+
+      - name: Audit T3E4 package, rounds and laugh placement
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open("public/studio/packages/entre-partidas-t3e04-las-gemelas-del-sabor.v1.json",encoding="utf-8"))
+          assert p["chapterNumber"] == 4
+          assert p["chapterTitle"] == "Las Gemelas del Sabor"
+          assert p["score"] == {"lasGemelasDelSabor":42,"entrePartidas":43}
+          assert [(r["productId"],r["rivalPoints"],r["teamPoints"],r["rivalTotal"],r["teamTotal"]) for r in p["rounds"]] == [
+            ("pritty-limon-15l-ar",13,11,13,11),
+            ("saladix-jamon-ar-100g",16,14,29,25),
+            ("havanna-galletitas-limon-6u-ar",13,18,42,43)
+          ]
+          individual=[x for x in p["soundEffects"] if x["asset"]=="risa.mp3" and x["purpose"]=="after-joke"]
+          final=[x for x in p["soundEffects"] if x["asset"]=="risa-y-outro.mp3" and x["purpose"]=="final-joke-and-outro"]
+          assert len(individual) >= 10, f"Faltan risas individuales: {len(individual)}"
+          assert len(final) == 1, f"Debe haber un solo cierre combinado: {len(final)}"
+          final_voice=max(x["end"] for x in p["dialogue"] if x["text"].strip())
+          assert final[0]["start"] >= final_voice, "La risa/outro final debe ir después del último remate."
+          assert abs(p["endCardStart"] - (final[0]["end"]-2.7)) < 0.05
+          assert p["durationSeconds"] > final[0]["end"]
+          print("T3E4_PACKAGE_AUDIT_OK")
+          print("INDIVIDUAL_LAUGHS="+str(len(individual)))
+          print("FINAL_COMBINED_LAUGH_OUTRO="+str(len(final)))
+          print("DURATION_SECONDS="+str(p["durationSeconds"]))
+          PY
+
+      - name: Save generated T3E4 audio package on this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/studio/packages/entre-partidas-t3e04-las-gemelas-del-sabor.v1.json public/studio/audio/entre-partidas/season3-episode4
+          git diff --cached --quiet || git commit -m "Generate T3E4 dialogue, laughter and free voice package"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"
+
+      - name: Build TypeScript and Vite
+        run: npm run build
+
+      - name: Start Vite server
+        run: |
+          npm run dev -- --host 0.0.0.0 --port 4173 > /tmp/vite-t3e04.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 2; done
+          curl -fsS http://127.0.0.1:4173/ingredora-content-studio/studio/packages/entre-partidas-t3e04-las-gemelas-del-sabor.v1.json >/dev/null
+
+      - name: Render T3E4 to native MP4
+        run: node scripts/render-season3-episode4.mjs
+
+      - name: Mux dialogue, individual laughter and original final laugh-outro
+        run: |
+          ffmpeg -hide_banner -loglevel error -y \
+            -i /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor-video.mp4 \
+            -i public/studio/audio/entre-partidas/season3-episode4/voice-track.mp3 \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
+            /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4
+          test -s /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4
+          duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4)"
+          echo "T3E4_DURATION_SECONDS=$duration"
+          awk -v d="$duration" 'BEGIN { if (d <= 0 || d >= 420) exit 1 }'
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=size -of default=noprint_wrappers=1 /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4
+
+      - name: Extract visual QA frames
+        run: |
+          mkdir -p /tmp/t3e4-qa-frames
+          duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4)"
+          for percent in 2 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95; do
+            timestamp="$(awk -v d="$duration" -v p="$percent" 'BEGIN { printf "%.2f", d*p/100 }')"
+            ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4 -frames:v 1 "/tmp/t3e4-qa-frames/frame-$percent.jpg" || true
+          done
+          test "$(find /tmp/t3e4-qa-frames -type f -size +5k | wc -l)" -ge 12
+
+      - name: Upload T3E4 final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingredora-entre-partidas-t3e04-las-gemelas-del-sabor-mp4
+          path: /tmp/ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload T3E4 audio stems and timings
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingredora-entre-partidas-t3e04-audio-review
+          path: |
+            public/studio/audio/entre-partidas/season3-episode4/voice-track.mp3
+            public/studio/audio/entre-partidas/season3-episode4/stems/
+            public/studio/audio/entre-partidas/season3-episode4/word-timings.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload T3E4 visual QA frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingredora-entre-partidas-t3e04-qa-frames
+          path: /tmp/t3e4-qa-frames/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Print Vite diagnostics on failure
+        if: failure()
+        run: cat /tmp/vite-t3e04.log || true
