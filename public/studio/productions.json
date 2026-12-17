@@ -1,7 +1,27 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T19:00:00.000Z",
+  "updatedAt": "2026-12-17T09:20:00-03:00",
   "productions": [
+    {
+      "id": "ingredora-interface-mockup-v1",
+      "title": "Ingredora — Recorrido visual de la interfaz",
+      "description": "Primera pieza visual del juego: selector de Practice y pantalla inicial de una ronda. Mockup no interactivo con producto ficticio. Sin Supabase, respuestas, Daily real ni puntajes oficiales.",
+      "status": "rendering",
+      "packageUrl": "studio/packages/ingredora-interface-mockup.v1.json",
+      "durationSeconds": 10,
+      "aspectRatio": "9:16",
+      "language": "Español argentino",
+      "platforms": [
+        "TikTok",
+        "Instagram Reels",
+        "YouTube Shorts"
+      ],
+      "version": "1.0.0",
+      "createdAt": "2026-12-17T09:20:00-03:00",
+      "collection": "advertising",
+      "renderEngine": "three",
+      "caption": "¿Creés que sabés qué estás comiendo? Demostralo en Ingredora. #Ingredora #DesafioDeIngredientes"
+    },
     {
       "id": "ingredora-entre-partidas-t2-capitulo-01",
       "title": "Entre Partidas — T2E1: Se cortó todo",
