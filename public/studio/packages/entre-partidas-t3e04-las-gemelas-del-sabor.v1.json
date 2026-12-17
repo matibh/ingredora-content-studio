@@ -1,0 +1,1333 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "entre-partidas-season3-episode4-1.0.0",
+  "id": "ingredora-entre-partidas-t3e04-las-gemelas-del-sabor",
+  "title": "Entre Partidas — T3E4: Las Gemelas del Sabor",
+  "chapterNumber": 4,
+  "chapterTitle": "Las Gemelas del Sabor",
+  "outputFileName": "ingredora-entre-partidas-t3e04-las-gemelas-del-sabor.mp4",
+  "createdAt": "2026-12-17T11:31:40Z",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "durationSeconds": 337.333,
+  "endCardStart": 334.276,
+  "revealAt": 113.032,
+  "rounds": [
+    {
+      "roundIndex": 1,
+      "productId": "pritty-limon-15l-ar",
+      "productName": "Pritty Limón · 1,5 L",
+      "start": 113.032,
+      "end": 143.032,
+      "rivalPoints": 13,
+      "teamPoints": 11,
+      "rivalTotal": 13,
+      "teamTotal": 11
+    },
+    {
+      "roundIndex": 2,
+      "productId": "saladix-jamon-ar-100g",
+      "productName": "Saladix Jamón · 100 g",
+      "start": 161.752,
+      "end": 191.752,
+      "rivalPoints": 16,
+      "teamPoints": 14,
+      "rivalTotal": 29,
+      "teamTotal": 25
+    },
+    {
+      "roundIndex": 3,
+      "productId": "havanna-galletitas-limon-6u-ar",
+      "productName": "Galletitas de Limón Havanna · 6 unidades",
+      "start": 209.84,
+      "end": 239.84,
+      "rivalPoints": 13,
+      "teamPoints": 18,
+      "rivalTotal": 42,
+      "teamTotal": 43
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "01-bruno-prueba",
+      "speaker": "bruno",
+      "text": "Primera prueba. ¿Qué es?",
+      "zone": "kitchen",
+      "shot": "kitchen-wide",
+      "look": "valentina",
+      "start": 0.0,
+      "end": 2.712,
+      "laugh": false
+    },
+    {
+      "id": "02-valentina-canela",
+      "speaker": "valentina",
+      "text": "Canela.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 2.792,
+      "end": 4.664,
+      "laugh": false
+    },
+    {
+      "id": "03-bruno-no",
+      "speaker": "bruno",
+      "text": "No.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 4.744,
+      "end": 6.616,
+      "laugh": false
+    },
+    {
+      "id": "04-valentina-pimenton",
+      "speaker": "valentina",
+      "text": "¿Pimentón?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 6.696,
+      "end": 8.568,
+      "laugh": false
+    },
+    {
+      "id": "05-bruno-tampoco",
+      "speaker": "bruno",
+      "text": "Tampoco.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 8.648,
+      "end": 10.52,
+      "laugh": false
+    },
+    {
+      "id": "06-tomas-asado",
+      "speaker": "tomas",
+      "text": "¿Asado?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 10.6,
+      "end": 12.472,
+      "laugh": false
+    },
+    {
+      "id": "07-martina-asado",
+      "speaker": "martina",
+      "text": "¡Tomás, todo no puede ser asado!",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 12.552,
+      "end": 15.36,
+      "laugh": false
+    },
+    {
+      "id": "08-ernesto-oregano",
+      "speaker": "ernesto",
+      "text": "Orégano.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 18.832,
+      "end": 20.704,
+      "laugh": false
+    },
+    {
+      "id": "09-bruno-como",
+      "speaker": "bruno",
+      "text": "¿Cómo supiste?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 20.784,
+      "end": 22.656,
+      "laugh": false
+    },
+    {
+      "id": "10-ernesto-cocina",
+      "speaker": "ernesto",
+      "text": "Lo tengo en la cocina.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 22.736,
+      "end": 24.632,
+      "laugh": false
+    },
+    {
+      "id": "11-martina-antes",
+      "speaker": "martina",
+      "text": "¿Y por qué no lo dijiste antes?",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 24.712,
+      "end": 27.136,
+      "laugh": false
+    },
+    {
+      "id": "12-ernesto-entrenando",
+      "speaker": "ernesto",
+      "text": "Estaban entrenando.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 27.216,
+      "end": 29.088,
+      "laugh": false
+    },
+    {
+      "id": "13-valentina-limon",
+      "speaker": "valentina",
+      "text": "Limón.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 29.168,
+      "end": 31.04,
+      "laugh": false
+    },
+    {
+      "id": "14-bruno-bien",
+      "speaker": "bruno",
+      "text": "¡Bien!",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 31.12,
+      "end": 32.992,
+      "laugh": false
+    },
+    {
+      "id": "15-valentina-abuela",
+      "speaker": "valentina",
+      "text": "Mi abuela decía que el limón se reconoce antes de probarlo.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 33.072,
+      "end": 36.624,
+      "laugh": false
+    },
+    {
+      "id": "16-ernesto-parecido",
+      "speaker": "ernesto",
+      "text": "Y que no todo lo que huele parecido es lo mismo.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 36.704,
+      "end": 39.632,
+      "laugh": false
+    },
+    {
+      "id": "17-ernesto-lo-oi",
+      "speaker": "ernesto",
+      "text": "Lo escuché en algún lado.",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "group",
+      "start": 39.712,
+      "end": 41.752,
+      "laugh": false
+    },
+    {
+      "id": "18-tomas-ingrediente",
+      "speaker": "tomas",
+      "text": "¡Este tiene demasiado ingrediente!",
+      "zone": "kitchen",
+      "shot": "speaker",
+      "look": "group",
+      "start": 45.224,
+      "end": 47.384,
+      "laugh": false
+    },
+    {
+      "id": "episode-card",
+      "speaker": "mora",
+      "text": "",
+      "zone": "intro",
+      "shot": "episode-card",
+      "look": "group",
+      "start": 50.856,
+      "end": 54.456,
+      "laugh": false
+    },
+    {
+      "id": "19-mora-welcome",
+      "speaker": "mora",
+      "text": "Bienvenidos a una nueva partida de la lower bracket. Entre Partidas llega con dos victorias consecutivas. Hoy se enfrenta a dos especialistas en aromas y sabores: Mili y Meli, Las Gemelas del Sabor.",
+      "zone": "arena",
+      "shot": "arena-wide",
+      "look": "group",
+      "start": 54.456,
+      "end": 66.36,
+      "laugh": false
+    },
+    {
+      "id": "20-mili-nota",
+      "speaker": "mili",
+      "text": "Cada ingrediente tiene una nota.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "meli",
+      "start": 66.44,
+      "end": 68.792,
+      "laugh": false
+    },
+    {
+      "id": "21-meli-pista",
+      "speaker": "meli",
+      "text": "Y cada nota deja una pista.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "mili",
+      "start": 68.872,
+      "end": 71.296,
+      "laugh": false
+    },
+    {
+      "id": "22-mili-historia",
+      "speaker": "mili",
+      "text": "Un aroma puede contar una historia...",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "meli",
+      "start": 71.376,
+      "end": 73.824,
+      "laugh": false
+    },
+    {
+      "id": "23-meli-exageras",
+      "speaker": "meli",
+      "text": "...si no la exagerás.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "mili",
+      "start": 73.904,
+      "end": 75.872,
+      "laugh": false
+    },
+    {
+      "id": "24-mili-experiencia",
+      "speaker": "mili",
+      "text": "¡Es parte de la experiencia!",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "meli",
+      "start": 79.344,
+      "end": 81.528,
+      "laugh": false
+    },
+    {
+      "id": "25-tomas-siempre",
+      "speaker": "tomas",
+      "text": "¿Siempre hablan así?",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "mili",
+      "start": 81.608,
+      "end": 83.48,
+      "laugh": false
+    },
+    {
+      "id": "26-meli-no",
+      "speaker": "meli",
+      "text": "No.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 83.56,
+      "end": 85.432,
+      "laugh": false
+    },
+    {
+      "id": "27-mili-publico",
+      "speaker": "mili",
+      "text": "Solo cuando hay público.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "meli",
+      "start": 85.512,
+      "end": 87.48,
+      "laugh": false
+    },
+    {
+      "id": "28-bruno-olfato",
+      "speaker": "bruno",
+      "text": "Bueno. Nosotros también tenemos olfato.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 90.952,
+      "end": 94.288,
+      "laugh": false
+    },
+    {
+      "id": "29-martina-memoria",
+      "speaker": "martina",
+      "text": "Y memoria.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 94.368,
+      "end": 96.24,
+      "laugh": false
+    },
+    {
+      "id": "30-tomas-hambre",
+      "speaker": "tomas",
+      "text": "Yo tengo hambre.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 96.32,
+      "end": 98.192,
+      "laugh": false
+    },
+    {
+      "id": "31-ernesto-ayuda",
+      "speaker": "ernesto",
+      "text": "Eso también ayuda.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 98.272,
+      "end": 100.144,
+      "laugh": false
+    },
+    {
+      "id": "32-mora-reglas",
+      "speaker": "mora",
+      "text": "Tres productos, treinta segundos por ronda. Las listas son privadas. Un punto por cada ingrediente correcto. Gana quien sume más.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 103.616,
+      "end": 112.952,
+      "laugh": false
+    },
+    {
+      "id": "33-mora-pritty",
+      "speaker": "mora",
+      "text": "Primer producto: Pritty Limón, un litro y medio.",
+      "zone": "arena",
+      "shot": "match-screen",
+      "look": "group",
+      "start": 113.032,
+      "end": 116.608,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "34-mili-citrica",
+      "speaker": "mili",
+      "text": "Una nota cítrica, brillante...",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "meli",
+      "start": 116.688,
+      "end": 119.28,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "35-meli-limon",
+      "speaker": "meli",
+      "text": "Limón.",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "mili",
+      "start": 119.36,
+      "end": 121.232,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "38-bruno-uno",
+      "speaker": "bruno",
+      "text": "¡Una respuesta por vez!",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "valentina",
+      "start": 121.312,
+      "end": 123.232,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "39-martina-ordenes",
+      "speaker": "martina",
+      "text": "¡Entonces dejá de dar tres órdenes!",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "bruno",
+      "start": 123.312,
+      "end": 126.12,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "42-tomas-gaseosa",
+      "speaker": "tomas",
+      "text": "¿La gaseosa?",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "valentina",
+      "start": 129.592,
+      "end": 131.464,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "43-valentina-producto",
+      "speaker": "valentina",
+      "text": "El producto ya lo sabemos.",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "tomas",
+      "start": 131.544,
+      "end": 133.776,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "44-mora-five-pritty",
+      "speaker": "mora",
+      "text": "¡Últimos cinco segundos!",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "group",
+      "start": 138.032,
+      "end": 140.072,
+      "laugh": false,
+      "round": 1
+    },
+    {
+      "id": "45-mora-time-pritty",
+      "speaker": "mora",
+      "text": "¡Tiempo!",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 143.032,
+      "end": 144.904,
+      "laugh": false
+    },
+    {
+      "id": "46-mora-score-pritty",
+      "speaker": "mora",
+      "text": "Las Gemelas del Sabor consiguen trece. Entre Partidas, once.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 144.984,
+      "end": 149.544,
+      "laugh": false
+    },
+    {
+      "id": "47-mili-lemon-alone",
+      "speaker": "mili",
+      "text": "El limón nunca está solo.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "meli",
+      "start": 149.624,
+      "end": 151.808,
+      "laugh": false
+    },
+    {
+      "id": "48-meli-list",
+      "speaker": "meli",
+      "text": "En la lista, tampoco.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "mili",
+      "start": 151.888,
+      "end": 154.216,
+      "laugh": false
+    },
+    {
+      "id": "49-bruno-near",
+      "speaker": "bruno",
+      "text": "Bueno. Dos puntos. Estamos cerca.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 157.688,
+      "end": 161.672,
+      "laugh": false
+    },
+    {
+      "id": "50-mora-saladix",
+      "speaker": "mora",
+      "text": "Segundo producto: Saladix Jamón, cien gramos.",
+      "zone": "arena",
+      "shot": "match-screen",
+      "look": "group",
+      "start": 161.752,
+      "end": 165.424,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "51-mili-salty",
+      "speaker": "mili",
+      "text": "Una nota salada, intensa...",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "meli",
+      "start": 165.504,
+      "end": 168.072,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "52-meli-ham",
+      "speaker": "meli",
+      "text": "Jamón.",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "mili",
+      "start": 168.152,
+      "end": 170.024,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "59-martina-look",
+      "speaker": "martina",
+      "text": "¡Mirame a mí, no a ellas!",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "tomas",
+      "start": 170.104,
+      "end": 172.696,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "60-valentina-silence",
+      "speaker": "valentina",
+      "text": "Bruno, silencio.",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "bruno",
+      "start": 172.776,
+      "end": 174.864,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "61-bruno-help",
+      "speaker": "bruno",
+      "text": "Estoy ayudando.",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "valentina",
+      "start": 174.944,
+      "end": 176.816,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "62-valentina-exact",
+      "speaker": "valentina",
+      "text": "Exactamente.",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "bruno",
+      "start": 176.896,
+      "end": 178.768,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "63-mora-five-saladix",
+      "speaker": "mora",
+      "text": "¡Últimos cinco segundos!",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "group",
+      "start": 186.752,
+      "end": 188.792,
+      "laugh": false,
+      "round": 2
+    },
+    {
+      "id": "64-mora-time-saladix",
+      "speaker": "mora",
+      "text": "¡Tiempo!",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 191.752,
+      "end": 193.624,
+      "laugh": false
+    },
+    {
+      "id": "65-mora-score-saladix",
+      "speaker": "mora",
+      "text": "Dieciséis para Las Gemelas del Sabor y catorce para Entre Partidas.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 193.704,
+      "end": 197.64,
+      "laugh": false
+    },
+    {
+      "id": "66-mora-accumulated",
+      "speaker": "mora",
+      "text": "El acumulado es veintinueve a veinticinco. Cuatro puntos de diferencia. Última ronda.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 197.72,
+      "end": 204.056,
+      "laugh": false
+    },
+    {
+      "id": "67-bruno-possible",
+      "speaker": "bruno",
+      "text": "Se puede.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "martina",
+      "start": 204.136,
+      "end": 206.008,
+      "laugh": false
+    },
+    {
+      "id": "68-martina-focus",
+      "speaker": "martina",
+      "text": "Sí. Pero dejá que Valentina trabaje.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 206.088,
+      "end": 209.76,
+      "laugh": false
+    },
+    {
+      "id": "69-mora-havanna",
+      "speaker": "mora",
+      "text": "Último producto: Galletitas de Limón Havanna, seis unidades.",
+      "zone": "arena",
+      "shot": "match-screen",
+      "look": "group",
+      "start": 209.84,
+      "end": 214.112,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "70-mili-again-lemon",
+      "speaker": "mili",
+      "text": "Limón otra vez.",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "meli",
+      "start": 214.192,
+      "end": 216.064,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "71-meli-not-same",
+      "speaker": "meli",
+      "text": "Pero no es la misma historia.",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "mili",
+      "start": 216.144,
+      "end": 218.352,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "72-valentina-memory",
+      "speaker": "valentina",
+      "text": "Mi abuela me enseñó a distinguir estos aromas.",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "group",
+      "start": 218.432,
+      "end": 221.456,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "memory-grandma-kitchen",
+      "speaker": "abuela",
+      "text": "",
+      "zone": "kitchen",
+      "shot": "memory-kitchen",
+      "look": "group",
+      "start": 221.536,
+      "end": 223.736,
+      "laugh": false
+    },
+    {
+      "id": "76-abuela-ralladura",
+      "speaker": "abuela",
+      "text": "Ralladura, esencia y vainilla no son lo mismo. Primero olé, después probá.",
+      "zone": "kitchen",
+      "shot": "memory-kitchen",
+      "look": "group",
+      "start": 223.736,
+      "end": 231.248,
+      "laugh": false
+    },
+    {
+      "id": "73-valentina-start",
+      "speaker": "valentina",
+      "text": "Ya sé por dónde empezar. Déjenme escribir.",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "group",
+      "start": 231.328,
+      "end": 234.928,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "81-mora-five-havanna",
+      "speaker": "mora",
+      "text": "¡Últimos cinco segundos!",
+      "zone": "arena",
+      "shot": "ep-station",
+      "look": "group",
+      "start": 235.008,
+      "end": 237.048,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "82-mora-time-havanna",
+      "speaker": "mora",
+      "text": "¡Tiempo!",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 239.84,
+      "end": 241.712,
+      "laugh": false
+    },
+    {
+      "id": "77-mili-natural",
+      "speaker": "mili",
+      "text": "¿Natural?",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "meli",
+      "start": 241.792,
+      "end": 243.664,
+      "laugh": false
+    },
+    {
+      "id": "78-meli-revisa",
+      "speaker": "meli",
+      "text": "Revisá.",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "mili",
+      "start": 243.744,
+      "end": 245.616,
+      "laugh": false
+    },
+    {
+      "id": "79-mili-revisando",
+      "speaker": "mili",
+      "text": "Estoy revisando.",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "meli",
+      "start": 245.696,
+      "end": 247.568,
+      "laugh": false
+    },
+    {
+      "id": "80-meli-poesia",
+      "speaker": "meli",
+      "text": "Te estás acordando de la poesía otra vez.",
+      "zone": "arena",
+      "shot": "rival-station",
+      "look": "mili",
+      "start": 247.648,
+      "end": 250.648,
+      "laugh": false
+    },
+    {
+      "id": "83-mora-gemelas-score",
+      "speaker": "mora",
+      "text": "Las Gemelas del Sabor: trece.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 254.12,
+      "end": 256.496,
+      "laugh": false
+    },
+    {
+      "id": "84-mora-entre-score",
+      "speaker": "mora",
+      "text": "Entre Partidas: dieciocho.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 256.576,
+      "end": 258.952,
+      "laugh": false
+    },
+    {
+      "id": "mora-result-final",
+      "speaker": "mora",
+      "text": "Entre Partidas gana cuarenta y tres a cuarenta y dos. Tercera victoria consecutiva en la lower bracket.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 259.032,
+      "end": 265.2,
+      "laugh": false
+    },
+    {
+      "id": "85-bruno-valentina",
+      "speaker": "bruno",
+      "text": "¡Valentina! ¡La diste vuelta!",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 265.28,
+      "end": 268.184,
+      "laugh": false
+    },
+    {
+      "id": "86-valentina-grandma",
+      "speaker": "valentina",
+      "text": "Me acordé de mi abuela.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 268.264,
+      "end": 270.256,
+      "laugh": false
+    },
+    {
+      "id": "87-tomas-kitchen",
+      "speaker": "tomas",
+      "text": "¡La cocina ganó el torneo!",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 270.336,
+      "end": 272.256,
+      "laugh": false
+    },
+    {
+      "id": "88-martina-no",
+      "speaker": "martina",
+      "text": "No. Valentina ganó la partida.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 272.336,
+      "end": 275.696,
+      "laugh": false
+    },
+    {
+      "id": "89-ernesto-recipe",
+      "speaker": "ernesto",
+      "text": "Con una buena receta.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "group",
+      "start": 275.776,
+      "end": 277.72,
+      "laugh": false
+    },
+    {
+      "id": "90-mili-not-flavor",
+      "speaker": "mili",
+      "text": "No ganaron por sabor.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 277.8,
+      "end": 279.72,
+      "laugh": false
+    },
+    {
+      "id": "91-meli-memory",
+      "speaker": "meli",
+      "text": "Ganaron por memoria.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "mili",
+      "start": 279.8,
+      "end": 281.816,
+      "laugh": false
+    },
+    {
+      "id": "92-mili-worse",
+      "speaker": "mili",
+      "text": "Peor todavía.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "meli",
+      "start": 281.896,
+      "end": 283.768,
+      "laugh": false
+    },
+    {
+      "id": "93-valentina-worse",
+      "speaker": "valentina",
+      "text": "¿Peor?",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "mili",
+      "start": 287.24,
+      "end": 289.112,
+      "laugh": false
+    },
+    {
+      "id": "94-meli-train-memories",
+      "speaker": "meli",
+      "text": "Ahora vamos a tener que entrenar recuerdos.",
+      "zone": "arena",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 289.192,
+      "end": 292.192,
+      "laugh": false
+    },
+    {
+      "id": "95-studio-valentina-call",
+      "speaker": "valentina",
+      "text": "¡Abu! ¡Ganamos! ¡Me acordé de cómo cocinábamos juntas!",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "group",
+      "start": 295.664,
+      "end": 300.824,
+      "laugh": false
+    },
+    {
+      "id": "96-abuela-tupper",
+      "speaker": "abuela",
+      "text": "¡Qué alegría! ¿Y devolviste el tupper?",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 300.904,
+      "end": 305.224,
+      "laugh": false
+    },
+    {
+      "id": "97-ernesto-one",
+      "speaker": "ernesto",
+      "text": "Yo traje uno.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 305.304,
+      "end": 307.176,
+      "laugh": false
+    },
+    {
+      "id": "98-bruno-why",
+      "speaker": "bruno",
+      "text": "¿Por qué tenés un tupper?",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 307.256,
+      "end": 309.128,
+      "laugh": false
+    },
+    {
+      "id": "99-ernesto-leftovers",
+      "speaker": "ernesto",
+      "text": "Por si había sobras.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 309.208,
+      "end": 311.08,
+      "laugh": false
+    },
+    {
+      "id": "100-tomas-not-eaten",
+      "speaker": "tomas",
+      "text": "¡Todavía no comimos!",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 311.16,
+      "end": 313.032,
+      "laugh": false
+    },
+    {
+      "id": "101-ernesto-clean",
+      "speaker": "ernesto",
+      "text": "Por eso está limpio.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "tomas",
+      "start": 313.112,
+      "end": 314.984,
+      "laugh": false
+    },
+    {
+      "id": "102-valentina-take",
+      "speaker": "valentina",
+      "text": "Abu, creo que Ernesto te lo lleva.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "group",
+      "start": 318.456,
+      "end": 321.096,
+      "laugh": false
+    },
+    {
+      "id": "103-ernesto-where",
+      "speaker": "ernesto",
+      "text": "¿En qué barrio vivís?",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "valentina",
+      "start": 321.176,
+      "end": 323.048,
+      "laugh": false
+    },
+    {
+      "id": "104-bruno-not-invite",
+      "speaker": "bruno",
+      "text": "¡No te invitó a comer!",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 323.128,
+      "end": 325.0,
+      "laugh": false
+    },
+    {
+      "id": "105-ernesto-returning",
+      "speaker": "ernesto",
+      "text": "Estoy devolviendo un tupper.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 325.08,
+      "end": 327.264,
+      "laugh": false
+    },
+    {
+      "id": "studio-outro",
+      "speaker": "bruno",
+      "text": "",
+      "zone": "studio",
+      "shot": "studio-wide",
+      "look": "group",
+      "start": 327.424,
+      "end": 336.976,
+      "laugh": false
+    }
+  ],
+  "soundEffects": [
+    {
+      "id": "laugh-07-martina-asado",
+      "asset": "risa.mp3",
+      "start": 15.53,
+      "end": 18.612,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-17-ernesto-lo-oi",
+      "asset": "risa.mp3",
+      "start": 41.922,
+      "end": 45.004,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-18-tomas-ingrediente",
+      "asset": "risa.mp3",
+      "start": 47.554,
+      "end": 50.636,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-23-meli-exageras",
+      "asset": "risa.mp3",
+      "start": 76.042,
+      "end": 79.124,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-27-mili-publico",
+      "asset": "risa.mp3",
+      "start": 87.65,
+      "end": 90.732,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-31-ernesto-ayuda",
+      "asset": "risa.mp3",
+      "start": 100.314,
+      "end": 103.396,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-39-martina-ordenes",
+      "asset": "risa.mp3",
+      "start": 126.29,
+      "end": 129.372,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-43-valentina-producto",
+      "asset": "risa.mp3",
+      "start": 133.946,
+      "end": 137.028,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-48-meli-list",
+      "asset": "risa.mp3",
+      "start": 154.386,
+      "end": 157.468,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-62-valentina-exact",
+      "asset": "risa.mp3",
+      "start": 178.938,
+      "end": 182.02,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-80-meli-poesia",
+      "asset": "risa.mp3",
+      "start": 250.818,
+      "end": 253.9,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-92-mili-worse",
+      "asset": "risa.mp3",
+      "start": 283.938,
+      "end": 287.02,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-94-meli-train-memories",
+      "asset": "risa.mp3",
+      "start": 292.362,
+      "end": 295.444,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-101-ernesto-clean",
+      "asset": "risa.mp3",
+      "start": 315.154,
+      "end": 318.236,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "final-laugh-outro",
+      "asset": "risa-y-outro.mp3",
+      "start": 327.424,
+      "end": 336.976,
+      "purpose": "final-joke-and-outro"
+    }
+  ],
+  "voiceoverUrl": "studio/audio/entre-partidas/season3-episode4/voice-track.mp3",
+  "wordTimingsUrl": "studio/audio/entre-partidas/season3-episode4/word-timings.json",
+  "voiceStems": {
+    "bruno": "studio/audio/entre-partidas/season3-episode4/stems/bruno.mp3",
+    "martina": "studio/audio/entre-partidas/season3-episode4/stems/martina.mp3",
+    "tomas": "studio/audio/entre-partidas/season3-episode4/stems/tomas.mp3",
+    "valentina": "studio/audio/entre-partidas/season3-episode4/stems/valentina.mp3",
+    "ernesto": "studio/audio/entre-partidas/season3-episode4/stems/ernesto.mp3",
+    "mora": "studio/audio/entre-partidas/season3-episode4/stems/mora.mp3",
+    "mili": "studio/audio/entre-partidas/season3-episode4/stems/mili.mp3",
+    "meli": "studio/audio/entre-partidas/season3-episode4/stems/meli.mp3",
+    "abuela": "studio/audio/entre-partidas/season3-episode4/stems/abuela.mp3"
+  },
+  "voiceCast": {
+    "bruno": {
+      "voice": "es-AR-TomasNeural",
+      "rate": "+22%",
+      "pitch": "+4Hz",
+      "volume": "+7%"
+    },
+    "martina": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "+15%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "tomas": {
+      "voice": "es-UY-MateoNeural",
+      "rate": "+24%",
+      "pitch": "+7Hz",
+      "volume": "+5%"
+    },
+    "valentina": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "+15%",
+      "pitch": "-1Hz",
+      "volume": "+5%"
+    },
+    "ernesto": {
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "+7%",
+      "pitch": "-6Hz",
+      "volume": "+6%"
+    },
+    "mora": {
+      "voice": "es-CL-CatalinaNeural",
+      "rate": "+16%",
+      "pitch": "+0Hz",
+      "volume": "+5%"
+    },
+    "mili": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "+20%",
+      "pitch": "+3Hz",
+      "volume": "+6%"
+    },
+    "meli": {
+      "voice": "es-UY-ValentinaNeural",
+      "rate": "+8%",
+      "pitch": "-2Hz",
+      "volume": "+5%"
+    },
+    "abuela": {
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-8%",
+      "pitch": "-4Hz",
+      "volume": "+4%"
+    }
+  },
+  "score": {
+    "lasGemelasDelSabor": 42,
+    "entrePartidas": 43
+  },
+  "productionNotes": {
+    "continuity": "Direct continuation of T3E3: Entre Partidas won 54-53 and remains in lower bracket.",
+    "venue": "Ingredora office exterior, lower-bracket arena, sunny brutalist loft kitchen, grandmother memory insert and canonical recording studio.",
+    "match": "Pritty Limón 13-11, Saladix Jamón 16-14, Galletitas de Limón Havanna 13-18; final 42-43.",
+    "decisiveMemory": "Valentina remembers her grandmother teaching her to distinguish lemon zest, lemon essence and vanilla while baking. She types the private answers herself.",
+    "laughPolicy": "Every comic punchline is followed by original risa.mp3. The final tupper punchline is followed only by original risa-y-outro.mp3, which carries the final laugh and outro.",
+    "originalLaughAsset": "studio/audio/entre-partidas/season2-finale-09/risa.mp3",
+    "originalFinalLaughOutroAsset": "studio/audio/entre-partidas/season2-finale-09/risa-y-outro.mp3",
+    "format": "Vertical MP4 720x1280 at 30 fps.",
+    "budget": "USD 0"
+  }
+}
