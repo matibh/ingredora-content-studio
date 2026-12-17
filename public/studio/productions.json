@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T17:15:00-03:00",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
   "productions": [
     {
       "id": "ingredora-gameplay-promo-v1",
@@ -407,7 +407,7 @@
       "id": "ingredora-guaymallen-product-promo-001",
       "title": "Ingredora — ¿Qué tiene el alfajor Guaymallén?",
       "description": "Publicidad vertical de 22 segundos. Packshot de Guaymallén de dulce de leche, pregunta para despertar curiosidad, Modo Práctica y teaser del Desafío Diario. No revela ni inventa ingredientes.",
-      "status": "rendering",
+      "status": "ready",
       "packageUrl": "studio/packages/ingredora-guaymallen-product-promo.v1.json",
       "durationSeconds": 22,
       "aspectRatio": "9:16",
@@ -422,7 +422,9 @@
       "createdAt": "2026-12-17T13:30:00-03:00",
       "collection": "advertising",
       "renderEngine": "three",
-      "caption": "Lo conocés de toda la vida, pero ¿sabés qué ingredientes tiene? Descubrilos jugando en Ingredora. #Ingredora #Guaymallen #Ingredientes"
+      "caption": "Lo conocés de toda la vida, pero ¿sabés qué ingredientes tiene? Descubrilos jugando en Ingredora. #Ingredora #Guaymallen #Ingredientes",
+      "finalFileName": "ingredora-guaymallen-que-tiene-001.mp4",
+      "videoUrl": "https://raw.githubusercontent.com/matibh/ingredora-content-studio/feature/ingredora-guaymallen-product-promo/Contenido%20a%20subir/Publicidad/ingredora-guaymallen-que-tiene-001.mp4"
     }
   ],
   "folders": [],
