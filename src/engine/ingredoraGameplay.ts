@@ -19,7 +19,7 @@ function rounded(ctx: CanvasRenderingContext2D, x: number, y: number, w: number,
 }
 
 function label(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, size: number, color = C.ink, weight = 500, align: CanvasTextAlign = "left", mono = false) {
-  ctx.font = `${weight} ${size}px ${mono ? "'DM Mono', monospace" : "'DM Sans', Arial, sans-serif"}`;
+  ctx.font = `${weight} ${Math.round(size * 1.14)}px ${mono ? "'DM Mono', monospace" : "'DM Sans', Arial, sans-serif"}`;
   ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(value, x, y);
 }
 
