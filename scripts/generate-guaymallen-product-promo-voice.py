@@ -16,7 +16,7 @@ PHRASES = [
     ("intro", "Pero, ¿sabés qué ingredientes tiene?"),
     ("gameplay", "Descubrilos jugando en Ingredora."),
     ("practice", "Entrená en el Modo Práctica y preparate para los Desafíos Diarios."),
-    ("daily", "Cada día, un producto sorpresa para todos."),
+    ("daily", "Cada día, una sorpresa."),
     ("daily", "Entrá a Ingredora punto com."),
 ]
 

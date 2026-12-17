@@ -15,7 +15,7 @@ Despertar curiosidad por un producto argentino conocido e invitar a descubrir in
 2. «Pero, ¿sabés qué ingredientes tiene?»
 3. «Descubrilos jugando en Ingredora.»
 4. «Entrená en el Modo Práctica y preparate para los Desafíos Diarios.»
-5. «Cada día, un producto sorpresa para todos.»
+5. «Cada día, una sorpresa.»
 6. «Entrá a Ingredora punto com.»
 
 Voz argentina femenina: `es-AR-ElenaNeural` (Edge TTS gratuito, sin clave), con alternativa local eSpeak NG. Los tiempos de subtítulos se calculan a partir de la duración real de cada frase.
