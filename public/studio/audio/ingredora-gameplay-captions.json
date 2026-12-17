@@ -12,29 +12,29 @@
       "end": 7.312
     },
     {
-      "text": "En Practice jugás diez productos aleatorios, con treinta segundos por producto.",
+      "text": "En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto.",
       "start": 8.1,
-      "end": 13.14
+      "end": 13.644
     },
     {
-      "text": "Escribí ingredientes: cada acierto suma puntos y hace crecer tu combo.",
-      "start": 14.1,
-      "end": 19.188
+      "text": "Cada acierto suma puntos, armás combos y podés subir en el ranking.",
+      "start": 12.8,
+      "end": 17.456
     },
     {
-      "text": "Podés saltar el producto o detener tu práctica.",
-      "start": 22.1,
-      "end": 25.412
+      "text": "Además, hay un desafío diario: una sorpresa nueva cada día, el mismo producto para todos.",
+      "start": 17.0,
+      "end": 23.576
     },
     {
-      "text": "En Daily habilitado, cada acierto suma de tres a diez segundos según su tier.",
-      "start": 26.1,
-      "end": 31.308
+      "text": "Empezás con quince segundos y cada acierto suma tiempo extra según el tier.",
+      "start": 22.3,
+      "end": 27.076
     },
     {
       "text": "Entrá a Ingredora punto com y jugá.",
-      "start": 31.468,
-      "end": 34.3
+      "start": 30.6,
+      "end": 33.432
     }
   ]
 }
