@@ -44,7 +44,7 @@ function drawText(
   mono = false,
   align: CanvasTextAlign = "left",
 ) {
-  ctx.font = `${weight} ${size}px ${mono ? "'DM Mono', 'DejaVu Sans Mono', monospace" : "'DM Sans', Arial, sans-serif"}`;
+  ctx.font = `${weight} ${Math.round(size * 1.16)}px ${mono ? "'DM Mono', 'DejaVu Sans Mono', monospace" : "'DM Sans', Arial, sans-serif"}`;
   ctx.fillStyle = color;
   ctx.textAlign = align;
   ctx.textBaseline = "middle";
@@ -52,13 +52,13 @@ function drawText(
 }
 
 function drawBrand(ctx: CanvasRenderingContext2D, x = 18, y = 34) {
-  ctx.font = "900 18px 'DM Sans', Arial, sans-serif";
+  ctx.font = "900 22px 'DM Sans', Arial, sans-serif";
   ctx.fillStyle = COLORS.ink;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText("Ingredora", x, y);
   const width = ctx.measureText("Ingredora").width;
-  drawText(ctx, "✓", x + width + 8, y + 1, 10, "#245d36", 900);
+  drawText(ctx, "✓", x + width + 9, y + 1, 12, "#245d36", 900);
   ctx.save();
   ctx.translate(x + width + 26, y - 8);
   ctx.rotate(0.6);
@@ -131,7 +131,7 @@ function drawPracticeMenu(ctx: CanvasRenderingContext2D) {
   drawText(ctx, "EL JUEGO DE COMIDA DE 15 SEGUNDOS", 270, 109.5, 6.5, "#3f7049", 500, true, "center");
 
   ctx.textBaseline = "alphabetic";
-  ctx.font = "900 58px 'DM Sans', Arial, sans-serif";
+  ctx.font = "900 66px 'DM Sans', Arial, sans-serif";
   const prefix = "Ingred";
   const suffix = "ora";
   const prefixWidth = ctx.measureText(prefix).width;
