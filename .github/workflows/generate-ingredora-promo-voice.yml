@@ -74,7 +74,7 @@ jobs:
           cat /tmp/ingredora-vite.log
           exit 1
 
-      - name: Render the 42-second promo in Chromium
+      - name: Render the 35-second promo in Chromium
         env:
           RENDER_TIMEOUT_MS: "1500000"
           RENDER_WEBM_PATH: /tmp/ingredora-gameplay-promo-v1.webm
@@ -91,7 +91,7 @@ jobs:
           test -s "Contenido a subir/ingredora-gameplay-promo-v1.mp4"
           duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "Contenido a subir/ingredora-gameplay-promo-v1.mp4")
           echo "MP4 duration: ${duration}s"
-          awk -v d="$duration" 'BEGIN { if (d < 41.5 || d > 42.5) exit 1 }'
+          awk -v d="$duration" 'BEGIN { if (d < 34.5 || d > 35.5) exit 1 }'
 
       - name: Write upload metadata
         run: |
