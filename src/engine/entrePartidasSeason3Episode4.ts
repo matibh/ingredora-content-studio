@@ -578,9 +578,9 @@ function animateActors(set:EpisodeSet,cue:Season3Episode4Cue|undefined,time:numb
     actor.head.rotation.y=THREE.MathUtils.lerp(actor.head.rotation.y,cue?.look===actor.name?-.04:Math.sin(time*.38+phase)*.014,.12);
     actor.head.rotation.x=isTypist?.12:(talking?Math.sin(time*3+phase)*.018:Math.sin(time*.6+phase)*.008);
     const celebrating=cue?.id==="mora-result-final"||cue?.id==="val-result-final";
-    const finalApplause=cue?.id==="studio-outro";
+    const finalOutro=cue?.id==="studio-outro";
     const isTeam=actor.name!=="mora"&&actor.name!=="mili"&&actor.name!=="meli";
-    const dance=celebrating&&isTeam,clapping=finalApplause&&isTeam;
+    const dance=(celebrating||finalOutro)&&isTeam,clapping=false;
     const amp=dance?.82:(talking?.075:.022);
     actor.leftArm.rotation.z=clapping?-.48+Math.sin(time*12+phase)*.70:(dance?-1.05-Math.sin(time*8+phase)*.38:-.05-Math.sin(time*1.6+phase)*amp);
     actor.rightArm.rotation.z=clapping?.48-Math.sin(time*12+phase)*.70:(dance?1.05+Math.sin(time*8+phase+.6)*.38:.05+Math.sin(time*1.6+phase+.6)*amp);
@@ -728,7 +728,7 @@ export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode
       const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
       const typing=Boolean(round&&time<=round.end);
       placeCast(set,zone,typing);
-      set.trainingBlindfold.visible=zone==="kitchen"&&Boolean(active?.id.startsWith("training-"));
+      set.trainingBlindfold.visible=zone==="kitchen"&&active?.shot!=="memory-kitchen";
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;
       set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
