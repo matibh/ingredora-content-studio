@@ -4,7 +4,7 @@
   "id": "ingredora-gameplay-promo-v1",
   "title": "Ingredora — Así se juega",
   "description": "Promo vertical de 42 segundos: apertura de marca durante 15 segundos con el frasco de Nutella Argentina; demostración animada y acelerada de una ronda de Practice; resumen, explicación de Daily y llamada a la acción. Narración TTS en preparación, con subtítulos sincronizados.",
-  "createdAt": "2026-12-17T15:00:00-03:00",
+  "createdAt": "2026-12-17T15:30:00-03:00",
   "fps": 30,
   "width": 720,
   "height": 1280,
@@ -36,5 +36,6 @@
     }
   ],
   "durationSeconds": 42,
-  "voiceoverStatus": "pending-asset"
+  "voiceoverStatus": "generation-workflow-added",
+  "voiceoverUrl": "studio/audio/ingredora-gameplay-voice-es-AR.mp3"
 }
