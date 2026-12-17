@@ -17,7 +17,7 @@ export type Season3Episode4Round = {
 };
 export type Season3Episode4Package = {
   schemaVersion:1; engineVersion:"entre-partidas-season3-episode4-1.0.0";
-  id:string; title:string; chapterNumber:3; chapterTitle:"Las Gemelas del Sabor";
+  id:string; title:string; chapterNumber:4; chapterTitle:"Las Gemelas del Sabor";
   outputFileName:string; createdAt:string; fps:number; width:number; height:number;
   durationSeconds:number; endCardStart:number; revealAt:number;
   rounds:Season3Episode4Round[]; dialogue:Season3Episode4Cue[];
@@ -682,10 +682,25 @@ function drawOutroCard(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,t
   ctx.fillStyle="#fffaf0";ctx.font="800 "+Math.round(22*scale)+"px Arial";ctx.fillText("CONTINUARÁ…",pkg.width/2,pkg.height*.63);
   ctx.restore();
 }
-function drawScore
-
+function drawScore(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,time:number){
+  const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
+  if(!round||time>=pkg.endCardStart)return;
+  const complete=time>=round.end;
+  const rival=complete?round.rivalTotal:round.rivalTotal-round.rivalPoints;
+  const team=complete?round.teamTotal:round.teamTotal-round.teamPoints;
+  const x=pkg.width*.11,y=pkg.height*.03,w=pkg.width*.78,h=pkg.height*.14,scale=pkg.width/720;
+  ctx.save();ctx.fillStyle="rgba(7,20,28,.96)";ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle="#d7b76e";ctx.lineWidth=1.5*scale;ctx.strokeRect(x,y,w,h);
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#e8c97e";
+  ctx.font="900 "+Math.round(12*scale)+"px Arial";ctx.fillText("LOWER BRACKET · RONDA "+round.roundIndex+"/3",pkg.width/2,y+h*.2);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(19*scale)+"px Arial";
+  ctx.fillText(round.productName,pkg.width/2,y+h*.47);
+  ctx.font="900 "+Math.round(14*scale)+"px Arial";ctx.fillStyle="#d7b76e";
+  ctx.fillText("GEMELAS DEL SABOR "+rival+"     ·     ENTRE PARTIDAS "+team,pkg.width/2,y+h*.80);
+  ctx.restore();
+}
 export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode4Package,onProgress:(progress:Season3Episode4Progress)=>void,signal?:AbortSignal):Promise<Blob>{
-  if(pkg.schemaVersion!==1||pkg.engineVersion!=="entre-partidas-season3-episode4-1.0.0"||pkg.chapterNumber!==3||pkg.chapterTitle!=="Las Gemelas del Sabor")
+  if(pkg.schemaVersion!==1||pkg.engineVersion!=="entre-partidas-season3-episode4-1.0.0"||pkg.chapterNumber!==4||pkg.chapterTitle!=="Las Gemelas del Sabor")
     throw new Error("El paquete T3E4 no es compatible con este renderer.");
   if(pkg.width!==720||pkg.height!==1280||pkg.fps!==30||!pkg.dialogue.length||pkg.durationSeconds<=0||pkg.dialogue.some(c=>c.end<=c.start))
     throw new Error("T3E4 requiere un paquete vertical 720×1280 válido a 30 FPS.");
@@ -713,6 +728,7 @@ export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode
       const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
       const typing=Boolean(round&&time<=round.end);
       placeCast(set,zone,typing);
+      set.trainingBlindfold.visible=zone==="kitchen"&&Boolean(active?.id.startsWith("training-"));
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;
       set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
