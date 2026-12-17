@@ -651,7 +651,7 @@ function createKitchenSet(kitchen:THREE.Group){
     const contents=new THREE.Mesh(new THREE.CylinderGeometry(.145,.16,.25,8),mat(jarColors[i],.92));contents.position.set(x,-.02,.65);kitchen.add(contents);
     const lid=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.07,10),mat(i===2?"#e6c744":"#8a6b48",.68));lid.position.set(x,.355,.65);kitchen.add(lid);
     const number=makeTexture((ctx,w,h)=>{ctx.fillStyle="#f5f0df";ctx.fillRect(0,0,w,h);ctx.fillStyle="#425447";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 58px Arial";ctx.fillText("MUESTRA "+(i+1),w/2,h/2);},300,90);
-    const tag=plane(kitchen,.45,.13,new THREE.MeshBasicMaterial({map:number,toneMapped:false}),[x,-.19,.90]);
+    plane(kitchen,.45,.13,new THREE.MeshBasicMaterial({map:number,toneMapped:false}),[x,-.19,.90]);
   }
   // Martina's clipboard and a clear instruction panel tell the audience this is a blind smell test.
   box(kitchen,[.66,.88,.09],mat("#d8c7a5",.94),[-2.18,-.03,.64],false);
