@@ -21,15 +21,15 @@ VIDEO_DURATION = 35.0
 RATE = "+8%"
 PITCH = "+0Hz"
 
-# Cue positions match the tighter 35 s edit: 8.1 s brand intro, Practice,
-# result, a short Daily tier-bonus explanation and the final CTA.
+# Cue positions match the 35 s brand promo: intro, Modo práctica with ranking,
+# a visual result, a non-gameplay Desafío diario explainer, then the final CTA.
 PHRASES = [
     (0.0, "¿Creés que sabés qué estás comiendo?"),
     (None, "Esto es Ingredora: descubrí los ingredientes de productos reales."),
-    (8.1, "En Practice jugás diez productos aleatorios, con treinta segundos por producto."),
-    (14.1, "Escribí ingredientes: cada acierto suma puntos y hace crecer tu combo."),
-    (22.1, "Podés saltar el producto o detener tu práctica."),
-    (26.1, "En Daily habilitado, cada acierto suma de tres a diez segundos según su tier."),
+    (8.1, "En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto."),
+    (12.8, "Cada acierto suma puntos, armás combos y podés subir en el ranking."),
+    (17.0, "Además, hay un desafío diario: una sorpresa nueva cada día, el mismo producto para todos."),
+    (22.3, "Empezás con quince segundos y cada acierto suma tiempo extra según el tier."),
     (None, "Entrá a Ingredora punto com y jugá."),
 ]
 
@@ -87,8 +87,8 @@ def main() -> None:
         workdir = Path(temp)
         files, voice_name = generate_phrase_files(workdir)
 
-        # Place the two opening lines sequentially, remove the former 7-second
-        # dead-air gap, then align Practice, result, Daily tier explanation and CTA.
+        # Place the two opening lines sequentially, then align Modo práctica,
+        # ranking, Desafío diario, tier-time explanation and CTA to their scenes.
         starts: list[float] = []
         first_start = 0.0
         for index, ((fixed_start, _), path) in enumerate(zip(PHRASES, files)):
@@ -99,7 +99,7 @@ def main() -> None:
             elif index in (2, 3, 4, 5):
                 start = float(fixed_start)
             else:
-                start = max(31.25, starts[5] + duration(files[5]) + 0.16)
+                start = max(30.6, starts[5] + duration(files[5]) + 0.16)
             starts.append(start)
 
         segments = []
