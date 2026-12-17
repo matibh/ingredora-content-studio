@@ -41,22 +41,26 @@ function drawCaption(ctx: CanvasRenderingContext2D, time: number, segments: Capt
   const cue = segments.find((item) => time >= item.start && time <= item.end);
   if (!cue) return;
   ctx.save();
-  const x = 18, y = 820, w = 504, h = 112;
-  rounded(ctx, x, y, w, h, 14, "rgba(12,27,18,.94)", "rgba(217,250,104,.6)");
-  rounded(ctx, x + 18, y + 15, 52, 4, 2, C.lime);
-  const words = cue.text.split(/\s+/);
-  ctx.font = "800 17px 'DM Sans', Arial, sans-serif";
-  const rows: string[][] = [];
-  let line: string[] = [], lineWidth = 0;
-  for (const word of words) {
-    const wordWidth = ctx.measureText(word + " ").width;
-    if (line.length && lineWidth + wordWidth > w - 46) { rows.push(line); line = []; lineWidth = 0; }
-    line.push(word); lineWidth += wordWidth;
+  ctx.font = "900 22px 'DM Sans', Arial, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const maxWidth = 500, rows: string[] = [];
+  let line = "";
+  for (const word of cue.text.split(/\s+/)) {
+    const candidate = line ? line + " " + word : word;
+    if (line && ctx.measureText(candidate).width > maxWidth) { rows.push(line); line = word; }
+    else line = candidate;
   }
-  if (line.length) rows.push(line);
-  const lineHeight = 23;
-  const firstY = y + h / 2 + 8 - ((rows.length - 1) * lineHeight) / 2;
-  rows.forEach((row, index) => label(ctx, row.join(" "), 270, firstY + index * lineHeight, 17, "#fff", 800, "center"));
+  if (line) rows.push(line);
+  if (rows.length > 2) {
+    const kept = rows.slice(0, 2); let finalLine = kept[1];
+    while (ctx.measureText(finalLine + "…").width > maxWidth && finalLine.includes(" ")) finalLine = finalLine.slice(0, finalLine.lastIndexOf(" "));
+    rows.splice(0, rows.length, kept[0], finalLine.replace(/[.,;:]?$/, "") + "…");
+  }
+  const lineHeight = 31, centerY = 846;
+  const firstY = centerY - ((rows.length - 1) * lineHeight) / 2;
+  ctx.lineJoin = "round"; ctx.miterLimit = 2; ctx.lineWidth = 6;
+  ctx.strokeStyle = "#080b09"; ctx.fillStyle = "#ffffff";
+  rows.forEach((row, index) => { const y = firstY + index * lineHeight; ctx.strokeText(row, 270, y); ctx.fillText(row, 270, y); });
   ctx.restore();
 }
 
@@ -76,14 +80,14 @@ function drawIntro(ctx: CanvasRenderingContext2D, time: number, productImage: HT
     ctx.fill();
   }
 
-  rounded(ctx, 173, 118, 194, 29, 14, "#e7efd9");
-  label(ctx, "EL JUEGO DE LOS INGREDIENTES", 270, 132.5, 8.1, "#3f7049", 800, "center", true);
+  rounded(ctx, 132, 112, 276, 40, 20, "#e7efd9");
+  label(ctx, "EL JUEGO DE LOS INGREDIENTES", 270, 132, 10.5, "#3f7049", 900, "center", true);
 
   ctx.save(); ctx.translate(270, 226); ctx.scale(pulse, pulse); ctx.translate(-270, -226);
-  drawLogo(ctx, 270, 226, 66);
+  drawLogo(ctx, 270, 226, 76);
   ctx.restore();
 
-  label(ctx, "¿QUÉ ESTÁS COMIENDO REALMENTE?", 270, 292, 12, C.muted, 800, "center");
+  label(ctx, "¿QUÉ ESTÁS COMIENDO REALMENTE?", 270, 298, 15, C.muted, 800, "center");
   // White product stage gives the actual packshot a clean, legible home.
   rounded(ctx, 126, 344, 288, 356, 24, "rgba(255,255,255,.78)", "#e1e6d9");
   ctx.beginPath(); ctx.ellipse(270, 672, 86, 11, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(24,37,29,.09)"; ctx.fill();
@@ -100,17 +104,17 @@ function drawIntro(ctx: CanvasRenderingContext2D, time: number, productImage: HT
     label(ctx, "350 g", 270, 552, 11, C.ink, 900, "center");
   }
 
-  label(ctx, "NUTELLA · FRASCO DE 350 g", 270, 731, 11, C.ink, 900, "center", true);
-  label(ctx, "UN PRODUCTO REAL. ¿CUÁNTOS INGREDIENTES RECORDÁS?", 270, 770, 9.5, C.muted, 700, "center");
+  label(ctx, "NUTELLA · FRASCO DE 350 g", 270, 731, 13, C.ink, 900, "center", true);
+  label(ctx, "UN PRODUCTO REAL. ¿CUÁNTOS INGREDIENTES RECORDÁS?", 270, 770, 11, C.muted, 800, "center");
 }
 
 function drawHeader(ctx: CanvasRenderingContext2D) {
-  drawLogo(ctx, 80, 38, 19);
-  label(ctx, "INVITADO", 350, 38, 8, C.muted, 700, "center", true);
-  rounded(ctx, 389, 26, 68, 24, 12, C.card, C.line);
-  label(ctx, "INGRESAR", 423, 38, 7, C.ink, 900, "center");
-  rounded(ctx, 465, 26, 27, 24, 12, C.card, C.line);
-  label(ctx, "ES", 478.5, 38, 8, C.ink, 900, "center");
+  drawLogo(ctx, 82, 38, 23);
+  label(ctx, "INVITADO", 340, 38, 10, C.muted, 800, "center", true);
+  rounded(ctx, 379, 24, 83, 28, 14, C.card, C.line);
+  label(ctx, "INGRESAR", 420.5, 38, 8.5, C.ink, 900, "center");
+  rounded(ctx, 468, 24, 34, 28, 14, C.card, C.line);
+  label(ctx, "ES", 485, 38, 9.5, C.ink, 900, "center");
   ctx.beginPath(); ctx.moveTo(15, 69); ctx.lineTo(525, 69); ctx.strokeStyle = C.line; ctx.stroke();
 }
 
@@ -145,7 +149,9 @@ function drawProductCard(ctx: CanvasRenderingContext2D, productImage: HTMLImageE
 }
 
 function drawTimer(ctx: CanvasRenderingContext2D, elapsed: number, score: number) {
-  const remaining = Math.max(0, 30 - elapsed);
+  const safeElapsed = Number.isFinite(elapsed) ? Math.max(0, Math.min(30, elapsed)) : 0;
+  const remaining = Math.max(0, Math.min(30, Math.ceil(30 - safeElapsed)));
+  const safeScore = Number.isSafeInteger(score) && score >= 0 ? score : 0;
   ctx.beginPath(); ctx.arc(45, 365, 28, 0, Math.PI * 2); ctx.fillStyle = "#e4eadf"; ctx.fill();
   ctx.beginPath(); ctx.arc(45, 365, 25, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * remaining / 30);
   ctx.strokeStyle = remaining <= 7 ? C.red : C.green; ctx.lineWidth = 4; ctx.stroke();
@@ -153,7 +159,7 @@ function drawTimer(ctx: CanvasRenderingContext2D, elapsed: number, score: number
   label(ctx, String(remaining).padStart(2, "0"), 45, 365, 16, C.ink, 700, "center", true);
   label(ctx, "Tiempo restante", 91, 352, 12, C.ink, 800);
   label(ctx, "Escribí un ingrediente y después una coma", 91, 374, 7.2, C.muted, 500);
-  label(ctx, String(score).padStart(3, "0"), 521, 352, 18, C.ink, 700, "right", true);
+  label(ctx, String(safeScore).padStart(3, "0"), 521, 352, 18, C.ink, 700, "right", true);
   label(ctx, "PUNTOS", 521, 374, 6.5, C.muted, 700, "right", true);
 }
 
@@ -166,7 +172,8 @@ function drawChip(ctx: CanvasRenderingContext2D, x: number, y: number, w: number
 function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage: HTMLImageElement | null) {
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx); drawTabs(ctx, "PRACTICE");
-  const elapsed = Math.max(0, Math.min(30, (time - 15) * (30 / 14)));
+  const safeTime = Number.isFinite(time) ? time : 15;
+  const elapsed = Math.max(0, Math.min(30, (safeTime - 15) * (30 / 14)));
   label(ctx, "PRODUCTO 1/10", 270, 151, 8, C.muted, 700, "center", true);
   drawProductCard(ctx, productImage, 166, 145);
   label(ctx, "Nombrá un ingrediente", 15, 419, 17, C.ink, 900);
@@ -244,7 +251,7 @@ function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
 function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx);
-  drawLogo(ctx, 270, 208, 52);
+  drawLogo(ctx, 270, 208, 60);
   label(ctx, "Y CADA DÍA HAY UN NUEVO DESAFÍO", 270, 286, 11, C.muted, 800, "center");
   rounded(ctx, 54, 355, 432, 272, 22, C.card, C.line);
   rounded(ctx, 98, 402, 344, 62, 13, "#e5f0d9");
@@ -254,18 +261,38 @@ function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   label(ctx, "El mismo desafío para todos.", 270, 676, 12, C.muted, 600, "center");
 }
 
-function drawOutro(ctx: CanvasRenderingContext2D) {
+function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
   ctx.fillStyle = C.dark; ctx.fillRect(0, 0, 540, 960);
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 36; i++) {
     const x = (i * 71 + 23) % 540, y = (i * 113 + 47) % 960;
+    const twinkle = .45 + .35 * Math.sin(time * 3 + i * 1.7);
     ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(217,250,104,.32)"; ctx.fill();
+    ctx.fillStyle = "rgba(217,250,104," + twinkle.toFixed(3) + ")"; ctx.fill();
   }
-  drawLogo(ctx, 270, 350, 70, "#f5f4ec");
-  label(ctx, "¿CREÉS QUE SABÉS LO QUE COMÉS?", 270, 453, 14, "#c6d1c6", 800, "center");
-  rounded(ctx, 95, 540, 350, 74, 18, C.lime);
-  label(ctx, "JUGÁ EN INGREDORA.COM", 270, 577, 18, C.ink, 900, "center");
-  label(ctx, "DESCUBRÍ LOS INGREDIENTES.", 270, 682, 11, "#b3c2b6", 800, "center", true);
+  const elapsed = Math.max(0, time - 37);
+  for (let i = 0; i < 52; i++) {
+    const angle = i * 2.399963 + elapsed * .12, progress = (elapsed * .72 + i * .031) % 1;
+    const radius = 86 + progress * 178, x = 270 + Math.cos(angle) * radius;
+    const y = 577 + Math.sin(angle) * radius * .42 - progress * 42;
+    const alpha = Math.max(0, 1 - progress) * .9, size = 1.8 + (i % 4) * .75;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.shadowColor = "#d9fa68"; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fillStyle = i % 3 === 0 ? "#ffffff" : "#d9fa68"; ctx.fill(); ctx.restore();
+  }
+  for (let i = 0; i < 12; i++) {
+    const angle = i * Math.PI / 6 + elapsed * .28, radius = 118 + (i % 3) * 26;
+    const x = 270 + Math.cos(angle) * radius, y = 577 + Math.sin(angle) * radius * .38;
+    const alpha = .42 + .48 * (.5 + .5 * Math.sin(elapsed * 4 + i));
+    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = "#efffb3"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x - 5, y); ctx.lineTo(x + 5, y); ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5); ctx.stroke(); ctx.restore();
+  }
+  drawLogo(ctx, 270, 350, 80, "#f5f4ec");
+  label(ctx, "¿CREÉS QUE SABÉS LO QUE COMÉS?", 270, 453, 15, "#c6d1c6", 800, "center");
+  const pulse = .5 + .5 * Math.sin(elapsed * 4.6);
+  ctx.save(); ctx.shadowColor = "rgba(217,250,104,.92)"; ctx.shadowBlur = 14 + pulse * 15;
+  rounded(ctx, 88, 535, 364, 86, 20, C.lime); ctx.restore();
+  label(ctx, "JUGÁ EN INGREDORA.COM", 270, 578, 20, C.ink, 900, "center");
+  label(ctx, "DESCUBRÍ LOS INGREDIENTES.", 270, 682, 13, "#b3c2b6", 800, "center", true);
 }
 
 export function drawIngredoraGameplayOverlay(
@@ -282,7 +309,7 @@ export function drawIngredoraGameplayOverlay(
   else if (time < 29) drawGameplay(ctx, time, productImage);
   else if (time < 33) drawRoundResult(ctx, time);
   else if (time < 37) drawDailyInfo(ctx);
-  else drawOutro(ctx);
+  else drawOutro(ctx, time);
   drawCaption(ctx, time, captions);
   ctx.restore();
 }
