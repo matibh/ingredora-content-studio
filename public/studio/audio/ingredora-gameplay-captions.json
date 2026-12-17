@@ -17,24 +17,29 @@
       "end": 13.644
     },
     {
-      "text": "Cada acierto suma puntos, armás combos y podés subir en el ranking.",
+      "text": "Cada acierto suma puntos y combos, y podés competir en el ranking.",
       "start": 12.8,
-      "end": 17.456
+      "end": 17.36
     },
     {
-      "text": "Además, hay un desafío diario: una sorpresa nueva cada día, el mismo producto para todos.",
+      "text": "El desafío diario es una sorpresa nueva cada día: todos reciben el mismo producto.",
       "start": 17.0,
-      "end": 23.576
+      "end": 22.448
     },
     {
-      "text": "Empezás con quince segundos y cada acierto suma tiempo extra según el tier.",
+      "text": "Empezás con quince segundos; cada ingrediente correcto suma tiempo extra según su tier.",
       "start": 22.3,
-      "end": 27.076
+      "end": 28.036
+    },
+    {
+      "text": "Tu puntaje también cuenta para el ranking del desafío diario.",
+      "start": 27.6,
+      "end": 31.608
     },
     {
       "text": "Entrá a Ingredora punto com y jugá.",
-      "start": 30.6,
-      "end": 33.432
+      "start": 31.768,
+      "end": 34.6
     }
   ]
 }
