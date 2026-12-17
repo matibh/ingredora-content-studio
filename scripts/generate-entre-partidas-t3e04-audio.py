@@ -118,7 +118,7 @@ RAW=[
 ("mora-result-final-2","mora","Es la tercera victoria consecutiva en la lower bracket.","arena","team-celebration","group",.20,False,None),
 ("85-bruno-valentina","bruno","¡Valentina! ¡La diste vuelta!","arena","speaker","valentina",.12,False,None),
 ("86-valentina-grandma","valentina","Me acordé de mi abuela.","arena","speaker","bruno",.12,False,None),
-("87-tomas-kitchen","tomas","¡La cocina ganó el torneo!","arena","speaker","valentina",.12,False,None),
+("87-tomas-kitchen","tomas","¡La cocina ganó el torneo!","arena","team-celebration","valentina",.18,True,None),
 ("88-martina-no","martina","No. Valentina ganó la partida.","arena","speaker","tomas",.12,False,None),
 ("89-ernesto-recipe","ernesto","Con una buena receta.","arena","speaker","group",.14,False,None),
 ("90-mili-not-flavor","mili","No ganaron por sabor.","arena","speaker","valentina",.12,False,None),
