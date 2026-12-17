@@ -17,19 +17,19 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "public" / "studio" / "audio"
 VOICE_PATH = AUDIO_DIR / "ingredora-gameplay-voice-es-AR.mp3"
 CAPTION_PATH = AUDIO_DIR / "ingredora-gameplay-captions.json"
-VIDEO_DURATION = 42.0
+VIDEO_DURATION = 35.0
 RATE = "+8%"
 PITCH = "+0Hz"
 
-# Cue positions match the promo edit: 15 s brand intro, Practice, result,
-# Daily explanation and the final Ingredora.com card.
+# Cue positions match the tighter 35 s edit: 8.1 s brand intro, Practice,
+# result, a short Daily tier-bonus explanation and the final CTA.
 PHRASES = [
     (0.0, "¿Creés que sabés qué estás comiendo?"),
-    (None, "Esto es Ingredora: el juego para descubrir los ingredientes de productos reales."),
-    (15.0, "En Practice jugás diez productos aleatorios, con treinta segundos para cada uno."),
-    (21.0, "Escribí ingredientes separados por comas. Cada acierto suma cien puntos y aumenta tu combo."),
-    (29.0, "Podés saltar un producto o detener la práctica."),
-    (None, "Y cada día tenés un Daily nuevo: quince segundos, un intento oficial."),
+    (None, "Esto es Ingredora: descubrí los ingredientes de productos reales."),
+    (8.1, "En Practice jugás diez productos aleatorios, con treinta segundos por producto."),
+    (14.1, "Escribí ingredientes: cada acierto suma puntos y hace crecer tu combo."),
+    (22.1, "Podés saltar el producto o detener tu práctica."),
+    (26.1, "En Daily habilitado, cada acierto suma de tres a diez segundos según su tier."),
     (None, "Entrá a Ingredora punto com y jugá."),
 ]
 
@@ -87,8 +87,8 @@ def main() -> None:
         workdir = Path(temp)
         files, voice_name = generate_phrase_files(workdir)
 
-        # Place the two opening lines sequentially, reserve the established
-        # Practice/score beats, then lay Daily and CTA narration into their scenes.
+        # Place the two opening lines sequentially, remove the former 7-second
+        # dead-air gap, then align Practice, result, Daily tier explanation and CTA.
         starts: list[float] = []
         first_start = 0.0
         for index, ((fixed_start, _), path) in enumerate(zip(PHRASES, files)):
@@ -96,12 +96,10 @@ def main() -> None:
                 start = first_start
             elif index == 1:
                 start = starts[0] + duration(files[0]) + 0.16
-            elif index in (2, 3, 4):
+            elif index in (2, 3, 4, 5):
                 start = float(fixed_start)
-            elif index == 5:
-                start = max(33.1, starts[4] + duration(files[4]) + 0.16)
             else:
-                start = max(37.15, starts[5] + duration(files[5]) + 0.16)
+                start = max(31.25, starts[5] + duration(files[5]) + 0.16)
             starts.append(start)
 
         segments = []
