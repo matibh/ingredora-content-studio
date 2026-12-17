@@ -32,13 +32,14 @@ La promo se genera desde código; no es una grabación de pantalla ni un montaje
 1. GitHub Actions obtiene la rama de la promo.
 2. Instala Python 3.12, FFmpeg, eSpeak NG, Chromium, Playwright y dependencias de Node.
 3. Descarga el packshot de Nutella Argentina de 350 g desde el sitio de Nutella y lo guarda en `public/studio/products/nutella-350g-ar.jpg`.
-4. Genera la locución y `ingredora-gameplay-captions.json`.
-5. Vite sirve la página de render.
-6. Playwright abre Chromium en modo headless y espera a que el render marque `done` o `error`.
-7. El motor renderiza WebM a partir del paquete y los recursos.
-8. FFmpeg convierte el WebM a MP4.
-9. El workflow comprueba que el MP4 exista y que su duración esté entre 34,5 y 35,5 segundos.
-10. Genera el TXT de publicación y hace commit de MP4, TXT, audio, subtítulos y packshot a la rama.
+4. Genera la locución y `ingredora-gameplay-captions.json`; mide la duración real de cada frase y valida que no se superpongan ni excedan su escena.
+5. Ejecuta `npm run build` para validar TypeScript y compilar Vite.
+6. Vite sirve la página de render.
+7. Playwright abre Chromium en modo headless y espera a que el render marque `done` o `error`.
+8. El motor renderiza WebM a partir del paquete y los recursos.
+9. FFmpeg convierte el WebM a MP4 H.264/AAC.
+10. El workflow comprueba duración (34,5–35,5 s), códecs, resolución 720 × 1280, 30 FPS y decodificación completa de las pistas de video y audio.
+11. Genera el TXT de publicación y hace commit de MP4, TXT, audio, subtítulos y packshot a la rama.
 
 El primer render fue generado por [run 50084068563](https://github.com/matibh/ingredora-content-studio/actions/runs/50084068563). La revisión corregida quedó generada por [run 50093971886](https://github.com/matibh/ingredora-content-studio/actions/runs/50093971886). Después se reforzó el workflow y la validación final quedó confirmada por [Generate Ingredora promo narration — run 50095145563](https://github.com/matibh/ingredora-content-studio/actions/runs/50095145563): todos los pasos terminaron con estado `success`, incluidos generación de voz, subtítulos, build de TypeScript/Vite, render Chromium, conversión MP4, verificación técnica, escritura de metadatos y commit. La comprobación automática informó una duración final de **35,020 segundos**.
 
