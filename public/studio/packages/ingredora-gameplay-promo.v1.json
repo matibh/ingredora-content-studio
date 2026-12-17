@@ -3,7 +3,7 @@
   "engineVersion": "1.0.0",
   "id": "ingredora-gameplay-promo-v1",
   "title": "Ingredora — Así se juega",
-  "description": "Promo vertical de 42 segundos: apertura de marca ampliada y packshot oficial Nutella Argentina 350 g; Practice con contador entero limitado a 30 segundos, respuestas correctas e incorrectas, puntos y combo; resultado, Daily y CTA con partículas animadas. Subtítulos grandes estilo TikTok (blanco con contorno negro grueso, sin fondo). Banda sonora game-show más potente, con la misma melodía, notas, tempo y patrón rítmico, pero nuevos timbres de metales, teclas eléctricas, bajo y batería. Locución es-AR-ElenaNeural.",
+  "description": "Promo vertical de 35 segundos: apertura de marca de 8.1 s; Practice con temporizador visual 30–0, ingredientes, puntos y combo; Daily con bono de tiempo según tier (T1 +3 s, T2 +5 s, T3 +6 s, T4 +8 s, T5 +10 s) en desafíos habilitados; resultado y CTA con partículas. Subtítulos muy grandes estilo TikTok, blancos con contorno negro grueso y sin fondo. Banda sonora game-show con la misma melodía, notas y ritmo, instrumentos mejorados. Locución es-AR-ElenaNeural.",
   "createdAt": "2026-12-17T15:30:00-03:00",
   "fps": 30,
   "width": 720,
@@ -16,7 +16,7 @@
     {
       "id": "brand-gameplay-daily-cta",
       "startFrame": 0,
-      "durationFrames": 1260,
+      "durationFrames": 1050,
       "background": "#f5f4ec",
       "camera": {
         "position": [
@@ -35,7 +35,7 @@
       "objects": []
     }
   ],
-  "durationSeconds": 42,
+  "durationSeconds": 35,
   "voiceoverStatus": "generated-draft",
   "voiceoverUrl": "studio/audio/ingredora-gameplay-voice-es-AR.mp3"
 }
