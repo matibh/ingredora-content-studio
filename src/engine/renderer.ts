@@ -14,6 +14,7 @@ import type { ProductionPackage, ProductionScene, SceneObject } from "./types";
 import { createCocaColaPoolsideSet, drawCocaColaPoolsideOverlay } from "./cocaColaPoolside";
 import { createOreoFamilySet, drawOreoFamilyOverlay } from "./oreoFamily";
 import { createOperationLabelSet, drawOperationLabelOverlay, type OperationWord } from "./operationLabel";
+import { drawIngredoraInterfaceOverlay } from "./ingredoraInterface";
 
 export type RenderProgress = { frame: number; totalFrames: number; percent: number };
 
@@ -1276,6 +1277,10 @@ export async function renderPackageToWebM(
   let lastSceneId = "";
 
   const drawFrame = (frame: number) => {
+    if (pkg.visualPreset === "ingredora-interface") {
+      drawIngredoraInterfaceOverlay(ctx, frame / fps, pkg.width, pkg.height);
+      return;
+    }
     if (operationLabelSet) {
       const time = frame / fps;
       operationLabelSet.update(time, operationVoiceWords);
