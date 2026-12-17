@@ -1,50 +1,40 @@
 {
-  "voice": "eSpeak NG es-la+f3 · borrador TTS femenino latinoamericano; audio local separado, voz final pendiente de subir al Studio",
+  "voice": "es-AR-ElenaNeural (Microsoft Edge TTS)",
   "segments": [
     {
       "text": "¿Creés que sabés qué estás comiendo?",
-      "start": 0,
-      "end": 2.705
+      "start": 0.0,
+      "end": 2.616
     },
     {
       "text": "Esto es Ingredora: el juego para descubrir los ingredientes de productos reales.",
-      "start": 2.705,
-      "end": 8.479
+      "start": 2.776,
+      "end": 8.008
     },
     {
-      "text": "En Practice jugás diez productos aleatorios,",
-      "start": 15,
-      "end": 18.272
+      "text": "En Practice jugás diez productos aleatorios, con treinta segundos para cada uno.",
+      "start": 15.0,
+      "end": 20.16
     },
     {
-      "text": "con treinta segundos para cada uno.",
-      "start": 18.272,
-      "end": 20.948
-    },
-    {
-      "text": "Escribí ingredientes separados por comas.",
-      "start": 21,
-      "end": 24.105
-    },
-    {
-      "text": "Cada acierto suma cien puntos y aumenta tu combo.",
-      "start": 24.105,
-      "end": 27.824
+      "text": "Escribí ingredientes separados por comas. Cada acierto suma cien puntos y aumenta tu combo.",
+      "start": 21.0,
+      "end": 27.696
     },
     {
       "text": "Podés saltar un producto o detener la práctica.",
-      "start": 29,
-      "end": 32.536
+      "start": 29.0,
+      "end": 32.288
     },
     {
       "text": "Y cada día tenés un Daily nuevo: quince segundos, un intento oficial.",
-      "start": 32.536,
-      "end": 38.095
+      "start": 33.1,
+      "end": 38.308
     },
     {
       "text": "Entrá a Ingredora punto com y jugá.",
-      "start": 38.095,
-      "end": 40.62
+      "start": 38.468,
+      "end": 41.3
     }
   ]
 }
