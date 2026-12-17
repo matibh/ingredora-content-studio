@@ -23,7 +23,7 @@ PITCH = "+0Hz"
 SCENE_WINDOWS = {
     "intro": (0.0, 8.1),
     "practice": (8.1, 19.1),
-    "daily": (21.8, 30.4),
+    "daily": (20.3, 30.4),
     "outro": (30.6, 35.0),
 }
 
@@ -32,10 +32,10 @@ SCENE_WINDOWS = {
 PHRASES = [
     ("intro", "¿Creés que sabés qué estás comiendo?"),
     ("intro", "Esto es Ingredora: descubrí los ingredientes de productos reales."),
-    ("practice", "En el modo práctica jugás diez productos aleatorios, con treinta segundos por producto."),
-    ("practice", "Cada acierto suma puntos y combos, y podés competir en el ranking."),
+    ("practice", "El Modo Práctica es para entrenar y descubrir ingredientes."),
+    ("practice", "Así te preparás para los Desafíos Diarios."),
     ("daily", "Cada día, el mismo producto sorpresa para todos."),
-    ("daily", "Quince segundos; cada acierto suma tiempo según el nivel."),
+    ("daily", "En el Desafío Diario hacés combos, ganás segundos y competís por el ranking."),
     ("outro", "Entrá a Ingredora punto com y jugá."),
 ]
 

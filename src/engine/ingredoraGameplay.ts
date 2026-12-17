@@ -22,19 +22,15 @@ const ROUND_ANSWERS = [
 ] as const;
 
 function summarizeRound(answers: readonly { at: number; text: string; good: boolean }[]) {
-  let comboCount = 0;
   let score = 0;
   const found: string[] = [];
   answers.forEach((item) => {
     if (item.good) {
-      comboCount += 1;
-      score += 100 + (comboCount > 1 ? 50 : 0);
+      score += 100;
       found.push(item.text);
-    } else {
-      comboCount = 0;
     }
   });
-  return { comboCount, score, found };
+  return { score, found };
 }
 
 function rounded(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string) {
@@ -263,7 +259,7 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
 
   const last = visible[visible.length - 1];
   if (last) {
-    const feedback = last.good ? (last.text === "azúcar" ? "¡Correcto! +100 puntos" : last.text === "avellanas" ? "¡Correcto! +150 puntos" : last.text === "cacao" ? "¡Correcto! +100 puntos" : "¡Correcto! +150 puntos") : "No es un ingrediente. Probá otra vez.";
+    const feedback = last.good ? "¡Correcto! +100 puntos" : "No es un ingrediente. Probá otra vez.";
     label(ctx, feedback, 270, 536, 16, last.good ? C.green : C.red, 900, "center");
   }
 
@@ -275,11 +271,9 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
     foundLabels.forEach((item) => { rounded(ctx, xx, 594, 80, 30, 8, "#e5f0d9"); label(ctx, item, xx + 40, 609, 11.5, C.green, 800, "center"); xx += 88; });
   }
 
-  const combo = summary.comboCount;
   rounded(ctx, 350, 674, 175, 50, 12, C.card, C.line);
-  label(ctx, "COMBO", 370, 690, 9, C.muted, 800, "left", true);
-  label(ctx, "×" + combo, 370, 708, 18, C.green, 900);
-  label(ctx, score + " PTS", 505, 700, 14, C.ink, 900, "right");
+  label(ctx, "ENTRENÁ PARA", 437.5, 691, 8.5, C.muted, 900, "center", true);
+  label(ctx, "EL DESAFÍO DIARIO", 437.5, 709, 10, C.green, 900, "center");
   rounded(ctx, 15, 674, 322, 50, 12, C.card, C.line);
   label(ctx, "10 PRODUCTOS ALEATORIOS", 176, 699, 11, C.muted, 800, "center", true);
 
@@ -313,7 +307,7 @@ function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   drawHeader(ctx);
   drawLogo(ctx, 270, 145, 52);
   label(ctx, "UNA SORPRESA NUEVA CADA DÍA", 270, 203, 11, C.muted, 900, "center");
-  rounded(ctx, 28, 232, 484, 472, 23, C.card, C.line);
+  rounded(ctx, 28, 232, 484, 572, 23, C.card, C.line);
 
   rounded(ctx, 76, 253, 388, 58, 14, "#e5f0d9");
   label(ctx, "DESAFÍO DIARIO", 270, 282, 21, C.green, 900, "center");
@@ -334,8 +328,9 @@ function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   label(ctx, "15", 270, 594, 40, C.ink, 900, "center");
   label(ctx, "SEGUNDOS INICIALES", 270, 629, 10, C.muted, 900, "center", true);
   rounded(ctx, 60, 665, 420, 54, 12, "#eaf1e3", "#d7e4d2");
-  label(ctx, "Cada acierto suma tiempo extra según el nivel", 270, 692, 10, C.green, 900, "center");
-  label(ctx, "Tu puntaje también cuenta para el ranking diario.", 270, 755, 10, C.muted, 700, "center");
+  label(ctx, "Cada acierto suma segundos extra según el nivel", 270, 692, 10, C.green, 900, "center");
+  rounded(ctx, 60, 733, 420, 54, 12, "#eaf1e3", "#d7e4d2");
+  label(ctx, "Hacé combos y competí por el ranking diario.", 270, 760, 10, C.green, 900, "center");
 }
 
 function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
@@ -384,7 +379,7 @@ export function drawIngredoraGameplayOverlay(
   ctx.scale(width / 540, height / 960);
   if (time < 8.1) drawIntro(ctx, time, productImage);
   else if (time < 19.1) drawGameplay(ctx, time, productImage);
-  else if (time < 21.8) drawRoundResult(ctx, time);
+  else if (time < 20.3) drawRoundResult(ctx, time);
   else if (time < 30.4) drawDailyInfo(ctx);
   else drawOutro(ctx, time);
   drawCaption(ctx, time, captions);

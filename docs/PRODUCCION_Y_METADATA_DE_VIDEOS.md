@@ -7,6 +7,19 @@
 
 Este documento complementa la [Guía Maestra de Producción](GUIA_MAESTRA_PRODUCCION_VIDEO.md). La Guía Maestra define el sistema general; este archivo conserva el método concreto de las promos de Ingredora, el registro de cada pieza, los metadatos que deben acompañarla y los controles que no se pueden omitir.
 
+## Actualización vigente — 17 de diciembre de 2026
+
+La revisión editorial solicitada separa sin ambigüedades los dos modos:
+
+- **Modo Práctica:** sirve para entrenar, descubrir ingredientes y prepararse para los Desafíos Diarios. La simulación muestra diez productos aleatorios, 30 segundos por producto y 100 puntos por acierto. No muestra combos, segundos extra ni ranking.
+- **Desafío Diario:** cada día presenta el mismo producto sorpresa para todos. Empieza con 15 segundos; los aciertos pueden sumar segundos extra según el nivel del ingrediente. En este modo se hacen combos y se compite por el ranking diario.
+
+La locución vigente es: «El Modo Práctica es para entrenar y descubrir ingredientes. Así te preparás para los Desafíos Diarios. Cada día, el mismo producto sorpresa para todos. En el Desafío Diario hacés combos, ganás segundos y competís por el ranking».
+
+La tarjeta visual del Desafío Diario también muestra explícitamente combos y ranking. Su inicio visual y de locución se adelantó a **20,3 s** para que la explicación entre completa antes del cierre. Los subtítulos definitivos se generan a partir de la duración real de cada frase.
+
+**Estado de esta revisión:** código y metadatos actualizados en la rama de producción; render automático pendiente de completar. No declarar el MP4 aprobado hasta revisar toda la reproducción, la voz y los subtítulos.
+
 > **Regla:** cada video nuevo debe tener un paquete de producción versionado, un MP4 final y un TXT de metadatos con el mismo nombre base. La documentación de la producción debe actualizarse antes de darlo por terminado.
 
 ## 1. Cómo se construyó la promo v1
