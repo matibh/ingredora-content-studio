@@ -179,7 +179,7 @@ function drawChip(ctx: CanvasRenderingContext2D, x: number, y: number, w: number
 function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage: HTMLImageElement | null) {
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, 540, 960);
   drawHeader(ctx); drawTabs(ctx, "PRACTICE");
-  const elapsed = Math.max(0, Math.min(30, time - 15));
+  const elapsed = Math.max(0, Math.min(30, (time - 15) * (30 / 14)));
   label(ctx, "PRODUCTO 1/10", 270, 151, 8, C.muted, 700, "center", true);
   drawProductCard(ctx, productImage, 166, 145);
   label(ctx, "Nombrá un ingrediente", 15, 419, 17, C.ink, 900);
@@ -248,7 +248,7 @@ function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
   rounded(ctx, 82, 551, 376, 70, 12, "#e7f0dd");
   label(ctx, "azúcar  ·  avellanas  ·  cacao  ·  leche", 270, 586, 11, C.green, 900, "center");
   label(ctx, "La próxima ronda te espera.", 270, 674, 11, C.muted, 600, "center");
-  if (time > 48) {
+  if (time > 30) {
     rounded(ctx, 93, 759, 354, 44, 10, C.lime);
     label(ctx, "SEGUÍ DESCUBRIENDO INGREDIENTES", 270, 781, 8.5, C.ink, 900, "center");
   }
@@ -292,9 +292,9 @@ export function drawIngredoraGameplayOverlay(
   ctx.save();
   ctx.scale(width / 540, height / 960);
   if (time < 15) drawIntro(ctx, time, productImage);
-  else if (time < 45) drawGameplay(ctx, time, productImage);
-  else if (time < 47) drawRoundResult(ctx, time);
-  else if (time < 55) drawDailyInfo(ctx, time);
+  else if (time < 29) drawGameplay(ctx, time, productImage);
+  else if (time < 33) drawRoundResult(ctx, time);
+  else if (time < 37) drawDailyInfo(ctx, time);
   else drawOutro(ctx, time);
   drawCaption(ctx, time, captions);
   ctx.restore();
