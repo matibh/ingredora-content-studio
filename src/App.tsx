@@ -105,7 +105,8 @@ function App() {
   const [approvalKey, setApprovalKey] = useState("");
   const [mp4Stage, setMp4Stage] = useState("");
   const [approvalMessage, setApprovalMessage] = useState<string | null>(null);
-  const [finalEpisodeNumber, setFinalEpisodeNumber] = useState("1");\n  const [finalSeasonNumber, setFinalSeasonNumber] = useState("1");
+  const [finalEpisodeNumber, setFinalEpisodeNumber] = useState("1");
+  const [finalSeasonNumber, setFinalSeasonNumber] = useState("1");
   const [finalFile, setFinalFile] = useState<File | null>(null);
   const [finalUploadBusy, setFinalUploadBusy] = useState(false);
   const [finalUploadMessage, setFinalUploadMessage] = useState<string | null>(null);
