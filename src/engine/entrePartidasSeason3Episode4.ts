@@ -90,8 +90,9 @@ function createExtra(name:ExtraName,x:number,z:number):ExtraRig{
   const leftLeg=makeLeg(-1),rightLeg=makeLeg(1);
   const head=new THREE.Group();head.position.set(0,3.02,.02);root.add(head);
   box(head,[.78,.84,.70],skin,[0,0,0]);
-  const cap=new THREE.Mesh(new THREE.SphereGeometry(.49,10,7,0,Math.PI*2,0,Math.PI*.66),hair);
-  cap.scale.set(1,.84,.94);cap.position.set(0,.20,-.025);head.add(cap);
+  // The crown shell ends above the eyebrows so no hair geometry crosses the eyes.
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(.49,10,7,0,Math.PI*2,0,Math.PI*.42),hair);
+  cap.scale.set(.98,.82,.84);cap.position.set(0,.20,-.14);head.add(cap);
   const backHair=box(head,[.80,.56,.30],hair,[0,-.06,-.285],false);
   backHair.rotation.x=-.04;
   const sideLock=(side:number,length=.62)=>{
