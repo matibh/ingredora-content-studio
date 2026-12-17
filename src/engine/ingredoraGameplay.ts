@@ -321,7 +321,7 @@ function drawDailyInfo(ctx: CanvasRenderingContext2D) {
   label(ctx, "SEGUNDOS INICIALES", 270, 629, 10, C.muted, 900, "center", true);
   rounded(ctx, 60, 665, 420, 54, 12, "#eaf1e3", "#d7e4d2");
   label(ctx, "Cada acierto suma tiempo extra según el tier", 270, 692, 10, C.green, 900, "center");
-  label(ctx, "Una nueva oportunidad para todos, cada día.", 270, 755, 10, C.muted, 700, "center");
+  label(ctx, "Tu puntaje también cuenta para el ranking diario.", 270, 755, 10, C.muted, 700, "center");
 }
 
 function drawOutro(ctx: CanvasRenderingContext2D, time: number) {
