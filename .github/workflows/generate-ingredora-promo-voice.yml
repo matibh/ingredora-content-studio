@@ -7,6 +7,13 @@ on:
     paths:
       - .github/workflows/generate-ingredora-promo-voice.yml
       - scripts/generate-ingredora-promo-voice.py
+      - scripts/render-ingredora-promo.mjs
+      - render-ingredora.html
+      - src/render-ingredora.ts
+      - src/engine/ingredoraGameplay.ts
+      - src/engine/renderer.ts
+      - src/engine/types.ts
+      - public/studio/packages/ingredora-gameplay-promo.v1.json
   workflow_dispatch:
 
 permissions:
