@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:10:00-03:00",
+  "updatedAt": "2026-12-17T15:30:00-03:00",
   "productions": [
     {
       "id": "ingredora-gameplay-promo-v1",
       "title": "Ingredora — Así se juega",
-      "description": "Promo vertical de 42 segundos: logo centrado y frasco real durante 15 segundos; Practice animado con ingredientes correctos e incorrectos, combo y puntos; resultado, Daily y CTA. TTS final pendiente de incorporar al repositorio.",
+      "description": "Promo vertical de 42 segundos: logo centrado y packshot oficial Nutella Argentina 350 g durante 15 segundos; Practice animado con ingredientes, puntos y combo; resultado, Daily y CTA. Locución generada por flujo TTS gratuito, pendiente de validar y renderizar.",
       "status": "planned",
       "packageUrl": "studio/packages/ingredora-gameplay-promo.v1.json",
       "durationSeconds": 42,
@@ -21,7 +21,8 @@
       "createdAt": "2026-12-17T15:00:00-03:00",
       "collection": "advertising",
       "renderEngine": "three",
-      "caption": "¿Creés que sabés qué estás comiendo? Descubrí los ingredientes con Ingredora. Entrá a Ingredora.com y jugá. #Ingredora #DesafioDeIngredientes"
+      "caption": "¿Creés que sabés qué estás comiendo? Descubrí los ingredientes con Ingredora. Entrá a Ingredora.com y jugá. #Ingredora #DesafioDeIngredientes",
+      "voiceoverUrl": "studio/audio/ingredora-gameplay-voice-es-AR.mp3"
     },
     {
       "id": "ingredora-interface-mockup-v1",
