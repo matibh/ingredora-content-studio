@@ -211,8 +211,8 @@ function drawTimer(ctx: CanvasRenderingContext2D, elapsed: number, score: number
 
 function drawChip(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, text: string, good: boolean) {
   rounded(ctx, x, y, w, 30, 8, good ? "#e5f0d9" : "#f7e5e2", good ? "#9ac7a0" : "#dfa8a1");
-  label(ctx, text, x + 10, y + 15, 10, good ? C.green : "#9b3028", 800);
-  label(ctx, good ? "✓" : "×", x + w - 12, y + 15, 11, good ? C.green : "#9b3028", 900, "center");
+  label(ctx, text, x + 10, y + 15, 12, good ? C.green : "#9b3028", 800);
+  label(ctx, good ? "✓" : "×", x + w - 12, y + 15, 13, good ? C.green : "#9b3028", 900, "center");
 }
 
 function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage: HTMLImageElement | null) {
@@ -220,11 +220,11 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   drawHeader(ctx); drawTabs(ctx, "MODO PRÁCTICA");
   const safeTime = Number.isFinite(time) ? time : 15;
   const elapsed = Math.max(0, Math.min(30, (safeTime - 8.1) * (30 / 14)));
-  label(ctx, "PRODUCTO 1/10", 270, 151, 8, C.muted, 700, "center", true);
+  label(ctx, "PRODUCTO 1/10", 270, 151, 10, C.muted, 800, "center", true);
   drawProductCard(ctx, productImage, 166, 145);
-  label(ctx, "Nombrá un ingrediente", 15, 419, 17, C.ink, 900);
+  label(ctx, "Nombrá un ingrediente", 15, 419, 19, C.ink, 900);
   rounded(ctx, 15, 436, 510, 75, 12, C.card, C.ink);
-  label(ctx, "azúcar, avellanas, cacao...", 28, 474, 10, "#a4a49a", 500);
+  if (visible.length === 0) label(ctx, "azúcar, avellanas, cacao...", 28, 474, 14, "#a4a49a", 500);
 
   const answers = [
     {at:4.4,text:"azúcar",good:true},
@@ -242,7 +242,7 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   drawTimer(ctx, elapsed, score);
   let x = 27, y = 447;
   visible.forEach((item) => {
-    const width = item.text.length * 7.2 + 37;
+    const width = item.text.length * 7.2 + 30;
     if (x + width > 513) { x = 27; y += 34; }
     drawChip(ctx, x, y, width, item.text, item.good); x += width + 7;
   });
@@ -250,30 +250,30 @@ function drawGameplay(ctx: CanvasRenderingContext2D, time: number, productImage:
   const last = visible[visible.length - 1];
   if (last) {
     const feedback = last.good ? (last.text === "azúcar" ? "¡Correcto! +100 puntos" : last.text === "avellanas" ? "¡Correcto! +150 puntos" : last.text === "cacao" ? "¡Correcto! +100 puntos" : "¡Correcto! +150 puntos") : "No es un ingrediente. Probá otra vez.";
-    label(ctx, feedback, 270, 536, 11, last.good ? C.green : C.red, 900, "center");
+    label(ctx, feedback, 270, 536, 16, last.good ? C.green : C.red, 900, "center");
   }
 
-  label(ctx, "TUS RESPUESTAS", 270, 578, 8, C.muted, 800, "center", true);
+  label(ctx, "TUS RESPUESTAS", 270, 578, 13, C.muted, 900, "center", true);
   const found = visible.filter((item) => item.good);
   const foundLabels = found.map((item) => item.text);
-  if (foundLabels.length === 0) label(ctx, "Todavía no encontraste ingredientes", 270, 611, 9, "#a3a398", 500, "center");
+  if (foundLabels.length === 0) label(ctx, "Todavía no encontraste ingredientes", 270, 611, 12, "#a3a398", 500, "center");
   else {
-    let xx = 270 - (foundLabels.length * 72) / 2;
-    foundLabels.forEach((item) => { rounded(ctx, xx, 594, 66, 27, 7, "#e5f0d9"); label(ctx, item, xx + 33, 607.5, 8.5, C.green, 800, "center"); xx += 72; });
+    let xx = 270 - (foundLabels.length * 88) / 2;
+    foundLabels.forEach((item) => { rounded(ctx, xx, 594, 80, 30, 8, "#e5f0d9"); label(ctx, item, xx + 40, 609, 11.5, C.green, 800, "center"); xx += 88; });
   }
 
   const combo = comboCount;
   rounded(ctx, 350, 674, 175, 50, 12, C.card, C.line);
-  label(ctx, "COMBO", 370, 690, 7, C.muted, 700, "left", true);
+  label(ctx, "COMBO", 370, 690, 9, C.muted, 800, "left", true);
   label(ctx, "×" + combo, 370, 708, 18, C.green, 900);
-  label(ctx, score + " PTS", 505, 700, 12, C.ink, 900, "right");
+  label(ctx, score + " PTS", 505, 700, 14, C.ink, 900, "right");
   rounded(ctx, 15, 674, 322, 50, 12, C.card, C.line);
-  label(ctx, "10 PRODUCTOS ALEATORIOS", 176, 699, 9, C.muted, 800, "center", true);
+  label(ctx, "10 PRODUCTOS ALEATORIOS", 176, 699, 11, C.muted, 800, "center", true);
 
   rounded(ctx, 15, 748, 246, 43, 9, C.card, C.line);
-  label(ctx, "SALTAR PRODUCTO →", 138, 769.5, 8, C.muted, 900, "center");
+  label(ctx, "SALTAR PRODUCTO →", 138, 769.5, 10, C.muted, 900, "center");
   rounded(ctx, 276, 748, 249, 43, 9, C.card, C.line);
-  label(ctx, "DETENER PRÁCTICA", 400.5, 769.5, 8, C.muted, 900, "center");
+  label(ctx, "DETENER PRÁCTICA", 400.5, 769.5, 10, C.muted, 900, "center");
 }
 
 function drawRoundResult(ctx: CanvasRenderingContext2D, time: number) {
