@@ -1,0 +1,51 @@
+name: Generate Ingredora promo narration
+
+on:
+  push:
+    branches:
+      - feature/ingredora-interface-mockup-ci
+    paths:
+      - .github/workflows/generate-ingredora-promo-voice.yml
+      - scripts/generate-ingredora-promo-voice.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout promo branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free local audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts || true
+
+      - name: Generate Argentine narration and timed captions
+        run: python scripts/generate-ingredora-promo-voice.py
+
+      - name: Commit generated audio to this feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/studio/audio/ingredora-gameplay-voice-es-AR.mp3 public/studio/audio/ingredora-gameplay-captions.json
+          if git diff --cached --quiet; then
+            echo "Narration assets are already up to date."
+            exit 0
+          fi
+          git commit -m "Generate narrated Ingredora gameplay promo"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
