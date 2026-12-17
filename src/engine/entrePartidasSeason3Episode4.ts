@@ -776,8 +776,8 @@ function animateActors(set:EpisodeSet,cue:Season3Episode4Cue|undefined,time:numb
 }
 
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
-  if(shot==="kitchen-wide"){camera.position.set(0,7.5,21);camera.lookAt(0,1.1,-3);camera.fov=56;}
-  else if(shot==="memory-kitchen"){camera.position.set(0,2.5,10.5);camera.lookAt(0,-.2,-8.8);camera.fov=45;}
+  if(shot==="kitchen-wide"){camera.position.set(0,5.8,13.5);camera.lookAt(0,.55,-1.0);camera.fov=52;}
+  else if(shot==="memory-kitchen"){camera.position.set(0,4.5,.65);camera.lookAt(0,.55,-9.15);camera.fov=50;}
   else if(shot==="intro-wide"||shot==="episode-card"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
   else if(shot==="studio-wide"){camera.position.set(0,1.22,5.22);camera.lookAt(0,1.12,-.6);camera.fov=70;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
@@ -802,14 +802,20 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   }else{camera.position.set(0,2.1,9.5);camera.lookAt(0,0,0);camera.fov=36;}
   camera.updateProjectionMatrix();
 }
+
 function drawMemoryOverlay(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,time:number){
-  const cue=pkg.dialogue.find(item=>item.id==="memory-grandma-kitchen");
-  if(!cue||time<cue.start||time>cue.end)return;
-  const scale=pkg.width/720;ctx.save();ctx.fillStyle="rgba(94,48,18,.16)";ctx.fillRect(0,0,pkg.width,pkg.height);
+  const memoryCues=pkg.dialogue.filter(item=>item.zone==="kitchen"&&item.shot==="memory-kitchen");
+  if(!memoryCues.length)return;
+  const start=Math.min(...memoryCues.map(item=>item.start)),end=Math.max(...memoryCues.map(item=>item.end));
+  if(time<start||time>end)return;
+  const scale=pkg.width/720;ctx.save();
+  const wash=ctx.createLinearGradient(0,0,pkg.width,pkg.height);wash.addColorStop(0,"rgba(130,70,25,.12)");wash.addColorStop(1,"rgba(255,205,120,.06)");
+  ctx.fillStyle=wash;ctx.fillRect(0,0,pkg.width,pkg.height);
   ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillStyle="rgba(255,239,196,.94)";ctx.fillRect(pkg.width*.16,pkg.height*.075,pkg.width*.68,pkg.height*.065);
-  ctx.fillStyle="#70421f";ctx.font="900 "+Math.round(20*scale)+"px Arial";
-  ctx.fillText("LA COCINA DE LA ABUELA",pkg.width/2,pkg.height*.108);ctx.restore();
+  ctx.fillStyle="rgba(255,242,210,.94)";ctx.fillRect(pkg.width*.12,pkg.height*.055,pkg.width*.76,pkg.height*.055);
+  ctx.strokeStyle="rgba(132,82,39,.55)";ctx.lineWidth=1.5*scale;ctx.strokeRect(pkg.width*.12,pkg.height*.055,pkg.width*.76,pkg.height*.055);
+  ctx.fillStyle="#70421f";ctx.font="900 "+Math.round(18*scale)+"px Arial";
+  ctx.fillText("RECUERDO · LA COCINA DE LA ABUELA",pkg.width/2,pkg.height*.083);ctx.restore();
 }
 
 function drawCaptions(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,time:number){
@@ -837,32 +843,49 @@ function drawCaptions(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,ti
 }
 function drawEpisodeCard(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,time:number){
   const cue=pkg.dialogue.find(item=>item.id==="episode-card");
-  if(!cue||time<cue.start||time>cue.end||time>=3.6)return;
-  const scale=pkg.width/720,alpha=Math.max(0,Math.min(1,(time-.18)/.25,(3.6-time)/.3));
+  if(!cue||time<cue.start||time>cue.end)return;
+  const scale=pkg.width/720,progress=(time-cue.start)/Math.max(.1,cue.end-cue.start);
+  const alpha=Math.max(0,Math.min(1,progress/.09,(1-progress)/.10));
   ctx.save();ctx.globalAlpha=alpha;
-  const x=pkg.width*.07,y=pkg.height*.025,w=pkg.width*.86,h=pkg.height*.16;
-  ctx.fillStyle="rgba(5,23,21,.86)";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#dfc37e";ctx.lineWidth=2*scale;ctx.strokeRect(x,y,w,h);
-  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dfc37e";
-  ctx.font="900 "+Math.round(16*scale)+"px Arial";ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.055);
-  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(36*scale)+"px Arial Black,Arial";ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.102);
-  ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(14*scale)+"px Arial";ctx.fillText("T3E4 · LAS GEMELAS DEL SABOR",pkg.width/2,pkg.height*.145);
+  const bg=ctx.createLinearGradient(0,0,pkg.width,pkg.height);bg.addColorStop(0,"#0b241b");bg.addColorStop(.55,"#174331");bg.addColorStop(1,"#081b16");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,pkg.width,pkg.height);
+  // Restrained gold frame, a readable title hierarchy and ample negative space.
+  ctx.strokeStyle="#d7b76e";ctx.lineWidth=3*scale;ctx.strokeRect(pkg.width*.075,pkg.height*.245,pkg.width*.85,pkg.height*.51);
+  ctx.strokeStyle="rgba(215,183,110,.45)";ctx.lineWidth=1.2*scale;
+  ctx.strokeRect(pkg.width*.095,pkg.height*.265,pkg.width*.81,pkg.height*.47);
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#e3c57c";
+  ctx.font="900 "+Math.round(23*scale)+"px Arial";ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.355);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(48*scale)+"px Arial Black,Arial";
+  ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.455);
+  ctx.fillStyle="#e3c57c";ctx.font="800 "+Math.round(20*scale)+"px Arial";
+  ctx.fillText("TEMPORADA 3  ·  EPISODIO 4",pkg.width/2,pkg.height*.535);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(31*scale)+"px Arial";
+  ctx.fillText("LAS GEMELAS DEL SABOR",pkg.width/2,pkg.height*.625);
   ctx.restore();
 }
+
 function drawOutroCard(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,time:number){
   const start=pkg.endCardStart,end=start+2.7;
   if(time<start||time>end)return;
   const scale=pkg.width/720,alpha=Math.max(0,Math.min(1,(time-start)/.22,(end-time)/.22));
-  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle="#10271f";ctx.fillRect(0,0,pkg.width,pkg.height);
-  ctx.strokeStyle="#d7b76e";ctx.lineWidth=3*scale;ctx.strokeRect(pkg.width*.07,pkg.height*.29,pkg.width*.86,pkg.height*.42);
+  ctx.save();ctx.globalAlpha=alpha;
+  const bg=ctx.createLinearGradient(pkg.width,0,0,pkg.height);bg.addColorStop(0,"#0a2119");bg.addColorStop(.55,"#16412f");bg.addColorStop(1,"#071a14");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,pkg.width,pkg.height);
+  ctx.strokeStyle="#d7b76e";ctx.lineWidth=3*scale;ctx.strokeRect(pkg.width*.075,pkg.height*.265,pkg.width*.85,pkg.height*.47);
+  ctx.strokeStyle="rgba(215,183,110,.45)";ctx.lineWidth=1.2*scale;ctx.strokeRect(pkg.width*.095,pkg.height*.285,pkg.width*.81,pkg.height*.43);
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#d7b76e";ctx.font="900 "+Math.round(22*scale)+"px Arial";
   ctx.fillText("INGREDORA ORIGINALS",pkg.width/2,pkg.height*.37);
   ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(43*scale)+"px Arial Black,Arial";
-  ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.45);
-  ctx.fillStyle="#f0d18b";ctx.font="900 "+Math.round(25*scale)+"px Arial";
-  ctx.fillText("T3E4 · LAS GEMELAS DEL SABOR",pkg.width/2,pkg.height*.54);
-  ctx.fillStyle="#fffaf0";ctx.font="800 "+Math.round(22*scale)+"px Arial";ctx.fillText("CONTINUARÁ…",pkg.width/2,pkg.height*.63);
+  ctx.fillText("ENTRE PARTIDAS",pkg.width/2,pkg.height*.46);
+  ctx.fillStyle="#e3c57c";ctx.font="800 "+Math.round(19*scale)+"px Arial";
+  ctx.fillText("TEMPORADA 3  ·  EPISODIO 4",pkg.width/2,pkg.height*.535);
+  ctx.fillStyle="#fffaf0";ctx.font="900 "+Math.round(28*scale)+"px Arial";
+  ctx.fillText("LAS GEMELAS DEL SABOR",pkg.width/2,pkg.height*.62);
+  ctx.fillStyle="#e3c57c";ctx.font="800 "+Math.round(18*scale)+"px Arial";
+  ctx.fillText("CONTINUARÁ…",pkg.width/2,pkg.height*.68);
   ctx.restore();
 }
+
 function drawScore(ctx:CanvasRenderingContext2D,pkg:Season3Episode4Package,time:number){
   const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0];
   if(!round||time>=pkg.endCardStart)return;
@@ -910,6 +933,7 @@ export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode
       const typing=Boolean(round&&time<=round.end);
       placeCast(set,zone,typing);
       set.trainingBlindfold.visible=zone==="kitchen"&&active?.shot!=="memory-kitchen";
+      if(active?.shot==="memory-kitchen")set.actors.forEach(actor=>{actor.root.visible=false;});
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;
       set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
@@ -927,7 +951,7 @@ export async function renderEntrePartidasSeason3Episode4ToMP4(pkg:Season3Episode
         );
       }
       animateActors(set,active,time,typing);
-      const subject=cue?findActor(set,cue.speaker):undefined;
+      const subject=cue?findActor(set,cue.speaker,active?.shot==="memory-kitchen"):undefined;
       cameraFor(desired,subject,shot);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
       if(shotId!==previousShot||frame===0){
