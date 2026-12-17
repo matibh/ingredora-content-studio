@@ -1,6 +1,6 @@
 type Caption = { text: string; start: number; end: number };
 
-const paper = "#f5f4ec", ink = "#18251d", muted = "#718075", green = "#276b45", lime = "#d9fa68", dark = "#15251b", card = "#fffefa";
+const paper = "#f5f4ec", ink = "#18251d", muted = "#718075", green = "#276b45", lime = "#d9fa68", card = "#fffefa";
 
 function panel(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string) {
   ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
