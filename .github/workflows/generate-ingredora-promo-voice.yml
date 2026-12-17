@@ -16,6 +16,11 @@ on:
       - public/studio/packages/ingredora-gameplay-promo.v1.json
   workflow_dispatch:
 
+# Keep only the newest render for this branch; older concurrent renders are stale.
+concurrency:
+  group: ingredora-promo-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
