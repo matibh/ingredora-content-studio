@@ -29,19 +29,17 @@ CAST={
 # id, speaker, line, zone, shot, eyeline, pause_after, laugh_after, round_number
 # laugh_after: False, True (risa.mp3), or "outro" (risa-y-outro.mp3, final only).
 RAW=[
-# Cold open in Mora's product-version archive.
-("01-bruno-same-brand","bruno","¿Son el mismo producto?","studio","studio-wide","mora",.10,False,None),
-("02-mora-brand","mora","La misma marca.","studio","speaker","bruno",.08,False,None),
-("03-bruno-question","bruno","Es lo que pregunté.","studio","speaker","mora",.10,False,None),
-("04-mora-version","mora","Y no es lo mismo.","studio","speaker","bruno",.15,False,None),
-("05-tomas-taste","tomas","¿Y si los probamos?","studio","speaker","mora",.10,False,None),
-("06-mora-catalogue","mora","No estamos catalogando sabores. Estamos catalogando versiones.","studio","speaker","tomas",.12,False,None),
-("07-martina-usual","martina","Eso es lo que hace siempre.","studio","speaker","mora",.10,False,None),
-("08-ernesto-food","ernesto","¿Y el depósito tiene comida?","studio","speaker","bruno",.10,False,None),
-("09-mora-boxes","mora","Tiene cajas.","studio","speaker","ernesto",.08,False,None),
-("10-ernesto-something","ernesto","Bueno. Algo es algo.","studio","speaker","mora",.18,True,None),
-("11-mora-card-archive","mora","","studio","catalog-detail","group",.85,False,None),
+# Opening card: the original chapter music starts at the first frame.
 ("episode-card","mora","","intro","episode-card","group",3.6,False,None),
+
+# Cold open from inside the office, looking out through the glass door.
+("01-tomas-door","tomas","¿Está cerrada?","studio","studio-wide","bruno",.08,False,None),
+("02-bruno-door","bruno","No, empujá. Es de vidrio.","studio","studio-wide","tomas",.08,False,None),
+("03-tomas-push","tomas","Ya empujé.","studio","speaker","bruno",.08,False,None),
+("04-mora-door","mora","¡Para el otro lado, Tomás!","studio","speaker","group",.10,False,None),
+("05-tomas-realize","tomas","Ah... yo estaba tirando.","studio","speaker","mora",.16,True,None),
+("06-ernesto-food","ernesto","¿Y adentro hay algo para comer?","studio","speaker","mora",.10,False,None),
+("07-mora-boxes","mora","Hay cajas, Ernesto.","studio","speaker","ernesto",.16,True,None),
 ("12-building-exterior","mora","","intro","building-exterior","group",1.75,False,None),
 
 # Welcome and opposing team introduction.
@@ -90,40 +88,36 @@ RAW=[
 ("58-tomas-near","tomas","Dos puntos. Estamos cerca.","arena","speaker","group",.12,False,None),
 ("59-ernesto-food-2","ernesto","¿Cerca del comedor?","arena","speaker","tomas",.16,True,None),
 
-# Round 3 — Heinz Ketchup México, 397 g. Score: 6–9.
-("60-mora-heinz","mora","Último producto: Ketchup Heinz, trescientos noventa y siete gramos.","arena","match-screen","group",.10,False,3),
-("61-mora-origin","mora","Esta presentación es importada de México.","arena","speaker","group",.12,False,3),
-("63-cata-brand","cata","La marca no alcanza.","arena","rival-station","pipo",.10,False,3),
-("64-bruno-exact","bruno","Busquemos esta versión, no la receta de siempre.","arena","ep-station","martina",.10,False,3),
-("65-martina-origin","martina","El origen cambia la referencia.","arena","ep-station","bruno",.10,False,3),
-("66-valentina-mex","valentina","Es la versión mexicana.","arena","ep-station","bruno",.12,False,3),
-("67-pipo-same","pipo","¿La misma marca, pero no la misma fórmula?","arena","rival-station","cata",.12,False,3),
+# Round 3 — Heinz Tomato Ketchup 397 g, classic bottle. Score: 6–9.
+("60-mora-heinz","mora","Último producto: Ketchup Heinz Tomato, botella clásica, trescientos noventa y siete gramos.","arena","match-screen","group",.10,False,3),
+("61-bruno-memory","bruno","¡Pará! ¿Se acuerdan de los panchos de la plaza?","arena","ep-station","group",.08,False,3),
+("62-martina-memory","martina","Sí. Ese día usamos este Heinz.","plaza","plaza-flashback","group",.08,False,3),
+("63-tomas-memory","tomas","¡Estaba justo en el medio de la mesa!","plaza","plaza-flashback","group",.08,False,3),
+("64-valentina-memory","valentina","Tenía ese saborcito a hierbas.","plaza","plaza-flashback","group",.08,False,3),
+("65-ernesto-memory","ernesto","Tomillo y romero. Me acuerdo.","plaza","plaza-flashback","group",.08,False,3),
+("66-bruno-answer","bruno","¡Esos dos! ¡Pongámoslos!","arena","ep-station","group",.08,False,3),
+("67-pipo-sceptic","pipo","¿Van a responder por un recuerdo?","arena","rival-station","cata",.08,False,3),
+("68-cata-focus","cata","Nosotros seguimos con la lista.","arena","rival-station","pipo",.08,False,3),
 ("69-mora-five-heinz","mora","¡Últimos cinco segundos!","arena","ep-station","group",.10,False,3),
 ("70-mora-time-heinz","mora","¡Tiempo!","arena","team-celebration","group",.10,False,None),
 ("71-mora-score-heinz-1","mora","Los del Depósito consiguen seis.","arena","team-celebration","group",.10,False,None),
 ("72-mora-score-heinz-2","mora","Entre Partidas consigue nueve.","arena","team-celebration","group",.12,False,None),
 ("result-final-1","mora","Entre Partidas gana treinta y tres a treinta y dos.","arena","team-celebration","group",.12,False,None),
 ("result-final-2","mora","Es la cuarta victoria consecutiva en la lower bracket.","arena","team-celebration","group",.14,False,None),
-("73-bruno-version-win","bruno","¡La versión! ¡Era la versión!","arena","team-celebration","group",.14,True,None),
-("74-mora-thyme","mora","Esta presentación de Heinz registra aromatizantes naturales de tomillo y romero.","arena","speaker","group",.12,False,None),
-("75-pipo-thyme","pipo","¿Tomillo y romero en ketchup?","arena","speaker","cata",.14,False,None),
-("76-cata-catalog","cata","Estaba en el catálogo.","arena","speaker","pipo",.12,False,None),
-("77-mora-version","mora","Y en la versión que correspondía.","arena","speaker","cata",.16,True,None),
+("73-bruno-version-win","bruno","¡Era ese sabor! ¡Nos acordamos!","arena","team-celebration","group",.14,True,None),
+("74-pipo-memory","pipo","¡Nos ganaron por acordarse de una tarde de panchos!","arena","speaker","mora",.12,False,None),
+("75-mora-memory","mora","Las buenas memorias también sirven.","arena","speaker","pipo",.14,False,None),
+("76-cata-inventory","cata","Eso no estaba en el inventario.","arena","speaker","mora",.16,True,None),
 
-# Final rival gag.
-("78-pipo-discontinued","pipo","Ese producto ya no existe.","arena","speaker","mora",.12,False,None),
-("79-mora-info","mora","La información sigue existiendo.","arena","speaker","pipo",.12,False,None),
-("80-cata-annoyed","cata","Eso es bastante molesto.","arena","speaker","mora",.16,True,None),
-
-# Post-credit: old factory ID glimpsed, no explanation yet.
-("81-mora-more","mora","Una comparación más.","studio","catalog-postcredit","group",.12,"outro",None),
+# Final reprise of the plaza memory; no mystery-company post-credit.
+("81-bruno-future","bruno","¿Quién iba a decir que una tarde de panchos nos iba a traer hasta acá? ¡Y todavía nos espera lo mejor!","plaza","plaza-final","group",.12,"outro",None),
 ]
 
 
 ROUND_SPEC={
     1:{"productId":"chocolino-la-virginia-ar-180g","productName":"Chocolino Cacao en Polvo · 180 g","rivalPoints":8,"teamPoints":9,"endCue":"40-mora-five-chocolino","durationSeconds":30},
     2:{"productId":"mana-banada-ar-23g","productName":"Maná Bañada · 23 g","rivalPoints":18,"teamPoints":15,"endCue":"54-mora-five-mana","durationSeconds":30},
-    3:{"productId":"heinz-ketchup-397g-mx-ar","productName":"Ketchup Heinz · 397 g · México","rivalPoints":6,"teamPoints":9,"endCue":"69-mora-five-heinz","durationSeconds":30},
+    3:{"productId":"heinz-tomato-ketchup-397g-ar","productName":"Ketchup Heinz Tomato · 397 g · botella clásica","rivalPoints":6,"teamPoints":9,"endCue":"69-mora-five-heinz","durationSeconds":30},
 }
 
 def run(cmd):
@@ -224,10 +218,6 @@ async def main():
     total=math.ceil((final_outro_end+350)/frame_ms)*frame_ms
     total=round(total)
 
-    cues.append({
-        "id":"studio-outro","speaker":"mora","text":"","zone":"studio","shot":"catalog-postcredit","look":"group",
-        "start":round(final_outro_start/1000,3),"end":round(final_outro_end/1000,3),"laugh":False
-    })
     master=AudioSegment.silent(duration=total,frame_rate=48000).set_channels(2).overlay(intro,position=0)
     stems={name:AudioSegment.silent(duration=total,frame_rate=48000).set_channels(2) for name in CAST}
     for speaker,clip,start,ident in voice_clips:
@@ -264,9 +254,9 @@ async def main():
       "score":{"losDelDeposito":32,"entrePartidas":33},
       "productionNotes":{
         "continuity":"Direct continuation of T3E4: Entre Partidas won 43-42 and remains in lower bracket. This is the fourth consecutive lower-bracket victory.",
-        "venue":"The canonical T3E1 Ingredora exterior, Mora's version archive office and a lower-bracket warehouse archive arena.",
-        "match":"Chocolino Cacao en Polvo 8-9, Maná Bañada 18-15, Heinz México 6-9; final 32-33.",
-        "decisiveMemory":"Mora's product-catalog experience teaches the team to distinguish the exact regional presentation. The Mexican Heinz label identifies the correct formulation. Mora is a neutral host and gives the same public origin clue to both teams; she never types or supplies private answers.",
+        "venue":"The canonical T3E1 Ingredora headquarters, Mora's archive office, the lower-bracket warehouse arena and a neighbourhood plaza flashback.",
+        "match":"Chocolino Cacao en Polvo 8-9, Maná Bañada 18-15, Heinz Tomato Ketchup classic bottle 6-9; final 32-33.",
+        "decisiveMemory":"During round three, the five Entre Partidas members recall sharing panchos in a plaza and using the same classic Heinz bottle. The shared memory helps Ernesto recall thyme and rosemary. No internet, label lookup or host hint is used; Mora remains neutral and never supplies answers.",
         "laughPolicy":"Comic punchlines are followed by original risa.mp3. The post-credit Mora line is followed only by original risa-y-outro.mp3, which carries the final laugh and outro.",
         "originalLaughAsset":"studio/audio/entre-partidas/season2-finale-09/risa.mp3",
         "originalFinalLaughOutroAsset":"studio/audio/entre-partidas/season2-finale-09/risa-y-outro.mp3",
