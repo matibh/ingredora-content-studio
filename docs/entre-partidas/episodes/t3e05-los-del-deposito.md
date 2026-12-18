@@ -311,7 +311,7 @@ No hay escena de computadora, identificación antigua, «una comparación más»
 - [ ] El pelo de Cata es largo, lacio y recto; cubre nuca y espalda sin moños ni mechones voluminosos.
 - [ ] Martina y Valentina se ven separadas, sin taparse entre sí.
 - [ ] Durante los diálogos ambos equipos miran a cámara; al tipear giran hacia sus computadoras.
-- [ ] El estudio es un interior cerrado: piso gris con baldosas, paredes sólidas, techo completo, columnas estructurales y ventanales que dan a un balcón.
+- [ ] El estudio es un interior cerrado y anclado a un patio continuo: piso gris con baldosas, paredes sólidas, techo con alero, columnas frontales/laterales y ventanales divididos en paneles; el balcón tiene sus propios postes de soporte.
 - [ ] La plaza incluye un puesto de panchos visible, con cartel «PANCHOS» y comida en el mostrador.
 - [ ] Las tres rondas duran 30 segundos y el marcador queda 32–33.
 - [ ] El flashback muestra a los cinco comiendo panchos y usando la misma botella.

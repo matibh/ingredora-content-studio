@@ -429,6 +429,12 @@ function createStudioSet(studio:THREE.Group){
   box(studio,[.10,.12,6.15],windowFrame,[7.52,-.89,-.30],false);
   box(studio,[3.15,.12,.10],windowFrame,[5.98,-.89,-3.36],false);
   box(studio,[3.15,.12,.10],windowFrame,[5.98,-.89,2.76],false);
+  // Four full-height balcony posts visibly carry the extended balcony roof.
+  for(const x of [5.95,7.48])for(const z of [-3.25,2.65]){
+    box(studio,[.24,7.05,.24],concreteLight,[x,1.53,z],false);
+    box(studio,[.42,.24,.42],windowTrim,[x,-1.88,z],false);
+    box(studio,[.40,.20,.40],windowTrim,[x,5.10,z],false);
+  }
   for(const z of [-1.8,1.15]){
     box(studio,[.72,.56,.62],mat("#92765b",.94),[6.70,-1.62,z],false);
     const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),mat("#5c8753",.98));
