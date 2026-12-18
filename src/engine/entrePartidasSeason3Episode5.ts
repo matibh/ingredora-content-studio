@@ -325,6 +325,11 @@ function createStudioSet(studio:THREE.Group){
   floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.08,0);floor.receiveShadow=true;studio.add(floor);
   for(let x=-3.55;x<=3.56;x+=1.0)box(studio,[.022,.012,11.0],grout,[x,-2.064,0],false);
   for(let z=-5.0;z<=5.01;z+=1.0)box(studio,[8.08,.012,.022],grout,[0,-2.064,z],false);
+  // Tiled entry apron continues the same floor beyond the door, under the group opening it.
+  const entryFloor=new THREE.Mesh(new THREE.PlaneGeometry(12.0,6.6),floorMaterial);
+  entryFloor.rotation.x=-Math.PI/2;entryFloor.position.set(0,-2.08,8.75);entryFloor.receiveShadow=true;studio.add(entryFloor);
+  for(let x=-5.5;x<=5.51;x+=1.0)box(studio,[.022,.012,6.5],grout,[x,-2.064,8.75],false);
+  for(let z=5.5;z<=12.01;z+=1.0)box(studio,[12.0,.012,.022],grout,[0,-2.064,z],false);
   // Solid concrete walls; a large side opening connects directly to the balcony.
   box(studio,[.32,7.3,11.5],concrete,[-4.25,1.7,0],false);
   box(studio,[.32,1.45,11.5],concrete,[4.25,4.475,0],false);

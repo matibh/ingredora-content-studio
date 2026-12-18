@@ -171,9 +171,9 @@ La pantalla revela **Chocolino Cacao en Polvo, 180 g**.
 
 **[SFX: risa.mp3 después del remate.]**
 
-Comienza el contador. Bruno está exactamente frente al teclado central de Entre Partidas, con el torso inclinado y ambos brazos extendidos sobre las teclas; se ve claramente que escribe. Valentina, de remera celeste, pasa al lugar anterior de Bruno. Martina, Tomás, Valentina y Ernesto quedan alrededor y detrás de él, todos con el cuerpo y la mirada dirigidos a la misma pantalla.
+Comienza el contador. Bruno está exactamente frente al teclado central de Entre Partidas, con el torso inclinado y ambos brazos extendidos sobre las teclas; se ve claramente que escribe. Martina, Tomás, Valentina y Ernesto quedan distribuidos en una línea escalonada detrás de él, separados y sin taparse. Durante el tipeo, todos dirigen el cuerpo y la mirada a la pantalla de su equipo.
 
-Cata ocupa el centro del teclado rival y también escribe con ambos brazos extendidos. Pipo queda a su lado. No colocar a Bruno ni a Cata de espaldas a sus computadoras; el plano de estación debe mostrar a los personajes en tres cuartos y permitir ver a la vez sus brazos, teclado y monitor.
+Cata ocupa el centro del teclado rival y también escribe con ambos brazos extendidos. Pipo queda a su lado. En los parlamentos, los equipos miran a cámara; durante el tipeo, Bruno y Cata se dan vuelta hacia los monitores. Los planos de estación deben dejar ver sus brazos, teclados y monitores.
 
 **MORA:** ¡Últimos cinco segundos!  
 Buzzer.  
@@ -306,7 +306,7 @@ No hay escena de computadora, identificación antigua, «una comparación más»
 - [ ] Heinz es la botella clásica de 397 g, no el doypack mexicano.
 - [ ] Heinz está apoyado correctamente sobre la mesa/plataforma.
 - [ ] Bruno aparece escribiendo en el teclado central en las tres rondas.
-- [ ] Valentina ocupa la antigua posición de Bruno.
+- [ ] Martina, Tomás, Valentina y Ernesto quedan repartidos detrás de Bruno, separados y sin superposiciones.
 - [ ] Cata aparece escribiendo en el teclado rival y Pipo mira esa misma pantalla.
 - [ ] El pelo de Cata es largo, lacio y recto; cubre nuca y espalda sin moños ni mechones voluminosos.
 - [ ] Martina y Valentina se ven separadas, sin taparse entre sí.
