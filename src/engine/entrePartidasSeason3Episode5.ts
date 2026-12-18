@@ -167,7 +167,7 @@ function productLabelTexture(product:"chocolino"|"mana"|"heinz"){
       const oct=(cx:number,cy:number,label:string)=>{ctx.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=cx+Math.cos(a)*50,y=cy+Math.sin(a)*50;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.fillStyle="#08090a";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.stroke();ctx.fillStyle="#fff";ctx.font="900 15px Arial";ctx.fillText(label,cx,cy);};
       oct(w*.14,h*.12,"EXCESO");oct(w*.86,h*.12,"AZÚCARES");
     }
-  },product==="mana"?1200:900,product==="heinz"?1100:700);
+  },product==="mana"?1500:product==="chocolino"?720:900,product==="mana"?520:1100);
 }
 function createProduct(product:"chocolino"|"mana"|"heinz"):THREE.Group{
   const root=new THREE.Group(),texture=productLabelTexture(product);
@@ -537,49 +537,8 @@ function createStudioSet(studio:THREE.Group){
   box(studio,[.62,.018,.78],paper,[-.78,-.105,.32],false).rotation.y=-.12;
   box(studio,[.62,.018,.78],paper,[.75,-.105,.50],false).rotation.y=.10;
 
-  // Upright smartphone on the desk for the final video call with Grandma.
-  const callCanvas=document.createElement("canvas");callCanvas.width=512;callCanvas.height=900;
-  const callCtx=callCanvas.getContext("2d");if(!callCtx)throw new Error("No se pudo crear la videollamada de la abuela.");
-  const callGradient=callCtx.createLinearGradient(0,0,0,900);callGradient.addColorStop(0,"#bfd5ca");callGradient.addColorStop(1,"#e6d9c5");
-  callCtx.fillStyle=callGradient;callCtx.fillRect(0,0,512,900);
-  callCtx.fillStyle="#1d292a";callCtx.fillRect(0,0,512,112);
-  callCtx.fillStyle="#fffaf0";callCtx.textAlign="center";callCtx.textBaseline="middle";
-  callCtx.font="900 29px Arial";callCtx.fillText("VIDEOLLAMADA",256,48);
-  callCtx.font="700 22px Arial";callCtx.fillStyle="#a9d9a9";callCtx.fillText("ABUELA · EN LÍNEA",256,82);
-  callCtx.fillStyle="#72836f";callCtx.beginPath();callCtx.ellipse(256,790,205,190,0,Math.PI,Math.PI*2);callCtx.fill();
-  callCtx.fillStyle="#d1a080";callCtx.beginPath();callCtx.ellipse(256,474,158,210,0,0,Math.PI*2);callCtx.fill();
-  callCtx.fillStyle="#a9aaa1";callCtx.beginPath();callCtx.arc(256,372,172,Math.PI,Math.PI*2);callCtx.lineTo(428,498);
-  callCtx.quadraticCurveTo(390,625,350,615);callCtx.lineTo(350,535);callCtx.quadraticCurveTo(256,570,162,535);
-  callCtx.lineTo(162,615);callCtx.quadraticCurveTo(120,625,84,498);callCtx.closePath();callCtx.fill();
-  callCtx.fillStyle="#d1a080";callCtx.fillRect(93,465,44,91);callCtx.fillRect(375,465,44,91);
-  callCtx.strokeStyle="#544d43";callCtx.lineWidth=9;
-  for(const x of [190,322]){callCtx.beginPath();callCtx.arc(x,467,40,0,Math.PI*2);callCtx.stroke();}
-  callCtx.beginPath();callCtx.moveTo(230,467);callCtx.lineTo(282,467);callCtx.stroke();
-  callCtx.fillStyle="#332b27";for(const x of [190,322]){callCtx.beginPath();callCtx.arc(x,469,9,0,Math.PI*2);callCtx.fill();}
-  callCtx.strokeStyle="#8d493f";callCtx.lineWidth=8;callCtx.beginPath();callCtx.moveTo(215,565);callCtx.quadraticCurveTo(256,602,297,565);callCtx.stroke();
-  callCtx.fillStyle="#d7d9d2";callCtx.beginPath();callCtx.ellipse(256,356,165,55,0,Math.PI,Math.PI*2);callCtx.fill();
-  callCtx.fillRect(91,358,52,155);callCtx.fillRect(369,358,52,155);
-  callCtx.fillStyle="#f4f2e9";callCtx.fillRect(0,846,512,54);
-  callCtx.fillStyle="#c54e53";callCtx.beginPath();callCtx.arc(256,873,16,0,Math.PI*2);callCtx.fill();
-  const callTexture=new THREE.CanvasTexture(callCanvas);callTexture.colorSpace=THREE.SRGBColorSpace;callTexture.anisotropy=8;
-  const callPhone=new THREE.Group();callPhone.position.set(-1.15,.31,.48);studio.add(callPhone);
-  box(callPhone,[.54,.90,.07],mat("#172326",.28,.22),[0,0,0],false);
-  plane(callPhone,.47,.82,new THREE.MeshBasicMaterial({map:callTexture,toneMapped:false}),[0,0,.041]);
+  // Archived paper records and desktop files are the only foreground props in this chapter.
 
-  // Mora's version archive: comparison boards, labelled binders and an old factory ID card.
-  const board=mat("#17262d",.42,.12),binder=mat("#b7a07b",.88);
-  for(const x of [-2.7,2.7]){
-    box(studio,[1.05,1.18,.16],board,[x,1.15,-3.2],false);
-    for(let i=0;i<4;i++)box(studio,[.78,.045,.10],mat(i%2?"#e2d7bf":"#9aa68b",.9),[x,1.48-i*.23,-3.10],false);
-    box(studio,[.82,.20,.44],binder,[x,-1.35,-2.8],false);
-  }
-  const oldCard=makeTexture((ctx,w,h)=>{
-    ctx.fillStyle="#d8c8a7";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#72583c";ctx.lineWidth=8;ctx.strokeRect(8,8,w-16,h-16);
-    ctx.fillStyle="#4f4639";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="900 34px Georgia";ctx.fillText("ALIMENTOS DEL PLATA",w/2,h*.43);
-    ctx.font="700 18px Arial";ctx.fillText("ARCHIVO · IDENTIFICACIÓN ANTIGUA",w/2,h*.72);
-  },620,150);
-  box(studio,[.86,.48,.62],binder,[2.55,-.44,.62],false);
-  plane(studio,.72,.18,new THREE.MeshBasicMaterial({map:oldCard,toneMapped:false}),[2.55,-.42,.935]);
   // Small warm ceiling practicals; no dark slatted walls, control-room desk or radio-microphone row.
   for(const x of [-2.5,0,2.5]){
     const lamp=box(studio,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.08,1.2],false);
@@ -815,6 +774,7 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   else if(shot==="episode-card"||shot==="intro-wide"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
   else if(shot==="catalog-detail"){camera.position.set(1.1,1.5,3.5);camera.lookAt(0,.3,-.3);camera.fov=57;}
   else if(shot==="catalog-postcredit"){camera.position.set(2.9,.72,3.2);camera.lookAt(2.55,-.42,.78);camera.fov=34;}
+  else if(shot==="team-celebration"){camera.position.set(-8.35,3.6,10.8);camera.lookAt(-8.35,.15,-.4);camera.fov=56;}
   else if(shot==="studio-wide"){camera.position.set(0,1.9,7.9);camera.lookAt(0,.9,-1.25);camera.fov=66;}
   else if(shot==="warehouse-detail"){camera.position.set(0,2.2,4.0);camera.lookAt(0,.2,-8.7);camera.fov=42;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
