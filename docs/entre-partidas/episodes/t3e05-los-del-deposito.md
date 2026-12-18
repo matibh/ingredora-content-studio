@@ -231,7 +231,7 @@ La pantalla revela **Ketchup Heinz Tomato, botella clásica, 397 g**.
 
 Comienza la cuenta. Bruno mira la botella y recuerda algo.
 
-**BRUNO:** ¡Pará! ¿Se acuerdan de los panchos de la plaza?
+**BRUNO:** ¡Pará! ¿Se acuerdan de los panchos?
 
 Corte a flashback.
 
