@@ -208,7 +208,7 @@ function createHeinzBottle():THREE.Group{
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;}});return root;
 }
 function createProduct(product:"chocolino"|"mana"|"heinz"):THREE.Group{
-  const root=new THREE.Group(),texture=productLabelTexture(product);
+  const root=new THREE.Group();
   if(product==="chocolino"){
     box(root,[1.16,1.72,.32],mat("#f4ab20",.58),[0,0,0],false);box(root,[1.12,.11,.34],mat("#d88f17",.55),[0,.82,0],false);
     box(root,[1.12,.10,.34],mat("#c88917",.58),[0,-.82,0],false);plane(root,1.13,1.60,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.174]);
@@ -467,7 +467,7 @@ function createEpisodeSet():EpisodeSet{
   return{scene,intro,studio,arena,plaza,actors,extras,stations,products,arenaScreen};
 }
 function placeCast(set:EpisodeSet,zone:Season3Episode5Zone,typing=false){
-  const studioPos:Record<string,[number,number]>={bruno:[-3.0,8.1],martina:[-1.8,8.45],tomas:[-.6,8.1],valentina:[.7,8.45],ernesto:[1.9,8.1],mora:[2.8,3.6],cata:[0,0],pipo:[0,0]};
+  const studioPos:Record<string,[number,number]>={bruno:[-3.0,8.1],martina:[-1.8,8.45],tomas:[-.6,8.1],valentina:[.7,8.45],ernesto:[1.9,8.1],mora:[3.0,8.35],cata:[0,0],pipo:[0,0]};
   const arenaPos:Record<string,[number,number]>={bruno:[-8.8,2.9],martina:[-10.0,4.0],tomas:[-7.0,4.0],valentina:[-11.2,2.9],ernesto:[-5.5,2.9],mora:[0,4.8],cata:[7.3,2.9],pipo:[9.5,2.9]};
   const plazaPos:Record<string,[number,number]>={bruno:[-4.8,-1.8],martina:[-2.4,-1.8],tomas:[0,-1.8],valentina:[2.4,-1.8],ernesto:[4.8,-1.8],mora:[0,0],cata:[0,0],pipo:[0,0]};
   const positions=zone==="arena"?arenaPos:zone==="plaza"?plazaPos:studioPos;
@@ -477,7 +477,7 @@ function placeCast(set:EpisodeSet,zone:Season3Episode5Zone,typing=false){
   }
   for(const extra of set.extras){
     const [x,z]=positions[extra.name];extra.x=x;extra.z=z;extra.root.position.set(x,-1.92,z);
-    extra.root.rotation.y=extra.name==="mora"&&zone==="studio"?0:(zone==="arena"&&typing?Math.PI:0);
+    extra.root.rotation.y=zone==="studio"?Math.PI:(zone==="arena"&&typing?Math.PI:0);
     extra.root.visible=zone==="arena"||(zone==="studio"&&extra.name==="mora");
   }
 }
@@ -504,7 +504,7 @@ function animateActors(set:EpisodeSet,cue:Season3Episode5Cue|undefined,time:numb
   });
 }
 
-function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
+function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string,zone:Season3Episode5Zone){
   if(shot==="building-exterior"){camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;}
   else if(shot==="episode-card"||shot==="intro-wide"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
   else if(shot==="studio-wide"){camera.position.set(0,1.55,-.4);camera.lookAt(0,1.35,9.7);camera.fov=67;}
@@ -520,7 +520,7 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   else if(shot==="plaza-final"){camera.position.set(.1,4.5,13.5);camera.lookAt(0,.2,-.5);camera.fov=55;}
   else if(shot==="speaker"&&actor){
     const bounds=new THREE.Box3().setFromObject(actor.root),center=bounds.getCenter(new THREE.Vector3());
-    camera.position.set(center.x+.28,center.y+1.05,center.z+9.4);camera.lookAt(center.x,center.y+.18,center.z);camera.fov=36;
+    camera.position.set(center.x+.28,center.y+1.05,center.z+(zone==="studio"?-9.4:9.4));camera.lookAt(center.x,center.y+.18,center.z);camera.fov=36;
   }else if(actor){
     const bounds=new THREE.Box3().setFromObject(actor.root);
     if(!bounds.isEmpty()){const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
@@ -610,7 +610,7 @@ export async function renderEntrePartidasSeason3Episode5ToMP4(pkg:Season3Episode
         const completed=Boolean(round&&time>=round.end),rivalTotal=round?(completed?round.rivalTotal:round.rivalTotal-round.rivalPoints):0,teamTotal=round?(completed?round.teamTotal:round.teamTotal-round.teamPoints):0;
         drawArenaScreen(set.arenaScreen.context,set.arenaScreen.canvas,set.arenaScreen.texture,round?.productName??"Los del Depósito",round?.roundIndex??0,rivalTotal,teamTotal,completed);
       }
-      animateActors(set,active,time,typing);const subject=cue?findActor(set,cue.speaker):undefined;cameraFor(desired,subject,shot);
+      animateActors(set,active,time,typing);const subject=cue?findActor(set,cue.speaker):undefined;cameraFor(desired,subject,shot,zone);
       const shotId=zone+":"+shot+":"+(active?.speaker??"hold");
       if(shotId!==previousShot||frame===0){camera.position.copy(desired.position);camera.quaternion.copy(desired.quaternion);camera.fov=desired.fov;previousShot=shotId;}
       camera.updateProjectionMatrix();renderer.render(set.scene,camera);
