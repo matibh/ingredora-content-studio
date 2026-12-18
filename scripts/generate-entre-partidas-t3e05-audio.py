@@ -260,9 +260,9 @@ async def main():
     if total/1000>360:raise RuntimeError("T3E5 supera el límite de render de 360 s: "+str(round(total/1000,1))+" s.")
     package={
       "schemaVersion":1,"engineVersion":"entre-partidas-season3-episode5-1.0.0",
-      "id":"ingredora-entre-partidas-t3e05-las-gemelas-del-sabor",
-      "title":"Entre Partidas — T3E5: Las Gemelas del Sabor","chapterNumber":4,"chapterTitle":"Las Gemelas del Sabor",
-      "outputFileName":"ingredora-entre-partidas-t3e05-las-gemelas-del-sabor.mp4",
+      "id":"ingredora-entre-partidas-t3e05-los-del-deposito",
+      "title":"Entre Partidas — T3E5: Los del Depósito","chapterNumber":5,"chapterTitle":"Los del Depósito",
+      "outputFileName":"ingredora-entre-partidas-t3e05-los-del-deposito.mp4",
       "createdAt":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),
       "fps":FPS,"width":720,"height":1280,"durationSeconds":round(total/1000,3),
       "endCardStart":round(end_card_start/1000,3),"revealAt":round(rounds[0]["start"],3),
