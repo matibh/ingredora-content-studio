@@ -758,7 +758,7 @@ export async function renderEntrePartidasSeason3Episode5ToMP4(pkg:Season3Episode
       const held=cue?undefined:pkg.dialogue.reduce<Season3Episode5Cue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.zone??"intro",shot=active?.shot??"intro-wide";
       set.intro.visible=zone==="intro"&&shot==="building-exterior";set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";set.plaza.visible=zone==="plaza";
-      const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0],typing=Boolean(round&&time<=round.end&&zone==="arena");
+      const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0],typing=Boolean(round&&time<=round.end&&zone==="arena"&&!cue?.text.trim());
       placeCast(set,zone,typing);
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
