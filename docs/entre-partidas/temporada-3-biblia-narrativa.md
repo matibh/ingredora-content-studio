@@ -47,7 +47,7 @@ Estos puntos son el núcleo obligatorio de la temporada:
 - Cada partida se salva gracias a la experiencia, memoria o conocimiento particular de algún integrante, con lógica de coincidencias y recuerdos conectados al estilo *Slumdog Millionaire*.
 - Los personajes entrenan en sus casas y en montajes deportivos épicos y cómicos, con espíritu de Rocky.
 - Ernesto sabe mucho más de lo que aparenta; su conocimiento se revela gradualmente durante las partidas.
-- Entre Partidas llega a la final en T3E9.
+- Entre Partidas llega a la final en T3E10.
 - La final contra Modo Pro debe tener una resolución épica con espíritu de *Karate Kid*: un underdog que aprende, una rivalidad fuerte, una lección que parece sencilla y una victoria emocionalmente ganada.
 
 ## Continuidad propuesta para esta biblia
@@ -79,7 +79,7 @@ El campeonato funciona con **doble eliminación**:
 
 La gran final debe respetar esta lógica: no alcanza con que Entre Partidas gane un único enfrentamiento a un equipo que todavía no había perdido.
 
-## Recorrido de los nueve episodios
+## Recorrido de los diez episodios
 
 | Episodio | Enfrentamiento | Resultado | Quién salva la partida |
 |---|---|---|---|
@@ -87,11 +87,12 @@ La gran final debe respetar esta lógica: no alcanza con que Entre Partidas gane
 | T3E2 — Los Etiquetadores | Entre Partidas vs. Los Etiquetadores | Victoria | Martina |
 | T3E3 — Los Hermanos Flash | Entre Partidas vs. Los Hermanos Flash | Victoria | Tomás |
 | T3E4 — Las Gemelas del Sabor | Entre Partidas vs. Las Gemelas del Sabor | Victoria | Valentina |
-| T3E5 — Los del Depósito | Entre Partidas vs. Los del Depósito | Victoria | Mora |
-| T3E6 — La Vieja Guardia | Entre Partidas vs. La Vieja Guardia | Victoria | Bruno |
-| T3E7 — La Enciclopedia | Entre Partidas vs. La Enciclopedia | Victoria | Ernesto |
-| T3E8 — Los del Sur | Entre Partidas vs. Los del Sur | Victoria | Todo el equipo |
-| T3E9 — La gran final | Entre Partidas vs. Modo Pro | Campeonato | Todo el equipo |
+| T3E5 — Los del Depósito | Entre Partidas vs. Los del Depósito | Victoria | Todo el equipo (recuerdo de la plaza) |
+| T3E6 — La previa | Descanso de dos semanas; juntada antes de las finales | Sin competencia | No aplica |
+| T3E7 — La Vieja Guardia | Entre Partidas vs. La Vieja Guardia | Victoria | Bruno |
+| T3E8 — La Enciclopedia | Entre Partidas vs. La Enciclopedia | Victoria | Ernesto |
+| T3E9 — Los del Sur | Entre Partidas vs. Los del Sur | Victoria | Todo el equipo |
+| T3E10 — La gran final | Entre Partidas vs. Modo Pro | Campeonato | Todo el equipo |
 
 Los resultados son continuidad obligatoria. No adelantar la victoria, no cambiar quién salva cada partida ni eliminar rivales sin actualizar la biblia.
 
@@ -109,7 +110,7 @@ Durante varios capítulos intenta copiar a Damián: se pone más serio, quiere r
 
 Su crecimiento es entender que competir mejor no significa imitar al rival. Tiene que aprender a observar, esperar y coordinarse con los demás.
 
-**Salva T3E6:** reconoce un producto que formaba parte de su infancia y recuerda una particularidad de su composición.
+**Salva T3E7:** reconoce un producto que formaba parte de su infancia y recuerda una particularidad de su composición.
 
 **Momento decisivo en la final:** tiene la oportunidad de responder antes que Damián, pero espera a reunir todas las pistas. Confía en el equipo y responde en el momento correcto.
 
@@ -143,7 +144,7 @@ Su defecto es confiar demasiado en la intuición. Aprende a combinar esa intuici
 
 Mora conoce Ingredora, sus catálogos, equivalencias y las distintas versiones de un mismo producto. Comprende que una fórmula puede cambiar según el año, el mercado o la presentación.
 
-**Salva T3E5:** identifica una versión regional o antigua de un producto y detecta una diferencia de composición que los rivales no tuvieron en cuenta.
+**T3E5:** actúa como anfitriona neutral. No da pistas ni ingredientes; la victoria llega por un recuerdo compartido de los cinco integrantes de Entre Partidas.
 
 Su entrenamiento es metódico: bases de datos, tarjetas, comparaciones y cronómetros. Su casa parece una oficina de catalogación.
 
@@ -153,7 +154,7 @@ Ernesto parece tranquilo, distraído y siempre interesado en la comida. Pregunta
 
 Sin embargo, gradualmente reconoce nombres antiguos, fórmulas, aditivos y cambios de composición. Al principio son comentarios breves. Después empieza a intervenir cuando nadie más sabe qué responder.
 
-**Salva T3E7:** su conocimiento técnico permite vencer a La Enciclopedia.
+**Salva T3E8:** su conocimiento técnico permite vencer a La Enciclopedia.
 
 La explicación de su pasado no debe aparecer de golpe. Tiene que sembrarse durante toda la temporada mediante recuerdos, etiquetas antiguas, fotografías, comentarios técnicos y el reencuentro con el Tano.
 
@@ -224,7 +225,7 @@ No fue una enemistad irreparable. Con los años tomaron caminos distintos. Al Ta
 
 Pasaron años sin verse ni retomar la dupla.
 
-## El reencuentro — T3E6
+## El reencuentro — T3E7
 
 El Tano aparece como capitán de La Vieja Guardia. Cuando ve a Ernesto, se queda inmóvil.
 
@@ -266,7 +267,7 @@ Después de la partida, el Tano reconoce que Ernesto siempre fue el mejor leyend
 
 Se ríen. La amistad vuelve a aparecer con naturalidad, sin una reconciliación melodramática.
 
-La historia completa de aquella final se reserva para T3E9, mediante un recuerdo breve o una conversación que termine de cerrar el arco.
+La historia completa de aquella final se reserva para T3E10, mediante un recuerdo breve o una conversación que termine de cerrar el arco.
 
 ---
 
@@ -397,7 +398,7 @@ Remate:
 
 **PIPO:** Entonces es histórico.
 
-## T3E6 — La Vieja Guardia
+## T3E7 — La Vieja Guardia
 
 **Integrantes:** Tano Bianchi y Mabel Suárez.
 
@@ -416,7 +417,7 @@ Remate:
 
 **MABEL:** Eso es lo que decís ahora.
 
-## T3E7 — La Enciclopedia
+## T3E8 — La Enciclopedia
 
 **Integrantes:** Nerea y Simón.
 
@@ -434,7 +435,7 @@ Cuando Ernesto les corrige un nombre técnico:
 
 **ERNESTO:** De muchas.
 
-## T3E8 — Los del Sur
+## T3E9 — Los del Sur
 
 **Integrantes:** Lara, Fabián y Ciro.
 
@@ -474,10 +475,10 @@ La derrota de T3E1 confirma los peores temores de Bruno.
 - **T3E1:** Damián destruye a Bruno y lo deja sin argumentos.
 - **T3E2–T3E3:** Bruno busca excusas y trata de responder cada vez más rápido.
 - **T3E4–T3E5:** intenta organizar a todos y copiar el método de Modo Pro.
-- **T3E6:** empieza a reconocer que sus propias experiencias también tienen valor.
-- **T3E7:** ve que Ernesto no compite como Damián y, aun así, su conocimiento es extraordinario.
-- **T3E8:** deja de querer demostrar que es mejor individualmente y empieza a coordinar.
-- **T3E9:** comprende que no necesita convertirse en Damián.
+- **T3E7:** empieza a reconocer que sus propias experiencias también tienen valor.
+- **T3E8:** ve que Ernesto no compite como Damián y, aun así, su conocimiento es extraordinario.
+- **T3E9:** deja de querer demostrar que es mejor individualmente y empieza a coordinar.
+- **T3E10:** comprende que no necesita convertirse en Damián.
 
 Diálogo antes de la final:
 
@@ -901,65 +902,85 @@ Valentina sigue cocinando.
 
 # T3E5 — LOS DEL DEPÓSITO
 
-**Función:** demostrar que Mora conoce los productos, sus presentaciones y las diferencias entre versiones mejor que nadie. Es la cuarta victoria consecutiva de Entre Partidas en la lower bracket.  
-**Salvadora:** Mora, como especialista del catálogo y anfitriona. No integra ni tipea por Entre Partidas.
+**Función:** cuarta victoria consecutiva de Entre Partidas en la lower bracket. El equipo no obtiene la respuesta por una pista de Mora ni por una consulta: gana porque los cinco recuerdan una tarde compartida en la plaza.  
+**Recuerdo decisivo:** una juntada de panchos en la que usaron el mismo Heinz clásico de 397 g. Ernesto recuerda que habían comentado su sabor a hierbas y nombra tomillo y romero.
 
 ### Productos y resultado canónico
 
-| Ronda | Producto argentino / presentación | Ingredientes del catálogo | Los del Depósito | Entre Partidas |
+| Ronda | Producto / presentación | Ingredientes | Los del Depósito | Entre Partidas |
 |---|---|---:|---:|---:|
 | 1 | Chocolino Cacao en Polvo — 180 g | 10 | 8 | 9 |
 | 2 | Maná Bañada — 23 g | 21 | 18 | 15 |
-| 3 | Ketchup Heinz importado de México — 397 g | 9 | 6 | 9 |
+| 3 | Ketchup Heinz Tomato — botella clásica, 397 g | 9 | 6 | 9 |
 | **Total** | | **40** | **32** | **33** |
 
 **Resultado final: ENTRE PARTIDAS 33 — LOS DEL DEPÓSITO 32.**
 
-Los productos se validan por los IDs exactos del catálogo argentino vigente:
+IDs del catálogo:
 
-- `chocolino-la-virginia-ar-180g` — 10 ingredientes; `packaging_transcription_secondary`.
-- `mana-banada-ar-23g` — 21 ingredientes; `packaging_transcription_secondary`.
-- `heinz-ketchup-397g-mx-ar` — 9 ingredientes; `retailer_label_transcription`.
+- `chocolino-la-virginia-ar-180g` — 10 ingredientes; presentación amarilla actual, 180 g.
+- `mana-banada-ar-23g` — 21 ingredientes; envoltorio individual amarillo, 23 g.
+- `heinz-tomato-ketchup-397g-ar` — 9 ingredientes; botella clásica invertida, roja, con tapa/base blanca. Este ID es distinto del doypack mexicano `heinz-ketchup-397g-mx-ar`; no sustituirlo ni confundir las dos presentaciones.
 
-No repetir productos de T3E1–T3E4. No modificar listas ni sumar advertencias de alérgenos como ingredientes. En Heinz se cuentan una sola vez los sinónimos o duplicados de JMAF presentes en la transcripción.
+### Presentación y disposición
 
-### Escena 1 — Archivo de Mora
+La primera imagen es una placa **INGREDORA ORIGINALS — ENTRE PARTIDAS — T3E5 — LOS DEL DEPÓSITO**, con la música de intro habitual. Luego, el primer plano narrativo está filmado desde el interior de la oficina, a través de la puerta de vidrio. El grupo espera afuera y Mora queda completamente visible, sin marcos ni montantes delante de su cara.
 
-Mora trabaja en su casa, que parece una pequeña oficina de catalogación: dos monitores, comparaciones de envases, tarjetas y cajas archivadoras. Revisa dos presentaciones que parecen iguales, pero tienen diferente origen y composición.
+El chiste de apertura es el error de Tomás con el sentido de la puerta:
 
-Su regla de trabajo queda establecida: **la marca no alcanza; hay que identificar la presentación exacta**. La audiencia ve que compara versiones, no una lista completa de ingredientes.
+- Tomás pregunta si está cerrada.
+- Bruno le dice que empuje.
+- Tomás intenta abrirla tirando.
+- Mora lo corrige: «¡Para el otro lado, Tomás!».
+- Tomás reconoce que estaba tirando.
 
-Al ordenar una caja antigua de envases y etiquetas, Mora encuentra una identificación vieja con el texto **ALIMENTOS DEL PLATA**. La examina un instante y la guarda. No conoce ni explica todavía su relación con Ernesto. Es una pista de continuidad, no una revelación.
+La mesa de la oficina queda más baja para que no tape a los personajes.
 
-### Escena 2 — Presentación
+### Competencia
 
-La partida se realiza en una arena de lower bracket ambientada como un depósito de archivo: estanterías altas, cajas, etiquetas de inventario y pasillos amplios. El área de competencia permanece despejada.
+La arena mantiene la ambientación de depósito. Bruno tipea por Entre Partidas y Cata por Los del Depósito.
 
-Cata es metódica, ordenada y lleva registros. Pipo es curioso, encuentra envases y presentaciones que ya casi nadie recuerda. Su especialidad es real: conocen productos, tamaños, cambios de packaging y versiones antiguas. No son tramposos ni rivales torpes.
+- Bruno ocupa el puesto central delantero del teclado. Valentina pasa al lugar anterior de Bruno, ubicado a la izquierda del grupo.
+- Cata se ubica junto al teclado rival, en el centro de su estación; Pipo permanece a su lado.
+- La posición de Bruno y Cata se mantiene durante las tres rondas.
 
-### Escena 3 — La partida
+### Las tres rondas
 
-Bruno ocupa el teclado por Entre Partidas. Los equipos responden en privado y simultáneamente, durante 30 segundos por producto.
+1. **Chocolino 180 g:** recrear el paquete amarillo/anaranjado actual, con óvalo azul y acento rojo, marca La Virginia, lettering Chocolino, «CHISPITAS GRANULADAS», splash y vaso de chocolatada, sello Sin T.A.C.C. y octógono de exceso de azúcares.
+2. **Maná Bañada 23 g:** recrear el envoltorio individual amarillo, óvalo azul Maná, lettering negro «BAÑADA!», imagen de la galletita bañada en chocolate y textos «100% CHOCOLATE» y «23 g».
+3. **Heinz Tomato 397 g:** botella squeeze clásica roja invertida, con base/tapa blanca y etiqueta frontal tipo escudo blanco con bordes verde/dorado, «HEINZ», «TOMATO KETCHUP», «57 VARIETIES», tomate ilustrado y 397 g. La botella debe estar apoyada sobre la mesa/plataforma sin intersecciones.
 
-- **Ronda 1 — Chocolino 180 g:** Los del Depósito 8; Entre Partidas 9. El envase amarillo fortificado pone a prueba el recuerdo de presentaciones anteriores.
-- **Ronda 2 — Maná Bañada 23 g:** Los del Depósito 18; Entre Partidas 15. Cata y Pipo reconocen la presentación individual de 23 g y su declaración de ingredientes extensa.
-- **Ronda 3 — Heinz 397 g:** Los del Depósito 6; Entre Partidas 9. Mora presenta claramente que se trata de un doypack importado de México. Es información pública para ambos equipos, no una respuesta ni una ayuda privada. Los rivales confían demasiado en la fórmula que recuerdan; Entre Partidas entiende que debe identificar la versión regional exacta. El catálogo de esta presentación registra aromatizantes naturales de tomillo y romero.
+La tercera ronda no habla de importación ni de México. Apenas comienza el reloj, Bruno recuerda los panchos de la plaza. Se intercala un flashback con los cinco integrantes —Bruno, Martina, Tomás, Valentina y Ernesto— comiendo panchos en una mesa de plaza. Se ve la misma botella Heinz en el centro y cómo la usan.
 
-### Remate
+Martina recuerda que usaron ese Heinz; Tomás recuerda que la botella estaba en el centro de la mesa; Valentina recuerda el sabor a hierbas; Ernesto identifica tomillo y romero. La escena vuelve a la arena y Bruno tipea esos ingredientes. No hay internet, lectura de etiqueta, consulta de catálogo ni ayuda de Mora.
 
-**PIPO:** Ese producto ya no existe.  
-**MORA:** La información sigue existiendo.  
-**CATA:** Eso es bastante molesto.
+### Remate y cierre
 
-### Postcréditos
+**PIPO:** ¡Nos ganaron por acordarse de una tarde de panchos!  
+**MORA:** Las buenas memorias también sirven.  
+**CATA:** Eso no estaba en el inventario.
 
-Mora cierra la computadora. Mira la caja de archivo y vuelve a abrir la computadora.
+El cierre vuelve a la plaza y repite brevemente la imagen del grupo compartiendo los panchos.
 
-**MORA:** Una comparación más.
+**BRUNO:** ¿Quién iba a decir que una tarde de panchos nos iba a traer hasta acá? ¡Y todavía nos espera lo mejor!
 
-La identificación antigua de **ALIMENTOS DEL PLATA** queda visible por un instante. No mostrar a Ernesto ni explicar todavía el vínculo.
+La risa final combinada con el outro entra después de esa línea. No mostrar Alimentos del Plata ni usar el texto «Una comparación más».
 
-# T3E6 — LA VIEJA GUARDIA
+---
+
+# T3E6 — LA PREVIA
+
+**Función:** episodio de descanso, sin competencia. Entre Partidas tiene dos semanas libres mientras se termina de preparar el anfiteatro para las finales, que tendrán público, un evento y un recital.  
+**Locación principal:** quincho con parrilla y patio, en una tarde que se convierte en noche.  
+**Tono:** cálido, cotidiano, divertido y distendido.
+
+Mora les avisa que tienen dos semanas de descanso. El grupo aprovecha para juntarse a comer un asado. Ernesto se ocupa de la parrilla, Bruno intenta ayudar y estorba, Tomás pregunta a cada rato cuánto falta, Martina y Valentina preparan la mesa, y Mora acompaña la reunión. La sobremesa recupera anécdotas de las partidas, bromas y conversaciones sobre el anfiteatro.
+
+El evento de las finales se anticipa de manera natural: escenario, público, luces, sonido y recital. Tomás improvisa un pequeño recital con una botella a modo de micrófono. El episodio termina tranquilo, con una imagen breve del anfiteatro todavía en preparación. No hay competencia, puntajes ni misterio nuevo.
+
+**Guion base:** [T3E6 — La previa](./episodes/t3e06-la-previa.md).
+
+# T3E7 — LA VIEJA GUARDIA
 
 **Función:** reencontrar a Ernesto con el Tano, revelar que fueron compañeros y competidores, y mostrar el recuerdo que activa a Bruno.  
 **Salvador:** Bruno.
@@ -1018,7 +1039,7 @@ Ernesto saca una vieja fotografía de una caja: él y el Tano más jóvenes, jun
 
 ---
 
-# T3E7 — LA ENCICLOPEDIA
+# T3E8 — LA ENCICLOPEDIA
 
 **Función:** revelar el pasado profesional de Ernesto y convertir su conocimiento en la clave de una victoria.  
 **Salvador:** Ernesto.
@@ -1081,7 +1102,7 @@ Ernesto abre su vieja caja: cuadernos, etiquetas y fotografías de Alimentos del
 
 ---
 
-# T3E8 — LOS DEL SUR
+# T3E9 — LOS DEL SUR
 
 **Función:** demostrar que Entre Partidas ya no depende de una sola persona; el equipo entero salva la partida.  
 **Salvador:** los seis protagonistas.
@@ -1149,7 +1170,7 @@ Damián mira la pantalla donde aparece el nombre de Entre Partidas.
 
 ---
 
-# T3E9 — LA GRAN FINAL
+# T3E10 — LA GRAN FINAL
 
 **Función:** cerrar la rivalidad Bruno–Damián, completar el arco de equipo y reconciliar definitivamente a Ernesto con el Tano.
 
@@ -1300,11 +1321,12 @@ No revelar el pasado de Ernesto en una sola exposición. Cada pista debe tener u
 | T3E2 | Reconoce un nombre antiguo de un ingrediente. |
 | T3E3 | Recuerda una formulación que ya no se utiliza. |
 | T3E4 | Se lo ve guardar etiquetas o reconocer detalles sin explicarlos. |
-| T3E5 | Mora encuentra una identificación antigua de Alimentos del Plata en su caja. |
-| T3E6 | Reaparece el Tano y se revela que fueron compañeros y competidores. |
-| T3E7 | Ernesto revela sus 34 años en Control de Calidad y Desarrollo de Productos. |
-| T3E8 | El Tano confirma que Ernesto fue uno de los mejores competidores de su generación. |
-| T3E9 | Se recuerda la antigua derrota, se cierra la relación con el Tano y Ernesto vuelve a competir plenamente. |
+| T3E5 | Durante el recuerdo de la plaza, Ernesto reconoce tomillo y romero por la experiencia compartida; todavía no se explica su pasado profesional. |
+| T3E6 | La juntada de descanso no agrega una revelación sobre su pasado. |
+| T3E7 | Reaparece el Tano y se revela que fueron compañeros y competidores. |
+| T3E8 | Ernesto revela sus 34 años en Control de Calidad y Desarrollo de Productos. |
+| T3E9 | El Tano confirma que Ernesto fue uno de los mejores competidores de su generación. |
+| T3E10 | Se recuerda la antigua derrota, se cierra la relación con el Tano y Ernesto vuelve a competir plenamente. |
 
 Regla: no explicar la historia de Ernesto antes de que la temporada haya sembrado suficientes pistas. Tampoco convertir cada escena suya en un guiño obvio; algunas pistas pueden pasar inadvertidas en el primer visionado.
 
@@ -1375,8 +1397,8 @@ Mantener la música original de la serie y las decisiones sonoras aprobadas en t
 
 ## Duración orientativa
 
-- T3E1 a T3E8: aproximadamente 2:45 a 3:30 minutos.
-- T3E9: aproximadamente 3:30 a 4:30 minutos.
+- T3E1 a T3E9: aproximadamente 2:45 a 3:30 minutos.
+- T3E10: aproximadamente 3:30 a 4:30 minutos.
 
 No alargar escenas solo para alcanzar una duración. Cada intervención debe hacer reír, desarrollar a un personaje, plantar una pista o avanzar la competencia.
 
