@@ -400,19 +400,27 @@ function createStudioSet(studio:THREE.Group){
     lowGrip.position.set(x,-.21,5.48);studio.add(lowGrip);
   }
 
-  // Real exterior portico: two heavy front columns, matching side/rear supports and roof overhang.
+  // Covered entry porch extends over the entire opening shot, including the camera at z=23.
+  // Repeated columns on both sides carry the deep roof and make its supports unmistakable.
+  const porchSupportZ=[-6.25,0,6.25,13.0,20.0,27.0,32.0];
   for(const side of [-1,1]){
-    for(const z of [-6.25,0,6.25]){
+    for(const z of porchSupportZ){
       const x=side*4.78;
       box(studio,[.48,7.32,.48],concreteLight,[x,1.58,z],false);
       box(studio,[.78,.34,.78],windowTrim,[x,-1.91,z],false);
       box(studio,[.72,.28,.72],windowTrim,[x,5.25,z],false);
     }
+    // Continuous side beam visually ties the outer columns together.
+    box(studio,[.26,.26,39.2],windowFrame,[side*4.78,5.08,13.0],false);
   }
-  // Closed roof slab, wider and deeper than the walls so the covered building reads clearly.
-  box(studio,[10.65,.46,14.35],concreteLight,[0,5.39,.0],false);
-  box(studio,[10.72,.20,.26],windowFrame,[0,5.08,7.02],false);
-  box(studio,[10.72,.20,.26],windowFrame,[0,5.08,-7.02],false);
+  // One solid canopy roof: it begins over the building and ends beyond the camera,
+  // so the first frame shows a ceiling rather than open blue sky.
+  box(studio,[10.65,.52,40.2],concreteLight,[0,5.39,13.0],false);
+  // Fascia/edge beams make the depth and front edge of the canopy clearly readable.
+  box(studio,[10.72,.30,.30],windowFrame,[0,5.08,33.0],false);
+  box(studio,[10.72,.30,.30],windowFrame,[0,5.08,-7.0],false);
+  box(studio,[.30,.30,40.2],windowFrame,[-5.20,5.08,13.0],false);
+  box(studio,[.30,.30,40.2],windowFrame,[5.20,5.08,13.0],false);
 
   // Solid rear wall and a dark-green Ingredora feature panel.
   box(studio,[6.0,2.55,.16],mat("#102e24",.42,.12),[0,3.88,-5.38],false);
