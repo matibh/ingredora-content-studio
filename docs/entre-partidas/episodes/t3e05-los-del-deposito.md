@@ -248,10 +248,8 @@ La cámara vuelve a la competencia.
 
 **BRUNO:** ¡Esos dos! ¡Pongámoslos!
 
-En la arena, Bruno vuelve al teclado y tipea. Cata sigue escribiendo junto a su computadora. Pipo duda.
+En la arena, Bruno vuelve al teclado y tipea. Cata continúa escribiendo junto a su computadora. Pipo mira a su compañera, desconcertado.
 
-**PIPO:** ¿Van a responder por un recuerdo?  
-**CATA:** Nosotros seguimos con la lista.
 
 **MORA:** ¡Últimos cinco segundos!  
 Buzzer. Las listas se validan en privado.
