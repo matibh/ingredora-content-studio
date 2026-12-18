@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 265.7,
-  "endCardStart": 262.626,
+  "durationSeconds": 265.733,
+  "endCardStart": 262.682,
   "rounds": [
     {
       "roundIndex": 1,
@@ -55,7 +55,7 @@
       "speaker": "tomas",
       "text": "¿Está cerrada?",
       "zone": "studio",
-      "shot": "studio-wide",
+      "shot": "office-door-back",
       "look": "bruno",
       "start": 3.6,
       "end": 5.472,
@@ -66,7 +66,7 @@
       "speaker": "bruno",
       "text": "No, empujá. Es de vidrio.",
       "zone": "studio",
-      "shot": "studio-wide",
+      "shot": "office-door-back",
       "look": "tomas",
       "start": 5.552,
       "end": 8.48,
@@ -77,7 +77,7 @@
       "speaker": "tomas",
       "text": "Ya empujé.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "office-door-back",
       "look": "bruno",
       "start": 8.56,
       "end": 10.432,
@@ -88,7 +88,7 @@
       "speaker": "mora",
       "text": "¡Para el otro lado, Tomás!",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "office-door-back",
       "look": "group",
       "start": 10.512,
       "end": 12.792,
@@ -99,7 +99,7 @@
       "speaker": "tomas",
       "text": "Ah... yo estaba tirando.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "office-door-back",
       "look": "mora",
       "start": 12.872,
       "end": 14.744,
@@ -110,7 +110,7 @@
       "speaker": "ernesto",
       "text": "¿Y adentro hay algo para comer?",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "office-door-back",
       "look": "mora",
       "start": 18.216,
       "end": 20.52,
@@ -121,7 +121,7 @@
       "speaker": "mora",
       "text": "Hay cajas, Ernesto.",
       "zone": "studio",
-      "shot": "speaker",
+      "shot": "office-door-back",
       "look": "ernesto",
       "start": 20.6,
       "end": 22.736,
@@ -787,14 +787,25 @@
       "laugh": false
     },
     {
-      "id": "81-bruno-future",
+      "id": "80-bruno-final-line",
       "speaker": "bruno",
-      "text": "¿Quién iba a decir que una tarde de panchos nos iba a traer hasta acá? ¡Y todavía nos espera lo mejor!",
+      "text": "¡Al final, nos salvó acordarnos de los panchos!",
       "zone": "plaza",
       "shot": "plaza-final",
       "look": "group",
       "start": 249.902,
-      "end": 255.614,
+      "end": 252.974,
+      "laugh": false
+    },
+    {
+      "id": "81-tomas-final-remate",
+      "speaker": "tomas",
+      "text": "La próxima me como dos... ¡por las dudas!",
+      "zone": "plaza",
+      "shot": "plaza-final",
+      "look": "group",
+      "start": 253.054,
+      "end": 255.67,
       "laugh": false
     }
   ],
@@ -893,8 +904,8 @@
     {
       "id": "final-laugh-outro",
       "asset": "risa-y-outro.mp3",
-      "start": 255.774,
-      "end": 265.326,
+      "start": 255.83,
+      "end": 265.382,
       "purpose": "final-joke-and-outro"
     }
   ]
