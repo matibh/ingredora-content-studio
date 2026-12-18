@@ -79,8 +79,17 @@ jobs:
           assert [(r["productId"],r["rivalPoints"],r["teamPoints"],r["rivalTotal"],r["teamTotal"]) for r in p["rounds"]] == [
             ("chocolino-la-virginia-ar-180g",8,9,8,9),
             ("mana-banada-ar-23g",18,15,26,24),
-            ("heinz-ketchup-397g-mx-ar",6,9,32,33)
+            ("heinz-tomato-ketchup-397g-ar",6,9,32,33)
           ]
+          assert p["dialogue"][0]["id"] == "episode-card", "La placa debe abrir el capítulo."
+          assert p["dialogue"][0]["zone"] == "intro" and p["dialogue"][0]["shot"] == "episode-card"
+          assert p["dialogue"][0]["start"] == 0 and p["dialogue"][0]["end"] >= 3.5
+          assert any(x["zone"] == "plaza" and x["shot"] == "plaza-flashback" for x in p["dialogue"]), "Falta el recuerdo de la plaza."
+          assert p["dialogue"][-1]["id"] == "81-bruno-future"
+          assert p["dialogue"][-1]["zone"] == "plaza" and p["dialogue"][-1]["shot"] == "plaza-final"
+          spoken=" ".join(x["text"] for x in p["dialogue"]).lower()
+          assert "alimentos del plata" not in spoken and "una comparación más" not in spoken
+          assert "méxico" not in spoken and "heinz-ketchup-397g-mx-ar" not in [x["productId"] for x in p["rounds"]]
           individual=[x for x in p["soundEffects"] if x["asset"]=="risa.mp3" and x["purpose"]=="after-joke"]
           final=[x for x in p["soundEffects"] if x["asset"]=="risa-y-outro.mp3" and x["purpose"]=="final-joke-and-outro"]
           assert len(individual) >= 10, f"Faltan risas individuales: {len(individual)}"
