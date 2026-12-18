@@ -534,7 +534,10 @@ export async function renderEntrePartidasSeason3Episode5ToMP4(pkg:Season3Episode
       set.intro.visible=zone==="intro"&&shot==="building-exterior";set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";
       const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0],typing=Boolean(round&&time<=round.end);
       placeCast(set,zone,typing);
-      if(zone==="studio"&&shot==="catalog-postcredit")set.actors.forEach(actor=>{actor.root.visible=actor.name==="mora";});
+      if(zone==="studio"&&shot==="catalog-postcredit"){
+        set.actors.forEach(actor=>{actor.root.visible=false;});
+        set.extras.forEach(extra=>{extra.root.visible=extra.name==="mora";});
+      }
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
       set.stations.forEach(station=>{station.root.visible=zone==="arena";if(zone==="arena"&&frame%6===0)drawStation(station,round?.productName??"Esperando producto",round?Math.max(0,Math.min(1,(time-round.start)/30)):0);});
