@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 280.567,
-  "endCardStart": 277.5,
+  "durationSeconds": 265.7,
+  "endCardStart": 262.626,
   "rounds": [
     {
       "roundIndex": 1,
       "productId": "chocolino-la-virginia-ar-180g",
       "productName": "Chocolino Cacao en Polvo · 180 g",
-      "start": 102.584,
-      "end": 132.584,
+      "start": 96.918,
+      "end": 126.918,
       "rivalPoints": 8,
       "teamPoints": 9,
       "rivalTotal": 8,
@@ -19,8 +19,8 @@
       "roundIndex": 2,
       "productId": "mana-banada-ar-23g",
       "productName": "Maná Bañada · 23 g",
-      "start": 146.472,
-      "end": 176.472,
+      "start": 140.806,
+      "end": 170.806,
       "rivalPoints": 18,
       "teamPoints": 15,
       "rivalTotal": 26,
@@ -28,10 +28,10 @@
     },
     {
       "roundIndex": 3,
-      "productId": "heinz-ketchup-397g-mx-ar",
-      "productName": "Ketchup Heinz · 397 g · México",
-      "start": 194.232,
-      "end": 224.232,
+      "productId": "heinz-tomato-ketchup-397g-ar",
+      "productName": "Ketchup Heinz Tomato · 397 g · botella clásica",
+      "start": 188.566,
+      "end": 218.566,
       "rivalPoints": 6,
       "teamPoints": 9,
       "rivalTotal": 32,
@@ -40,135 +40,91 @@
   ],
   "dialogue": [
     {
-      "id": "01-bruno-same-brand",
-      "speaker": "bruno",
-      "text": "¿Son el mismo producto?",
-      "zone": "studio",
-      "shot": "studio-wide",
-      "look": "mora",
-      "start": 0.0,
-      "end": 1.872,
-      "laugh": false
-    },
-    {
-      "id": "02-mora-brand",
-      "speaker": "mora",
-      "text": "La misma marca.",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 1.952,
-      "end": 3.824,
-      "laugh": false
-    },
-    {
-      "id": "03-bruno-question",
-      "speaker": "bruno",
-      "text": "Es lo que pregunté.",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "mora",
-      "start": 3.904,
-      "end": 5.776,
-      "laugh": false
-    },
-    {
-      "id": "04-mora-version",
-      "speaker": "mora",
-      "text": "Y no es lo mismo.",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 5.856,
-      "end": 7.728,
-      "laugh": false
-    },
-    {
-      "id": "05-tomas-taste",
-      "speaker": "tomas",
-      "text": "¿Y si los probamos?",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "mora",
-      "start": 7.808,
-      "end": 9.68,
-      "laugh": false
-    },
-    {
-      "id": "06-mora-catalogue",
-      "speaker": "mora",
-      "text": "No estamos catalogando sabores. Estamos catalogando versiones.",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "tomas",
-      "start": 9.76,
-      "end": 14.512,
-      "laugh": false
-    },
-    {
-      "id": "07-martina-usual",
-      "speaker": "martina",
-      "text": "Eso es lo que hace siempre.",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "mora",
-      "start": 14.592,
-      "end": 16.824,
-      "laugh": false
-    },
-    {
-      "id": "08-ernesto-food",
-      "speaker": "ernesto",
-      "text": "¿Y el depósito tiene comida?",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "bruno",
-      "start": 16.904,
-      "end": 19.136,
-      "laugh": false
-    },
-    {
-      "id": "09-mora-boxes",
-      "speaker": "mora",
-      "text": "Tiene cajas.",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "ernesto",
-      "start": 19.216,
-      "end": 21.088,
-      "laugh": false
-    },
-    {
-      "id": "10-ernesto-something",
-      "speaker": "ernesto",
-      "text": "Bueno. Algo es algo.",
-      "zone": "studio",
-      "shot": "speaker",
-      "look": "mora",
-      "start": 21.168,
-      "end": 23.952,
-      "laugh": false
-    },
-    {
-      "id": "11-mora-card-archive",
-      "speaker": "mora",
-      "text": "",
-      "zone": "studio",
-      "shot": "catalog-detail",
-      "look": "group",
-      "start": 27.424,
-      "end": 28.274,
-      "laugh": false
-    },
-    {
       "id": "episode-card",
       "speaker": "mora",
       "text": "",
       "zone": "intro",
       "shot": "episode-card",
       "look": "group",
-      "start": 28.274,
-      "end": 31.874,
+      "start": 0.0,
+      "end": 3.6,
+      "laugh": false
+    },
+    {
+      "id": "01-tomas-door",
+      "speaker": "tomas",
+      "text": "¿Está cerrada?",
+      "zone": "studio",
+      "shot": "studio-wide",
+      "look": "bruno",
+      "start": 3.6,
+      "end": 5.472,
+      "laugh": false
+    },
+    {
+      "id": "02-bruno-door",
+      "speaker": "bruno",
+      "text": "No, empujá. Es de vidrio.",
+      "zone": "studio",
+      "shot": "studio-wide",
+      "look": "tomas",
+      "start": 5.552,
+      "end": 8.48,
+      "laugh": false
+    },
+    {
+      "id": "03-tomas-push",
+      "speaker": "tomas",
+      "text": "Ya empujé.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "bruno",
+      "start": 8.56,
+      "end": 10.432,
+      "laugh": false
+    },
+    {
+      "id": "04-mora-door",
+      "speaker": "mora",
+      "text": "¡Para el otro lado, Tomás!",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "group",
+      "start": 10.512,
+      "end": 12.792,
+      "laugh": false
+    },
+    {
+      "id": "05-tomas-realize",
+      "speaker": "tomas",
+      "text": "Ah... yo estaba tirando.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "mora",
+      "start": 12.872,
+      "end": 14.744,
+      "laugh": false
+    },
+    {
+      "id": "06-ernesto-food",
+      "speaker": "ernesto",
+      "text": "¿Y adentro hay algo para comer?",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "mora",
+      "start": 18.216,
+      "end": 20.52,
+      "laugh": false
+    },
+    {
+      "id": "07-mora-boxes",
+      "speaker": "mora",
+      "text": "Hay cajas, Ernesto.",
+      "zone": "studio",
+      "shot": "speaker",
+      "look": "ernesto",
+      "start": 20.6,
+      "end": 22.736,
       "laugh": false
     },
     {
@@ -178,8 +134,8 @@
       "zone": "intro",
       "shot": "building-exterior",
       "look": "group",
-      "start": 31.874,
-      "end": 33.624,
+      "start": 26.208,
+      "end": 27.958,
       "laugh": false
     },
     {
@@ -189,8 +145,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 33.624,
-      "end": 36.96,
+      "start": 27.958,
+      "end": 31.294,
       "laugh": false
     },
     {
@@ -200,8 +156,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 37.04,
-      "end": 40.472,
+      "start": 31.374,
+      "end": 34.806,
       "laugh": false
     },
     {
@@ -211,8 +167,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 40.552,
-      "end": 45.448,
+      "start": 34.886,
+      "end": 39.782,
       "laugh": false
     },
     {
@@ -222,8 +178,8 @@
       "zone": "arena",
       "shot": "arena-wide",
       "look": "group",
-      "start": 45.528,
-      "end": 48.456,
+      "start": 39.862,
+      "end": 42.79,
       "laugh": false
     },
     {
@@ -233,8 +189,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 48.536,
-      "end": 52.808,
+      "start": 42.87,
+      "end": 47.142,
       "laugh": false
     },
     {
@@ -244,8 +200,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "cata",
-      "start": 52.888,
-      "end": 55.024,
+      "start": 47.222,
+      "end": 49.358,
       "laugh": false
     },
     {
@@ -255,8 +211,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "pipo",
-      "start": 58.496,
-      "end": 60.704,
+      "start": 52.83,
+      "end": 55.038,
       "laugh": false
     },
     {
@@ -266,8 +222,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "cata",
-      "start": 60.784,
-      "end": 62.656,
+      "start": 55.118,
+      "end": 56.99,
       "laugh": false
     },
     {
@@ -277,8 +233,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "pipo",
-      "start": 66.128,
-      "end": 68.0,
+      "start": 60.462,
+      "end": 62.334,
       "laugh": false
     },
     {
@@ -288,8 +244,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 68.08,
-      "end": 71.224,
+      "start": 62.414,
+      "end": 65.558,
       "laugh": false
     },
     {
@@ -299,8 +255,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "pipo",
-      "start": 71.304,
-      "end": 75.12,
+      "start": 65.638,
+      "end": 69.454,
       "laugh": false
     },
     {
@@ -310,8 +266,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 78.592,
-      "end": 81.616,
+      "start": 72.926,
+      "end": 75.95,
       "laugh": false
     },
     {
@@ -321,8 +277,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 81.696,
-      "end": 85.8,
+      "start": 76.03,
+      "end": 80.134,
       "laugh": false
     },
     {
@@ -332,8 +288,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 85.88,
-      "end": 88.64,
+      "start": 80.214,
+      "end": 82.974,
       "laugh": false
     },
     {
@@ -343,8 +299,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 88.72,
-      "end": 91.792,
+      "start": 83.054,
+      "end": 86.126,
       "laugh": false
     },
     {
@@ -354,8 +310,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 91.872,
-      "end": 95.088,
+      "start": 86.206,
+      "end": 89.422,
       "laugh": false
     },
     {
@@ -365,8 +321,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "bruno",
-      "start": 95.168,
-      "end": 97.16,
+      "start": 89.502,
+      "end": 91.494,
       "laugh": false
     },
     {
@@ -376,8 +332,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 97.24,
-      "end": 99.112,
+      "start": 91.574,
+      "end": 93.446,
       "laugh": false
     },
     {
@@ -387,8 +343,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 102.584,
-      "end": 107.36,
+      "start": 96.918,
+      "end": 101.694,
       "laugh": false,
       "round": 1
     },
@@ -399,8 +355,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "cata",
-      "start": 107.44,
-      "end": 109.888,
+      "start": 101.774,
+      "end": 104.222,
       "laugh": false,
       "round": 1
     },
@@ -411,8 +367,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "pipo",
-      "start": 109.968,
-      "end": 114.288,
+      "start": 104.302,
+      "end": 108.622,
       "laugh": false,
       "round": 1
     },
@@ -423,8 +379,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "martina",
-      "start": 114.368,
-      "end": 117.536,
+      "start": 108.702,
+      "end": 111.87,
       "laugh": false,
       "round": 1
     },
@@ -435,8 +391,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 117.616,
-      "end": 119.968,
+      "start": 111.95,
+      "end": 114.302,
       "laugh": false,
       "round": 1
     },
@@ -447,8 +403,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 127.584,
-      "end": 129.624,
+      "start": 121.918,
+      "end": 123.958,
       "laugh": false,
       "round": 1
     },
@@ -459,8 +415,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 132.584,
-      "end": 134.456,
+      "start": 126.918,
+      "end": 128.79,
       "laugh": false
     },
     {
@@ -470,8 +426,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 134.536,
-      "end": 138.928,
+      "start": 128.87,
+      "end": 133.262,
       "laugh": false
     },
     {
@@ -481,8 +437,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "cata",
-      "start": 139.008,
-      "end": 140.88,
+      "start": 133.342,
+      "end": 135.214,
       "laugh": false
     },
     {
@@ -492,8 +448,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "pipo",
-      "start": 144.352,
-      "end": 146.392,
+      "start": 138.686,
+      "end": 140.726,
       "laugh": false
     },
     {
@@ -503,8 +459,8 @@
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 146.472,
-      "end": 150.288,
+      "start": 140.806,
+      "end": 144.622,
       "laugh": false,
       "round": 2
     },
@@ -515,8 +471,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "pipo",
-      "start": 150.368,
-      "end": 153.752,
+      "start": 144.702,
+      "end": 148.086,
       "laugh": false,
       "round": 2
     },
@@ -527,8 +483,8 @@
       "zone": "arena",
       "shot": "rival-station",
       "look": "cata",
-      "start": 153.832,
-      "end": 156.52,
+      "start": 148.166,
+      "end": 150.854,
       "laugh": false,
       "round": 2
     },
@@ -539,8 +495,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "bruno",
-      "start": 159.992,
-      "end": 161.864,
+      "start": 154.326,
+      "end": 156.198,
       "laugh": false,
       "round": 2
     },
@@ -551,8 +507,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "tomas",
-      "start": 161.944,
-      "end": 164.272,
+      "start": 156.278,
+      "end": 158.606,
       "laugh": false,
       "round": 2
     },
@@ -563,8 +519,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "ernesto",
-      "start": 164.352,
-      "end": 166.224,
+      "start": 158.686,
+      "end": 160.558,
       "laugh": false,
       "round": 2
     },
@@ -575,8 +531,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 171.472,
-      "end": 173.512,
+      "start": 165.806,
+      "end": 167.846,
       "laugh": false,
       "round": 2
     },
@@ -587,8 +543,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 176.472,
-      "end": 178.344,
+      "start": 170.806,
+      "end": 172.678,
       "laugh": false
     },
     {
@@ -598,8 +554,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 178.424,
-      "end": 182.912,
+      "start": 172.758,
+      "end": 177.246,
       "laugh": false
     },
     {
@@ -609,8 +565,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 182.992,
-      "end": 186.04,
+      "start": 177.326,
+      "end": 180.374,
       "laugh": false
     },
     {
@@ -620,8 +576,8 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "group",
-      "start": 186.12,
-      "end": 188.808,
+      "start": 180.454,
+      "end": 183.142,
       "laugh": false
     },
     {
@@ -631,91 +587,91 @@
       "zone": "arena",
       "shot": "speaker",
       "look": "tomas",
-      "start": 188.888,
-      "end": 190.76,
+      "start": 183.222,
+      "end": 185.094,
       "laugh": false
     },
     {
       "id": "60-mora-heinz",
       "speaker": "mora",
-      "text": "Último producto: Ketchup Heinz, trescientos noventa y siete gramos.",
+      "text": "Último producto: Heinz Tomato, botella de trescientos noventa y siete gramos.",
       "zone": "arena",
       "shot": "match-screen",
       "look": "group",
-      "start": 194.232,
-      "end": 198.648,
+      "start": 188.566,
+      "end": 193.606,
       "laugh": false,
       "round": 3
     },
     {
-      "id": "61-mora-origin",
-      "speaker": "mora",
-      "text": "Esta presentación es importada de México.",
-      "zone": "arena",
-      "shot": "speaker",
-      "look": "group",
-      "start": 198.728,
-      "end": 201.464,
-      "laugh": false,
-      "round": 3
-    },
-    {
-      "id": "63-cata-brand",
-      "speaker": "cata",
-      "text": "La marca no alcanza.",
-      "zone": "arena",
-      "shot": "rival-station",
-      "look": "pipo",
-      "start": 201.544,
-      "end": 203.68,
-      "laugh": false,
-      "round": 3
-    },
-    {
-      "id": "64-bruno-exact",
+      "id": "61-bruno-memory",
       "speaker": "bruno",
-      "text": "Busquemos esta versión, no la receta de siempre.",
+      "text": "¡Pará! ¿Se acuerdan de los panchos?",
       "zone": "arena",
       "shot": "ep-station",
-      "look": "martina",
-      "start": 203.76,
-      "end": 206.76,
+      "look": "group",
+      "start": 193.686,
+      "end": 196.734,
       "laugh": false,
       "round": 3
     },
     {
-      "id": "65-martina-origin",
+      "id": "62-martina-memory",
       "speaker": "martina",
-      "text": "El origen cambia la referencia.",
-      "zone": "arena",
-      "shot": "ep-station",
-      "look": "bruno",
-      "start": 206.84,
-      "end": 209.312,
+      "text": "Sí. Ese día usamos este Heinz.",
+      "zone": "plaza",
+      "shot": "plaza-flashback",
+      "look": "group",
+      "start": 196.814,
+      "end": 200.558,
       "laugh": false,
       "round": 3
     },
     {
-      "id": "66-valentina-mex",
+      "id": "63-tomas-memory",
+      "speaker": "tomas",
+      "text": "¡Estaba justo en el medio de la mesa!",
+      "zone": "plaza",
+      "shot": "plaza-flashback",
+      "look": "group",
+      "start": 200.638,
+      "end": 202.894,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "64-valentina-memory",
       "speaker": "valentina",
-      "text": "Es la versión mexicana.",
-      "zone": "arena",
-      "shot": "ep-station",
-      "look": "bruno",
-      "start": 209.392,
-      "end": 211.36,
+      "text": "Tenía ese saborcito a hierbas.",
+      "zone": "plaza",
+      "shot": "plaza-flashback",
+      "look": "group",
+      "start": 202.974,
+      "end": 205.47,
       "laugh": false,
       "round": 3
     },
     {
-      "id": "67-pipo-same",
-      "speaker": "pipo",
-      "text": "¿La misma marca, pero no la misma fórmula?",
+      "id": "65-ernesto-memory",
+      "speaker": "ernesto",
+      "text": "Tomillo y romero. Me acuerdo.",
+      "zone": "plaza",
+      "shot": "plaza-flashback",
+      "look": "group",
+      "start": 205.55,
+      "end": 208.694,
+      "laugh": false,
+      "round": 3
+    },
+    {
+      "id": "66-bruno-answer",
+      "speaker": "bruno",
+      "text": "¡Esos dos! ¡Pongámoslos!",
       "zone": "arena",
-      "shot": "rival-station",
-      "look": "cata",
-      "start": 211.44,
-      "end": 214.152,
+      "shot": "ep-station",
+      "look": "group",
+      "start": 208.774,
+      "end": 211.582,
       "laugh": false,
       "round": 3
     },
@@ -726,8 +682,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 219.232,
-      "end": 221.272,
+      "start": 213.566,
+      "end": 215.606,
       "laugh": false,
       "round": 3
     },
@@ -738,8 +694,8 @@
       "zone": "arena",
       "shot": "team-celebration",
       "look": "group",
-      "start": 224.232,
-      "end": 226.104,
+      "start": 218.566,
+      "end": 220.438,
       "laugh": false
     },
     {
@@ -749,8 +705,8 @@
       "zone": "arena",
       "shot": "team-celebration",
       "look": "group",
-      "start": 226.184,
-      "end": 228.608,
+      "start": 220.518,
+      "end": 222.942,
       "laugh": false
     },
     {
@@ -760,8 +716,8 @@
       "zone": "arena",
       "shot": "team-celebration",
       "look": "group",
-      "start": 228.688,
-      "end": 230.992,
+      "start": 223.022,
+      "end": 225.326,
       "laugh": false
     },
     {
@@ -771,8 +727,8 @@
       "zone": "arena",
       "shot": "team-celebration",
       "look": "group",
-      "start": 231.072,
-      "end": 234.192,
+      "start": 225.406,
+      "end": 228.526,
       "laugh": false
     },
     {
@@ -782,218 +738,163 @@
       "zone": "arena",
       "shot": "team-celebration",
       "look": "group",
-      "start": 234.272,
-      "end": 237.488,
+      "start": 228.606,
+      "end": 231.822,
       "laugh": false
     },
     {
       "id": "73-bruno-version-win",
       "speaker": "bruno",
-      "text": "¡La versión! ¡Era la versión!",
+      "text": "¡Era ese sabor! ¡Nos acordamos!",
       "zone": "arena",
       "shot": "team-celebration",
       "look": "group",
-      "start": 237.568,
-      "end": 240.352,
+      "start": 231.902,
+      "end": 234.95,
       "laugh": false
     },
     {
-      "id": "74-mora-thyme",
-      "speaker": "mora",
-      "text": "Esta presentación de Heinz registra aromatizantes naturales de tomillo y romero.",
-      "zone": "arena",
-      "shot": "speaker",
-      "look": "group",
-      "start": 243.824,
-      "end": 248.408,
-      "laugh": false
-    },
-    {
-      "id": "75-pipo-thyme",
+      "id": "74-pipo-memory",
       "speaker": "pipo",
-      "text": "¿Tomillo y romero en ketchup?",
-      "zone": "arena",
-      "shot": "speaker",
-      "look": "cata",
-      "start": 248.488,
-      "end": 250.456,
-      "laugh": false
-    },
-    {
-      "id": "76-cata-catalog",
-      "speaker": "cata",
-      "text": "Estaba en el catálogo.",
-      "zone": "arena",
-      "shot": "speaker",
-      "look": "pipo",
-      "start": 250.536,
-      "end": 252.672,
-      "laugh": false
-    },
-    {
-      "id": "77-mora-version",
-      "speaker": "mora",
-      "text": "Y en la versión que correspondía.",
-      "zone": "arena",
-      "shot": "speaker",
-      "look": "cata",
-      "start": 252.752,
-      "end": 254.96,
-      "laugh": false
-    },
-    {
-      "id": "78-pipo-discontinued",
-      "speaker": "pipo",
-      "text": "Ese producto ya no existe.",
+      "text": "¡Nos ganaron por acordarse de una tarde de panchos!",
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 258.432,
-      "end": 260.448,
+      "start": 238.422,
+      "end": 241.398,
       "laugh": false
     },
     {
-      "id": "79-mora-info",
+      "id": "75-mora-memory",
       "speaker": "mora",
-      "text": "La información sigue existiendo.",
+      "text": "Las buenas memorias también sirven.",
       "zone": "arena",
       "shot": "speaker",
       "look": "pipo",
-      "start": 260.528,
-      "end": 262.784,
+      "start": 241.478,
+      "end": 243.926,
       "laugh": false
     },
     {
-      "id": "80-cata-annoyed",
+      "id": "76-cata-inventory",
       "speaker": "cata",
-      "text": "Eso es bastante molesto.",
+      "text": "Eso no estaba en el inventario.",
       "zone": "arena",
       "shot": "speaker",
       "look": "mora",
-      "start": 262.864,
-      "end": 265.144,
+      "start": 244.006,
+      "end": 246.43,
       "laugh": false
     },
     {
-      "id": "81-mora-more",
-      "speaker": "mora",
-      "text": "Una comparación más.",
-      "zone": "studio",
-      "shot": "catalog-postcredit",
+      "id": "81-bruno-future",
+      "speaker": "bruno",
+      "text": "¿Quién iba a decir que una tarde de panchos nos iba a traer hasta acá? ¡Y todavía nos espera lo mejor!",
+      "zone": "plaza",
+      "shot": "plaza-final",
       "look": "group",
-      "start": 268.616,
-      "end": 270.488,
-      "laugh": false
-    },
-    {
-      "id": "studio-outro",
-      "speaker": "mora",
-      "text": "",
-      "zone": "studio",
-      "shot": "catalog-postcredit",
-      "look": "group",
-      "start": 270.648,
-      "end": 280.2,
+      "start": 249.902,
+      "end": 255.614,
       "laugh": false
     }
   ],
   "soundEffects": [
     {
-      "id": "laugh-10-ernesto-something",
+      "id": "laugh-05-tomas-realize",
       "asset": "risa.mp3",
-      "start": 24.122,
-      "end": 27.204,
+      "start": 14.914,
+      "end": 17.996,
+      "purpose": "after-joke"
+    },
+    {
+      "id": "laugh-07-mora-boxes",
+      "asset": "risa.mp3",
+      "start": 22.906,
+      "end": 25.988,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-18-pipo-old",
       "asset": "risa.mp3",
-      "start": 55.194,
-      "end": 58.276,
+      "start": 49.528,
+      "end": 52.61,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-20-pipo-wait",
       "asset": "risa.mp3",
-      "start": 62.826,
-      "end": 65.908,
+      "start": 57.16,
+      "end": 60.242,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-23-martina-museum",
       "asset": "risa.mp3",
-      "start": 75.29,
-      "end": 78.372,
+      "start": 69.624,
+      "end": 72.706,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-30-martina-always",
       "asset": "risa.mp3",
-      "start": 99.282,
-      "end": 102.364,
+      "start": 93.616,
+      "end": 96.698,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-38-tomas-cocoa",
       "asset": "risa.mp3",
-      "start": 120.138,
-      "end": 123.22,
+      "start": 114.472,
+      "end": 117.554,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-43-pipo-one-point",
       "asset": "risa.mp3",
-      "start": 141.05,
-      "end": 144.132,
+      "start": 135.384,
+      "end": 138.466,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-47-pipo-wrapper",
       "asset": "risa.mp3",
-      "start": 156.69,
-      "end": 159.772,
+      "start": 151.024,
+      "end": 154.106,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-50-bruno-alarm",
       "asset": "risa.mp3",
-      "start": 166.394,
-      "end": 169.476,
+      "start": 160.728,
+      "end": 163.81,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-59-ernesto-food-2",
       "asset": "risa.mp3",
-      "start": 190.93,
-      "end": 194.012,
+      "start": 185.264,
+      "end": 188.346,
       "purpose": "after-joke"
     },
     {
       "id": "laugh-73-bruno-version-win",
       "asset": "risa.mp3",
-      "start": 240.522,
-      "end": 243.604,
+      "start": 235.12,
+      "end": 238.202,
       "purpose": "after-joke"
     },
     {
-      "id": "laugh-77-mora-version",
+      "id": "laugh-76-cata-inventory",
       "asset": "risa.mp3",
-      "start": 255.13,
-      "end": 258.212,
-      "purpose": "after-joke"
-    },
-    {
-      "id": "laugh-80-cata-annoyed",
-      "asset": "risa.mp3",
-      "start": 265.314,
-      "end": 268.396,
+      "start": 246.6,
+      "end": 249.682,
       "purpose": "after-joke"
     },
     {
       "id": "final-laugh-outro",
       "asset": "risa-y-outro.mp3",
-      "start": 270.648,
-      "end": 280.2,
+      "start": 255.774,
+      "end": 265.326,
       "purpose": "final-joke-and-outro"
     }
   ]
