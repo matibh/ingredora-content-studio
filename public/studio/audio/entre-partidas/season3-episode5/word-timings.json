@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "fps": 30,
-  "durationSeconds": 265.733,
-  "endCardStart": 262.682,
+  "durationSeconds": 266.1,
+  "endCardStart": 263.042,
   "rounds": [
     {
       "roundIndex": 1,
@@ -789,23 +789,23 @@
     {
       "id": "80-bruno-final-line",
       "speaker": "bruno",
-      "text": "¡Al final, nos salvó acordarnos de los panchos!",
+      "text": "¿Quién iba a pensar que aquellos panchos nos iban a traer tanta suerte?",
       "zone": "plaza",
       "shot": "plaza-final",
       "look": "group",
       "start": 249.902,
-      "end": 252.974,
+      "end": 253.454,
       "laugh": false
     },
     {
       "id": "81-tomas-final-remate",
       "speaker": "tomas",
-      "text": "La próxima me como dos... ¡por las dudas!",
+      "text": "¡Y nosotros que los pedimos por hambre nomás!",
       "zone": "plaza",
       "shot": "plaza-final",
       "look": "group",
-      "start": 253.054,
-      "end": 255.67,
+      "start": 253.534,
+      "end": 256.03,
       "laugh": false
     }
   ],
@@ -904,8 +904,8 @@
     {
       "id": "final-laugh-outro",
       "asset": "risa-y-outro.mp3",
-      "start": 255.83,
-      "end": 265.382,
+      "start": 256.19,
+      "end": 265.742,
       "purpose": "final-joke-and-outro"
     }
   ]
