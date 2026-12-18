@@ -39,5 +39,8 @@ La guía histórica de la sitcom 2D y los documentos de personajes/arte se conse
 
 - **[T3E1 — La humillación](./episodes/t3e01-la-humillacion.md)** — derrota 31–7 contra Modo Pro y caída a lower bracket. [Ver render #27](https://github.com/matibh/ingredora-content-studio/actions/runs/49674083315).
 - **[T3E2 — Los Etiquetadores](./episodes/t3e02-los-etiquetadores.md)** — primera victoria de Entre Partidas, 31–30; Martina reconoce carragenina por una etiqueta que había leído meses antes.
+- **[T3E3 — Los Hermanos Flash](./episodes/t3e03-los-hermanos-flash.md)** — segunda victoria, 54–53; Tomás reconoce Tita por un recuerdo de sus meriendas.
+- **[T3E4 — Las Gemelas del Sabor](./episodes/t3e04-las-gemelas-del-sabor.md)** — tercera victoria, 43–42; Valentina se acuerda de la cocina de su abuela.
+- **[T3E5 — Los del Depósito](./episodes/t3e05-los-del-deposito.md)** — cuarta victoria, 33–32; Mora identifica la presentación mexicana de Heinz y la diferencia de versión.
 
 Antes de trabajar en cualquier episodio siguiente, consultar la [biblia narrativa de la temporada 3](./temporada-3-biblia-narrativa.md), este índice y el episodio inmediatamente anterior. Mantener resultados, personajes, productos, locaciones y pistas de continuidad.
