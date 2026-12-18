@@ -901,38 +901,63 @@ Valentina sigue cocinando.
 
 # T3E5 — LOS DEL DEPÓSITO
 
-**Función:** demostrar que Mora conoce los productos y sus versiones mejor que nadie.  
-**Salvadora:** Mora.
+**Función:** demostrar que Mora conoce los productos, sus presentaciones y las diferencias entre versiones mejor que nadie. Es la cuarta victoria consecutiva de Entre Partidas en la lower bracket.  
+**Salvadora:** Mora, como especialista del catálogo y anfitriona. No integra ni tipea por Entre Partidas.
 
-### Escena 1 — Casa de Mora
+### Productos y resultado canónico
 
-Dos pantallas, planillas y catálogos abiertos. Compara dos versiones de un producto. Pasa el tiempo y sigue trabajando.
+| Ronda | Producto argentino / presentación | Ingredientes del catálogo | Los del Depósito | Entre Partidas |
+|---|---|---:|---:|---:|
+| 1 | Chocolino Cacao en Polvo — 180 g | 10 | 8 | 9 |
+| 2 | Maná Bañada — 23 g | 21 | 18 | 15 |
+| 3 | Ketchup Heinz importado de México — 397 g | 9 | 6 | 9 |
+| **Total** | | **40** | **32** | **33** |
+
+**Resultado final: ENTRE PARTIDAS 33 — LOS DEL DEPÓSITO 32.**
+
+Los productos se validan por los IDs exactos del catálogo argentino vigente:
+
+- `chocolino-la-virginia-ar-180g` — 10 ingredientes; `packaging_transcription_secondary`.
+- `mana-banada-ar-23g` — 21 ingredientes; `packaging_transcription_secondary`.
+- `heinz-ketchup-397g-mx-ar` — 9 ingredientes; `retailer_label_transcription`.
+
+No repetir productos de T3E1–T3E4. No modificar listas ni sumar advertencias de alérgenos como ingredientes. En Heinz se cuentan una sola vez los sinónimos o duplicados de JMAF presentes en la transcripción.
+
+### Escena 1 — Archivo de Mora
+
+Mora trabaja en su casa, que parece una pequeña oficina de catalogación: dos monitores, comparaciones de envases, tarjetas y cajas archivadoras. Revisa dos presentaciones que parecen iguales, pero tienen diferente origen y composición.
+
+Su regla de trabajo queda establecida: **la marca no alcanza; hay que identificar la presentación exacta**. La audiencia ve que compara versiones, no una lista completa de ingredientes.
+
+Al ordenar una caja antigua de envases y etiquetas, Mora encuentra una identificación vieja con el texto **ALIMENTOS DEL PLATA**. La examina un instante y la guarda. No conoce ni explica todavía su relación con Ernesto. Es una pista de continuidad, no una revelación.
 
 ### Escena 2 — Presentación
 
-Cata y Pipo reconocen productos discontinuados y versiones antiguas. Su especialidad es detectar diferencias que ya no aparecen en los catálogos habituales.
+La partida se realiza en una arena de lower bracket ambientada como un depósito de archivo: estanterías altas, cajas, etiquetas de inventario y pasillos amplios. El área de competencia permanece despejada.
+
+Cata es metódica, ordenada y lleva registros. Pipo es curioso, encuentra envases y presentaciones que ya casi nadie recuerda. Su especialidad es real: conocen productos, tamaños, cambios de packaging y versiones antiguas. No son tramposos ni rivales torpes.
 
 ### Escena 3 — La partida
 
-Los del Depósito dominan con versiones antiguas. Mora detecta una edición regional y una diferencia de composición que los rivales no tuvieron en cuenta.
+Bruno ocupa el teclado por Entre Partidas. Los equipos responden en privado y simultáneamente, durante 30 segundos por producto.
 
-Consigue una respuesta decisiva.
+- **Ronda 1 — Chocolino 180 g:** Los del Depósito 8; Entre Partidas 9. El envase amarillo fortificado pone a prueba el recuerdo de presentaciones anteriores.
+- **Ronda 2 — Maná Bañada 23 g:** Los del Depósito 18; Entre Partidas 15. Cata y Pipo reconocen la presentación individual de 23 g y su declaración de ingredientes extensa.
+- **Ronda 3 — Heinz 397 g:** Los del Depósito 6; Entre Partidas 9. Mora presenta claramente que se trata de un doypack importado de México. Es información pública para ambos equipos, no una respuesta ni una ayuda privada. Los rivales confían demasiado en la fórmula que recuerdan; Entre Partidas entiende que debe identificar la versión regional exacta. El catálogo de esta presentación registra aromatizantes naturales de tomillo y romero.
 
 ### Remate
 
-**PIPO:** Ese producto ya no existe.
-
-**MORA:** La información sigue existiendo.
-
+**PIPO:** Ese producto ya no existe.  
+**MORA:** La información sigue existiendo.  
 **CATA:** Eso es bastante molesto.
 
 ### Postcréditos
 
-Mora cierra la computadora. La vuelve a abrir.
+Mora cierra la computadora. Mira la caja de archivo y vuelve a abrir la computadora.
 
 **MORA:** Una comparación más.
 
----
+La identificación antigua de **ALIMENTOS DEL PLATA** queda visible por un instante. No mostrar a Ernesto ni explicar todavía el vínculo.
 
 # T3E6 — LA VIEJA GUARDIA
 
