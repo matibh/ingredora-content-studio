@@ -642,12 +642,12 @@
     {
       "id": "64-valentina-memory",
       "speaker": "valentina",
-      "text": "Tenía ese saborcito a hierbas.",
+      "text": "Tenía ese gusto a hierbas aromáticas.",
       "zone": "plaza",
       "shot": "plaza-flashback",
       "look": "group",
       "start": 202.974,
-      "end": 205.47,
+      "end": 205.83,
       "laugh": false,
       "round": 3
     },
@@ -658,8 +658,8 @@
       "zone": "plaza",
       "shot": "plaza-flashback",
       "look": "group",
-      "start": 205.55,
-      "end": 208.694,
+      "start": 205.91,
+      "end": 209.054,
       "laugh": false,
       "round": 3
     },
@@ -670,8 +670,8 @@
       "zone": "arena",
       "shot": "ep-station",
       "look": "group",
-      "start": 208.774,
-      "end": 211.582,
+      "start": 209.134,
+      "end": 211.942,
       "laugh": false,
       "round": 3
     },
