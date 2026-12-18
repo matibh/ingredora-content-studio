@@ -89,15 +89,15 @@ RAW=[
 ("59-ernesto-food-2","ernesto","¿Cerca del comedor?","arena","speaker","tomas",.16,True,None),
 
 # Round 3 — Heinz Tomato Ketchup 397 g, classic bottle. Score: 6–9.
-("60-mora-heinz","mora","Último producto: Ketchup Heinz Tomato, botella clásica, trescientos noventa y siete gramos.","arena","match-screen","group",.10,False,3),
-("61-bruno-memory","bruno","¡Pará! ¿Se acuerdan de los panchos de la plaza?","arena","ep-station","group",.08,False,3),
+("60-mora-heinz","mora","Último producto: Heinz Tomato, botella de trescientos noventa y siete gramos.","arena","match-screen","group",.10,False,3),
+("61-bruno-memory","bruno","¡Pará! ¿Se acuerdan de los panchos?","arena","ep-station","group",.08,False,3),
 ("62-martina-memory","martina","Sí. Ese día usamos este Heinz.","plaza","plaza-flashback","group",.08,False,3),
 ("63-tomas-memory","tomas","¡Estaba justo en el medio de la mesa!","plaza","plaza-flashback","group",.08,False,3),
 ("64-valentina-memory","valentina","Tenía ese saborcito a hierbas.","plaza","plaza-flashback","group",.08,False,3),
 ("65-ernesto-memory","ernesto","Tomillo y romero. Me acuerdo.","plaza","plaza-flashback","group",.08,False,3),
 ("66-bruno-answer","bruno","¡Esos dos! ¡Pongámoslos!","arena","ep-station","group",.08,False,3),
-("67-pipo-sceptic","pipo","¿Van a responder por un recuerdo?","arena","rival-station","cata",.08,False,3),
-("68-cata-focus","cata","Nosotros seguimos con la lista.","arena","rival-station","pipo",.08,False,3),
+
+
 ("69-mora-five-heinz","mora","¡Últimos cinco segundos!","arena","ep-station","group",.10,False,3),
 ("70-mora-time-heinz","mora","¡Tiempo!","arena","team-celebration","group",.10,False,None),
 ("71-mora-score-heinz-1","mora","Los del Depósito consiguen seis.","arena","team-celebration","group",.10,False,None),
