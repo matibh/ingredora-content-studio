@@ -319,55 +319,74 @@ function createIntroSet(intro:THREE.Group){
 function createStudioSet(studio:THREE.Group){
   const concrete=mat("#858c8b",.93),concreteLight=mat("#a0a5a0",.94);
   const charcoal=mat("#20292b",.74),wood=mat("#9a6847",.5);
-  const glass=new THREE.MeshPhysicalMaterial({color:"#b7e5f2",roughness:.16,metalness:.18,transparent:true,opacity:.30,transmission:.16,side:THREE.DoubleSide});
+  const glass=new THREE.MeshPhysicalMaterial({color:"#b7e5f2",roughness:.16,metalness:.18,transparent:true,opacity:.46,transmission:.12,side:THREE.DoubleSide});
   const floorMaterial=mat("#a6a7a0",.72),grout=mat("#858b84",.92);
+  const windowFrame=mat("#39484a",.42,.24),windowTrim=mat("#c4c8be",.55,.25);
+
+  // Continuous exterior ground anchors the whole building; no floating floor/platform edges.
+  const officeCourtyardGround=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat("#a7ada4",.98));
+  officeCourtyardGround.rotation.x=-Math.PI/2;
+  officeCourtyardGround.position.set(0,-2.105,8);
+  officeCourtyardGround.receiveShadow=true;studio.add(officeCourtyardGround);
+
+  // A structural foundation slab ties the room walls, columns and the entry floor together.
+  box(studio,[10.1,.34,13.5],mat("#777f7a",.92),[0,-2.27,0],false);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(8.16,11.1),floorMaterial);
   floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.08,0);floor.receiveShadow=true;studio.add(floor);
   for(let x=-3.55;x<=3.56;x+=1.0)box(studio,[.022,.012,11.0],grout,[x,-2.064,0],false);
   for(let z=-5.0;z<=5.01;z+=1.0)box(studio,[8.08,.012,.022],grout,[0,-2.064,z],false);
-  // Tiled entry apron continues the same floor beyond the door, under the group opening it.
-  const entryFloor=new THREE.Mesh(new THREE.PlaneGeometry(12.0,6.6),floorMaterial);
-  entryFloor.rotation.x=-Math.PI/2;entryFloor.position.set(0,-2.08,8.75);entryFloor.receiveShadow=true;studio.add(entryFloor);
-  for(let x=-5.5;x<=5.51;x+=1.0)box(studio,[.022,.012,6.5],grout,[x,-2.064,8.75],false);
-  for(let z=5.5;z<=12.01;z+=1.0)box(studio,[12.0,.012,.022],grout,[0,-2.064,z],false);
-  // Solid concrete walls; a large side opening connects directly to the balcony.
-  box(studio,[.32,7.3,11.5],concrete,[-4.25,1.7,0],false);
-  box(studio,[.32,1.45,11.5],concrete,[4.25,4.475,0],false);
-  box(studio,[.32,2.45,11.5],concrete,[4.25,-.875,0],false);
-  box(studio,[.32,7.3,2.55],concrete,[4.25,1.7,-4.475],false);
-  box(studio,[.32,7.3,2.95],concrete,[4.25,1.7,4.275],false);
+
+  // Broad tiled forecourt runs from the doorway to the camera and merges into the site ground.
+  const entryFloor=new THREE.Mesh(new THREE.PlaneGeometry(18.0,22.0),floorMaterial);
+  entryFloor.rotation.x=-Math.PI/2;entryFloor.position.set(0,-2.08,15.5);
+  entryFloor.receiveShadow=true;studio.add(entryFloor);
+  for(let x=-8.5;x<=8.51;x+=1.0)box(studio,[.022,.012,22.0],grout,[x,-2.064,15.5],false);
+  for(let z=5.0;z<=26.01;z+=1.0)box(studio,[18.0,.012,.022],grout,[0,-2.064,z],false);
+  // A low curb and planted borders make the paved entrance feel connected to the site.
+  for(const side of [-1,1]){
+    box(studio,[.20,.26,25.0],concreteLight,[side*9.15,-1.99,15.5],false);
+    for(const z of [10.5,17.5,23.5]){
+      const planter=new THREE.Mesh(new THREE.BoxGeometry(1.45,.48,1.45),mat("#92765b",.94));
+      planter.position.set(side*11.0,-1.84,z);studio.add(planter);
+      const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.78,1),mat("#5c8753",.98));
+      shrub.position.set(side*11.0,-1.27,z);studio.add(shrub);
+    }
+  }
+
+  // Solid side walls with matching panoramic window openings on BOTH sides.
+  for(const side of [-1,1]){
+    const x=side*4.25;
+    if(side===-1){
+      box(studio,[.32,1.45,11.5],concrete,[x,4.475,0],false);
+      box(studio,[.32,2.45,11.5],concrete,[x,-.875,0],false);
+      box(studio,[.32,7.3,2.55],concrete,[x,1.7,-4.475],false);
+      box(studio,[.32,7.3,2.95],concrete,[x,1.7,4.275],false);
+    }else{
+      box(studio,[.32,1.45,11.5],concrete,[x,4.475,0],false);
+      box(studio,[.32,2.45,11.5],concrete,[x,-.875,0],false);
+      box(studio,[.32,7.3,2.55],concrete,[x,1.7,-4.475],false);
+      box(studio,[.32,7.3,2.95],concrete,[x,1.7,4.275],false);
+    }
+    const sidePane=new THREE.Mesh(new THREE.BoxGeometry(.075,3.5,5.78),glass);
+    sidePane.position.set(x,2.05,-.30);studio.add(sidePane);
+    for(const z of [-3.22,2.62])box(studio,[.16,3.75,.16],windowFrame,[x,2.05,z],false);
+    for(const y of [.28,3.82])box(studio,[.16,.16,5.92],windowFrame,[x,y,-.30],false);
+    for(const z of [-1.30,.62])box(studio,[.12,3.48,.10],windowTrim,[x,2.05,z],false);
+    box(studio,[.12,.09,5.75],windowTrim,[x,2.05,-.30],false);
+  }
   box(studio,[8.5,7.3,.32],concrete,[0,1.7,-5.75],false);
-  // Large side windows split into broad panes; beyond them there is a real balcony.
-  const windowPane=new THREE.Mesh(new THREE.BoxGeometry(.075,3.5,5.78),glass);
-  windowPane.position.set(4.25,2.05,-.30);studio.add(windowPane);
-  const windowFrame=mat("#39484a",.42,.24),windowTrim=mat("#c4c8be",.55,.25);
-  for(const z of [-3.22,2.62])box(studio,[.16,3.75,.16],windowFrame,[4.25,2.05,z],false);
-  for(const y of [.28,3.82])box(studio,[.16,.16,5.92],windowFrame,[4.25,y,-.30],false);
-  for(const z of [-1.30,.62])box(studio,[.12,3.48,.10],windowTrim,[4.25,2.05,z],false);
-  box(studio,[.12,.09,5.75],windowTrim,[4.25,2.05,-.30],false);
-  // Balcony deck, railings, planters and posts supporting its roof extension.
-  box(studio,[3.35,.20,6.75],mat("#9a9b8d",.92),[5.95,-2.00,-.30],false);
-  box(studio,[3.55,.22,6.95],concreteLight,[5.98,5.29,-.30],false);
-  for(const z of [-3.36,2.76]){
-    box(studio,[.10,1.12,.10],windowFrame,[7.52,-1.46,z],false);
-    box(studio,[.10,1.12,.10],windowFrame,[5.95,-1.46,z],false);
-  }
-  box(studio,[.10,.12,6.15],windowFrame,[7.52,-.89,-.30],false);
-  box(studio,[3.15,.12,.10],windowFrame,[5.98,-.89,-3.36],false);
-  box(studio,[3.15,.12,.10],windowFrame,[5.98,-.89,2.76],false);
-  for(const z of [-1.8,1.15]){
-    box(studio,[.72,.56,.62],mat("#92765b",.94),[6.70,-1.62,z],false);
-    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),mat("#5c8753",.98));
-    shrub.position.set(6.70,-1.20,z);studio.add(shrub);
-  }
-  for(const z of [-2.75,2.15]){
-    const post=new THREE.Mesh(new THREE.BoxGeometry(.28,7.05,.28),concreteLight);
-    post.position.set(7.48,1.53,z);post.castShadow=true;studio.add(post);
-  }
-  // Keep the studio's existing front glass entrance and handles unchanged.
+
+  // The glass front is a real curtain wall divided into distinct framed panes.
   const frontGlass=new THREE.Mesh(new THREE.BoxGeometry(8.1,6.7,.08),glass);
   frontGlass.position.set(0,1.78,5.64);studio.add(frontGlass);
   const doorFrame=mat("#28373a",.38,.22),handleMetal=mat("#c3c9c0",.28,.72);
+  for(const x of [-3.66,-2.15,2.15,3.66]){
+    box(studio,[.11,6.35,.14],windowFrame,[x,1.78,5.61],false);
+  }
+  for(const y of [-1.15,1.90,4.72]){
+    box(studio,[8.08,.11,.14],windowFrame,[0,y,5.61],false);
+  }
+  // Central double-leaf glass door and visible metal pulls.
   for(const x of [-1.18,1.18])box(studio,[.085,4.15,.12],doorFrame,[x,.38,5.57],false);
   box(studio,[2.42,.085,.12],doorFrame,[0,2.46,5.57],false);
   box(studio,[2.42,.075,.12],doorFrame,[0,-1.69,5.57],false);
@@ -380,14 +399,22 @@ function createStudioSet(studio:THREE.Group){
     const lowGrip=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),handleMetal);
     lowGrip.position.set(x,-.21,5.48);studio.add(lowGrip);
   }
-  // Four interior structural columns carry the complete roof slab.
-  for(const x of [-3.88,3.88])for(const z of [-5.22,5.22]){
-    box(studio,[.34,7.12,.34],concreteLight,[x,1.54,z],false);
-    box(studio,[.50,.22,.50],windowTrim,[x,-1.91,z],false);
-    box(studio,[.48,.20,.48],windowTrim,[x,5.06,z],false);
+
+  // Real exterior portico: two heavy front columns, matching side/rear supports and roof overhang.
+  for(const side of [-1,1]){
+    for(const z of [-6.25,0,6.25]){
+      const x=side*4.78;
+      box(studio,[.48,7.32,.48],concreteLight,[x,1.58,z],false);
+      box(studio,[.78,.34,.78],windowTrim,[x,-1.91,z],false);
+      box(studio,[.72,.28,.72],windowTrim,[x,5.25,z],false);
+    }
   }
-  box(studio,[8.5,.34,11.5],concreteLight,[0,5.36,0],false);
-  // Solid feature wall replaces the former sky-coloured wall panel.
+  // Closed roof slab, wider and deeper than the walls so the covered building reads clearly.
+  box(studio,[10.65,.46,14.35],concreteLight,[0,5.39,.0],false);
+  box(studio,[10.72,.20,.26],windowFrame,[0,5.08,7.02],false);
+  box(studio,[10.72,.20,.26],windowFrame,[0,5.08,-7.02],false);
+
+  // Solid rear wall and a dark-green Ingredora feature panel.
   box(studio,[6.0,2.55,.16],mat("#102e24",.42,.12),[0,3.88,-5.38],false);
   const display=makeTexture((ctx,w,h)=>{
     const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#123a2c");grad.addColorStop(.52,"#194b37");grad.addColorStop(1,"#102f25");
@@ -395,6 +422,19 @@ function createStudioSet(studio:THREE.Group){
     ctx.font="900 172px Arial Black,Arial,sans-serif";ctx.fillText("INGREDORA",w/2,h/2,w*.92);
   },1200,420);
   plane(studio,5.78,2.38,new THREE.MeshBasicMaterial({map:display,toneMapped:false,transparent:false}),[0,3.88,-5.27]);
+
+  // Balcony beyond the right panoramic window, with a rail and planters.
+  box(studio,[3.35,.20,6.75],mat("#9a9b8d",.92),[5.95,-2.00,-.30],false);
+  box(studio,[3.55,.22,6.95],concreteLight,[5.98,5.29,-.30],false);
+  box(studio,[.10,.12,6.15],windowFrame,[7.52,-.89,-.30],false);
+  box(studio,[3.15,.12,.10],windowFrame,[5.98,-.89,-3.36],false);
+  box(studio,[3.15,.12,.10],windowFrame,[5.98,-.89,2.76],false);
+  for(const z of [-1.8,1.15]){
+    box(studio,[.72,.56,.62],mat("#92765b",.94),[6.70,-1.62,z],false);
+    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),mat("#5c8753",.98));
+    shrub.position.set(6.70,-1.20,z);studio.add(shrub);
+  }
+
   // Recording desk and the same restrained props seen in T2E6.
   box(studio,[4.5,.22,1.2],wood,[0,-.55,.4],false);
   for(const x of [-1.8,1.8])box(studio,[.15,2.4,.15],charcoal,[x,-1.57,.4],false);
@@ -403,14 +443,17 @@ function createStudioSet(studio:THREE.Group){
   box(studio,[.25,.045,.43],phone,[1.55,-.405,.32],false);
   box(studio,[.62,.018,.78],paper,[-.78,-.405,.32],false).rotation.y=-.12;
   box(studio,[.62,.018,.78],paper,[.75,-.405,.50],false).rotation.y=.10;
+
   const archiveBoard=mat("#17262d",.42,.12),archiveBinder=mat("#b7a07b",.88);
   for(const x of [-2.7,2.7]){
     box(studio,[1.05,1.18,.16],archiveBoard,[x,1.15,-3.2],false);
     for(let i=0;i<4;i++)box(studio,[.78,.045,.10],mat(i%2?"#e2d7bf":"#9aa68b",.9),[x,1.48-i*.23,-3.10],false);
     box(studio,[.82,.20,.44],archiveBinder,[x,-1.35,-2.8],false);
   }
+
+  // Warm ceiling practicals attach to the completed roof.
   for(const x of [-2.5,0,2.5]){
-    const lamp=box(studio,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.08,1.2],false);
+    const lamp=box(studio,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.02,1.2],false);
     (lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#b9a77d");
     (lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.38;
   }

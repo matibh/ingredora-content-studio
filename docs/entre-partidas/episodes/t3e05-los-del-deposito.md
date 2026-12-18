@@ -241,7 +241,7 @@ Los cinco integrantes de Entre Partidas —Bruno, Martina, Tomás, Valentina y E
 
 **MARTINA:** Sí. Ese día usamos este Heinz.  
 **TOMÁS:** ¡Estaba justo en el medio de la mesa!  
-**VALENTINA:** Tenía ese saborcito a hierbas.  
+**VALENTINA:** Tenía ese gusto a hierbas aromáticas.  
 **ERNESTO:** Tomillo y romero. Me acuerdo.
 
 La cámara vuelve a la competencia.
@@ -316,7 +316,7 @@ No hay escena de computadora, identificación antigua, «una comparación más»
 - [ ] Las tres rondas duran 30 segundos y el marcador queda 32–33.
 - [ ] El flashback muestra a los cinco comiendo panchos y usando la misma botella.
 - [ ] Nadie consulta internet ni etiquetas durante la partida.
-- [ ] El recuerdo de tomillo y romero explica de forma clara la victoria.
+- [ ] Valentina dice «hierbas aromáticas» con H en el texto y los subtítulos; el contexto enlaza con el recuerdo de tomillo y romero.
 - [ ] La plaza tiene edificios completos y varios árboles low-poly reconocibles.
 - [ ] El cierre termina con el remate en pasado de Tomás: «¡Y nosotros que los pedimos por hambre nomás!».
 - [ ] Bruno introduce el recuerdo con «¿Quién iba a pensar que aquellos panchos nos iban a traer tanta suerte?».

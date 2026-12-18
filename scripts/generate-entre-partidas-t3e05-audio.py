@@ -93,7 +93,7 @@ RAW=[
 ("61-bruno-memory","bruno","¡Pará! ¿Se acuerdan de los panchos?","arena","ep-station","group",.08,False,3),
 ("62-martina-memory","martina","Sí. Ese día usamos este Heinz.","plaza","plaza-flashback","group",.08,False,3),
 ("63-tomas-memory","tomas","¡Estaba justo en el medio de la mesa!","plaza","plaza-flashback","group",.08,False,3),
-("64-valentina-memory","valentina","Tenía ese saborcito a hierbas.","plaza","plaza-flashback","group",.08,False,3),
+("64-valentina-memory","valentina","Tenía ese gusto a hierbas aromáticas.","plaza","plaza-flashback","group",.08,False,3),
 ("65-ernesto-memory","ernesto","Tomillo y romero. Me acuerdo.","plaza","plaza-flashback","group",.08,False,3),
 ("66-bruno-answer","bruno","¡Esos dos! ¡Pongámoslos!","arena","ep-station","group",.08,False,3),
 
