@@ -1,28 +1,28 @@
 # ENTRE PARTIDAS — T3E5
 # Los del Depósito
 
-**Estado:** guion dialogado y storyboard v1 para producción.  
+**Estado:** revisión narrativa y visual para nuevo render.  
 **Continuidad:** continuación directa de T3E4 «Las Gemelas del Sabor». Entre Partidas ganó 43–42 y llega a su cuarta partida consecutiva en la lower bracket.  
 **Biblia:** [Temporada 3 — El camino a la final](../temporada-3-biblia-narrativa.md).  
-**Elenco:** Bruno, Martina, Tomás, Valentina y Ernesto; Mora como anfitriona y especialista independiente del catálogo; Cata y Pipo, Los del Depósito.  
-**Locaciones:** oficina/archivo de Mora, fachada canónica de las oficinas de Ingredora, arena de lower bracket ambientada como depósito y archivo de productos.  
-**Duración objetivo:** 4:10–4:45, con tres rondas reales de 30 segundos.  
+**Elenco:** Bruno, Martina, Tomás, Valentina y Ernesto; Mora como anfitriona; Cata y Pipo, Los del Depósito.  
+**Locaciones:** oficina de Ingredora, arena de lower bracket ambientada como depósito y plaza del recuerdo.  
+**Duración objetivo:** 4:10–4:50, con tres rondas de juego de 30 segundos.  
 **Formato:** MP4 vertical 9:16, 720×1280, 30 FPS.  
-**Motor:** Three.js, reutilizando la fachada de T3E1, la arena, el estudio y los rigs maestros aprobados.  
+**Motor:** Three.js, low-poly cinematográfico.  
 **Presupuesto:** USD 0.
 
 ---
 
 ## 1. Función del episodio
 
-La cuarta victoria de Entre Partidas en la lower bracket demuestra que una etiqueta no cuenta toda la historia. Cata y Pipo conocen envases, presentaciones viejas, tamaños y productos que dejaron de verse en los comercios. Están acostumbrados a reconocer un paquete por su silueta y su época.
+Es la cuarta victoria consecutiva de Entre Partidas en la lower bracket. Cata y Pipo conocen envases, presentaciones viejas, tamaños y productos discontinuados. La partida vuelve a poner a prueba la memoria, pero la ventaja decisiva no viene de una base de datos ni de una pista de Mora: surge de una experiencia compartida por los cinco integrantes del equipo.
 
-Mora tiene una ventaja diferente: conoce el catálogo, las equivalencias y las versiones regionales. No basta con reconocer una marca; hay que identificar qué presentación exacta está frente al equipo.
+En la última ronda, el Heinz clásico de 397 g les recuerda una tarde en la que los cinco comieron panchos en una plaza y usaron esa misma botella. La escena de recuerdo permite que Ernesto identifique tomillo y romero por el sabor que habían comentado aquella vez.
 
-**Salvadora:** Mora, sin convertirse en integrante de Entre Partidas ni escribir respuestas. Como anfitriona, presenta para ambos equipos el dato público de procedencia que aparece en el producto final. Su conocimiento previo les permite a sus compañeros interpretar esa pista.
+**Mora es anfitriona neutral:** presenta productos y tiempos, pero no revela ingredientes ni da pistas exclusivas. Nadie consulta internet, etiquetas ni fichas durante la partida.
 
-**Resultado previsto:** Entre Partidas gana 33–32.  
-**Progresión:** cuarta victoria consecutiva en lower bracket. Una derrota más sigue significando eliminación.
+**Resultado:** Entre Partidas gana 33–32.  
+**Progresión:** cuarta victoria consecutiva en lower bracket. Todavía no clasifican a la final.
 
 ## 2. Continuidad obligatoria
 
@@ -32,11 +32,10 @@ Mora tiene una ventaja diferente: conoce el catálogo, las equivalencias y las v
 - T3E4: Entre Partidas 43 — Las Gemelas del Sabor 42.
 - T3E5: Entre Partidas 33 — Los del Depósito 32.
 - El equipo sigue en lower bracket. No clasifica todavía a la final.
-- Mora es anfitriona independiente. No se sienta en la estación, no tipea por Entre Partidas y no revela ingredientes privados.
-- Cuando Mora comunica que el Heinz es una presentación importada de México, ambos equipos reciben el mismo dato público. No es una pista secreta ni una ventaja exclusiva.
-- Cata y Pipo son buenos competidores. Su error no es falta de inteligencia: confían demasiado en una versión antigua que conocen.
-- No revelar todavía el pasado de Ernesto, Alimentos del Plata como su antigua empresa ni la existencia de Los del Turno Noche.
-- En una caja del archivo de Mora aparece brevemente una vieja identificación con el texto «ALIMENTOS DEL PLATA». Mora la encuentra, pero no sabe ni explica su vínculo con Ernesto.
+- Mora permanece como anfitriona independiente. No se sienta en la estación, no tipea por Entre Partidas y no revela ingredientes privados.
+- La ronda de Heinz se resuelve por el recuerdo de la plaza. No se menciona la procedencia mexicana ni una comparación de fórmulas.
+- No aparece ninguna identificación de Alimentos del Plata ni se adelanta el pasado de Ernesto.
+- El episodio termina volviendo visualmente a la plaza y mirando hacia lo que viene. No hay un misterio nuevo ni un cliffhanger dramático.
 
 ## 3. Los rivales: Cata y Pipo
 
@@ -44,27 +43,17 @@ Mora tiene una ventaja diferente: conoce el catálogo, las equivalencias y las v
 - Metódica, ordenada y precisa.
 - Lleva registros, fichas y planillas de inventario.
 - Recuerda presentaciones, tamaños, códigos y cambios de envase.
-- No improvisa; cuando tiene un registro, confía en él.
+- Teclea por Los del Depósito: debe estar junto al teclado, en el centro de su estación, no desplazada a la izquierda del grupo.
 
 **Pipo**
 - Curioso, entusiasta y algo nostálgico.
 - Encuentra productos que ya no se ven en las góndolas.
 - Reconoce envases de lejos y recuerda versiones viejas.
-- Habla de los paquetes como si fueran piezas de museo.
-
-**Rasgo de dupla:** Cata sabe dónde está archivado cada producto; Pipo sabe qué producto es apenas ve el envase. Se corrigen con naturalidad.
-
-**Remate canónico después de perder:**
-
-**PIPO:** Ese producto ya no existe.  
-**MORA:** La información sigue existiendo.  
-**CATA:** Eso es bastante molesto.
+- Está cerca de Cata, acompañándola sin ocupar su puesto de teclado.
 
 ## 4. Formato de la partida
 
-Se mantienen las reglas oficiales de T3:
-
-1. Tres productos argentinos del catálogo de Ingredora, presentados uno por vez.
+1. Tres productos del catálogo de Ingredora, presentados uno por vez.
 2. Los equipos responden simultáneamente durante 30 segundos por producto.
 3. Cada equipo utiliza una computadora y una lista privada.
 4. Bruno tipea por Entre Partidas; Cata tipea por Los del Depósito.
@@ -77,391 +66,261 @@ Se mantienen las reglas oficiales de T3:
 |---|---|---:|---:|---:|
 | 1 | Chocolino Cacao en Polvo — 180 g | 10 | 8 | 9 |
 | 2 | Maná Bañada — 23 g | 21 | 18 | 15 |
-| 3 | Ketchup Heinz importado de México — 397 g | 9 | 6 | 9 |
+| 3 | Ketchup Heinz Tomato — botella clásica, 397 g | 9 | 6 | 9 |
 | **Total** | | **40** | **32** | **33** |
 
 **Resultado final: ENTRE PARTIDAS 33 — LOS DEL DEPÓSITO 32.**
 
-### IDs y validación del catálogo
+### IDs y referencias de producto
 
-Repositorio argentino: [matibh/whats-inside-catalog — data/products.json](https://github.com/matibh/whats-inside-catalog/blob/main/data/products.json).
+Repositorio argentino: [matibh/whats-inside-catalog](https://github.com/matibh/whats-inside-catalog).
 
-- `chocolino-la-virginia-ar-180g` — 10 ingredientes. Fuente: [ShelfPedia / Open Food Facts](https://shelfpedia.com/es-ar/producto/7790150830857-chocolino/) y [sitio oficial de La Virginia](https://www.lavirginia.com.ar/producto/chocolino-cacao-en-polvo/).
-- `mana-banada-ar-23g` — 21 ingredientes. Fuente de transcripción de la etiqueta: [Golosinas Argentinas, Maná Bañada 23 g](https://www.youtube.com/watch?v=hfhOkS5YXlw). Referencia oficial de producto: [Arcor — Maná Bañada](https://www.arcor.com/ar/alimentacion-productos-porcion-justa).
-- `heinz-ketchup-397g-mx-ar` — 9 ingredientes. Presentación doypack importada de México; fuente de la etiqueta, origen y contenido: [Jumbo Argentina — Ketchup Heinz 397 g](https://www.jumbo.com.ar/ketchup-397-gr-heinz/p).
+- `chocolino-la-virginia-ar-180g` — 10 ingredientes. Envase amarillo actual de 180 g. Referencia oficial: [La Virginia — Chocolino Cacao en Polvo](https://www.lavirginia.com.ar/producto/chocolino-cacao-en-polvo/). Imagen de envase de 180 g: [Más Online](https://www.masonline.com.ar/cacao-chocolino-fortificado-180gr-2/p).
+- `mana-banada-ar-23g` — 21 ingredientes. Envoltorio individual amarillo de 23 g. Referencia del producto: [Arcor — Maná Bañada](https://www.arcor.com/ar/alimentacion-productos-porcion-justa). Referencia visual del envoltorio: [informe anual de Arcor](https://cdnc.heyzine.com/files/uploaded/v2/0de0cc16287717600f5168d973a16196caf0a3f0.pdf#page=174).
+- `heinz-tomato-ketchup-397g-ar` — 9 ingredientes. Botella squeeze clásica roja, invertida, con base/tapa blanca. Ingredientes: [Jumbo — Ketchup Heinz Tomato Frasco 397 g](https://www.jumbo.com.ar/ketchup-heinz-tomato-frasco-397-g/p). Referencia visual de la botella clásica de 397 g: [Carrefour Brasil](https://www.carrefour.com.br/ketchup-heinz-tradicional-squeeze-397g-mp933556793/p).
 
-El catálogo es la fuente de verdad. No duplicar ni transcribir manualmente listas en el paquete de render; validar por ID. No agregar advertencias de alérgenos ni normalizar como ingredientes independientes los duplicados/sinónimos de JMAF.
+El ID nuevo distingue esta botella clásica del doypack mexicano que ya existe en el catálogo. No modificar el producto mexicano ni reutilizar su identificador. No cambiar los nueve ingredientes ni añadir advertencias como ingredientes.
 
-## 5. Guion dialogado
+## 5. Guion y storyboard
 
-### ESCENA 1 — ARCHIVO DE MORA / COLD OPEN
-**Tiempo estimado:** 0:00–0:22  
-**Locación:** oficina de catalogación de Mora. Dos monitores, cajas de archivo, fichas y comparaciones de envases. Orden tecnológico, no una oficina corporativa genérica.
+### ESCENA 1 — PLACA DE PRESENTACIÓN
+**Inicio, antes de cualquier diálogo.**
 
-Mora compara dos fichas de la misma marca. En una pantalla aparecen dos presentaciones con códigos y procedencias diferentes. No mostrar listas completas de ingredientes.
-
-**BRUNO:** ¿Son el mismo producto?
-
-**MORA:** La misma marca.
-
-**BRUNO:** Es lo que pregunté.
-
-**MORA:** Y no es lo mismo.
-
-Tomás se acerca y mira ambos envases.
-
-**TOMÁS:** ¿Y si los probamos?
-
-**MORA:** No estamos catalogando sabores. Estamos catalogando versiones.
-
-**MARTINA:** Eso es lo que hace siempre.
-
-**ERNESTO:** ¿Y el depósito tiene comida?
-
-**MORA:** Tiene cajas.
-
-**ERNESTO:** Bueno. Algo es algo.
-
-**[SFX: risa.mp3 después del remate.]**
-
-Mora guarda unas fichas en una caja antigua. En el interior hay una pequeña identificación metálica envejecida. El texto **ALIMENTOS DEL PLATA** aparece por un instante. Mora la mira, la aparta y sigue trabajando. No se explica nada.
-
-Corte directo a la placa.
-
-### PLACA DE TÍTULO
+La primera imagen del capítulo es una placa limpia y centrada:
 
 **INGREDORA ORIGINALS**  
 **ENTRE PARTIDAS**  
-**T3E5 · LOS DEL DEPÓSITO**
+**TEMPORADA 3 · EPISODIO 5**  
+**LOS DEL DEPÓSITO**
 
-Una placa limpia, centrada y legible, de 2–3 segundos.
+La placa aparece desde el primer fotograma y dura 3,6 segundos. Se reproduce la misma música de intro aprobada para Entre Partidas, sin reemplazarla por una pista nueva. Después comienza la escena de la oficina.
 
-Después, plano exterior del mismo edificio de Ingredora usado en T3E1 y T3E4. No diseñar una segunda sede ni cambiar la arquitectura: reutilizar la fachada canónica.
+### ESCENA 2 — LA PUERTA DE VIDRIO
+**Locación:** oficina de Ingredora.  
+**Cámara:** desde adentro de la oficina, mirando hacia la puerta de vidrio y el exterior.
 
-### ESCENA 2 — PRESENTACIÓN EN EL DEPÓSITO
-**Tiempo estimado:** 0:25–0:55  
-**Locación:** arena de lower bracket con ambientación de depósito de archivo. Estanterías altas a los laterales, cajas etiquetadas, carros de inventario y espacio central abierto para competir.
+El grupo está del otro lado del vidrio. Mora también debe quedar claramente visible, sin que el marco ni un montante central tape su cara. El plano debe dejar evidente que la cámara está dentro de la oficina y que ellos están afuera. La mesa de oficina queda más baja que en el render anterior y no tapa los personajes.
+
+**TOMÁS:** ¿Está cerrada?  
+**BRUNO:** No, empujá. Es de vidrio.  
+**TOMÁS:** Ya empujé.  
+**MORA:** ¡Para el otro lado, Tomás!  
+**TOMÁS:** Ah... yo estaba tirando.
+
+**[SFX: risa.mp3 después del remate.]**
+
+**ERNESTO:** ¿Y adentro hay algo para comer?  
+**MORA:** Hay cajas, Ernesto.
+
+**[SFX: risa.mp3 después del remate.]**
+
+Corte a la fachada canónica de Ingredora, la misma utilizada en los capítulos anteriores. No crear otra sede ni cambiar la arquitectura.
+
+### ESCENA 3 — PRESENTACIÓN EN EL DEPÓSITO
 
 Mora presenta a los rivales. Cata sostiene una carpeta de inventario; Pipo mira los paquetes exhibidos en una estantería.
 
 **MORA:** Entre Partidas llega con tres victorias consecutivas en la lower bracket. Hoy se enfrenta a dos especialistas en presentaciones y versiones: Cata y Pipo, Los del Depósito.
 
-**CATA:** Tenemos registrado cada tamaño, cada envase y cada cambio.
-
-**PIPO:** Hasta los que ya no se fabrican.
-
-**CATA:** Y los que cambiaron de nombre.
-
-**PIPO:** Y los que nadie pidió que guardáramos.
-
-**TOMÁS:** ¿Y qué hacen con todo eso?
-
-**PIPO:** Esperamos que vuelva.
-
-**MARTINA:** No va a volver.
-
-**PIPO:** Por eso esperamos.
+**CATA:** Tenemos registrado cada tamaño, cada envase y cada cambio.  
+**PIPO:** Hasta los que ya casi no se ven.  
+**CATA:** Y los que cambiaron de nombre.  
+**PIPO:** Esperamos que vuelvan.  
+**TOMÁS:** ¿Y qué hacen con todo eso?  
+**PIPO:** Los cuidamos. Son piezas de museo.  
+**MARTINA:** No son piezas de museo. Son productos.
 
 **[SFX: risa.mp3 después del remate.]**
 
-Cata mira a Pipo y vuelve a ordenar su carpeta.
+Cata abre su carpeta y vuelve a ordenar sus fichas.
 
-**CATA:** Estamos listos.
+### ESCENA 4 — LAS REGLAS
 
-### ESCENA 3 — LAS REGLAS
-**Tiempo estimado:** 0:55–1:08
-
-En la pantalla aparece:
+En pantalla:
 
 **LOWER BRACKET**  
 **3 PRODUCTOS · 30 SEGUNDOS CADA UNO**  
 **1 PUNTO POR INGREDIENTE CORRECTO**  
 **RESPUESTAS PRIVADAS Y SIMULTÁNEAS**
 
-**MORA:** Tres productos, treinta segundos por ronda. Una computadora por equipo. Las listas son privadas. Gana quien reúna más ingredientes correctos.
+**MORA:** Tres productos, treinta segundos por ronda. Una computadora por equipo. Las listas son privadas. Cada ingrediente correcto suma un punto. Gana quien reúna más ingredientes.
 
 Bruno se sienta frente al teclado.
 
-**BRUNO:** Esta vez vamos a mirar el producto antes de responder.
-
-**TOMÁS:** ¿Eso no era lo que hacíamos?
-
+**BRUNO:** Esta vez vamos a mirar el producto antes de responder.  
+**TOMÁS:** ¿Eso no era lo que hacíamos?  
 **MARTINA:** No siempre.
 
 **[SFX: risa.mp3 después del remate.]**
 
-Cata abre su carpeta y Pipo se coloca a su lado.
+### ESCENA 5 — RONDA 1: CHOCOLINO CACAO EN POLVO
 
-### ESCENA 4 — RONDA 1: CHOCOLINO CACAO EN POLVO
 **Tiempo de juego:** 30 segundos.  
 **Máximo del catálogo:** 10 ingredientes.  
 **Resultado:** Los del Depósito 8 — Entre Partidas 9.
 
-La pantalla revela **Chocolino Cacao en Polvo, 180 g**. Hero shot del paquete amarillo actual, con la marca Chocolino azul/blanca/roja, las chispitas granuladas y el vaso de chocolatada. No mostrar la lista de ingredientes.
+La pantalla revela **Chocolino Cacao en Polvo, 180 g**.
 
-**MORA:** Primer producto: Chocolino, cacao en polvo, ciento ochenta gramos.
+**Envase obligatorio:** paquete flexible amarillo/anaranjado de 180 g, con sellado superior e inferior. En el frente se distinguen el óvalo azul con acento rojo, el texto grande «Chocolino», «La Virginia», «CHISPITAS GRANULADAS», el vaso de chocolatada y el splash de chocolate, el sello Sin T.A.C.C. y el octógono negro de exceso de azúcares. El diseño debe corresponder a la presentación actual de 180 g, no a una bolsa genérica ni a una versión antigua con personaje.
 
-**PIPO:** ¡Ese lo conozco desde siempre!
+**MORA:** Primer producto: Chocolino, cacao en polvo, ciento ochenta gramos.  
+**PIPO:** ¡Ese amarillo lo conozco desde siempre!  
+**CATA:** La presentación cambió. El envase también importa.  
+**BRUNO:** Primero la versión. Después la lista.  
+**TOMÁS:** ¿Las chispitas cuentan como ingrediente?
 
-**CATA:** La presentación cambió.
+**[SFX: risa.mp3 después del remate.]**
 
-**PIPO:** El paquete cambió. El sabor no.
+Comienza el contador. Bruno tipea en la posición central delantera del teclado de Entre Partidas. La chica que ocupaba ese lugar en el render anterior —Valentina, de remera celeste— pasa al lugar anterior de Bruno. El resto del equipo acompaña desde atrás y los laterales.
 
-**CATA:** No son lo mismo.
+Cata se coloca junto al teclado rival, en el centro de su estación. Está realmente cerca de la computadora y es ella quien tipea. Pipo permanece al lado de Cata.
 
-Comienza el contador. Bruno tipea y el equipo aporta ideas. Cata revisa su ficha; Pipo recuerda envases amarillos anteriores. Los movimientos deben ser coordinados, sin mostrar ni verbalizar listas privadas.
-
-**BRUNO:** Esperen. Primero la versión.
-
-**MARTINA:** Bien. No mezclemos paquetes.
-
-**MORA:** ¡Últimos cinco segundos!
-
-Buzzer.
-
+**MORA:** ¡Últimos cinco segundos!  
+Buzzer.  
 **MORA:** Los del Depósito consiguen ocho. Entre Partidas, nueve.
 
 Marcador: **LOS DEL DEPÓSITO 8 — ENTRE PARTIDAS 9**.
 
-**PIPO:** ¡Nos ganó una vitamina!
-
-**CATA:** Nos ganaron varias.
+**PIPO:** ¡Nos ganó una vitamina!  
+**CATA:** Nos ganó más de una.
 
 **[SFX: risa.mp3 después del remate.]**
 
-### ESCENA 5 — RONDA 2: MANÁ BAÑADA
+### ESCENA 6 — RONDA 2: MANÁ BAÑADA
+
 **Tiempo de juego:** 30 segundos.  
 **Máximo del catálogo:** 21 ingredientes.  
 **Resultado:** Los del Depósito 18 — Entre Partidas 15.
 
-La pantalla revela **Maná Bañada, 23 g**. Plano cercano del envoltorio individual amarillo, la marca Maná, la galletita bañada en chocolate semiamargo y el peso de 23 g. No sustituirlo por otra galletita Maná.
+La pantalla revela **Maná Bañada, 23 g**.
 
-**MORA:** Segundo producto: Maná Bañada, veintitrés gramos.
+**Envase obligatorio:** envoltorio individual rectangular, amarillo, con extremos termosellados. Debe llevar el óvalo azul de Maná, el texto grande negro «BAÑADA!», la imagen de una galletita individual bañada en chocolate y las leyendas «100% CHOCOLATE» y «23 g». No utilizar la bolsa familiar de Maná ni una galletita genérica sin el envoltorio correcto.
 
-Pipo sonríe y apunta al paquete.
-
-**PIPO:** ¡La chiquita! Esa no falla.
-
-**CATA:** Es una sola galletita, pero la declaración es larga.
-
-**TOMÁS:** ¿Veintiún ingredientes en una galletita?
-
-**ERNESTO:** Las cosas chicas también tienen su historia.
-
+**MORA:** Segundo producto: Maná Bañada, veintitrés gramos.  
+**CATA:** Una sola galletita, pero una lista larga.  
+**PIPO:** ¡La chiquita! Esa no falla.  
+**TOMÁS:** ¿Veintiún ingredientes?  
+**ERNESTO:** Lo chico también tiene historia.  
 **BRUNO:** No me asusten.
 
 **[SFX: risa.mp3 después del remate.]**
 
-Comienza el contador. Cata y Pipo trabajan con mucha precisión. Pipo reconoce el formato individual y Cata lleva el orden. Entre Partidas intenta no apurarse.
+Comienza el contador. Se mantienen las posiciones de teclado de la ronda anterior: Bruno centrado en Entre Partidas y Cata junto al teclado rival.
 
-**PIPO:** ¿Te acordás del envoltorio anterior?
-
-**CATA:** Sí. Pero estamos jugando con este.
-
-**MARTINA:** Bien. Eso mismo.
-
-**MORA:** ¡Últimos cinco segundos!
-
+**MORA:** ¡Últimos cinco segundos!  
 Buzzer.
 
-**MORA:** Dieciocho para Los del Depósito y quince para Entre Partidas.
+**MORA:** Los del Depósito suman dieciocho. Entre Partidas, quince. En el acumulado: veintiséis a veinticuatro.
 
-Marcador acumulado: **LOS DEL DEPÓSITO 26 — ENTRE PARTIDAS 24**.
-
-**BRUNO:** Dos puntos. Seguimos ahí.
-
-**TOMÁS:** Cerca del depósito.
-
-**ERNESTO:** ¿Y el depósito tiene comedor?
+**TOMÁS:** Dos puntos. Estamos cerca.  
+**ERNESTO:** ¿Cerca del comedor?
 
 **[SFX: risa.mp3 después del remate.]**
 
-### ESCENA 6 — RONDA 3: KETCHUP HEINZ IMPORTADO DE MÉXICO
+### ESCENA 7 — RONDA 3: KETCHUP HEINZ TOMATO
+
 **Tiempo de juego:** 30 segundos.  
 **Máximo del catálogo:** 9 ingredientes.  
 **Resultado:** Los del Depósito 6 — Entre Partidas 9.
 
-La pantalla revela **Ketchup Heinz, 397 g**. El envase es un doypack rojo con tapa esquinera, marca Heinz blanca dentro del escudo y dos sellos negros frontales. La presentación que se utiliza en el episodio es la importada de México.
+La pantalla revela **Ketchup Heinz Tomato, botella clásica, 397 g**.
 
-Antes del buzzer, Mora informa el dato que aparece en la presentación y en el registro del producto:
+**Envase obligatorio:** botella squeeze roja, invertida, apoyada sobre la tapa/base blanca. Frente blanco con forma de escudo y doble contorno verde/dorado; «HEINZ» negro; «ESTP 1869»; «TOMATO KETCHUP»; «57 VARIETIES»; ilustración de tomate con hojas y peso 397 g. No mostrar doypack ni indicar que es la presentación mexicana. La botella debe apoyar sobre la superficie de la mesa/plataforma: sin flotar, sin atravesarla y con su tapa/base claramente visible.
 
-**MORA:** Último producto: Ketchup Heinz, trescientos noventa y siete gramos. Esta presentación es importada de México.
+**MORA:** Último producto: Ketchup Heinz Tomato, botella clásica, trescientos noventa y siete gramos.
 
-Cata y Pipo se miran.
+Comienza la cuenta. Bruno mira la botella y recuerda algo.
 
-**CATA:** Heinz. La conocemos.
+**BRUNO:** ¡Pará! ¿Se acuerdan de los panchos de la plaza?
 
-**PIPO:** Heinz es Heinz.
+Corte a flashback.
 
-**MORA:** La marca no alcanza. Hay que identificar la versión exacta.
+#### FLASHBACK — LA PLAZA
 
-**[SFX: risa.mp3 después del remate.]**
+Los cinco integrantes de Entre Partidas —Bruno, Martina, Tomás, Valentina y Ernesto— están juntos en una plaza, comiendo panchos. Es una tarde luminosa, una juntada casual de amigos. En el centro de la mesa está la misma botella clásica Heinz de 397 g. Se ve claramente cómo la usan para condimentar los panchos.
 
-Empieza el contador. Ambos equipos reciben el mismo producto y el mismo dato de origen. Cata y Pipo confían demasiado en la fórmula que recuerdan de otras presentaciones. Entre Partidas recuerda lo que Mora les enseñó en su oficina: comparar origen y versión antes de confiar en la memoria.
+**MARTINA:** Sí. Ese día usamos este Heinz.  
+**TOMÁS:** ¡Estaba justo en el medio de la mesa!  
+**VALENTINA:** Tenía ese saborcito a hierbas.  
+**ERNESTO:** Tomillo y romero. Me acuerdo.
 
-**BRUNO:** No busquemos la receta de siempre. Busquemos esta presentación.
+La cámara vuelve a la competencia.
 
-**MARTINA:** El origen cambia la referencia.
+**BRUNO:** ¡Esos dos! ¡Pongámoslos!
 
-**VALENTINA:** Es la versión mexicana.
+En la arena, Bruno vuelve al teclado y tipea. Cata sigue escribiendo junto a su computadora. Pipo duda.
 
-Mora observa desde su puesto, sin acercarse al teclado ni dictar respuestas.
+**PIPO:** ¿Van a responder por un recuerdo?  
+**CATA:** Nosotros seguimos con la lista.
 
-**PIPO:** ¿La misma marca, pero no la misma fórmula?
-
-**CATA:** Seguí con la lista.
-
-**MORA:** ¡Últimos cinco segundos!
-
+**MORA:** ¡Últimos cinco segundos!  
 Buzzer. Las listas se validan en privado.
 
-**MORA:** Los del Depósito consiguen seis.
-
-Pausa breve.
-
+**MORA:** Los del Depósito consiguen seis.  
+Pausa breve.  
 **MORA:** Entre Partidas consigue nueve.
 
 Marcador final: **ENTRE PARTIDAS 33 — LOS DEL DEPÓSITO 32**.
 
-La pantalla sostiene el resultado. Bruno y el resto del equipo celebran. Mora sonríe, pero no se suma al festejo como integrante.
-
-**BRUNO:** ¡La versión! ¡Era la versión!
-
-**MORA:** El Heinz de esta presentación registra aromatizantes naturales de tomillo y romero.
-
-**PIPO:** ¿Tomillo y romero en ketchup?
-
-**CATA:** Estaba en el catálogo.
-
-**MORA:** Y en la versión que correspondía.
+**BRUNO:** ¡Era ese sabor! ¡Nos acordamos!  
+**PIPO:** ¡Nos ganaron por acordarse de una tarde de panchos!  
+**MORA:** Las buenas memorias también sirven.  
+**CATA:** Eso no estaba en el inventario.
 
 **[SFX: risa.mp3 después del remate.]**
 
-### ESCENA 7 — EL REMATE DE LOS DEL DEPÓSITO
-**Tiempo estimado:** 3:45–4:05
+### ESCENA 8 — VUELTA A LA PLAZA / CIERRE
 
-Cata cierra su carpeta. Pipo mira el paquete Heinz una vez más.
+Volvemos a la plaza. Vemos otra vez a los cinco alrededor de la mesa, con los panchos y la botella Heinz. Es una repetición breve y cálida del recuerdo.
 
-**PIPO:** Ese producto ya no existe.
+**BRUNO:** ¿Quién iba a decir que una tarde de panchos nos iba a traer hasta acá? ¡Y todavía nos espera lo mejor!
 
-Mora se acerca a la pantalla de resultados.
+Risas naturales del grupo. Entra la risa final combinada con la música de outro habitual. Después aparece la placa final de Entre Partidas.
 
-**MORA:** La información sigue existiendo.
+No hay escena de computadora, identificación antigua, «una comparación más» ni referencia a Alimentos del Plata.
 
-Cata mira a Mora, resignada.
+## 6. Reglas de cámara, puesta y continuidad
 
-**CATA:** Eso es bastante molesto.
+- El capítulo abre con la placa de presentación y la música de intro. No debe aparecer primero el cold open.
+- La primera toma narrativa se filma desde el interior de la oficina, mirando a través del vidrio hacia los personajes que esperan afuera. Mora debe quedar libre de marcos y montantes.
+- La mesa del estudio se baja visualmente; sus objetos acompañan la nueva altura.
+- Durante las tres rondas, Bruno ocupa el puesto delantero central del teclado de Entre Partidas. Valentina pasa al lugar anterior de Bruno.
+- Cata ocupa el puesto junto al teclado de Los del Depósito, en el centro de la estación. Pipo queda a su lado.
+- Los envases se presentan con escala suficiente para reconocer sus etiquetas. Los textos de los frentes deben quedar orientados a cámara.
+- En Heinz, la botella se apoya exactamente sobre la plataforma; ningún vértice de la botella ni de la tapa atraviesa el plano de apoyo.
+- El flashback tiene sólo a los cinco integrantes de Entre Partidas. No aparecen Cata, Pipo ni Mora.
+- La botella de Heinz del flashback es la misma botella clásica que se presenta en la tercera ronda.
+- El último recuerdo de la plaza no agrega información nueva: refuerza el vínculo entre los cinco y deja expectativa por lo que viene.
+- Mantener el opening musical, las risas individuales después de los chistes y una sola pista combinada de risa + outro al cierre.
 
-**[SFX FINAL: risa-y-outro.mp3 una sola vez, inmediatamente después de «Eso es bastante molesto». No disparar risa.mp3 en este remate.]**
+## 7. Checklist de QA antes de aprobar el MP4
 
-### POSTCRÉDITOS — UNA COMPARACIÓN MÁS
+- [ ] Placa «INGREDORA ORIGINALS — ENTRE PARTIDAS — T3E5 — LOS DEL DEPÓSITO» aparece en el primer fotograma.
+- [ ] La música de intro comienza con la placa y es la pista habitual.
+- [ ] La toma inicial está dentro de la oficina y muestra el grupo afuera a través del vidrio.
+- [ ] Mora se ve completa y no queda detrás del marco.
+- [ ] Mesa y utilería están más bajas y no tapan a los personajes.
+- [ ] El chiste de la puerta se entiende visualmente y con el diálogo.
+- [ ] Chocolino 180 g coincide con su envase amarillo actual.
+- [ ] Maná Bañada 23 g coincide con su envoltorio individual amarillo.
+- [ ] Heinz es la botella clásica de 397 g, no el doypack mexicano.
+- [ ] Heinz está apoyado correctamente sobre la mesa/plataforma.
+- [ ] Bruno está en el teclado central delantero en las tres rondas.
+- [ ] Valentina ocupa la antigua posición de Bruno.
+- [ ] Cata está junto al teclado rival en las tres rondas.
+- [ ] Las tres rondas duran 30 segundos y el marcador queda 32–33.
+- [ ] El flashback muestra a los cinco comiendo panchos y usando la misma botella.
+- [ ] Nadie consulta internet ni etiquetas durante la partida.
+- [ ] El recuerdo de tomillo y romero explica de forma clara la victoria.
+- [ ] El cierre vuelve a la plaza y mira hacia el futuro.
+- [ ] No aparece Alimentos del Plata ni la frase «Una comparación más».
+- [ ] La risa final + outro aparece una sola vez y después de la última línea.
 
-Mientras suena el tramo final del archivo combinado, corte a la oficina de Mora. Ella cierra la computadora, mira la caja de archivo que ordenó y vuelve a abrir la computadora.
+## 8. Archivos de producción
 
-**MORA:** Una comparación más.
-
-La cámara muestra la pequeña identificación vieja de **ALIMENTOS DEL PLATA** que había encontrado en la caja. No aparece Ernesto, no se explica el nombre y no se revela el vínculo.
-
-Durante los últimos 2–3 segundos del audio/outro, aparece la placa final:
-
-**ENTRE PARTIDAS**  
-**T3E5 · LOS DEL DEPÓSITO**  
-**CONTINUARÁ…**
-
----
-
-## 6. Storyboard y dirección de cámara
-
-| Tiempo aprox. | Plano | Acción |
-|---|---|---|
-| 0:00–0:22 | Oficina de Mora, detalle de dos monitores y cajas | Comparación de versiones y pista visual del archivo antiguo. |
-| 0:22–0:25 | Placa | Ingredora Originals y título. |
-| 0:25–0:30 | Fachada exterior | Reutilizar exactamente el edificio canónico de T3E1. |
-| 0:30–0:55 | Depósito/arena, plano general y medios | Presentación de Cata y Pipo; estanterías laterales, centro despejado. |
-| 0:55–1:08 | Mora y pantallas | Reglas; mostrar a Mora y luego a los dos equipos. |
-| 1:08–1:45 | Ronda 1 | Chocolino 180 g; scoreboard grande y resultado 8–9. |
-| 1:45–2:25 | Ronda 2 | Maná Bañada 23 g; presentación pequeña y legible; resultado acumulado 26–24. |
-| 2:25–3:05 | Ronda 3 | Heinz mexicano 397 g; close-up del doypack y dato público de procedencia. |
-| 3:05–3:35 | Marcador y reacciones | Resultado 33–32 y festejo de Entre Partidas. |
-| 3:35–4:05 | Planos medios | Remate de Pipo, Mora y Cata. |
-| 4:05–4:15 | Oficina de Mora / postcréditos | Reapertura de computadora e identificación Alimentos del Plata. |
-| 4:15–4:18 | Placa final | T3E5 · Los del Depósito · Continuará. |
-
-## 7. Dirección de arte y productos 3D
-
-### Depósito de archivo
-
-- Arena de competencia con piso abierto y pantalla principal grande.
-- Estanterías altas a ambos laterales; cajas y archivadores ordenados, no una pared desordenada de objetos.
-- Etiquetas neutras de inventario: año, lote, tamaño o número de caja; no inventar información de marcas reales.
-- Un carro de depósito, una escalera móvil y carpetas de Cata.
-- Colores: azul petróleo, metal gris, madera gastada y etiquetas crema.
-- Mantener el centro despejado para que los personajes y productos sean claros en vertical.
-
-### Oficina de Mora
-
-- Dos monitores con tarjetas de comparación y fichas de catálogo.
-- Estantería corta con paquetes archivados, cajas y carpetas.
-- Lector de códigos y tarjetas de versiones.
-- La identificación «ALIMENTOS DEL PLATA» aparece solo al final, con aspecto antiguo. No incluir foto del Tano ni de Ernesto.
-
-### Identidad de Cata y Pipo
-
-- Cata: cabello recogido, vestuario azul/verde petróleo, carpeta o planilla, postura ordenada.
-- Pipo: cabello algo más desordenado, vestuario terracota/ocre, energía curiosa; lleva una caja pequeña o un envase antiguo.
-- Siluetas distintas y expresiones propias. No clonar los rigs.
-- Mantener brazos alargados y sin manos visibles, como el resto del elenco.
-
-### Chocolino Cacao en Polvo — 180 g
-
-- Paquete flexible amarillo vertical.
-- Logo Chocolino grande en óvalo azul con detalle rojo.
-- Personaje de cacao sonriente con vaso de chocolatada.
-- Texto «Chispitas Granuladas», «180 g», símbolos de fortificación B y zinc, sellos Sin TACC y octógono de exceso de azúcar cuando corresponda a la referencia frontal consultada.
-- No confundirlo con Chocolino Bolitas, que usa otro paquete y otra categoría.
-
-### Maná Bañada — 23 g
-
-- Envoltorio individual amarillo, horizontal y pequeño.
-- Marca Maná visible; nombre «BAÑADA».
-- Imagen de una galletita tipo María rellena sabor limón y bañada en chocolate semiamargo.
-- Incluir «23 g» y el claim de chocolate que aparece en la referencia histórica del paquete.
-- No representarla como una bolsa de galletitas múltiples.
-
-### Ketchup Heinz importado de México — 397 g
-
-- Doypack vertical rojo, con base inferior ancha y tapa esquinera blanca.
-- Escudo Heinz blanco y verde centrado, tomate visible, «397 g» y el «57» de la marca.
-- Dos sellos frontales negros de advertencia como en la referencia mexicana.
-- No usar la botella rígida estadounidense ni una botella squeeze genérica: esta versión es un doypack de importación mexicana.
-
-## 8. Audio, render y QA
-
-- Voces Edge TTS gratuitas, español rioplatense y personajes con timbres diferenciados.
-- Reutilizar la música de apertura original de la serie.
-- Cada chiste termina con el archivo original `risa.mp3` inmediatamente después de la última línea; dejar que se escuche antes de seguir.
-- El último remate «Eso es bastante molesto» usa únicamente `risa-y-outro.mp3`, una sola vez. No disparar además `risa.mp3`.
-- Usar un buzzer al final de cada ronda de 30 segundos.
-- Subtítulos centrados, grandes y legibles, máximo dos líneas. Mora tiene fragmentos de diálogo separados cuando se extienda una explicación.
-- Mantener el marcador acumulado grande y visible durante toda la competencia y el resultado final 33–32.
-- Exportar MP4 vertical 720×1280, 30 FPS, 9:16.
-- USD 0; no usar APIs pagas.
-
-### QA obligatorio
-
-- [ ] La fachada exterior es exactamente la misma de T3E1.
-- [ ] Mora aparece como anfitriona; no compite ni tipea por Entre Partidas.
-- [ ] Cata y Pipo tienen apariencias diferenciadas.
-- [ ] Los tres IDs del catálogo son correctos: Chocolino 10, Maná Bañada 21, Heinz México 9.
-- [ ] No se repiten productos de T3E1–T3E4.
-- [ ] Las tres rondas duran 30 segundos reales.
-- [ ] Los resultados son 8–9, 18–15 y 6–9.
-- [ ] El acumulado pasa por 8–9 y 26–24, y termina 33–32.
-- [ ] El dato de origen México se comunica a ambos equipos antes del buzzer.
-- [ ] No se verbalizan ni se muestran listas privadas durante las rondas.
-- [ ] La diferencia de la versión Heinz se resuelve con la ficha del catálogo y la procedencia, no con ingredientes inventados.
-- [ ] El remate final dispara una sola vez `risa-y-outro.mp3`.
-- [ ] Mora encuentra la identificación Alimentos del Plata en su caja, sin revelar aún el vínculo con Ernesto.
-- [ ] El postcréditos dura 3–5 segundos y la placa final permanece legible.
-- [ ] Revisar fotogramas de los tres paquetes, la fachada, presentación de Cata/Pipo, scoreboard 33–32, identificación antigua y placa final.
-- [ ] Revisar el MP4 completo y la sincronización de voces, risas y subtítulos antes de considerarlo aprobado.
+- Motor: `src/engine/entrePartidasSeason3Episode5.ts`
+- Generador de audio: `scripts/generate-entre-partidas-t3e05-audio.py`
+- Renderer: `src/render-season3-episode5.ts`
+- Script de render: `scripts/render-season3-episode5.mjs`
+- Workflow: `.github/workflows/render-entre-partidas-t3e05.yml`
+- Paquete generado: `public/studio/packages/entre-partidas-t3e05-los-del-deposito.v1.json`
