@@ -456,26 +456,30 @@ function createEpisodeSet():EpisodeSet{
   scene.add(new THREE.HemisphereLight(0xf6fbef,0x75816b,2.25));
   const sun=new THREE.DirectionalLight(0xffe5bf,3.15);sun.position.set(-14,24,18);sun.castShadow=true;scene.add(sun);
   const fill=new THREE.DirectionalLight(0xc8eaff,1.9);fill.position.set(16,13,-18);scene.add(fill);
-  const intro=new THREE.Group(),studio=new THREE.Group(),arena=new THREE.Group();scene.add(intro,studio,arena);
-  createIntroSet(intro);createStudioSet(studio);const arenaScreen=createArenaSet(arena);
+  const intro=new THREE.Group(),studio=new THREE.Group(),arena=new THREE.Group(),plaza=new THREE.Group();scene.add(intro,studio,arena,plaza);
+  createIntroSet(intro);createStudioSet(studio);const arenaScreen=createArenaSet(arena);createPlazaSet(plaza);
   const actors:DinerRig[]=[];const names:DinnerSpeaker[]=["bruno","martina","tomas","valentina","ernesto"];
   names.forEach(name=>{const actor=createDiner(name,0,0,0,false,true,false,false,false,true,name==="martina"||name==="valentina",true,name==="martina"||name==="valentina");
     actor.root.scale.setScalar(.72);if(name==="martina"||name==="valentina")actor.head.scale.setScalar(.92);scene.add(actor.root);actors.push(actor);});
-  const extras:ExtraRig[]=[createExtra("mora",0,0),createExtra("cata",0,0),createExtra("pipo",0,0)];
-  extras.forEach(extra=>{extra.root.scale.setScalar(.72);scene.add(extra.root);});
+  const extras:ExtraRig[]=[createExtra("mora",0,0),createExtra("cata",0,0),createExtra("pipo",0,0)];extras.forEach(extra=>{extra.root.scale.setScalar(.72);scene.add(extra.root);});
   const stations=[createStation("ENTRE PARTIDAS",-8.2),createStation("LOS DEL DEPÓSITO",7.3)];stations.forEach(station=>arena.add(station.root));
-  const products=createProducts();arena.add(products);intro.visible=true;studio.visible=false;arena.visible=false;
-  return{scene,intro,studio,arena,actors,extras,stations,products,arenaScreen};
+  const products=createProducts();arena.add(products);intro.visible=true;studio.visible=false;arena.visible=false;plaza.visible=false;
+  return{scene,intro,studio,arena,plaza,actors,extras,stations,products,arenaScreen};
 }
 function placeCast(set:EpisodeSet,zone:Season3Episode5Zone,typing=false){
-  const studioPos:Record<string,[number,number]>={bruno:[0,-.95],martina:[-1.35,-.95],tomas:[2.65,-.95],valentina:[1.4,-.95],ernesto:[-2.7,-.95],mora:[0,-.8],cata:[0,0],pipo:[0,0]};
-  const arenaPos:Record<string,[number,number]>={bruno:[-11.2,2.9],martina:[-10.0,4.0],tomas:[-7.0,4.0],valentina:[-8.8,2.9],ernesto:[-5.5,2.9],mora:[0,4.8],cata:[5.8,2.9],pipo:[8.3,2.9]};
-  const positions=zone==="arena"?arenaPos:studioPos;
-  for(const actor of set.actors){const [x,z]=positions[actor.name];actor.x=x;actor.z=z;actor.root.position.set(x,-1.92,z);
-    actor.root.rotation.y=zone==="arena"&&typing?Math.PI:0;actor.root.visible=zone==="studio"||zone==="arena";}
-  for(const extra of set.extras){const [x,z]=positions[extra.name];extra.x=x;extra.z=z;extra.root.position.set(x,-1.92,z);
-    extra.root.rotation.y=extra.name!=="mora"&&zone==="arena"&&typing?Math.PI:0;
-    extra.root.visible=zone==="arena"||(zone==="studio"&&extra.name==="mora");}
+  const studioPos:Record<string,[number,number]>={bruno:[-3.0,8.1],martina:[-1.8,8.45],tomas:[-.6,8.1],valentina:[.7,8.45],ernesto:[1.9,8.1],mora:[2.8,3.6],cata:[0,0],pipo:[0,0]};
+  const arenaPos:Record<string,[number,number]>={bruno:[-8.8,2.9],martina:[-10.0,4.0],tomas:[-7.0,4.0],valentina:[-11.2,2.9],ernesto:[-5.5,2.9],mora:[0,4.8],cata:[7.3,2.9],pipo:[9.5,2.9]};
+  const plazaPos:Record<string,[number,number]>={bruno:[-4.8,-1.8],martina:[-2.4,-1.8],tomas:[0,-1.8],valentina:[2.4,-1.8],ernesto:[4.8,-1.8],mora:[0,0],cata:[0,0],pipo:[0,0]};
+  const positions=zone==="arena"?arenaPos:zone==="plaza"?plazaPos:studioPos;
+  for(const actor of set.actors){
+    const [x,z]=positions[actor.name];actor.x=x;actor.z=z;actor.root.position.set(x,-1.92,z);
+    actor.root.rotation.y=zone==="studio"?Math.PI:0;actor.root.visible=zone==="studio"||zone==="arena"||zone==="plaza";
+  }
+  for(const extra of set.extras){
+    const [x,z]=positions[extra.name];extra.x=x;extra.z=z;extra.root.position.set(x,-1.92,z);
+    extra.root.rotation.y=extra.name==="mora"&&zone==="studio"?0:(zone==="arena"&&typing?Math.PI:0);
+    extra.root.visible=zone==="arena"||(zone==="studio"&&extra.name==="mora");
+  }
 }
 function findActor(set:EpisodeSet,name:Season3Episode5Speaker|undefined):CastRig|undefined{
   if(!name)return undefined;return set.actors.find(a=>a.name===name)??set.extras.find(a=>a.name===name);
@@ -503,23 +507,25 @@ function animateActors(set:EpisodeSet,cue:Season3Episode5Cue|undefined,time:numb
 function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:string){
   if(shot==="building-exterior"){camera.position.set(0,12.2,26);camera.lookAt(0,12.8,-13.3);camera.fov=50.5;}
   else if(shot==="episode-card"||shot==="intro-wide"){camera.position.set(0,14.8,43.5);camera.lookAt(0,12.2,-13.3);camera.fov=50.5;}
+  else if(shot==="studio-wide"){camera.position.set(0,1.55,-.4);camera.lookAt(0,1.35,9.7);camera.fov=67;}
   else if(shot==="catalog-detail"){camera.position.set(1.1,1.5,3.5);camera.lookAt(0,.3,-.3);camera.fov=57;}
   else if(shot==="catalog-postcredit"){camera.position.set(2.9,.72,3.2);camera.lookAt(2.55,-.42,.78);camera.fov=34;}
   else if(shot==="team-celebration"){camera.position.set(-8.35,3.6,10.8);camera.lookAt(-8.35,.15,-.4);camera.fov=56;}
-  else if(shot==="studio-wide"){camera.position.set(0,1.9,7.9);camera.lookAt(0,.9,-1.25);camera.fov=66;}
   else if(shot==="warehouse-detail"){camera.position.set(0,2.2,4.0);camera.lookAt(0,.2,-8.7);camera.fov=42;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
-  else if(shot==="ep-station"){camera.position.set(-8.3,11.5,16.5);camera.lookAt(-8.3,-.1,.1);camera.fov=50;}
-  else if(shot==="rival-station"){camera.position.set(7.2,11.5,16.5);camera.lookAt(7.2,-.1,.1);camera.fov=50;}
+  else if(shot==="ep-station"){camera.position.set(-8.8,10.0,15.8);camera.lookAt(-8.8,-.05,.05);camera.fov=48;}
+  else if(shot==="rival-station"){camera.position.set(7.4,10.0,15.8);camera.lookAt(7.4,-.05,.05);camera.fov=48;}
   else if(shot==="match-screen"){camera.position.set(0,.1,1.3);camera.lookAt(0,.2,-9.0);camera.fov=39;}
+  else if(shot==="plaza-flashback"){camera.position.set(0,4.9,12.5);camera.lookAt(0,.15,-.4);camera.fov=57;}
+  else if(shot==="plaza-final"){camera.position.set(.1,4.5,13.5);camera.lookAt(0,.2,-.5);camera.fov=55;}
   else if(shot==="speaker"&&actor){
     const bounds=new THREE.Box3().setFromObject(actor.root),center=bounds.getCenter(new THREE.Vector3());
     camera.position.set(center.x+.28,center.y+1.05,center.z+9.4);camera.lookAt(center.x,center.y+.18,center.z);camera.fov=36;
   }else if(actor){
     const bounds=new THREE.Box3().setFromObject(actor.root);
-    if(!bounds.isEmpty()){const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),fov=35;
-      const distance=Math.max(9.6,(size.y*.5)/Math.tan(THREE.MathUtils.degToRad(fov*.5))*1.36);
-      camera.position.set(center.x+.30,center.y+.28,center.z+distance);camera.lookAt(center.x,center.y,center.z);camera.fov=fov;
+    if(!bounds.isEmpty()){const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+      const distance=Math.max(9.6,(size.y*.5)/Math.tan(THREE.MathUtils.degToRad(35*.5))*1.36);
+      camera.position.set(center.x+.30,center.y+.28,center.z+distance);camera.lookAt(center.x,center.y,center.z);camera.fov=35;
     }else{camera.position.set(actor.x+.3,2,actor.z+9.5);camera.lookAt(actor.x,0,actor.z);camera.fov=35;}
   }else{camera.position.set(0,2.1,9.5);camera.lookAt(0,0,0);camera.fov=36;}
   camera.updateProjectionMatrix();
@@ -594,13 +600,9 @@ export async function renderEntrePartidasSeason3Episode5ToMP4(pkg:Season3Episode
       const time=frame/pkg.fps,cue=pkg.dialogue.find(item=>time>=item.start&&time<=item.end);
       const held=cue?undefined:pkg.dialogue.reduce<Season3Episode5Cue|undefined>((latest,item)=>item.end<time?item:latest,undefined);
       const active=cue??held,zone=active?.zone??"intro",shot=active?.shot??"intro-wide";
-      set.intro.visible=zone==="intro"&&shot==="building-exterior";set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";
-      const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0],typing=Boolean(round&&time<=round.end);
+      set.intro.visible=zone==="intro"&&shot==="building-exterior";set.studio.visible=zone==="studio";set.arena.visible=zone==="arena";set.plaza.visible=zone==="plaza";
+      const round=pkg.rounds.filter(item=>time>=item.start).slice(-1)[0],typing=Boolean(round&&time<=round.end&&zone==="arena");
       placeCast(set,zone,typing);
-      if(zone==="studio"&&shot==="catalog-postcredit"){
-        set.actors.forEach(actor=>{actor.root.visible=false;});
-        set.extras.forEach(extra=>{extra.root.visible=extra.name==="mora";});
-      }
       const productRound=round&&time<=round.end+2?round.roundIndex:0;
       set.products.visible=zone==="arena"&&productRound>0;set.products.children.forEach((product,index)=>{product.visible=productRound>0&&index===productRound-1;});
       set.stations.forEach(station=>{station.root.visible=zone==="arena";if(zone==="arena"&&frame%6===0)drawStation(station,round?.productName??"Esperando producto",round?Math.max(0,Math.min(1,(time-round.start)/30)):0);});
