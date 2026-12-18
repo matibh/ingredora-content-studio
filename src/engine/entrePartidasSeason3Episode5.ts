@@ -208,7 +208,7 @@ function createHeinzBottle():THREE.Group{
   root.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;}});return root;
 }
 function createProduct(product:"chocolino"|"mana"|"heinz"):THREE.Group{
-  const root=new THREE.Group();
+  const root=new THREE.Group(),texture=productLabelTexture(product);
   if(product==="chocolino"){
     box(root,[1.16,1.72,.32],mat("#f4ab20",.58),[0,0,0],false);box(root,[1.12,.11,.34],mat("#d88f17",.55),[0,.82,0],false);
     box(root,[1.12,.10,.34],mat("#c88917",.58),[0,-.82,0],false);plane(root,1.13,1.60,new THREE.MeshBasicMaterial({map:texture,toneMapped:false}),[0,0,.174]);
@@ -326,7 +326,7 @@ function createStudioSet(studio:THREE.Group){
   box(studio,[8.5,.25,.30],concreteLight,[0,-1.78,5.75],false);
   const frontGlass=new THREE.Mesh(new THREE.BoxGeometry(8.1,6.7,.08),glass);
   frontGlass.position.set(0,1.78,5.64);studio.add(frontGlass);
-  for(const x of [-3.3,0,3.3])box(studio,[.10,6.7,.15],charcoal,[x,1.78,5.72],false);
+  // The front glass remains clear: no interior mullion crosses Mora or the waiting group.
 
   const sky=makeTexture((ctx,w,h)=>{
     const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,"#4aa9e6");grad.addColorStop(.62,"#79c8f2");grad.addColorStop(1,"#c1eaff");
