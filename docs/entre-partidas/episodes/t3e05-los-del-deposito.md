@@ -97,9 +97,9 @@ La placa aparece desde el primer fotograma y dura 3,6 segundos. Se reproduce la 
 
 ### ESCENA 2 — LA PUERTA DE VIDRIO
 **Locación:** oficina de Ingredora.  
-**Cámara:** desde adentro de la oficina, mirando hacia la puerta de vidrio y el exterior.
+**Cámara:** detrás del grupo, desde el lado exterior. La cámara los encuadra de espaldas mientras los cinco miran de frente hacia la puerta de vidrio e intentan abrirla.
 
-El grupo está del otro lado del vidrio. Mora también debe quedar claramente visible, sin que el marco ni un montante central tape su cara. El plano debe dejar evidente que la cámara está dentro de la oficina y que ellos están afuera. La mesa de oficina queda más baja que en el render anterior y no tapa los personajes.
+La puerta, su marco y sus manijas quedan delante de ellos y se reconocen con claridad. La toma mantiene las espaldas y la puerta en el mismo plano durante todo el chiste: no usar primeros planos frontales que cambien el punto de vista. Mora también queda dentro de la composición, visible junto al grupo. La mesa de oficina queda más baja que en el render anterior.
 
 **TOMÁS:** ¿Está cerrada?  
 **BRUNO:** No, empujá. Es de vidrio.  
@@ -171,9 +171,9 @@ La pantalla revela **Chocolino Cacao en Polvo, 180 g**.
 
 **[SFX: risa.mp3 después del remate.]**
 
-Comienza el contador. Bruno tipea en la posición central delantera del teclado de Entre Partidas. La chica que ocupaba ese lugar en el render anterior —Valentina, de remera celeste— pasa al lugar anterior de Bruno. El resto del equipo acompaña desde atrás y los laterales.
+Comienza el contador. Bruno está exactamente frente al teclado central de Entre Partidas, con el torso inclinado y ambos brazos extendidos sobre las teclas; se ve claramente que escribe. Valentina, de remera celeste, pasa al lugar anterior de Bruno. Martina, Tomás, Valentina y Ernesto quedan alrededor y detrás de él, todos con el cuerpo y la mirada dirigidos a la misma pantalla.
 
-Cata se coloca junto al teclado rival, en el centro de su estación. Está realmente cerca de la computadora y es ella quien tipea. Pipo permanece al lado de Cata.
+Cata ocupa el centro del teclado rival y también escribe con ambos brazos extendidos. Pipo queda a su lado. No colocar a Bruno ni a Cata de espaldas a sus computadoras; el plano de estación debe mostrar a los personajes en tres cuartos y permitir ver a la vez sus brazos, teclado y monitor.
 
 **MORA:** ¡Últimos cinco segundos!  
 Buzzer.  
@@ -205,7 +205,7 @@ La pantalla revela **Maná Bañada, 23 g**.
 
 **[SFX: risa.mp3 después del remate.]**
 
-Comienza el contador. Se mantienen las posiciones de teclado de la ronda anterior: Bruno centrado en Entre Partidas y Cata junto al teclado rival.
+Comienza el contador. Se mantienen las posiciones de teclado de la ronda anterior: Bruno centrado en Entre Partidas y Cata junto al teclado rival. Ambos siguen escribiendo; los demás continúan atentos a la pantalla de su equipo.
 
 **MORA:** ¡Últimos cinco segundos!  
 Buzzer.
@@ -271,46 +271,50 @@ Marcador final: **ENTRE PARTIDAS 33 — LOS DEL DEPÓSITO 32**.
 
 Volvemos a la plaza. Vemos otra vez a los cinco alrededor de la mesa, con los panchos y la botella Heinz. Es una repetición breve y cálida del recuerdo.
 
-**BRUNO:** ¿Quién iba a decir que una tarde de panchos nos iba a traer hasta acá? ¡Y todavía nos espera lo mejor!
+**BRUNO:** ¡Al final, nos salvó acordarnos de los panchos!  
+**TOMÁS:** La próxima me como dos... ¡por las dudas!
 
-Risas naturales del grupo. Entra la risa final combinada con la música de outro habitual. Después aparece la placa final de Entre Partidas.
+Tomás mira los panchos de la mesa y remata con una sonrisa. Risas naturales del grupo. Entra la risa final combinada con la música de outro habitual. Después aparece la placa final de Entre Partidas.
 
 No hay escena de computadora, identificación antigua, «una comparación más» ni referencia a Alimentos del Plata.
 
 ## 6. Reglas de cámara, puesta y continuidad
 
 - El capítulo abre con la placa de presentación y la música de intro. No debe aparecer primero el cold open.
-- La primera toma narrativa se filma desde el interior de la oficina, mirando a través del vidrio hacia los personajes que esperan afuera. Mora debe quedar libre de marcos y montantes.
+- La primera toma narrativa se filma desde atrás del grupo: se ven sus espaldas y, delante, la puerta de vidrio que intentan abrir.
 - La mesa del estudio se baja visualmente; sus objetos acompañan la nueva altura.
-- Durante las tres rondas, Bruno ocupa el puesto delantero central del teclado de Entre Partidas. Valentina pasa al lugar anterior de Bruno.
-- Cata ocupa el puesto junto al teclado de Los del Depósito, en el centro de la estación. Pipo queda a su lado.
+- Durante las tres rondas, Bruno tipea en el centro del teclado de Entre Partidas; Valentina pasa al lugar anterior de Bruno. Sus cuatro compañeros miran la misma pantalla mientras él escribe.
+- Cata tipea en el centro del teclado rival; Pipo queda a su lado y mira esa misma pantalla. Cata debe tener volumen de pelo visible en la parte posterior de la cabeza y la nuca.
 - Los envases se presentan con escala suficiente para reconocer sus etiquetas. Los textos de los frentes deben quedar orientados a cámara.
 - En Heinz, la botella se apoya exactamente sobre la plataforma; ningún vértice de la botella ni de la tapa atraviesa el plano de apoyo.
 - El flashback tiene sólo a los cinco integrantes de Entre Partidas. No aparecen Cata, Pipo ni Mora.
 - La botella de Heinz del flashback es la misma botella clásica que se presenta en la tercera ronda.
-- El último recuerdo de la plaza no agrega información nueva: refuerza el vínculo entre los cinco y deja expectativa por lo que viene.
+- La plaza del recuerdo tiene tres edificios completos de viviendas y locales, con ventanas, balcones, techos y detalles low-poly, además de varios árboles de copas facetadas.
+- El último remate es simple y visual: Tomás dice «La próxima me como dos... ¡por las dudas!».
 - Mantener el opening musical, las risas individuales después de los chistes y una sola pista combinada de risa + outro al cierre.
 
 ## 7. Checklist de QA antes de aprobar el MP4
 
 - [ ] Placa «INGREDORA ORIGINALS — ENTRE PARTIDAS — T3E5 — LOS DEL DEPÓSITO» aparece en el primer fotograma.
 - [ ] La música de intro comienza con la placa y es la pista habitual.
-- [ ] La toma inicial está dentro de la oficina y muestra el grupo afuera a través del vidrio.
-- [ ] Mora se ve completa y no queda detrás del marco.
+- [ ] La toma inicial muestra al grupo de espaldas, de frente a la puerta de vidrio.
+- [ ] La puerta, el marco y las manijas se distinguen delante del grupo; Mora queda visible en el encuadre.
 - [ ] Mesa y utilería están más bajas y no tapan a los personajes.
 - [ ] El chiste de la puerta se entiende visualmente y con el diálogo.
 - [ ] Chocolino 180 g coincide con su envase amarillo actual.
 - [ ] Maná Bañada 23 g coincide con su envoltorio individual amarillo.
 - [ ] Heinz es la botella clásica de 397 g, no el doypack mexicano.
 - [ ] Heinz está apoyado correctamente sobre la mesa/plataforma.
-- [ ] Bruno está en el teclado central delantero en las tres rondas.
+- [ ] Bruno aparece escribiendo en el teclado central en las tres rondas.
 - [ ] Valentina ocupa la antigua posición de Bruno.
-- [ ] Cata está junto al teclado rival en las tres rondas.
+- [ ] Cata aparece escribiendo en el teclado rival y Pipo mira esa misma pantalla.
+- [ ] La parte posterior del pelo de Cata está cubierta y tiene volumen.
 - [ ] Las tres rondas duran 30 segundos y el marcador queda 32–33.
 - [ ] El flashback muestra a los cinco comiendo panchos y usando la misma botella.
 - [ ] Nadie consulta internet ni etiquetas durante la partida.
 - [ ] El recuerdo de tomillo y romero explica de forma clara la victoria.
-- [ ] El cierre vuelve a la plaza y mira hacia el futuro.
+- [ ] La plaza tiene edificios completos y varios árboles low-poly reconocibles.
+- [ ] El cierre termina con el chiste de Tomás: «La próxima me como dos... ¡por las dudas!».
 - [ ] No aparece Alimentos del Plata ni la frase «Una comparación más».
 - [ ] La risa final + outro aparece una sola vez y después de la última línea.
 

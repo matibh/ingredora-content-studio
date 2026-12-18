@@ -85,7 +85,11 @@ jobs:
           assert p["dialogue"][0]["zone"] == "intro" and p["dialogue"][0]["shot"] == "episode-card"
           assert p["dialogue"][0]["start"] == 0 and p["dialogue"][0]["end"] >= 3.5
           assert any(x["zone"] == "plaza" and x["shot"] == "plaza-flashback" for x in p["dialogue"]), "Falta el recuerdo de la plaza."
-          assert p["dialogue"][-1]["id"] == "81-bruno-future"
+          opening_ids={"01-tomas-door","02-bruno-door","03-tomas-push","04-mora-door","05-tomas-realize","06-ernesto-food","07-mora-boxes"}
+          opening=[x for x in p["dialogue"] if x["id"] in opening_ids]
+          assert len(opening)==7 and all(x["shot"]=="office-door-back" for x in opening), "El cold open debe sostener la cámara detrás del grupo."
+          assert p["dialogue"][-1]["id"] == "81-tomas-final-remate"
+          assert p["dialogue"][-1]["text"] == "La próxima me como dos... ¡por las dudas!"
           assert p["dialogue"][-1]["zone"] == "plaza" and p["dialogue"][-1]["shot"] == "plaza-final"
           spoken=" ".join(x["text"] for x in p["dialogue"]).lower()
           assert "alimentos del plata" not in spoken and "una comparación más" not in spoken

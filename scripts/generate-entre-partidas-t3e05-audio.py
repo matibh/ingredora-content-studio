@@ -33,13 +33,13 @@ RAW=[
 ("episode-card","mora","","intro","episode-card","group",3.6,False,None),
 
 # Cold open from inside the office, looking out through the glass door.
-("01-tomas-door","tomas","¿Está cerrada?","studio","studio-wide","bruno",.08,False,None),
-("02-bruno-door","bruno","No, empujá. Es de vidrio.","studio","studio-wide","tomas",.08,False,None),
-("03-tomas-push","tomas","Ya empujé.","studio","speaker","bruno",.08,False,None),
-("04-mora-door","mora","¡Para el otro lado, Tomás!","studio","speaker","group",.10,False,None),
-("05-tomas-realize","tomas","Ah... yo estaba tirando.","studio","speaker","mora",.16,True,None),
-("06-ernesto-food","ernesto","¿Y adentro hay algo para comer?","studio","speaker","mora",.10,False,None),
-("07-mora-boxes","mora","Hay cajas, Ernesto.","studio","speaker","ernesto",.16,True,None),
+("01-tomas-door","tomas","¿Está cerrada?","studio","office-door-back","bruno",.08,False,None),
+("02-bruno-door","bruno","No, empujá. Es de vidrio.","studio","office-door-back","tomas",.08,False,None),
+("03-tomas-push","tomas","Ya empujé.","studio","office-door-back","bruno",.08,False,None),
+("04-mora-door","mora","¡Para el otro lado, Tomás!","studio","office-door-back","group",.10,False,None),
+("05-tomas-realize","tomas","Ah... yo estaba tirando.","studio","office-door-back","mora",.16,True,None),
+("06-ernesto-food","ernesto","¿Y adentro hay algo para comer?","studio","office-door-back","mora",.10,False,None),
+("07-mora-boxes","mora","Hay cajas, Ernesto.","studio","office-door-back","ernesto",.16,True,None),
 ("12-building-exterior","mora","","intro","building-exterior","group",1.75,False,None),
 
 # Welcome and opposing team introduction.
@@ -110,7 +110,8 @@ RAW=[
 ("76-cata-inventory","cata","Eso no estaba en el inventario.","arena","speaker","mora",.16,True,None),
 
 # Final reprise of the plaza memory; no mystery-company post-credit.
-("81-bruno-future","bruno","¿Quién iba a decir que una tarde de panchos nos iba a traer hasta acá? ¡Y todavía nos espera lo mejor!","plaza","plaza-final","group",.12,"outro",None),
+("80-bruno-final-line","bruno","¡Al final, nos salvó acordarnos de los panchos!","plaza","plaza-final","group",.10,False,None),
+("81-tomas-final-remate","tomas","La próxima me como dos... ¡por las dudas!","plaza","plaza-final","group",.12,"outro",None),
 ]
 
 
@@ -257,7 +258,11 @@ async def main():
         "venue":"The canonical T3E1 Ingredora headquarters, Mora's archive office, the lower-bracket warehouse arena and a neighbourhood plaza flashback.",
         "match":"Chocolino Cacao en Polvo 8-9, Maná Bañada 18-15, Heinz Tomato Ketchup classic bottle 6-9; final 32-33.",
         "decisiveMemory":"During round three, the five Entre Partidas members recall sharing panchos in a plaza and using the same classic Heinz bottle. The shared memory helps Ernesto recall thyme and rosemary. No internet, label lookup or host hint is used; Mora remains neutral and never supplies answers.",
-        "openingCard":"The episode card is the first visual and uses the original T3E4 chapter intro music from time zero.","laughPolicy":"Comic punchlines are followed by original risa.mp3. The final plaza memory line is followed by original risa-y-outro.mp3, which carries the final laugh and outro.",
+        "openingCard":"The episode card is the first visual and uses the original T3E4 chapter intro music from time zero.",
+        "openingCamera":"The first office scene holds a rear view of the group facing the glass door; the camera sees their backs.",
+        "typingStaging":"Bruno is centered in front of the Entre Partidas keyboard, Cata at the rival keyboard, and every player faces the shared team screen during all three rounds.",
+        "plazaEnvironment":"Three complete low-poly residential/storefront buildings, balconies, windows, roof details and several faceted trees frame the plaza.",
+        "finalJoke":"Bruno says the memory won the round; Tomás closes with: La próxima me como dos... ¡por las dudas!","laughPolicy":"Comic punchlines are followed by original risa.mp3. Tomás' final pancho gag is followed by original risa-y-outro.mp3.",
         "originalLaughAsset":"studio/audio/entre-partidas/season2-finale-09/risa.mp3",
         "originalFinalLaughOutroAsset":"studio/audio/entre-partidas/season2-finale-09/risa-y-outro.mp3",
         "format":"Vertical MP4 720x1280 at 30 fps.",
