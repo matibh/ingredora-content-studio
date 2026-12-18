@@ -70,8 +70,6 @@ RAW=[
 ("33-cata-current","cata","La presentación cambió. El envase también importa.","arena","rival-station","pipo",.10,False,1),
 ("34-bruno-version","bruno","Primero la versión. Después la lista.","arena","ep-station","martina",.10,False,1),
 ("35-martina-separate","martina","Bien. No mezclemos paquetes.","arena","ep-station","bruno",.10,False,1),
-("36-pipo-old-pack","pipo","Yo me acuerdo del de antes.","arena","rival-station","cata",.10,False,1),
-("37-cata-now","cata","Y hoy jugamos con el de ahora.","arena","rival-station","pipo",.10,False,1),
 ("38-tomas-cocoa","tomas","¿Las chispitas cuentan como ingrediente?","arena","ep-station","bruno",.14,True,1),
 ("39-bruno-focus","bruno","¡No mires las chispitas!","arena","ep-station","tomas",.10,False,1),
 ("40-mora-five-chocolino","mora","¡Últimos cinco segundos!","arena","ep-station","group",.10,False,1),
