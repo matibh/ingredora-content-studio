@@ -10,7 +10,7 @@ from pydub import AudioSegment
 from pydub.generators import Sine
 
 AUDIO_DIR=Path("public/studio/audio/entre-partidas/season3-episode5")
-PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e05-las-gemelas-del-sabor.v1.json")
+PACKAGE_PATH=Path("public/studio/packages/entre-partidas-t3e05-los-del-deposito.v1.json")
 ORIGINAL_AUDIO=Path("public/studio/audio/entre-partidas/season2-finale-09")
 FPS=30
 INTRO_SECONDS=3.6
