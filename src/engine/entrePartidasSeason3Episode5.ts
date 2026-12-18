@@ -406,7 +406,7 @@ function createPlazaSet(plaza:THREE.Group){
   for(let i=0;i<5;i++){
     const pancho=createPancho();pancho.scale.set(.78,.78,.78);pancho.rotation.y=(i-2)*.07;pancho.position.set(-3.45+i*1.72,-.49,.22);plaza.add(pancho);
   }
-  const ketchup=createHeinzBottle();ketchup.scale.setScalar(.72);ketchup.position.set(0,.315,.80);plaza.add(ketchup);
+  const ketchup=createHeinzBottle();ketchup.scale.setScalar(.72);ketchup.position.set(3.15,.315,-.28);plaza.add(ketchup);
   for(const x of [-9,9]){
     const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,4.0,8),metal);pole.position.set(x,-.1,-.8);plaza.add(pole);
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(.19,8,6),mat("#f0dfa8",.35));(lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#f2cb7a");(lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.35;lamp.position.set(x,1.95,-.8);plaza.add(lamp);
@@ -516,8 +516,8 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   else if(shot==="ep-station"){camera.position.set(-8.8,10.0,15.8);camera.lookAt(-8.8,-.05,.05);camera.fov=48;}
   else if(shot==="rival-station"){camera.position.set(7.4,10.0,15.8);camera.lookAt(7.4,-.05,.05);camera.fov=48;}
   else if(shot==="match-screen"){camera.position.set(0,.1,1.3);camera.lookAt(0,.2,-9.0);camera.fov=39;}
-  else if(shot==="plaza-flashback"){camera.position.set(0,4.9,12.5);camera.lookAt(0,.15,-.4);camera.fov=57;}
-  else if(shot==="plaza-final"){camera.position.set(.1,4.5,13.5);camera.lookAt(0,.2,-.5);camera.fov=55;}
+  else if(shot==="plaza-flashback"){camera.position.set(0,5.7,16.5);camera.lookAt(0,.05,-.4);camera.fov=57;}
+  else if(shot==="plaza-final"){camera.position.set(.1,5.5,17.2);camera.lookAt(0,.1,-.5);camera.fov=55;}
   else if(shot==="speaker"&&actor){
     const bounds=new THREE.Box3().setFromObject(actor.root),center=bounds.getCenter(new THREE.Vector3());
     camera.position.set(center.x+.28,center.y+1.05,center.z+(zone==="studio"?-9.4:9.4));camera.lookAt(center.x,center.y+.18,center.z);camera.fov=36;
