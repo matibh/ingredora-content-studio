@@ -110,8 +110,8 @@ RAW=[
 ("76-cata-inventory","cata","Eso no estaba en el inventario.","arena","speaker","mora",.16,True,None),
 
 # Final reprise of the plaza memory; no mystery-company post-credit.
-("80-bruno-final-line","bruno","¡Al final, nos salvó acordarnos de los panchos!","plaza","plaza-final","group",.10,False,None),
-("81-tomas-final-remate","tomas","La próxima me como dos... ¡por las dudas!","plaza","plaza-final","group",.12,"outro",None),
+("80-bruno-final-line","bruno","¿Quién iba a pensar que aquellos panchos nos iban a traer tanta suerte?","plaza","plaza-final","group",.10,False,None),
+("81-tomas-final-remate","tomas","¡Y nosotros que los pedimos por hambre nomás!","plaza","plaza-final","group",.12,"outro",None),
 ]
 
 

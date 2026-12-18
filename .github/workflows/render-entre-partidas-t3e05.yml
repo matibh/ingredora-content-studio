@@ -89,8 +89,10 @@ jobs:
           opening=[x for x in p["dialogue"] if x["id"] in opening_ids]
           assert len(opening)==7 and all(x["shot"]=="office-door-back" for x in opening), "El cold open debe sostener la cámara detrás del grupo."
           assert p["dialogue"][-1]["id"] == "81-tomas-final-remate"
-          assert p["dialogue"][-1]["text"] == "La próxima me como dos... ¡por las dudas!"
+          assert p["dialogue"][-2]["text"] == "¿Quién iba a pensar que aquellos panchos nos iban a traer tanta suerte?"
+          assert p["dialogue"][-1]["text"] == "¡Y nosotros que los pedimos por hambre nomás!"
           assert p["dialogue"][-1]["zone"] == "plaza" and p["dialogue"][-1]["shot"] == "plaza-final"
+          assert "PANCHOS" in open("src/engine/entrePartidasSeason3Episode5.ts",encoding="utf-8").read()
           spoken=" ".join(x["text"] for x in p["dialogue"]).lower()
           assert "alimentos del plata" not in spoken and "una comparación más" not in spoken
           assert "méxico" not in spoken and "heinz-ketchup-397g-mx-ar" not in [x["productId"] for x in p["rounds"]]

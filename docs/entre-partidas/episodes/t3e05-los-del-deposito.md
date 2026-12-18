@@ -271,8 +271,8 @@ Marcador final: **ENTRE PARTIDAS 33 — LOS DEL DEPÓSITO 32**.
 
 Volvemos a la plaza. Vemos otra vez a los cinco alrededor de la mesa, con los panchos y la botella Heinz. Es una repetición breve y cálida del recuerdo.
 
-**BRUNO:** ¡Al final, nos salvó acordarnos de los panchos!  
-**TOMÁS:** La próxima me como dos... ¡por las dudas!
+**BRUNO:** ¿Quién iba a pensar que aquellos panchos nos iban a traer tanta suerte?  
+**TOMÁS:** ¡Y nosotros que los pedimos por hambre nomás!
 
 Tomás mira los panchos de la mesa y remata con una sonrisa. Risas naturales del grupo. Entra la risa final combinada con la música de outro habitual. Después aparece la placa final de Entre Partidas.
 
@@ -283,14 +283,14 @@ No hay escena de computadora, identificación antigua, «una comparación más»
 - El capítulo abre con la placa de presentación y la música de intro. No debe aparecer primero el cold open.
 - La primera toma narrativa se filma desde atrás del grupo: se ven sus espaldas y, delante, la puerta de vidrio que intentan abrir.
 - La mesa del estudio se baja visualmente; sus objetos acompañan la nueva altura.
-- Durante las tres rondas, Bruno tipea en el centro del teclado de Entre Partidas; Valentina pasa al lugar anterior de Bruno. Sus cuatro compañeros miran la misma pantalla mientras él escribe.
-- Cata tipea en el centro del teclado rival; Pipo queda a su lado y mira esa misma pantalla. Cata debe tener volumen de pelo visible en la parte posterior de la cabeza y la nuca.
+- Durante los diálogos de la competencia, ambos equipos miran hacia cámara, de espaldas a sus computadoras y al tablero gigante. Al empezar cada tramo de tipeo, Bruno y Cata se dan vuelta hacia sus monitores; ahí sí todos miran la pantalla de su equipo. Bruno tipea en el centro del teclado de Entre Partidas.
+- Cata tipea en el centro del teclado rival; Pipo queda a su lado y mira esa misma pantalla. El pelo de Cata es largo, lacio y sencillo, con una caída recta que cubre nuca y espalda. Martina y Valentina ocupan posiciones separadas y visibles, sin taparse entre sí.
 - Los envases se presentan con escala suficiente para reconocer sus etiquetas. Los textos de los frentes deben quedar orientados a cámara.
 - En Heinz, la botella se apoya exactamente sobre la plataforma; ningún vértice de la botella ni de la tapa atraviesa el plano de apoyo.
 - El flashback tiene sólo a los cinco integrantes de Entre Partidas. No aparecen Cata, Pipo ni Mora.
 - La botella de Heinz del flashback es la misma botella clásica que se presenta en la tercera ronda.
-- La plaza del recuerdo tiene tres edificios completos de viviendas y locales, con ventanas, balcones, techos y detalles low-poly, además de varios árboles de copas facetadas.
-- El último remate es simple y visual: Tomás dice «La próxima me como dos... ¡por las dudas!».
+- La plaza del recuerdo tiene tres edificios completos de viviendas y locales, con ventanas, balcones, techos y detalles low-poly, varios árboles de copas facetadas y un puesto de panchos low-poly con toldo rayado, cartel «PANCHOS», ruedas y comida visible.
+- El remate final ocurre en pasado: Bruno se sorprende de que aquellos panchos les hayan traído suerte y Tomás cierra con «¡Y nosotros que los pedimos por hambre nomás!».
 - Mantener el opening musical, las risas individuales después de los chistes y una sola pista combinada de risa + outro al cierre.
 
 ## 7. Checklist de QA antes de aprobar el MP4
@@ -308,13 +308,18 @@ No hay escena de computadora, identificación antigua, «una comparación más»
 - [ ] Bruno aparece escribiendo en el teclado central en las tres rondas.
 - [ ] Valentina ocupa la antigua posición de Bruno.
 - [ ] Cata aparece escribiendo en el teclado rival y Pipo mira esa misma pantalla.
-- [ ] La parte posterior del pelo de Cata está cubierta y tiene volumen.
+- [ ] El pelo de Cata es largo, lacio y recto; cubre nuca y espalda sin moños ni mechones voluminosos.
+- [ ] Martina y Valentina se ven separadas, sin taparse entre sí.
+- [ ] Durante los diálogos ambos equipos miran a cámara; al tipear giran hacia sus computadoras.
+- [ ] El estudio es un interior cerrado: piso gris con baldosas, paredes sólidas, techo completo, columnas estructurales y ventanales que dan a un balcón.
+- [ ] La plaza incluye un puesto de panchos visible, con cartel «PANCHOS» y comida en el mostrador.
 - [ ] Las tres rondas duran 30 segundos y el marcador queda 32–33.
 - [ ] El flashback muestra a los cinco comiendo panchos y usando la misma botella.
 - [ ] Nadie consulta internet ni etiquetas durante la partida.
 - [ ] El recuerdo de tomillo y romero explica de forma clara la victoria.
 - [ ] La plaza tiene edificios completos y varios árboles low-poly reconocibles.
-- [ ] El cierre termina con el chiste de Tomás: «La próxima me como dos... ¡por las dudas!».
+- [ ] El cierre termina con el remate en pasado de Tomás: «¡Y nosotros que los pedimos por hambre nomás!».
+- [ ] Bruno introduce el recuerdo con «¿Quién iba a pensar que aquellos panchos nos iban a traer tanta suerte?».
 - [ ] No aparece Alimentos del Plata ni la frase «Una comparación más».
 - [ ] La risa final + outro aparece una sola vez y después de la última línea.
 
