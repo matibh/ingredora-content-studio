@@ -378,6 +378,41 @@ function createStudioSet(studio:THREE.Group){
   const lens=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.36,24),mat("#46545a",.32,.48));
   lens.rotation.x=Math.PI/2;lens.position.set(3.15,.12,3.34);studio.add(lens);
 }
+function createPancho():THREE.Group{
+  const g=new THREE.Group(),bread=mat("#d7a45b",.88),sausage=mat("#a9432d",.72),ketchup=mat("#ba1c25",.55);
+  const bun=new THREE.Mesh(new THREE.SphereGeometry(.5,10,7),bread);bun.scale.set(1.55,.40,.58);bun.position.y=.02;g.add(bun);
+  const sausageMesh=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,1.22,10),sausage);sausageMesh.rotation.z=Math.PI/2;sausageMesh.position.set(0,.17,0);g.add(sausageMesh);
+  for(let i=0;i<7;i++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.035,6,5),ketchup);dot.position.set(-.48+i*.16,.31,Math.sin(i*.8)*.10);g.add(dot);}
+  return g;
+}
+function createPlazaSet(plaza:THREE.Group){
+  const grass=mat("#77a75d",.98),path=mat("#c2bba5",.98),wood=mat("#94633e",.88),metal=mat("#47564e",.72);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(46,42),grass);floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.12,-2);floor.receiveShadow=true;plaza.add(floor);
+  box(plaza,[22,.06,3.2],path,[0,-2.05,-5.6],false);
+  for(const x of [-10,10]){
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.24,.36,4.2,7),wood);trunk.position.set(x,.05,-4.6);plaza.add(trunk);
+    for(const [dx,dy,dz,sc] of [[0,2.2,0,1.7],[-.8,1.8,.2,1.1],[.8,1.9,-.1,1.2]] as [number,number,number,number][]){
+      const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(sc,1),mat("#4f8550",.98));crown.position.set(x+dx,dy,dz-4.6);crown.scale.set(1.05,1.1,.94);plaza.add(crown);
+    }
+  }
+  for(const x of [-7.8,7.8]){
+    box(plaza,[3.8,.18,.72],wood,[x,-.92,-3.8],false);
+    for(const dx of [-1.5,1.5])box(plaza,[.16,1.05,.18],metal,[x+dx,-1.46,-3.8],false);
+    box(plaza,[3.8,.74,.16],wood,[x,.0,-4.12],false);
+  }
+  // Public park table, five panchos and the same Heinz bottle used in the match.
+  box(plaza,[8.8,.18,1.55],wood,[0,-.60,.25],false);
+  for(const x of [-3.65,3.65])for(const z of [-.25,.75])box(plaza,[.16,1.45,.16],metal,[x,-1.40,z],false);
+  for(let i=0;i<5;i++){
+    const pancho=createPancho();pancho.scale.set(.78,.78,.78);pancho.rotation.y=(i-2)*.07;pancho.position.set(-3.45+i*1.72,-.49,.22);plaza.add(pancho);
+  }
+  const ketchup=createHeinzBottle();ketchup.scale.setScalar(.72);ketchup.position.set(0,.315,.80);plaza.add(ketchup);
+  for(const x of [-9,9]){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,4.0,8),metal);pole.position.set(x,-.1,-.8);plaza.add(pole);
+    const lamp=new THREE.Mesh(new THREE.SphereGeometry(.19,8,6),mat("#f0dfa8",.35));(lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#f2cb7a");(lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.35;lamp.position.set(x,1.95,-.8);plaza.add(lamp);
+  }
+  const sign=textTexture(["PLAZA"],"#436a49","#dfc78c",78);plane(plaza,3.2,1.0,new THREE.MeshBasicMaterial({map:sign,toneMapped:false}),[-8.8,2.0,-5.1]);
+}
 function createArenaSet(arena:THREE.Group):ArenaScreenSurface{
   const floor=mat("#3d4b45",.92),concrete=mat("#59655b",.92),dark=mat("#1c2b31",.9),gold=mat("#d7b76e",.48,.28);
   const f=new THREE.Mesh(new THREE.PlaneGeometry(42,48),floor);f.rotation.x=-Math.PI/2;f.position.set(0,-2.1,-3);arena.add(f);
