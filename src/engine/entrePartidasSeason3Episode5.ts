@@ -318,6 +318,7 @@ function createIntroSet(intro:THREE.Group){
 }
 function createStudioSet(studio:THREE.Group){
   const concrete=mat("#858c8b",.93),concreteLight=mat("#a0a5a0",.94);
+  const roofGraphite=mat("#747b7d",.88),roofEdge=mat("#465052",.76);
   const charcoal=mat("#20292b",.74),wood=mat("#9a6847",.5);
   const glass=new THREE.MeshPhysicalMaterial({color:"#b7e5f2",roughness:.16,metalness:.18,transparent:true,opacity:.46,transmission:.12,side:THREE.DoubleSide});
   const floorMaterial=mat("#a6a7a0",.72),grout=mat("#858b84",.92);
@@ -400,27 +401,27 @@ function createStudioSet(studio:THREE.Group){
     lowGrip.position.set(x,-.21,5.48);studio.add(lowGrip);
   }
 
-  // Covered entry porch extends over the entire opening shot, including the camera at z=23.
-  // Repeated columns on both sides carry the deep roof and make its supports unmistakable.
+  // Elevated graphite-gray entry canopy covers the entire opening shot, including the camera at z=23.
+  // Its underside sits just above 6 m, giving the cast noticeably more headroom while staying fully covered.
   const porchSupportZ=[-6.25,0,6.25,13.0,20.0,27.0,32.0];
   for(const side of [-1,1]){
     for(const z of porchSupportZ){
       const x=side*4.78;
-      box(studio,[.48,7.32,.48],concreteLight,[x,1.58,z],false);
+      box(studio,[.48,8.08,.48],concreteLight,[x,2.00,z],false);
       box(studio,[.78,.34,.78],windowTrim,[x,-1.91,z],false);
-      box(studio,[.72,.28,.72],windowTrim,[x,5.25,z],false);
+      box(studio,[.72,.28,.72],windowTrim,[x,6.07,z],false);
     }
-    // Continuous side beam visually ties the outer columns together.
-    box(studio,[.26,.26,39.2],windowFrame,[side*4.78,5.08,13.0],false);
+    // Continuous dark-gray side beam visually ties the outer columns together.
+    box(studio,[.26,.26,39.2],roofEdge,[side*4.78,6.02,13.0],false);
   }
-  // One solid canopy roof: it begins over the building and ends beyond the camera,
-  // so the first frame shows a ceiling rather than open blue sky.
-  box(studio,[10.65,.52,40.2],concreteLight,[0,5.39,13.0],false);
-  // Fascia/edge beams make the depth and front edge of the canopy clearly readable.
-  box(studio,[10.72,.30,.30],windowFrame,[0,5.08,33.0],false);
-  box(studio,[10.72,.30,.30],windowFrame,[0,5.08,-7.0],false);
-  box(studio,[.30,.30,40.2],windowFrame,[-5.20,5.08,13.0],false);
-  box(studio,[.30,.30,40.2],windowFrame,[5.20,5.08,13.0],false);
+  // One solid graphite-gray canopy roof: it begins over the building and ends beyond the camera,
+  // so the first frame shows a refined gray ceiling rather than open blue sky.
+  box(studio,[10.65,.52,40.2],roofGraphite,[0,6.32,13.0],false);
+  // Darker fascia/edge beams make the depth and front edge of the raised canopy clearly readable.
+  box(studio,[10.72,.30,.30],roofEdge,[0,6.02,33.0],false);
+  box(studio,[10.72,.30,.30],roofEdge,[0,6.02,-7.0],false);
+  box(studio,[.30,.30,40.2],roofEdge,[-5.20,6.02,13.0],false);
+  box(studio,[.30,.30,40.2],roofEdge,[5.20,6.02,13.0],false);
 
   // Solid rear wall and a dark-green Ingredora feature panel.
   box(studio,[6.0,2.55,.16],mat("#102e24",.42,.12),[0,3.88,-5.38],false);
@@ -467,7 +468,7 @@ function createStudioSet(studio:THREE.Group){
 
   // Warm ceiling practicals attach to the completed roof.
   for(const x of [-2.5,0,2.5]){
-    const lamp=box(studio,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.02,1.2],false);
+    const lamp=box(studio,[.9,.07,.42],mat("#f4e8c9",.35),[x,5.95,1.2],false);
     (lamp.material as THREE.MeshStandardMaterial).emissive=new THREE.Color("#b9a77d");
     (lamp.material as THREE.MeshStandardMaterial).emissiveIntensity=.38;
   }

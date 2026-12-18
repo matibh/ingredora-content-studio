@@ -94,7 +94,9 @@ jobs:
           assert p["dialogue"][-1]["zone"] == "plaza" and p["dialogue"][-1]["shot"] == "plaza-final"
           engine_source=open("src/engine/entrePartidasSeason3Episode5.ts",encoding="utf-8").read()
           assert "officeCourtyardGround" in engine_source and "frontGlass" in engine_source and "porchSupportZ" in engine_source
-          assert "box(studio,[10.65,.52,40.2],concreteLight,[0,5.39,13.0]" in engine_source
+          assert 'const roofGraphite=mat("#747b7d"' in engine_source
+          assert "box(studio,[10.65,.52,40.2],roofGraphite,[0,6.32,13.0]" in engine_source
+          assert "box(studio,[.48,8.08,.48],concreteLight,[x,2.00,z]" in engine_source
           herb=next(x for x in p["dialogue"] if x["id"]=="64-valentina-memory")
           assert herb["text"] == "Tenía ese gusto a hierbas aromáticas."
           assert "yerbas" not in herb["text"].lower()
