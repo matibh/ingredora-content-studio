@@ -79,7 +79,8 @@ jobs:
           assert [(r["productId"],r["rivalPoints"],r["teamPoints"],r["rivalTotal"],r["teamTotal"]) for r in p["rounds"]] == [
             ("chocolino-la-virginia-ar-180g",8,9,8,9),
             ("mana-banada-ar-23g",18,15,26,24),
-            ("heinz-ketchup-397g-mx-ar",6,9,32,33)          ]
+            ("heinz-ketchup-397g-mx-ar",6,9,32,33)
+          ]
           individual=[x for x in p["soundEffects"] if x["asset"]=="risa.mp3" and x["purpose"]=="after-joke"]
           final=[x for x in p["soundEffects"] if x["asset"]=="risa-y-outro.mp3" and x["purpose"]=="final-joke-and-outro"]
           assert len(individual) >= 10, f"Faltan risas individuales: {len(individual)}"
