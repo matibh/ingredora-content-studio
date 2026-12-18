@@ -4,7 +4,7 @@ on:
   push:
     branches: ["feature/entre-partidas-t2e09-season2-finale"]
     paths:
-      - "src/engine/entrePartidasSeason3Episode4.ts"
+      - "src/engine/entrePartidasSeason3Episode5.ts"
       - "src/render-season3-episode5.ts"
       - "render-season3-episode5.html"
       - "scripts/render-season3-episode5.mjs"
@@ -73,14 +73,13 @@ jobs:
           python - <<'PY'
           import json
           p=json.load(open("public/studio/packages/entre-partidas-t3e05-los-del-deposito.v1.json",encoding="utf-8"))
-          assert p["chapterNumber"] == 4
+          assert p["chapterNumber"] == 5
           assert p["chapterTitle"] == "Los del Depósito"
           assert p["score"] == {"losDelDeposito":32,"entrePartidas":33}
           assert [(r["productId"],r["rivalPoints"],r["teamPoints"],r["rivalTotal"],r["teamTotal"]) for r in p["rounds"]] == [
-            ("pritty-limon-15l-ar",13,11,13,11),
-            ("saladix-jamon-ar-100g",16,14,29,25),
-            ("havanna-galletitas-limon-6u-ar",13,18,42,43)
-          ]
+            ("chocolino-la-virginia-ar-180g",8,9,8,9),
+            ("mana-banada-ar-23g",18,15,26,24),
+            ("heinz-ketchup-397g-mx-ar",6,9,32,33)          ]
           individual=[x for x in p["soundEffects"] if x["asset"]=="risa.mp3" and x["purpose"]=="after-joke"]
           final=[x for x in p["soundEffects"] if x["asset"]=="risa-y-outro.mp3" and x["purpose"]=="final-joke-and-outro"]
           assert len(individual) >= 10, f"Faltan risas individuales: {len(individual)}"
@@ -132,13 +131,13 @@ jobs:
 
       - name: Extract visual QA frames
         run: |
-          mkdir -p /tmp/t3e4-qa-frames
+          mkdir -p /tmp/t3e5-qa-frames
           duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/ingredora-entre-partidas-t3e05-los-del-deposito.mp4)"
           for percent in 2 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95; do
             timestamp="$(awk -v d="$duration" -v p="$percent" 'BEGIN { printf "%.2f", d*p/100 }')"
-            ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i /tmp/ingredora-entre-partidas-t3e05-los-del-deposito.mp4 -frames:v 1 "/tmp/t3e4-qa-frames/frame-$percent.jpg" || true
+            ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i /tmp/ingredora-entre-partidas-t3e05-los-del-deposito.mp4 -frames:v 1 "/tmp/t3e5-qa-frames/frame-$percent.jpg" || true
           done
-          test "$(find /tmp/t3e4-qa-frames -type f -size +5k | wc -l)" -ge 12
+          test "$(find /tmp/t3e5-qa-frames -type f -size +5k | wc -l)" -ge 12
 
       - name: Upload T3E5 final MP4
         uses: actions/upload-artifact@v4
@@ -163,7 +162,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ingredora-entre-partidas-t3e05-qa-frames
-          path: /tmp/t3e4-qa-frames/
+          path: /tmp/t3e5-qa-frames/
           if-no-files-found: error
           retention-days: 30
 
