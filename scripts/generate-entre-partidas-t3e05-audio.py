@@ -78,13 +78,11 @@ RAW=[
 
 # Round 2 — Maná Bañada, 23 g. Score: 18–15.
 ("45-mora-mana","mora","Segundo producto: Maná Bañada, veintitrés gramos.","arena","match-screen","group",.12,False,2),
-("46-cata-single","cata","Es una sola galletita, pero la declaración es larga.","arena","rival-station","pipo",.10,False,2),
+("46-cata-single","cata","Una sola galletita, pero una lista larga.","arena","rival-station","pipo",.10,False,2),
 ("47-pipo-wrapper","pipo","¡La chiquita! Esa no falla.","arena","rival-station","cata",.16,True,2),
-("48-tomas-twentyone","tomas","¿Veintiún ingredientes en una galletita?","arena","ep-station","bruno",.12,False,2),
-("49-ernesto-small","ernesto","Las cosas chicas también tienen su historia.","arena","ep-station","tomas",.14,False,2),
+("48-tomas-twentyone","tomas","¿Veintiún ingredientes?","arena","ep-station","bruno",.12,False,2),
+("49-ernesto-small","ernesto","Lo chico también tiene historia.","arena","ep-station","tomas",.14,False,2),
 ("50-bruno-alarm","bruno","No me asusten.","arena","ep-station","ernesto",.16,True,2),
-("52-cata-exact","cata","Pero estamos jugando con esta presentación.","arena","rival-station","pipo",.10,False,2),
-("53-martina-current","martina","Bien. La versión actual.","arena","ep-station","bruno",.10,False,2),
 ("54-mora-five-mana","mora","¡Últimos cinco segundos!","arena","ep-station","group",.10,False,2),
 ("55-mora-time-mana","mora","¡Tiempo!","arena","speaker","group",.10,False,None),
 ("56-mora-score-mana","mora","Los del Depósito suman dieciocho. Entre Partidas, quince.","arena","speaker","group",.14,False,None),
