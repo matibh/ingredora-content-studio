@@ -173,7 +173,7 @@ La pantalla revela **Chocolino Cacao en Polvo, 180 g**.
 
 Comienza el contador. Bruno está exactamente frente al teclado central de Entre Partidas, con el torso inclinado y ambos brazos extendidos sobre las teclas; se ve claramente que escribe. Martina, Tomás, Valentina y Ernesto quedan distribuidos en una línea escalonada detrás de él, separados y sin taparse. Durante el tipeo, todos dirigen el cuerpo y la mirada a la pantalla de su equipo.
 
-Cata ocupa el centro del teclado rival y también escribe con ambos brazos extendidos. Pipo queda a su lado. En los parlamentos, los equipos miran a cámara; durante el tipeo, Bruno y Cata se dan vuelta hacia los monitores. Los planos de estación deben dejar ver sus brazos, teclados y monitores.
+Cata ocupa el centro del teclado rival y también escribe con ambos brazos extendidos. Pipo queda a su lado. Durante los treinta segundos de cada ronda, Bruno y Cata permanecen mirando sus monitores y tipeando incluso cuando dicen sus parlamentos: hablan sin girarse hacia cámara ni interrumpir el tipeo. Los planos de estación deben mostrar sus perfiles, brazos, teclados y monitores.
 
 **MORA:** ¡Últimos cinco segundos!  
 Buzzer.  
@@ -283,7 +283,7 @@ No hay escena de computadora, identificación antigua, «una comparación más»
 - El capítulo abre con la placa de presentación y la música de intro. No debe aparecer primero el cold open.
 - La primera toma narrativa se filma desde atrás del grupo: se ven sus espaldas y, delante, la puerta de vidrio que intentan abrir.
 - La mesa del estudio se baja visualmente; sus objetos acompañan la nueva altura.
-- Durante los diálogos de la competencia, ambos equipos miran hacia cámara, de espaldas a sus computadoras y al tablero gigante. Al empezar cada tramo de tipeo, Bruno y Cata se dan vuelta hacia sus monitores; ahí sí todos miran la pantalla de su equipo. Bruno tipea en el centro del teclado de Entre Partidas.
+- Durante toda la ventana de cada ronda, Bruno y Cata mantienen el cuerpo orientado hacia sus computadoras; hablan mientras tipean y nunca se giran hacia cámara para decir sus líneas. El resto del equipo sigue atento a la pantalla. Bruno tipea en el centro del teclado de Entre Partidas.
 - Cata tipea en el centro del teclado rival; Pipo queda a su lado y mira esa misma pantalla. El pelo de Cata es largo, lacio y sencillo, con una caída recta que cubre nuca y espalda. Martina y Valentina ocupan posiciones separadas y visibles, sin taparse entre sí.
 - Los envases se presentan con escala suficiente para reconocer sus etiquetas. Los textos de los frentes deben quedar orientados a cámara.
 - En Heinz, la botella se apoya exactamente sobre la plataforma; ningún vértice de la botella ni de la tapa atraviesa el plano de apoyo.
@@ -310,7 +310,7 @@ No hay escena de computadora, identificación antigua, «una comparación más»
 - [ ] Cata aparece escribiendo en el teclado rival y Pipo mira esa misma pantalla.
 - [ ] El pelo de Cata es largo, lacio y recto; cubre nuca y espalda sin moños ni mechones voluminosos.
 - [ ] Martina y Valentina se ven separadas, sin taparse entre sí.
-- [ ] Durante los diálogos ambos equipos miran a cámara; al tipear giran hacia sus computadoras.
+- [ ] Durante las rondas, Bruno y Cata siguen mirando sus monitores y tipeando mientras hablan; nunca se giran hacia cámara para decir una línea.
 - [ ] La primera toma queda completamente bajo el alero elevado, de gris grafito sobrio y con el intradós a más de seis metros: no puede verse cielo celeste por encima del grupo ni de la cámara. El alero cubre también el patio embaldosado de entrada.
 - [ ] El estudio está anclado a un patio continuo: piso gris con baldosas, paredes sólidas, techo con alero elevado en gris grafito, columnas frontales/laterales y ventanales divididos en paneles; el balcón tiene sus propios postes de soporte.
 - [ ] La plaza incluye un puesto de panchos visible, con cartel «PANCHOS» y comida en el mostrador.

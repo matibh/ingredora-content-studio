@@ -97,6 +97,8 @@ jobs:
           assert 'const roofGraphite=mat("#747b7d"' in engine_source
           assert "box(studio,[10.65,.52,40.2],roofGraphite,[0,6.32,13.0]" in engine_source
           assert "box(studio,[.48,8.08,.48],concreteLight,[x,2.00,z]" in engine_source
+          assert 'typing=Boolean(round&&time<=round.end&&zone==="arena")' in engine_source, "El tipeo debe continuar durante los parlamentos de cada ronda."
+          assert 'camera.position.set(-13.0,4.6,1.2)' in engine_source and 'camera.position.set(12.1,4.6,1.2)' in engine_source, "Los planos de estación deben mostrar los perfiles frente a las computadoras."
           herb=next(x for x in p["dialogue"] if x["id"]=="64-valentina-memory")
           assert herb["text"] == "Tenía ese gusto a hierbas aromáticas."
           assert "yerbas" not in herb["text"].lower()
