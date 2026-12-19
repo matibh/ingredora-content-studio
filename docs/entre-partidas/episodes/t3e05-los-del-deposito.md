@@ -173,7 +173,7 @@ La pantalla revela **Chocolino Cacao en Polvo, 180 g**.
 
 Comienza el contador. Bruno está exactamente frente al teclado central de Entre Partidas, con el torso inclinado y ambos brazos extendidos sobre las teclas; se ve claramente que escribe. Martina, Tomás, Valentina y Ernesto quedan distribuidos en una línea escalonada detrás de él, separados y sin taparse. Durante el tipeo, todos dirigen el cuerpo y la mirada a la pantalla de su equipo.
 
-Cata ocupa el centro del teclado rival y también escribe con ambos brazos extendidos. Pipo queda a su lado. Durante los treinta segundos de cada ronda, Bruno y Cata permanecen mirando sus monitores y tipeando incluso cuando dicen sus parlamentos: hablan sin girarse hacia cámara ni interrumpir el tipeo. Los planos de estación deben mostrar sus perfiles, brazos, teclados y monitores.
+Cata ocupa el centro del teclado rival y también escribe con ambos brazos extendidos. Pipo queda a su lado. Durante los treinta segundos de cada ronda, Bruno y Cata permanecen mirando sus monitores y tipeando incluso cuando dicen sus parlamentos: hablan sin girarse hacia cámara ni interrumpir el tipeo. Los planos de estación deben dejar ver sus brazos, teclados y monitores.
 
 **MORA:** ¡Últimos cinco segundos!  
 Buzzer.  

@@ -733,8 +733,8 @@ function cameraFor(camera:THREE.PerspectiveCamera,actor:CastRig|undefined,shot:s
   else if(shot==="team-celebration"){camera.position.set(-8.35,3.6,10.8);camera.lookAt(-8.35,.15,-.4);camera.fov=56;}
   else if(shot==="warehouse-detail"){camera.position.set(0,2.2,4.0);camera.lookAt(0,.2,-8.7);camera.fov=42;}
   else if(shot==="arena-wide"){camera.position.set(0,10.8,30);camera.lookAt(0,4.9,-9.5);camera.fov=64;}
-  else if(shot==="ep-station"){camera.position.set(-13.0,4.6,1.2);camera.lookAt(-8.2,-.35,1.0);camera.fov=55;}
-  else if(shot==="rival-station"){camera.position.set(12.1,4.6,1.2);camera.lookAt(7.3,-.35,1.0);camera.fov=55;}
+  else if(shot==="ep-station"){camera.position.set(-12.6,4.6,7.5);camera.lookAt(-8.2,-.35,.80);camera.fov=55;}
+  else if(shot==="rival-station"){camera.position.set(11.7,4.6,7.5);camera.lookAt(7.3,-.35,.80);camera.fov=55;}
   else if(shot==="match-screen"){camera.position.set(0,.1,1.3);camera.lookAt(0,.2,-9.0);camera.fov=39;}
   else if(shot==="plaza-flashback"){camera.position.set(0,6.1,19.2);camera.lookAt(0,.05,-3.8);camera.fov=60;}
   else if(shot==="plaza-final"){camera.position.set(.1,6.0,19.6);camera.lookAt(0,.05,-4.2);camera.fov=60;}
